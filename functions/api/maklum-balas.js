@@ -87,6 +87,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ ralat: 'Belum disediakan.' }, 503);
   const ua = request.headers.get('user-agent') || '';
   if (BOT.test(ua)) return json({ ok: true });
+  if (Number(request.headers.get('content-length')) > 16e3) return json({ ralat: 'Terlalu panjang.' }, 413);
   const raw = await request.text();
   if (raw.length > 4000) return json({ ralat: 'Terlalu panjang.' }, 413);
   let b;

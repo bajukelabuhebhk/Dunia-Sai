@@ -896,7 +896,7 @@ if(!save.look||typeof save.look!=='object')save.look={};save.look=Object.assign(
 if(!Array.isArray(save.owned))save.owned=[];
 const lookItem=(cat,id)=>LOOK[cat].find(x=>x.id===id)||LOOK[cat][0];
 const ownsLook=(cat,id)=>lookItem(cat,id).cost===0||save.owned.includes(cat+':'+id);
-function childName(){if(save.look.nama)return save.look.nama;try{const a=JSON.parse(localStorage.getItem('ds_anak')||'null');if(a&&Array.isArray(a.names)){const n=a.names[a.active|0]||a.names[0];if(n)return String(n).slice(0,16)}}catch(_){}return ''}
+function childName(){if(save.look.nama)return save.look.nama;try{const a=JSON.parse(localStorage.getItem('ds_anak')||'null');if(a&&Array.isArray(a.names)){const n=(a.names.includes(a.active)?a.active:a.names[0]);if(n)return String(n).slice(0,16)}}catch(_){}return ''}
 /* SVG nakhoda: dipakai di muka depan, kedai dan atas dek kapal. */
 function avatarSVG(lk,size=120){lk=Object.assign({},LOOK_DEF,lk);const sk=lookItem('kulit',lk.kulit).c,bj=lookItem('baju',lk.baju),bc=bj.c,dark=lk.baju==='seragam'?'#c9cfdb':'#00000033',tud=lk.baju==='seragam'?'#2f7fd1':bc;let back='',hat='',acc='',body='';
  body=`<path d="M22 118 Q24 84 50 80 Q76 84 78 118 Z" fill="${bc}" stroke="#1d2b3a" stroke-width="2"/><path d="M40 82 L50 96 L60 82" fill="none" stroke="${dark}" stroke-width="3"/>`;

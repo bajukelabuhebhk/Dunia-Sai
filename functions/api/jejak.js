@@ -87,8 +87,12 @@ export async function onRequestPost({ request, env }) {
   const ua = request.headers.get('user-agent') || '';
   if (!env.DB || BOT.test(ua)) return ok;
 
+  // 30 events are a few KB; refuse anything far bigger before reading or parsing it
+  if (Number(request.headers.get('content-length')) > 64e3) return new Response(null, { status: 413 });
+  const raw = await request.text();
+  if (raw.length > 64e3) return new Response(null, { status: 413 });
   let body;
-  try { body = JSON.parse(await request.text()); } catch (e) { return new Response('bad json', { status: 400 }); }
+  try { body = JSON.parse(raw); } catch (e) { return new Response('bad json', { status: 400 }); }
   const list = Array.isArray(body && body.e) ? body.e.slice(0, 30) : [];
   if (!list.length) return ok;
 

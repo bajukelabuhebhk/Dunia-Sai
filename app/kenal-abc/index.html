@@ -834,7 +834,7 @@ function connect(){
         if(nx<n){popSnd();speak(Lc(L[k]));if(miss>=2)miss=0;return}
         locked=true;drawn.push(pts[0]);pl.setAttribute('points',drawn.map(p=>p.join(',')).join(' '));
         chime(true);rj(true);if(!sh.missed){score++;addStar()}
-        hn.textContent=(EN()?sh.en:sh.n)+'!';
+        hn.textContent=(EN()&&sh.en||sh.n)+'!';
         setTimeout(()=>dz.classList.add('fin'),250);
         speak(Lc(L[k]),Hc(sh),praise());q++;t=quietTimeout(next,2400);return}
       miss++;sh.missed=sh.missed||miss>=3;chime(false);rj(false);b.classList.remove('no');void b.offsetWidth;b.classList.add('no');

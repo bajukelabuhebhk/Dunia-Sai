@@ -8,7 +8,7 @@
  *
  * VERSION is set by `node tools/kemas-kini.mjs`; do not edit it by hand.
  */
-const VERSION = '7367e58037';
+const VERSION = '709d82ff33';
 const CORE = `ds-core-${VERSION}`;
 const GAMES = 'ds-games';
 const LIST = '/files.json';
@@ -91,6 +91,11 @@ function saveGame(id) {
   if (saving.has(id)) return saving.get(id);
   const job = (async () => {
     const list = await getList();
+    // Unknown game (e.g. this worker's list is older than the page's): report failure so the button does not hang
+    if (!list || !list.games[id]) {
+      for (const c of await self.clients.matchAll()) c.postMessage({ type: 'ds-save', id, done: 0, total: 0, failed: 1, final: true });
+      return false;
+    }
     const files = Object.keys(list.games[id].files);
     const cache = await caches.open(GAMES);
     const have = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));

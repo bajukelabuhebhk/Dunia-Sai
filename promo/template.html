@@ -55,8 +55,9 @@
   const isi = document.getElementById('isi');
   const fromPath = location.pathname.replace(/\/+$/, '').split('/').pop();
   const slug = new URLSearchParams(location.search).get('c') ||
-    (fromPath && !/^(promo|template(\.html)?)$/.test(fromPath) ? decodeURIComponent(fromPath) : '');
-  const promo = DS.PROMOS[slug];
+    (fromPath && !/^(promo|template(\.html)?)$/.test(fromPath) ? (() => { try { return decodeURIComponent(fromPath); } catch (e) { return fromPath; } })() : '');
+  // Own entries only, so /promo/constructor or /promo/__proto__ show "not found" instead of a broken page
+  const promo = Object.prototype.hasOwnProperty.call(DS.PROMOS, slug) ? DS.PROMOS[slug] : null;
   const now = Date.now();
   const mula = (p) => Date.parse(p.startsAt || 0);
   const akhir = (p) => (p.endsAt ? Date.parse(p.endsAt) : Infinity);

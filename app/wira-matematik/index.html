@@ -521,7 +521,7 @@ const MAXH=5;               // hero hearts
 /* ---------- Save (localStorage may be blocked; the game still runs) ---------- */
 const KEY='wm_save';
 let S={hero:'kesatria',stars:{}};
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){S.hero=HEROES.some(h=>h.id===v.hero)?v.hero:'kesatria';S.stars=v.stars&&typeof v.stars==='object'?v.stars:{}}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){S.hero=HEROES.some(h=>h.id===v.hero)?v.hero:'kesatria';S.stars=v.stars&&typeof v.stars==='object'?v.stars:{};['xp','inventory','equipped','mastery','quests','rpgVersion'].forEach(k=>{if(k in v)S[k]=v[k]})}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let sound=true;try{sound=localStorage.getItem('wm_sound')!=='0'}catch(e){}
 // Full version only from a signed licence that passes the check (see LESEN KELUARGA below)

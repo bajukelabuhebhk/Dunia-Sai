@@ -1,5 +1,5 @@
 {
- "version": "7367e58037",
+ "version": "709d82ff33",
  "core": {
   "files": {
    "/app/": "21b60487532d",
@@ -22,7 +22,7 @@
    "/": "0adf24f43f5c",
    "/manifest.json": "9a5f33949e56",
    "/polisi/": "83435fe7370f",
-   "/promo/template": "77349aa14694",
+   "/promo/template": "04475b4a8085",
    "/shared/css/dunia.css": "7af9451f39ae",
    "/shared/icons/apple-touch-icon.png": "01fbaa6baf79",
    "/shared/icons/favicon.png": "ebf9f71bbb86",
@@ -39,22 +39,22 @@
    "/shared/js/maklum-balas.js": "87d261af59ac",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d"
   },
-  "bytes": 1960427
+  "bytes": 1960658
  },
  "games": {
   "awanara": {
    "files": {
-    "/app/awanara/": "a621f9fc83ef",
+    "/app/awanara/": "ad7fd8586b34",
     "/app/awanara/muzik/langit-cloudrest.mp3": "834393102bee",
     "/app/awanara/muzik/nafas-bulan.mp3": "c529766da82f"
    },
-   "bytes": 7589534
+   "bytes": 7589555
   },
   "boss-gerai": {
    "files": {
-    "/app/boss-gerai/": "fab61295b1b4"
+    "/app/boss-gerai/": "37260c690f75"
    },
-   "bytes": 3638087
+   "bytes": 3638155
   },
   "ember-code": {
    "files": {
@@ -215,7 +215,7 @@
     "/app/hikayat-sungai/audio/hs-97.mp3": "2a60ccfe4331",
     "/app/hikayat-sungai/audio/hs-98.mp3": "fe9ed2e138ae",
     "/app/hikayat-sungai/audio/hs-99.mp3": "685316cf7628",
-    "/app/hikayat-sungai/": "2225aa116512",
+    "/app/hikayat-sungai/": "3040ab328e69",
     "/app/hikayat-sungai/peta/peta-kering.webp": "634371b6646f",
     "/app/hikayat-sungai/peta/peta-penuh.webp": "e62f4c78c6df",
     "/app/hikayat-sungai/watak/adik-l.webp": "7f312600af8d",
@@ -226,7 +226,7 @@
     "/app/hikayat-sungai/watak/lintah.webp": "475c2150aad8",
     "/app/hikayat-sungai/watak/timah.webp": "2216b3ab92c7"
    },
-   "bytes": 7691927
+   "bytes": 7692085
   },
   "kembara-malaysia": {
    "files": {
@@ -558,9 +558,9 @@
     "/app/kenal-abc/gambar/yak.webp": "6d05d889b4b8",
     "/app/kenal-abc/gambar/yoyo.webp": "8f479f8e57c9",
     "/app/kenal-abc/gambar/zeppelin.webp": "8de9472f220b",
-    "/app/kenal-abc/": "58e54786a26e"
+    "/app/kenal-abc/": "9ad2e7d29df3"
    },
-   "bytes": 3734333
+   "bytes": 3734335
   },
   "kenal-jawi": {
    "files": {
@@ -841,9 +841,9 @@
     "/app/nakhoda-jawi/audio/suara/z-1.mp3": "882baebeebc0",
     "/app/nakhoda-jawi/audio/suara/z-2.mp3": "290a3c565bc0",
     "/app/nakhoda-jawi/audio/suara/z-3.mp3": "d5957a8ec41a",
-    "/app/nakhoda-jawi/": "30d2c6cb818f"
+    "/app/nakhoda-jawi/": "c09b9c96d729"
    },
-   "bytes": 6471905
+   "bytes": 6471922
   },
   "robot-rumble": {
    "files": {
@@ -972,15 +972,15 @@
     "/app/robot-rumble/audio/suara/win_m8.mp3": "5ed77de694ff",
     "/app/robot-rumble/audio/suara/win_m9.mp3": "1bd25403147f",
     "/app/robot-rumble/audio/suara/win_title.mp3": "d6ac57a097bc",
-    "/app/robot-rumble/": "438885dcf605"
+    "/app/robot-rumble/": "6b890374d727"
    },
-   "bytes": 6604236
+   "bytes": 6604448
   },
   "robot-rumble-3d": {
    "files": {
-    "/app/robot-rumble-3d/": "d96bea9e2125"
+    "/app/robot-rumble-3d/": "ad0f4dd8974c"
    },
-   "bytes": 972803
+   "bytes": 972930
   },
   "skuad-penjaga-sungai": {
    "files": {
@@ -1284,7 +1284,7 @@
     "/app/wira-matematik/css/wm-monitor-r3.css": "14b1a9899df3",
     "/app/wira-matematik/data/bank-1019.js": "8863691e5e9a",
     "/app/wira-matematik/data/wm-monitor-r4-dummy.js": "0aaa8d7e2419",
-    "/app/wira-matematik/": "dfbb73a55b47",
+    "/app/wira-matematik/": "a2cca98deb02",
     "/app/wira-matematik/js/cos-anim-v2.js": "8f62d5f14363",
     "/app/wira-matematik/js/ux-v5.js": "ce8c7674b392",
     "/app/wira-matematik/js/visual-v3.js": "575f4405e5cc",
@@ -1292,7 +1292,7 @@
     "/app/wira-matematik/js/wira-melayu-vfx.js": "16855e7af84c",
     "/app/wira-matematik/js/wira-melayu.js": "d8a387d03635",
     "/app/wira-matematik/js/wm-monitor-r3.js": "ae0d7972adf0",
-    "/app/wira-matematik/misi/app.js": "5d79bf97c28f",
+    "/app/wira-matematik/misi/app.js": "17a5838ea31c",
     "/app/wira-matematik/misi/bunyi/hit.mp3": "4831678a66ef",
     "/app/wira-matematik/misi/bunyi/hit2.mp3": "1c8fa09ff1c2",
     "/app/wira-matematik/misi/bunyi/ko.mp3": "e8b81a06f19b",
@@ -1304,7 +1304,7 @@
     "/app/wira-matematik/misi/raksasa.js": "993870fab6a7",
     "/app/wira-matematik/misi/style.css": "e7ff4d3c0179"
    },
-   "bytes": 7881866
+   "bytes": 7881968
   },
   "wonder-island": {
    "files": {

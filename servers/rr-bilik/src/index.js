@@ -113,13 +113,15 @@ export class Bilik {
   onMsg(ws, data) {
     const p = this.players.get(ws); if (!p) return;
     if (typeof data !== 'string' || data.length > 2000) return;
+    const t = Date.now(); if (t - (p.rateT || 0) >= 1000) { p.rateT = t; p.rateN = 0; } if (++p.rateN > 40) return; // had banjir mesej setiap sambungan
     let m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (!m || typeof m !== 'object') return;
     this.lastActive = Date.now();
     switch (m.t) {
       case 'masuk': {
         const jenis = m.jenis === '2d' ? '2d' : '3d';
         const others = [...this.players.values()].filter(q => q.joined && q !== p);
-        if (!others.length) { this.jenis = jenis; this.phase = 'lobi'; this.mission = jenis === '2d' ? 'M01' : 'M26'; }
+        if (!others.length) { this.jenis = jenis; this.phase = 'lobi'; this.mission = jenis === '2d' ? 'M01' : 'M26'; for (const q of this.players.values()) q.host = q === p; }
         else if (this.jenis !== jenis) { this.send(ws, { t: 'ralat', kod: 'jenis_lain', jenis: this.jenis }); try { ws.close(4001, 'jenis'); } catch (e) { } this.players.delete(ws); return; }
         p.name = cleanName(m.nama); p.build = cleanBuild(m.binaan); p.joined = true; this.sendRoom(); break;
       }
@@ -138,12 +140,12 @@ export class Bilik {
       case 'binaan':
         p.build = cleanBuild(m.binaan); this.sendRoom(); break;
       case 'misi':
-        if (p.host && this.phase !== 'lumba' && MISSION_RE.test(m.misi)) { this.mission = m.misi; for (const q of this.players.values()) q.ready = false; this.sendRoom(); }
+        if (p.host && this.phase === 'lobi' && MISSION_RE.test(m.misi)) { this.mission = m.misi; for (const q of this.players.values()) q.ready = false; this.sendRoom(); }
         break;
       case 'sedia':
         if (this.phase !== 'lumba') { p.ready = !!m.v; this.sendRoom(); } break;
       case 'mula': {
-        if (!p.host || this.phase === 'lumba') break;
+        if (!p.host || this.phase !== 'lobi') break;
         const list = [...this.players.values()].filter(q => q.joined);
         if (!list.every(q => q.ready || q.host)) { this.send(ws, { t: 'ralat', kod: 'belum_sedia' }); break; }
         if (this.jenis === '2d') {
@@ -157,7 +159,7 @@ export class Bilik {
           break;
         }
         this.phase = 'lumba'; this.raceId++; this.results = []; this.firstDone = 0;
-        for (const q of list) { q.done = null; q.ready = false; }
+        for (const q of list) { q.done = null; q.ready = false; q.lumba = this.raceId; }
         this.raceStart = Date.now();
         this.broadcast({ t: 'mula', misi: this.mission, lumba: this.raceId, dalam: 3000 });
         this.sendRoom();
@@ -204,11 +206,11 @@ export class Bilik {
     this.sendRoom();
   }
   checkEnd() {
-    const list = [...this.players.values()].filter(q => q.joined);
+    const list = [...this.players.values()].filter(q => q.joined && q.lumba === this.raceId);
     if (list.length && list.every(q => q.done)) this.endRace();
   }
   endRace() {
-    const list = [...this.players.values()].filter(q => q.joined);
+    const list = [...this.players.values()].filter(q => q.joined && q.lumba === this.raceId);
     const rank = list.map(q => ({ id: q.id, nama: q.name, warna: q.col, menang: !!(q.done && q.done.menang), masa: q.done && q.done.masa, sebab: q.done ? q.done.sebab : 'belum' }))
       .sort((a, b) => (b.menang - a.menang) || ((a.masa ?? 1e9) - (b.masa ?? 1e9)));
     this.phase = 'lobi';

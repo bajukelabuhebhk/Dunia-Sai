@@ -913,7 +913,7 @@ function setMeter(el,frac,zoneA,zoneB,col){
   const z=m.querySelector('b');z.style.left=(zoneA*100)+'%';z.style.width=((zoneB-zoneA)*100)+'%';
 }
 function dapurLoop(now){
-  const dt=now-dapur.last;dapur.last=now;
+  const dt=Math.min(100,now-dapur.last);dapur.last=now;
   if(!$('s-dapur').classList.contains('on'))return;
   dapur.slots.forEach((sl,i)=>{
     const S_=STN[sl.st],el=$(SLOT[i]);
@@ -1041,6 +1041,7 @@ $('beriBtn').onclick=()=>{
   }
 };
 function finishCustomer(){
+  if(!$('s-kaunter').classList.contains('on'))return;
   const c=S.queue.shift();
   const secs=(Date.now()-c.t0)/1000;
   let st=3;if(c.mist+dapur.burns+dapur.spills>0)st--;if(secs>150)st--;S.stars.push(Math.max(1,st));

@@ -2469,6 +2469,7 @@ $('mapScroll').addEventListener('keydown', function (e) {
 window.addEventListener('resize', function () { if (screen === 'map' && !save.mapList) renderPeta(); });
 
 function openMission(i) {
+  if (lesenGate(i)) return;
   mi = i; var m = M[i]; audioInit();
   if (m.force && !save.forced[m.id]) { for (var k in m.force) save.build[k] = m.force[k]; save.forced[m.id] = 1; }
   sanitize(); tab = 'brief'; show('garage'); renderGarage();
@@ -3134,7 +3135,7 @@ function frame(ts) {
 /* ---------- Input Papan Kekunci & Skrin Sentuh ---------- */
 var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
 window.addEventListener('keydown', function (e) {
-  var k = e.key.toLowerCase();
+  var k = String(e.key || '').toLowerCase();
   if (screen === 'hud' && [' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].indexOf(k) >= 0) e.preventDefault();
   if (e.repeat) return; keys[k] = true;
   if (screen !== 'hud') return;
@@ -3143,7 +3144,7 @@ window.addEventListener('keydown', function (e) {
   else if (k === 'r') { if (!(RR.mp && RR.mp.active)) startRace(); }
   else if (k === 'escape' || k === 'p') { if (paused) { paused = false; closeModal(); } else pauseModal(); }
 });
-window.addEventListener('keyup', function (e) { keys[e.key.toLowerCase()] = false; });
+window.addEventListener('keyup', function (e) { keys[String(e.key || '').toLowerCase()] = false; });
 window.addEventListener('blur', function () { keys = {}; clearTouchVisuals(); });
 [['tL', 'l'], ['tR', 'r'], ['tGas', 'gas'], ['tBrk', 'brk'], ['tTool', 'tool'], ['tTurbo', 'turbo'], ['tLock', 'lock']].forEach(function (p) {
   var el = $(p[0]); if (!el) return;
@@ -3274,6 +3275,7 @@ function showJoin(code, err) {
 /* ---------- sambungan ---------- */
 function connect(code, name) {
   if (ws) try { ws.close(); } catch (e) { }
+  waiting = false; resultShown = false;
   var url = SERVER.replace(/^http/, 'ws') + '/bilik/' + code + '/ws', opened = false;
   try { ws = new WebSocket(url); } catch (e) { return showJoin(code, 'Tidak dapat sambung.'); }
   var mine = ws;
@@ -3304,7 +3306,7 @@ function showRoom() {
   var host = player(me) && player(me).hos, M = RR.app.missions, all = room.pemain.filter(function (p) { return !p.hos; }).every(function (p) { return p.sedia; });
   var h = '<h2>👥 Bilik Lumba</h2><div class="sub">Beri kod ini kepada kawan. Mereka tekan 👥 Bilik → Sertai.</div><div class="mp-kod">' + esc(room.code) + '</div>';
   room.pemain.forEach(function (p) {
-    h += '<div class="mp-p"><i style="background:' + p.warna + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.hos ? ' 👑' : '') +
+    h += '<div class="mp-p"><i style="background:' + esc(p.warna) + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.hos ? ' 👑' : '') +
       '<span class="r' + (p.sedia || p.hos ? ' ok' : '') + '">' + (p.hos ? 'Hos' : p.sedia ? '✅ Sedia' : '⏳ Belum sedia') + '</span></div>';
   });
   for (var k = room.pemain.length; k < 8; k++) h += '<div class="mp-p" style="opacity:.4"><i style="background:#334155"></i>Tempat kosong</div>';
@@ -3342,7 +3344,7 @@ function renderHud(sim) {
   if (!room) return;
   var rows = room.pemain.map(function (p) { var s = p.id === me ? (sim ? sim.s : 0) : (lastPos[p.id] || 0); var f = done[p.id]; return { p: p, s: f && f.menang ? 1e6 - f.masa : s }; })
     .sort(function (a, b) { return b.s - a.s; });
-  hud.innerHTML = '🏁 Bilik ' + esc(room.code) + rows.map(function (r, i) { return '<div><span>' + (i + 1) + '.</span><i style="background:' + r.p.warna + '"></i>' + esc(r.p.nama) + (r.p.id === me ? ' ⬅' : '') + (done[r.p.id] ? (done[r.p.id].menang ? ' 🏁' : ' 💥') : '') + '</div>'; }).join('');
+  hud.innerHTML = '🏁 Bilik ' + esc(room.code) + rows.map(function (r, i) { return '<div><span>' + (i + 1) + '.</span><i style="background:' + esc(r.p.warna) + '"></i>' + esc(r.p.nama) + (r.p.id === me ? ' ⬅' : '') + (done[r.p.id] ? (done[r.p.id].menang ? ' 🏁' : ' 💥') : '') + '</div>'; }).join('');
 }
 mp.tick = function (sim, dt) {
   sendT += dt; pingT += dt;
@@ -3357,7 +3359,7 @@ mp.onDone = function (sim) {
 function showWaiting() {
   if (!room) return;
   var h = '<h2>' + (done[me] && done[me].menang ? '🏁 Anda tamat ' + done[me].masa.toFixed(1) + ' s!' : '💥 Robot anda gagal') + '</h2><div class="sub">Menunggu pemain lain tamat…</div>';
-  room.pemain.forEach(function (p) { var f = done[p.id]; h += '<div class="mp-p"><i style="background:' + p.warna + '"></i>' + esc(p.nama) + '<span class="r' + (f ? ' ok' : '') + '">' + (f ? (f.menang ? '🏁 ' + (+f.masa).toFixed(1) + ' s' : '💥 gagal') : '🚗 masih berlumba') + '</span></div>'; });
+  room.pemain.forEach(function (p) { var f = done[p.id]; h += '<div class="mp-p"><i style="background:' + esc(p.warna) + '"></i>' + esc(p.nama) + '<span class="r' + (f ? ' ok' : '') + '">' + (f ? (f.menang ? '🏁 ' + (+f.masa).toFixed(1) + ' s' : '💥 gagal') : '🚗 masih berlumba') + '</span></div>'; });
   h += '<div class="mp-emo">' + EMOJI.map(function (e, i) { return '<button data-e="' + i + '">' + e + '</button>'; }).join('') + '</div>';
   card(h);
   Array.prototype.forEach.call($('mpCard').querySelectorAll('.mp-emo button'), function (b) { b.onclick = function () { send({ t: 'emo', i: +b.dataset.e }); }; });
@@ -3366,7 +3368,7 @@ function showResult(m) {
   waiting = false; resultShown = true; mp.active = false; hud.hidden = true; lastRank = m;
   var medal = ['🥇', '🥈', '🥉', '4'], h = '<h2>🏆 Keputusan Lumba</h2><div class="sub">' + esc(room ? room.misi : '') + ' · lumba bilik tidak mengubah bintang misi solo.</div>';
   m.kedudukan.forEach(function (r, i) {
-    h += '<div class="mp-rank"><span class="m">' + (r.menang ? medal[i] : '💥') + '</span><i style="width:14px;height:14px;border-radius:50%;background:' + r.warna + '"></i>' + esc(r.nama) + (r.id === me ? ' (anda)' : '') +
+    h += '<div class="mp-rank"><span class="m">' + (r.menang ? (medal[i] || i + 1) : '💥') + '</span><i style="width:14px;height:14px;border-radius:50%;background:' + esc(r.warna) + '"></i>' + esc(r.nama) + (r.id === me ? ' (anda)' : '') +
       '<span class="t">' + (r.menang ? (+r.masa).toFixed(1) + ' s' : (r.sebab === 'belum' ? 'tidak tamat' : 'gagal')) + '</span></div>';
   });
   h += '<div class="mp-row"><button class="btn btn-go btn-big" id="mpBack">👥 Kembali ke bilik</button></div>';

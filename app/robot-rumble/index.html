@@ -6016,6 +6016,8 @@ var KJL2=(function(){
         if (!armed) { armed = true; rm.textContent = L.rm2; return; }
         try { localStorage.removeItem(LIC.STORE); } catch (e) {}
         LIC.full = false; LIC.info = null; closeModal('modal-lesen'); renderMissions();
+        if (needLicence(missionId)) { switchTab('build'); setMission(missionId, false); }
+        if (!$('modal-nadi').hidden) renderNadi();
       });
       licBack(); return;
     }
@@ -6044,7 +6046,7 @@ var KJL2=(function(){
       if (r.ok) {
         LIC.full = true; LIC.info = r;
         try { localStorage.setItem(LIC.STORE, r.text); } catch (e) {}
-        sound.click(); out.className = 'lic-msg good'; out.textContent = L.ok; renderMissions();
+        sound.click(); out.className = 'lic-msg good'; out.textContent = L.ok; renderMissions(); if (!$('modal-nadi').hidden) renderNadi();
         setTimeout(() => closeModal('modal-lesen'), 1800);
       } else { out.className = 'lic-msg bad'; out.textContent = L.msg[r.reason] || L.msg.bad; }
     };
@@ -6762,7 +6764,7 @@ function showRoom() {
   var id = mid(room.misi);
   var h = '<h2>👥 Bilik Pertandingan</h2><div class="sub">Beri kod ini kepada kawan. Mereka tekan 👥 → Sertai bilik.</div><div class="m2-kod">' + esc(room.code) + '</div>';
   room.pemain.forEach(function (p) {
-    h += '<div class="m2-p"><i style="background:' + p.warna + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.hos ? ' 👑' : '') +
+    h += '<div class="m2-p"><i style="background:' + esc(p.warna) + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.hos ? ' 👑' : '') +
       '<span class="r' + (p.sedia || p.hos ? ' ok' : '') + '">' + (p.hos ? 'Hos' : p.sedia ? '✅ Sedia' : '⏳ Belum sedia') + '</span></div>';
   });
   if (host) {
@@ -6770,7 +6772,7 @@ function showRoom() {
     h += '<label for="m2Min">Masa bina &amp; kod</label><select id="m2Min">' + [2, 3, 5, 8, 10].map(function (n) { return '<option value="' + n + '"' + (n === room.minit ? ' selected' : '') + '>' + n + ' minit</option>'; }).join('') + '</select>';
   } else {
     h += '<label>Misi pertandingan</label><div class="m2-p">M' + id + ' · ' + esc(API.missionName(id)) + (API.locked(id) ? ' 🔒' : '') + '</div>';
-    h += '<label>Masa bina &amp; kod</label><div class="m2-p">' + room.minit + ' minit</div>';
+    h += '<label>Masa bina &amp; kod</label><div class="m2-p">' + (+room.minit || 0) + ' minit</div>';
   }
   h += '<div class="sub" style="margin-top:8px">Setiap ujian yang lulus dihantar automatik (masa terbaik sahaja). Pertandingan tidak mengubah bintang misi anda.</div>';
   if (host) h += '<div class="m2-row"><button class="btn btn-go" id="m2Go"' + (all ? '' : ' disabled style="opacity:.5"') + '>▶ Mula pertandingan' + (room.pemain.length < 2 ? ' (seorang)' : '') + '</button></div>';
@@ -6810,7 +6812,7 @@ function showLive() {
   var rows = room.pemain.slice().sort(function (a, b) { return (a.terbaik == null) - (b.terbaik == null) || (a.terbaik || 0) - (b.terbaik || 0); });
   var h = '<h2 id="m2Live">⏱ ' + mmss(contest.end - Date.now()) + ' · M' + contest.mid + '</h2><div class="sub">' + esc(API.missionName(contest.mid)) + '. Bina, kod dan uji di tab UJI. Masa terbaik anda dihantar automatik.</div>';
   rows.forEach(function (p) {
-    h += '<div class="m2-p"><i style="background:' + p.warna + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.siap ? ' ✅' : '') +
+    h += '<div class="m2-p"><i style="background:' + esc(p.warna) + '"></i>' + esc(p.nama) + (p.id === me ? ' (anda)' : '') + (p.siap ? ' ✅' : '') +
       '<span class="r' + (p.terbaik != null ? ' ok' : '') + '">' + (p.terbaik != null ? (+p.terbaik).toFixed(2) + ' s' : 'belum lulus') + '</span></div>';
   });
   h += emoRow() + '<div class="m2-row"><button class="btn ' + (mineP && mineP.siap ? 'btn-amber' : 'btn-go') + '" id="m2Siap">' + (mineP && mineP.siap ? '✋ Belum siap' : '✅ Saya siap') + '</button></div>';
@@ -6849,9 +6851,9 @@ function showPodium() {
   if (!finals) return;
   var medal = ['🥇', '🥈', '🥉'], h = '<h2>🏆 Keputusan Pertandingan</h2><div class="sub">M' + finals.mid + ' · ' + esc(API.missionName(finals.mid)) + '. Masa disahkan dengan main semula setiap reka bentuk di peranti ini.</div>';
   finals.ok.forEach(function (r, i) {
-    h += '<div class="m2-rank"><span class="m">' + (medal[i] || (i + 1)) + '</span><i style="width:14px;height:14px;border-radius:50%;background:' + r.e.warna + '"></i>' + esc(r.e.nama) + (r.e.id === me ? ' (anda)' : '') + '<span class="t">' + r.d.t.toFixed(2) + ' s</span></div>';
+    h += '<div class="m2-rank"><span class="m">' + (medal[i] || (i + 1)) + '</span><i style="width:14px;height:14px;border-radius:50%;background:' + esc(r.e.warna) + '"></i>' + esc(r.e.nama) + (r.e.id === me ? ' (anda)' : '') + '<span class="t">' + r.d.t.toFixed(2) + ' s</span></div>';
   });
-  finals.bad.forEach(function (r) { h += '<div class="m2-rank"><span class="m">💥</span><i style="width:14px;height:14px;border-radius:50%;background:' + r.e.warna + '"></i>' + esc(r.e.nama) + '<span class="t" style="font-size:12px">' + r.why + '</span></div>'; });
+  finals.bad.forEach(function (r) { h += '<div class="m2-rank"><span class="m">💥</span><i style="width:14px;height:14px;border-radius:50%;background:' + esc(r.e.warna) + '"></i>' + esc(r.e.nama) + '<span class="t" style="font-size:12px">' + r.why + '</span></div>'; });
   h += emoRow() + '<div class="m2-row"><button class="btn" id="m2Replay">🔁 Tonton semula</button><button class="btn btn-go" id="m2Again">👥 Kembali ke bilik</button></div>';
   card(h); wireEmo();
   $('m2Replay').onclick = function () { closeBox(); API.toTest(); clearTimeout(podiumT); var longest = finals.ok.reduce(function (a, r) { return Math.max(a, r.d.t); }, 0); podiumT = setTimeout(showPodium, (2.6 + Math.min(longest, 60) + 2.5) * 1000); };
