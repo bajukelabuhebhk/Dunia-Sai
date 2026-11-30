@@ -6635,8 +6635,8 @@ var EMOJI = ['👍', '😄', '😮', '🔥', '🏁', '👋'];
 var NAME_KEY = 'rr3d_mp_nama';
 function qs(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-var SERVER = (qs('server') || ls('rr3d_mp_server') || DEFAULT_SERVER).replace(/\/$/, '');
-if (qs('server')) ls('rr3d_mp_server', qs('server'));
+var SERVER = DEFAULT_SERVER; // Hanya pelayan rasmi; ?server= tidak lagi diterima
+try { localStorage.removeItem('rr3d_mp_server'); } catch (e) {}
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function cleanName(n) { return String(n || '').replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12); }
