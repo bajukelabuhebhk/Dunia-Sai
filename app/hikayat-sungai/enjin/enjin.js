@@ -331,7 +331,8 @@
     c.save(); c.translate(x, feetY); if (flip) c.scale(-1, 1); c.drawImage(im, -w / 2, -h, w, h); c.restore();
   }
   const heroKey = () => st.av && st.av.g === 'g' ? 'adik-p' : 'adik-l';
-  ['adik-l', 'adik-p', 'kancil', 'musa', 'kambing', 'kabus', 'nurul', 'ali', 'atuk', 'aiman', 'kumbang'].forEach(wLoad);
+  const heroSheetKey = () => heroKey() + '-sheet';
+  ['adik-l', 'adik-p', 'adik-l-sheet', 'adik-p-sheet', 'kancil', 'musa', 'kambing', 'kabus', 'nurul', 'ali', 'atuk', 'aiman', 'kumbang'].forEach(wLoad);
 
   const AV_ITEMS = [
     { id: 'cap', slot: 'head', em: '🧢', ms: 'Topi Penjelajah', en: 'Explorer Cap', how: L('Bercakap dengan Sang Kancil', 'Talk to Sang Kancil') },
@@ -691,7 +692,7 @@
   // ===================== Keadaan Peta =====================
   const TS = 16; let COLS = 0, ROWS = 0, VW = 12, VH = 9;
   let cfg = null, map = [], ENT = [], POOLS = {}, FOES = {};
-  const P = { x: 0, y: 0, px: 0, py: 0, from: null, t: 0, moving: false, face: 1 };
+  const P = { x: 0, y: 0, px: 0, py: 0, from: null, t: 0, moving: false, face: 1, dir: 'down', stepCount: 0, lastMoveAt: 0 };
   let mode = 'load', held = null, path = [], afterPath = null, now = 0, shakeT = 0, invulnUntil = 0;
   const particles = [];
   const tileAt = (x, y) => (x < 0 || y < 0 || x >= COLS || y >= ROWS) ? 'T' : map[y][x];
@@ -709,16 +710,43 @@
   HS.fOf = (mapId, k) => D.f[mapId + ':' + k];
 
   // ===================== Input =====================
+  const DIR_VEC = { down: [0, 1], up: [0, -1], right: [1, 0], left: [-1, 0] };
+  function setDir(dx, dy) {
+    if (dx) { P.face = dx > 0 ? 1 : -1; P.dir = dx > 0 ? 'right' : 'left'; }
+    else if (dy) { P.dir = dy > 0 ? 'down' : 'up'; }
+  }
+  function dustColor(t) {
+    if (t === '=') return 'rgba(232,205,152,.82)';
+    if (t === 'a') return 'rgba(220,214,200,.72)';
+    if (t === 'c' || t === 'O') return 'rgba(155,140,122,.75)';
+    if (t === 'm') return 'rgba(148,162,92,.82)';
+    return 'rgba(218,244,185,.78)';
+  }
+  function emitStepDust() {
+    if (reduce) return;
+    const [dx, dy] = DIR_VEC[P.dir] || [0, 1];
+    const col = dustColor(tileAt(P.x, P.y));
+    for (let i = 0; i < 2; i++) {
+      particles.push({
+        x: P.x * TS + 8 - dx * 3 + (Math.random() - .5) * 4,
+        y: P.y * TS + 14.5 - dy * 2,
+        vx: -dx * (.25 + Math.random() * .2) + (Math.random() - .5) * .25,
+        vy: -dy * .15 - .12 - Math.random() * .12,
+        life: 16 + Math.floor(Math.random() * 6),
+        c: col, r: 1.4 + Math.random() * .7,
+      });
+    }
+  }
   function tryMove(dx, dy) {
-    if (dx) P.face = dx;
+    setDir(dx, dy);
     const nx = P.x + dx, ny = P.y + dy;
     if (cfg && cfg.tolak) {
       const r = cfg.tolak(nx, ny, dx, dy);
-      if (r === true) { P.from = [P.x, P.y]; P.x = nx; P.y = ny; P.t = 0; P.moving = true; return true; }
+      if (r === true) { P.from = [P.x, P.y]; P.x = nx; P.y = ny; P.t = 0; P.moving = true; P.stepCount++; P.lastMoveAt = now; return true; }
       if (r === false) return false;
     }
     if (!passable(nx, ny)) { const e = entAt(nx, ny); if (e && !path.length) interact(e); return false; }
-    P.from = [P.x, P.y]; P.x = nx; P.y = ny; P.t = 0; P.moving = true;
+    P.from = [P.x, P.y]; P.x = nx; P.y = ny; P.t = 0; P.moving = true; P.stepCount++; P.lastMoveAt = now;
     return true;
   }
   function bfs(tx_, ty_) {
@@ -748,14 +776,16 @@
     const p = bfs(tx_, ty_); if (p) { path = p; afterPath = null; }
   }
   function nearby() {
-    const fx = P.x + P.face, cand = [[fx, P.y], [P.x, P.y - 1], [P.x, P.y + 1], [P.x - 1, P.y], [P.x + 1, P.y]];
+    const [dx, dy] = DIR_VEC[P.dir] || [P.face, 0];
+    const cand = [[P.x + dx, P.y + dy], [P.x, P.y - 1], [P.x, P.y + 1], [P.x - 1, P.y], [P.x + 1, P.y]];
     for (const [x, y] of cand) { const e = entAt(x, y); if (e && e.solid) return e; }
     return null;
   }
   async function onEnter() {
     const e = entAt(P.x, P.y);
+    P.lastMoveAt = now;
     SFX.step();
-    if (!reduce && Math.random() < 0.5) particles.push({ x: P.x * TS + 8, y: P.y * TS + 15, vx: (Math.random() - .5) * .4, vy: -.2, life: 18, c: 'rgba(255,255,255,.6)', r: 1.5 });
+    emitStepDust();
     if (cfg) D.pos[cfg.id] = [P.x, P.y];
     if (e && (e.kind === 'item' || e.kind === 'exit')) { path = []; held = null; await interact(e); }
     if (cfg && cfg.langkah) cfg.langkah(P.x, P.y);
@@ -1101,14 +1131,75 @@
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,15,10,.32)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, VWp, VHp);
   }
   HS.cam = cam;
+  function drawHeroCape(c, time, walking, dir, capeColor) {
+    const sway = reduce ? 0 : Math.sin(time / (walking ? 120 : 420)) * (walking ? 2.1 : 0.7);
+    const side = dir === 'left' || dir === 'right';
+    c.save();
+    c.fillStyle = '#2a170a';
+    c.beginPath();
+    if (side) {
+      c.moveTo(-2, -16.5); c.lineTo(-9.5 - (walking ? 2.5 : 0), -5.5 + sway * .4); c.lineTo(-4.5, -3.5 + sway * .25); c.lineTo(1.5, -14);
+    } else {
+      c.moveTo(-5.5, -16.5); c.lineTo(5.5, -16.5); c.lineTo(7.5 + sway, -3.5); c.lineTo(-7.5 + sway, -3.5);
+    }
+    c.closePath(); c.fill();
+    c.fillStyle = capeColor;
+    c.beginPath();
+    if (side) {
+      c.moveTo(-2, -15.6); c.lineTo(-8.4 - (walking ? 2.2 : 0), -6.2 + sway * .4); c.lineTo(-4.6, -4.4 + sway * .25); c.lineTo(.8, -14);
+    } else {
+      c.moveTo(-4.6, -15.6); c.lineTo(4.6, -15.6); c.lineTo(6.4 + sway, -4.4); c.lineTo(-6.4 + sway, -4.4);
+    }
+    c.closePath(); c.fill();
+    c.restore();
+  }
+  function drawHeroCrown(c, yTop) {
+    c.save(); c.translate(0, yTop);
+    c.fillStyle = '#2a170a';
+    c.beginPath(); c.moveTo(-5.2, 0); c.lineTo(-5.8, -5.2); c.lineTo(-2.2, -2.5); c.lineTo(0, -6.2); c.lineTo(2.2, -2.5); c.lineTo(5.8, -5.2); c.lineTo(5.2, 0); c.closePath(); c.fill();
+    c.fillStyle = '#ffd54f';
+    c.beginPath(); c.moveTo(-4.4, -.7); c.lineTo(-4.8, -4.2); c.lineTo(-2.1, -1.8); c.lineTo(0, -5); c.lineTo(2.1, -1.8); c.lineTo(4.8, -4.2); c.lineTo(4.4, -.7); c.closePath(); c.fill();
+    c.fillStyle = '#e53935'; c.fillRect(-.8, -2.6, 1.6, 1.6);
+    c.restore();
+  }
   function drawPlayer(time) {
-    const step = P.moving && !reduce ? Math.sin(P.t * Math.PI) : 0;
-    shadow(P.px + 8, P.py + 14, 6 - step, 2.5);
+    const walking = P.moving || (now - P.lastMoveAt < 75);
+    const lift = walking && !reduce ? Math.sin(P.t * Math.PI) : 0;
+    const sk = heroSheetKey();
+    // Grounded contact shadow directly beneath feet
+    shadow(P.px + 8, P.py + 14.5, 5.8 - lift * 0.65, 2.3 - lift * 0.25);
     if (now < invulnUntil && Math.floor(now / 90) % 2) return;
-    const breathe = reduce ? 0 : Math.sin(time / 350) * .03, walk = P.moving && !reduce ? Math.sin(P.t * Math.PI * 2) : 0;
-    ctx.save(); ctx.translate(P.px + 8, P.py + 15 - step * 1.5); ctx.scale(-P.face * (1 - breathe * .5), 1 + breathe * .5);
+
+    const wear = (st.av && st.av.wear) || {};
+    const capeMap = { cape: '#e5484d', royal: '#ffc94a', coat: '#ffffff' };
+    const capeColor = capeMap[wear.back] || null;
+
+    if (hswOk(sk)) {
+      const im = HSW[sk];
+      const cw = im.naturalWidth / 4, ch = im.naturalHeight / 3;
+      const row = P.dir === 'up' ? 2 : (P.dir === 'left' || P.dir === 'right') ? 1 : 0;
+      const odd = P.stepCount % 2;
+      const col = (walking && !reduce) ? (P.t < 0.56 ? (odd ? 1 : 3) : (odd ? 2 : 0)) : 0;
+      const flip = P.dir === 'left';
+      const breathe = (!walking && !reduce) ? Math.sin(time / 620) * 0.014 : 0;
+      const dh = 36, dw = dh * (cw / ch);
+      const footOffset = dh * (208 / 216);
+
+      ctx.save();
+      ctx.translate(P.px + 8, P.py + 15.2 - lift * 0.6);
+      ctx.scale((flip ? -1 : 1) * (1 - breathe * 0.4), 1 + breathe);
+      if (capeColor && P.dir !== 'up') drawHeroCape(ctx, time, walking, P.dir, capeColor);
+      ctx.drawImage(im, col * cw, row * ch, cw, ch, -dw / 2, -footOffset, dw, dh);
+      if (capeColor && P.dir === 'up') drawHeroCape(ctx, time, walking, P.dir, capeColor);
+      if (wear.head === 'crown') drawHeroCrown(ctx, -30.5 + (col === 1 || col === 3 ? 0.5 : 0));
+      ctx.restore();
+      return;
+    }
+
+    const breathe = reduce ? 0 : Math.sin(time / 350) * .02;
+    ctx.save(); ctx.translate(P.px + 8, P.py + 15 - lift * 1.2); ctx.scale(-P.face * (1 - breathe * .5), 1 + breathe * .5);
     const hk = heroKey();
-    if (hswOk(hk)) { ctx.rotate(walk * .06); drawHsw(ctx, hk, 0, 1, 33, true); }
+    if (hswOk(hk)) drawHsw(ctx, hk, 0, 1, 33, true);
     else drawSprite(st.av && st.av.g === 'g' ? '🧕' : '👦', 0, -8, 16);
     ctx.restore();
   }
@@ -1422,7 +1513,9 @@
   let acting = false;
   async function interact(e) {
     if (acting || mode !== 'world') return; acting = true; held = null; path = [];
-    if (e.x !== P.x) P.face = e.x > P.x ? 1 : -1;
+    const dx = e.x - P.x, dy = e.y - P.y;
+    if (Math.abs(dy) > Math.abs(dx)) setDir(0, dy);
+    else if (dx) setDir(dx, 0);
     try {
       if (cfg && cfg.bual) { const r = await cfg.bual(e); if (r !== false) return; }
       if (e.kind === 'sign') await dialog(typeof e.teks === 'function' ? e.teks() : e.teks);
@@ -1571,7 +1664,7 @@
     let pos = (from && sp[from]) || D.pos[def.id] || sp.mula;
     if (!pos || solidTile(tileAt(pos[0], pos[1]))) pos = sp.mula;
     P.x = pos[0]; P.y = pos[1]; P.px = P.x * TS; P.py = P.y * TS; P.from = null; P.moving = false;
-    if (sp.hadap) P.face = sp.hadap;
+    if (sp.hadap) { P.face = sp.hadap; P.dir = sp.hadap < 0 ? 'left' : 'right'; } else P.dir = 'down';
     D.at = def.id; D.from = null;
     if (!D.visited.includes(def.id)) D.visited.push(def.id);
     D.pos[def.id] = [P.x, P.y];
