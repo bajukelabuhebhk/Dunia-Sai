@@ -131,7 +131,7 @@
         free: 'Percuma sepenuhnya',
       },
       {
-        id: 'misi-selamat-ubat', name: 'Misi Selamat Ubat', path: '/app/misi-selamat-ubat/', img: '/img/misi-selamat-ubat.jpg',
+        id: 'misi-selamat-ubat', name: 'Misi Selamat Ubat', path: '/app/misi-selamat-ubat/', img: '/img/misi-selamat-ubat.jpg?v=live3',
         subject: 'Kesihatan dan keselamatan ubat', age: '9 hingga 12 tahun', price: 0, pakej: false,
         desc: 'Dua peranan: simpan ubat dengan selamat di rumah, dan jadi pegawai farmasi yang mengimbas label, tarikh luput dan ubat rosak di kaunter.',
         free: 'Percuma sepenuhnya',
