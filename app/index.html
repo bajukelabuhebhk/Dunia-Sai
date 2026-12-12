@@ -2,214 +2,356 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dunia Sai: Semua Game</title>
-<meta name="description" content="Semua game belajar Dunia Sai dalam satu apps. Cuba percuma, bayar sekali, boleh main tanpa internet.">
-<meta name="theme-color" content="#0f7a5c">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pelancar Apps — 16 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
+<meta name="description" content="Semua 16 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
+<meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/shared/icons/favicon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dunia Sai">
-<link rel="stylesheet" href="/shared/css/dunia.css">
+<meta name="apple-mobile-web-app-title" content="DUNIA S.A.I">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
+<link rel="stylesheet" href="/styles.css?v=24">
 <style>
-  body { padding-bottom: env(safe-area-inset-bottom); }
-  #senarai { grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr)); gap: 12px; }
-  @media (max-width: 600px) {
-    #senarai .card p { display: none; }
-    #senarai .card .isi { padding: 10px 10px 12px; gap: 4px; }
-    #senarai .card h3 { font-size: 1rem; }
-    #senarai .card .gambar .lencana { top: 6px; left: 6px; font-size: .72rem; padding: 2px 8px; }
-    #senarai .baris { flex-direction: column-reverse; align-items: stretch; }
-    #senarai .main { text-align: center; text-decoration: none; }
+  .launcher-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 3px solid #7dd3fc;
+    border-radius: 24px;
+    padding: clamp(16px, 2.6vw, 22px);
+    box-shadow: 0 12px 28px rgba(10, 22, 66, 0.25);
+    margin: 14px 0 14px;
   }
-  .salam { margin: 4px 0 18px; }
-  .salam h1 { font-size: 1.5rem; }
-  .salam p { margin: 0; color: var(--muted); }
+  .launcher-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
   .anak { margin-top: 12px; }
-  .anak .kotak { padding: 14px; }
+  .anak-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
   .anak form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .anak form[hidden] { display: none; }
-  .anak input { flex: 1 1 160px; min-height: 44px; padding: 8px 12px; border: 2px solid var(--garis); border-radius: 12px; font: 600 1rem var(--font); color: var(--ink); background: #fff; }
-  .anak input:focus { outline: 3px solid var(--kuning); border-color: transparent; }
-  .cip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .cip button { min-height: 38px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--garis); background: #fff; color: var(--ink); font: 700 .92rem var(--font); cursor: pointer; }
-  .cip button.aktif { background: var(--hijau); border-color: var(--hijau); color: #fff; }
-  .cip button.kecil { border-style: dashed; color: var(--hijau); }
+  .anak input {
+    flex: 1 1 170px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font: 700 14px var(--font-sans);
+    color: var(--ink);
+    background: #ffffff;
+  }
+  .cip { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .cip button {
+    min-height: 36px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    font: 800 13px var(--font-sans);
+    cursor: pointer;
+  }
+  .cip button.aktif { background: #0f8b8d; border-color: #0a6e70; color: #ffffff; }
+  .cip button.kecil { border-style: dashed; color: #0a6e70; }
   .urus { display: grid; gap: 8px; margin-top: 10px; }
   .urus .baris-nama { display: flex; gap: 8px; }
-  .urus .baris-nama button { min-width: 44px; border: 0; border-radius: 12px; background: #fde4e4; cursor: pointer; font-size: 1rem; }
-  .anak .nanti { background: none; border: 0; color: var(--muted); font: 600 .9rem var(--font); cursor: pointer; text-decoration: underline; padding: 0 4px; }
-  .pasang-ios { display: none; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--kuning-muda); font-size: .93rem; }
-  .pasang-ios.tunjuk { display: block; }
-  .card .gambar .lencana { position: absolute; top: 10px; left: 10px; box-shadow: 0 2px 6px rgb(0 0 0 / .15); }
-  .baris { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .offline { border: 0; background: none; padding: 4px 0; font: 600 .85rem var(--font); color: var(--hijau); cursor: pointer; text-align: left; }
-  .offline[disabled] { color: var(--muted); cursor: default; }
-  .main { font-weight: 800; color: #fff; background: var(--hijau); padding: 6px 14px; border-radius: 999px; font-size: .92rem; }
-  .lesen textarea { width: 100%; min-height: 84px; padding: 12px; border: 2px solid var(--garis); border-radius: 14px; font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: #fff; resize: vertical; }
-  .lesen textarea:focus { outline: 3px solid var(--kuning); border-color: transparent; }
-  .lesen .baris { margin-top: 10px; }
-  .mesej { margin-top: 10px; font-weight: 700; min-height: 1.5em; }
-  .mesej.baik { color: var(--hijau-gelap); }
-  .mesej.salah { color: #b4232a; }
-  .beli { display: grid; gap: 16px; }
-  @media (min-width: 760px) { .beli { grid-template-columns: 1fr 1fr; } }
-  .harga-besar { font-size: 2rem; font-weight: 800; color: var(--merah); }
-  .harga-besar s { font-size: 1rem; color: var(--muted); font-weight: 600; margin-left: 6px; }
-  .senarai-harga { margin: 0; padding: 0; list-style: none; }
-  .senarai-harga li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--garis); }
-  .senarai-harga li:last-child { border-bottom: 0; }
-  .simpan-semua { margin-top: 14px; color: var(--muted); font-size: .9rem; }
-  .tiada-net { display: none; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #eef0f4; font-size: .9rem; }
+  .urus .baris-nama button { min-width: 42px; border: 0; border-radius: 11px; background: #ffe4e6; cursor: pointer; font-size: 16px; }
+  .anak .nanti { background: none; border: 0; color: var(--muted); font: 700 12.5px var(--font-sans); cursor: pointer; text-decoration: underline; margin-top: 6px; padding: 0; }
+  .tiada-net { display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: #fef3c7; border: 2px solid #f59e0b; color: #78350f; font-weight: 800; font-size: 13px; }
   .tiada-net.tunjuk { display: block; }
-  .topbar { flex-wrap: wrap; } .topbar .btn { white-space: nowrap; }
-  @media (max-width: 420px) { #mainTv .tv-penuh { display: none; } #mainTv { padding: 8px 12px; } }
+  .pasang-ios { display: none; margin: 12px 0 0; padding: 11px 14px; border-radius: 14px; background: #fffbeb; border: 2px solid #fbbf24; color: #78350f; font-size: 13px; font-weight: 700; }
+  .pasang-ios.tunjuk { display: block; }
+  .l-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .l-pill {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 2.5px solid #7dd3fc;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1e293b;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(10, 22, 66, 0.25);
+  }
+  .l-pill[aria-pressed="true"] {
+    background: #fbbf24;
+    border-color: #d97706;
+    color: #1e293b;
+  }
+  .offline-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0a6e70;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .offline-btn[disabled] { color: #15803d; background: #dcfce7; border-color: #86efac; cursor: default; }
+  .lesen textarea {
+    width: 100%;
+    min-height: 82px;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font: 700 14px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink);
+    background: #f8fafc;
+    resize: vertical;
+  }
+  .mesej { margin-top: 10px; font-weight: 800; font-size: 13.5px; min-height: 1.4em; }
+  .mesej.baik { color: #15803d; }
+  .mesej.salah { color: #be123c; }
+  .launcher-parent-cards {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 860px) { .launcher-parent-cards { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { #mainTv .tv-penuh { display: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <a class="jenama" href="/"><img src="/shared/icons/icon-192.png" alt="">Dunia Sai</a>
-    <button class="btn garis kecil" id="mainTv" type="button" title="Paparkan game di TV atau monitor">📺 <span class="tv-penuh">Main di </span>TV</button>
-    <button class="btn kecil kuning" id="pasang" hidden>📲 Pasang apps</button>
-  </header>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand-link" href="/" aria-label="DUNIA S.A.I — Santai Asah Ilmu">
+      <svg class="brand-rocket" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="26" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+        <path d="M38 12c-8 1.2-15.5 7.5-19 16.5l8 8c9-3.5 15.3-11 16.5-19 0-3.2-2.3-5.5-5.5-5.5z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M38 12c-3.3.5-6.6 2.2-9.2 4.5l9.2 9.2c2.3-2.6 4-5.9 4.5-9.2 0-2.8-1.7-4.5-4.5-4.5z" fill="#f43f5e"/>
+        <circle cx="29.5" cy="26.5" r="4.2" fill="#38bdf8" stroke="#7c3aed" stroke-width="2.2"/>
+        <path d="M19 28.5l-5.5 1.2 4.4 4.4M27 36.5l-1.2 5.5-4.4-4.4" fill="#fbbf24" stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-stack">
+        <span class="brand-sticker">
+          <span class="c1">D</span><span class="c2">U</span><span class="c3">N</span><span class="c4">I</span><span class="c5">A</span>
+          <span class="c-gap"></span>
+          <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
+        </span>
+        <span class="brand-tagline">Pelancar Apps · Santai Asah Ilmu</span>
+      </span>
+    </a>
 
-  <div class="tiada-net" id="tiadaNet">Tiada internet. Game yang sudah disimpan masih boleh dimainkan.</div>
-  <div class="pasang-ios" id="pasangIos">📲 <b>Pasang Dunia Sai di skrin utama:</b> tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas) di Safari, kemudian pilih <b>Add to Home Screen</b>.</div>
+    <div class="nav-actions">
+      <button class="btn-kid-mode" id="mainTv" type="button" title="Paparkan game di TV atau monitor">📺 <span class="tv-penuh">Main di </span>TV</button>
+      <button class="btn-parent-lock" id="pasang" type="button" hidden>📲 Pasang Apps</button>
+      <a class="btn-parent-lock" href="/#ibu-bapa">🔒 Pakej RM50</a>
+    </div>
+  </div>
+</header>
 
-  <section class="salam">
-    <h1 id="haiTajuk">Jom main dan belajar!</h1>
-    <p>Pilih satu game. Setiap game ada bahagian percuma. Versi penuh dibuka dengan kod lesen.</p>
+<main class="wrap" style="padding-bottom:36px">
+  <div class="tiada-net" id="tiadaNet">📶 Tiada internet. Game yang sudah disimpan masih boleh dimainkan.</div>
+  <div class="pasang-ios" id="pasangIos">📲 <b>Pasang DUNIA S.A.I di skrin utama:</b> tekan butang <b>Kongsi (↑)</b> di Safari, kemudian pilih <b>Add to Home Screen</b> supaya kemajuan anak dilindungi daripada pembersihan 7 hari Safari.</div>
+
+  <section class="launcher-panel">
+    <div class="launcher-top-row">
+      <div>
+        <h1 id="haiTajuk" style="font-size:clamp(21px,2.8vw,28px);line-height:1.18">Jom main dan belajar!</h1>
+        <p style="margin:3px 0 0;color:var(--ink-soft);font-size:13.5px">Pilih satu game. 4 game percuma sepenuhnya, dan semua game lain ada bab demo percuma.</p>
+      </div>
+      <button class="btn btn-teal btn-sm" id="simpanSemua" type="button">📥 Simpan semua offline</button>
+    </div>
+    <div id="simpanSemuaNota" style="margin-top:6px;font-size:12px;font-weight:700;color:var(--teal-dark)"></div>
     <div class="anak" id="anak"></div>
   </section>
 
-  <main class="grid" id="senarai"></main>
+  <!-- Quick Filter Pills -->
+  <div class="l-filter-row" role="group" aria-label="Tapis pelancar">
+    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (16)</button>
+    <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
+    <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma (4)</button>
+    <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
+    <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Matematik, Sains &amp; STEM</button>
+  </div>
 
-  <section class="seksyen lesen" id="lesen">
-    <div class="kotak">
-      <h2>🔑 Masukkan kod lesen</h2>
-      <p style="margin:0 0 10px;color:var(--muted)">Untuk ibu bapa: tampal kod lesen yang anda terima di WhatsApp selepas pembelian (atau seluruh mesej). Versi penuh game yang anda beli akan dibuka pada peranti ini.</p>
-      <label class="sr" for="kod">Kod lesen</label>
-      <textarea id="kod" placeholder="Contoh: PK1-XXXXXX-XXXXXX-..." autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
-      <div class="baris">
-        <button class="btn" id="aktif">Aktifkan</button>
-        <a href="#beli">Belum ada kod?</a>
+  <!-- 16 Real Game Cartridges -->
+  <div class="game-grid" id="senarai"></div>
+
+  <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Private Feedback -->
+  <section class="launcher-parent-cards" id="lesen">
+    <div class="order-card lesen">
+      <span class="parent-pill">🔑 UNTUK IBU BAPA · 1 TAMPAL</span>
+      <h2 style="font-size:21px;margin:6px 0 6px">Masukkan kod lesen</h2>
+      <p style="margin:0 0 10px;color:var(--ink-soft);font-size:13.5px">Tampal kod lesen (<code>PK2-...</code>, <code>PK1-...</code> atau seluruh mesej WhatsApp daripada kami). Versi penuh game yang anda beli akan dibuka pada peranti ini.</p>
+      <label class="skip" for="kod">Kod lesen</label>
+      <textarea id="kod" placeholder="Contoh: PK2-XXXXXX-XXXXXX-... atau tampal mesej WhatsApp di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px">
+        <button class="btn btn-play-3d btn-sm" id="aktif" type="button">Aktifkan Kod Lesen 🚀</button>
+        <a href="/#ibu-bapa" style="font-size:13px;font-weight:800">Belum ada kod? Bayar QR DuitNow →</a>
       </div>
       <div class="mesej" id="mesej" role="status" aria-live="polite"></div>
     </div>
-  </section>
 
-  <section class="seksyen" id="beli" style="padding-top:0">
-    <div class="beli">
-      <div class="kotak">
-        <span class="lencana">⭐ Paling berbaloi</span>
-        <h2 style="margin-top:8px" id="pakejNama"></h2>
-        <div class="harga-besar" id="pakejHarga"></div>
-        <p id="pakejNota" style="color:var(--muted)"></p>
-        <a class="btn wa" id="pakejWa" target="_blank" rel="noopener">Beli melalui WhatsApp</a>
+    <div class="order-card" id="beli" style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <span class="parent-pill">🎁 PAKEJ KELUARGA · 5 PERANTI</span>
+        <h2 style="font-size:21px;margin:6px 0 4px" id="pakejNama">Pakej Semua 10 Game</h2>
+        <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--duitnow)" id="pakejHarga">RM50</div>
+        <p id="pakejNota" style="margin:4px 0 10px;color:var(--ink-soft);font-size:13px"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <a class="btn btn-duitnow btn-sm" href="/#ibu-bapa">🇲🇾 Bayar via QR DuitNow</a>
+          <a class="btn btn-wa btn-sm" id="pakejWa" target="_blank" rel="noopener">💬 WhatsApp <span id="waNo">011-3786 5789</span> ↗</a>
+        </div>
       </div>
-      <div class="kotak">
-        <h2>Pakej tema dan harga satu game</h2>
-        <ul class="senarai-harga" id="harga"></ul>
-        <p style="margin:10px 0 0;color:var(--muted);font-size:.9rem">Bayar melalui DuitNow atau online banking, hantar resit di WhatsApp <b id="waNo"></b>, terima kod lesen, tampal di atas.</p>
+
+      <div style="padding-top:12px;border-top:1.5px solid #e2e8f0" id="maklum-balas">
+        <h3 style="font-size:16px;margin-bottom:4px">💬 Maklum balas peribadi untuk pembangun</h3>
+        <p style="margin:0 0 9px;color:var(--ink-soft);font-size:12.5px">Untuk ibu bapa &amp; cikgu: beri bintang dan cadangan — hanya dibaca oleh pembangun dua beranak.</p>
+        <button class="btn btn-outline btn-sm" id="bukaMaklumBalas" type="button">💬 Beri maklum balas</button>
       </div>
     </div>
-    <div class="simpan-semua">
-      <button class="btn garis kecil" id="simpanSemua">📥 Simpan semua game untuk main tanpa internet</button>
-      <div id="simpanSemuaNota" style="margin-top:6px"></div>
-    </div>
   </section>
+</main>
 
-  <section class="seksyen" id="maklum-balas" style="padding-top:0">
-    <div class="kotak">
-      <h2>💬 Pendapat anda</h2>
-      <p style="margin:0 0 10px;color:var(--muted)">Untuk ibu bapa dan cikgu: beri bintang dan cadangan untuk mana-mana game. Hanya pembuat game akan baca, tidak dipaparkan kepada orang lain.</p>
-      <button class="btn garis kecil" id="bukaMaklumBalas">💬 Beri maklum balas</button>
-    </div>
-  </section>
-</div>
-<footer class="kaki">© SgieldSai · Dunia Sai: Setiap Permainan, Satu Ilmu · <a href="/">Laman utama</a></footer>
+<nav class="bottom-dock" aria-label="Navigasi pantas">
+  <div class="bottom-dock-inner">
+    <a href="/"><span class="dock-ico" aria-hidden="true">🏠</span>Utama</a>
+    <a href="/app/" class="active"><span class="dock-ico" aria-hidden="true">📖</span>Pelancar</a>
+    <a href="/#pakej"><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
+    <a href="#lesen"><span class="dock-ico" aria-hidden="true">🔑</span>Lesen</a>
+  </div>
+</nav>
 
-<script src="/shared/js/config.js"></script>
+<script src="/shared/js/config.js?v=24"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script src="/shared/js/anak.js"></script>
 <script src="/shared/js/lesen-lib.js"></script>
 <script src="/shared/js/lesen.js"></script>
 <script src="/shared/js/maklum-balas.js"></script>
 <script src="/shared/js/main-tv.js"></script>
+<script src="/shared/js/ds-save-vault.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const mb = (n) => Math.max(1, Math.round(n / 1048576)) + ' MB';
-  let list = null;              // /files.json
-  const saved = {};             // game id -> files already cached
-  const progress = {};          // game id -> {done,total} while saving
+  const FRAMES = {
+    'kenal-jawi': 'gold', 'kenal-abc': 'pink', 'wira-matematik': 'blue', 'hikayat-sungai': 'teal',
+    'wonder-island': 'pink', 'kembara-malaysia': 'orange', 'boss-gerai': 'orange', 'street-venture': 'orange',
+    'ember-code': 'purple', 'nakhoda-jawi': 'gold', 'robot-rumble': 'purple', 'robot-rumble-3d': 'blue',
+    'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal', 'skuad-penjaga-sungai': 'blue'
+  };
+
+  let list = null;
+  const saved = {};
+  const progress = {};
+  let activeFilter = 'all';
 
   $('bukaMaklumBalas').addEventListener('click', () => DSMaklumBalas.buka());
   $('mainTv').addEventListener('click', () => DSMainTV.buka());
 
-  /* ---------- Game cards ---------- */
+  const filterBtns = [...document.querySelectorAll('[data-lfilter]')];
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-lfilter') || 'all';
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
   function render() {
     $('senarai').innerHTML = DS.GAMES.map((g) => {
       const full = DSLesen.isFull(g);
+      const isFree = !g.lic || g.price === 0;
+      const unlocked = isFree || full;
+      const subj = (g.subject || '').toLowerCase();
+      const isJawi = /jawi|membaca|english|geografi/.test(subj);
+      const isStem = /matematik|sains|koding|robotik|duit/.test(subj);
+      const show =
+        activeFilter === 'all' ||
+        (activeFilter === 'unlocked' && unlocked) ||
+        (activeFilter === 'free' && isFree) ||
+        (activeFilter === 'jawi' && isJawi) ||
+        (activeFilter === 'stem' && isStem);
+
       const total = list && list.games[g.id] ? Object.keys(list.games[g.id].files).length : 0;
       const have = saved[g.id] || 0;
       const p = progress[g.id];
-      let off;
-      if (!total) off = '';
-      else if (p && !p.final) off = `<button class="offline" disabled>📥 Menyimpan ${Math.floor(100 * p.done / p.total)}%</button>`;
-      else if (have >= total) off = `<button class="offline" disabled>✓ Boleh main tanpa internet</button>`;
-      else off = `<button class="offline" data-simpan="${g.id}">📥 Simpan offline (${mb(list.games[g.id].bytes)})</button>`;
-      return `<div class="card">
-        <a class="gambar" href="${g.path}"><img src="${g.img}" alt="" loading="lazy">
-          ${!g.lic ? '<span class="lencana hijau">🎁 Percuma sepenuhnya</span>' : full ? '<span class="lencana hijau">✅ Versi penuh</span>' : `<span class="lencana">Percuma: ${esc(g.free)}</span>`}</a>
-        <div class="isi">
+      let off = '';
+      if (total) {
+        if (p && !p.final) off = `<button class="offline-btn" type="button" disabled>📥 Menyimpan ${Math.floor(100 * p.done / p.total)}%</button>`;
+        else if (have >= total) off = `<button class="offline-btn" type="button" disabled>✓ Sedia Offline</button>`;
+        else off = `<button class="offline-btn" type="button" data-simpan="${g.id}">📥 Simpan offline (${mb(list.games[g.id].bytes)})</button>`;
+      }
+
+      const badge = isFree ? 'PERCUMA' : full ? '✓ PENUH' : 'DEMO';
+      const statusTxt = isFree ? '✨ 100% Percuma Selamanya' : full ? '✅ Versi penuh aktif' : `🎁 Demo: ${esc(g.free)}`;
+
+      return `<article class="game-card" data-frame="${FRAMES[g.id] || 'gold'}" ${show ? '' : 'hidden'}>
+        <div class="card-banner">
           <h3>${esc(g.name)}</h3>
-          <p>${esc(g.desc)}</p>
-          <span style="font-size:.85rem;color:var(--muted)">${esc(g.subject)} · ${esc(g.age)}</span>
-          <div class="baris">${off}<a class="main" href="${g.path}">Main ▶</a></div>
+          <span class="card-badge-price ${unlocked ? 'is-free' : ''}">${badge}</span>
         </div>
-      </div>`;
+        <a class="card-screen" href="${g.path}"><img src="${g.img}" alt="Paparan dalam game ${esc(g.name)}" loading="lazy" width="945" height="750"></a>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">${esc(g.age)}</span><span class="pill-subj">${esc(g.subject)}</span></div>
+          ${off}
+        </div>
+        <div class="card-trial-txt">${statusTxt}</div>
+        <div class="card-actions"><a class="btn btn-play-3d" href="${g.path}">${unlocked ? '▶ MAIN!' : '▶ MAIN DEMO!'}</a></div>
+      </article>`;
     }).join('');
   }
 
-  /* ---------- Children's names ---------- */
+  /* ---------- Children's names (DSAnak) ---------- */
   let urus = false;
   function renderAnak() {
     const d = DSAnak.read();
     const box = $('anak');
-    $('haiTajuk').textContent = d.active ? `Hai ${d.active}! 👋 Jom main dan belajar!` : 'Jom main dan belajar!';
+    $('haiTajuk').textContent = d.active ? `Hai ${d.active}! 👋 Jom santai asah ilmu!` : 'Jom santai asah ilmu!';
     if (!d.names.length) {
       let nanti = false;
-      try { nanti = sessionStorage.getItem('ds_anak_nanti') === '1'; } catch (e) { /* none */ }
-      box.innerHTML = nanti ? `<div class="cip"><button class="kecil" data-anak-tambah>👋 Tulis nama anak</button></div>` : `<div class="kotak">
-        <b>👋 Siapa nama anak?</b><br><span style="color:var(--muted);font-size:.92rem">Nama akan keluar di muka depan game dan dalam sijil. Disimpan dalam peranti ini sahaja.</span>
-        <form data-anak-form><label class="sr" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Contoh: Aisyah" autocomplete="off"><button class="btn kecil">Simpan</button></form>
-        <button class="nanti" data-anak-nanti>Nanti dulu</button></div>`;
+      try { nanti = sessionStorage.getItem('ds_anak_nanti') === '1'; } catch (e) {}
+      box.innerHTML = nanti
+        ? `<div class="cip"><button class="kecil" type="button" data-anak-tambah>👋 Tulis nama anak</button></div>`
+        : `<div class="anak-box">
+            <b>👋 Siapa nama anak?</b><br><span style="color:var(--muted);font-size:12.5px">Nama akan keluar di muka depan game dan dalam sijil. Disimpan dalam peranti ini sahaja.</span>
+            <form data-anak-form><label class="skip" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Contoh: Aisyah" autocomplete="off"><button class="btn btn-teal btn-sm">Simpan</button></form>
+            <button class="nanti" type="button" data-anak-nanti>Nanti dulu</button>
+          </div>`;
       return;
     }
     box.innerHTML = `<div class="cip">
-        ${d.names.map((n) => `<button class="${n === d.active ? 'aktif' : ''}" data-anak-pilih="${esc(n)}" aria-pressed="${n === d.active}">${n === d.active ? '⭐ ' : ''}${esc(n)}</button>`).join('')}
-        <button class="kecil" data-anak-tambah>＋ Tambah anak</button>
-        <button class="kecil" data-anak-urus>${urus ? 'Siap' : '✏️ Ubah'}</button>
+        ${d.names.map((n) => `<button type="button" class="${n === d.active ? 'aktif' : ''}" data-anak-pilih="${esc(n)}" aria-pressed="${n === d.active}">${n === d.active ? '⭐ ' : ''}${esc(n)}</button>`).join('')}
+        <button type="button" class="kecil" data-anak-tambah>＋ Tambah anak</button>
+        <button type="button" class="kecil" data-anak-urus>${urus ? 'Siap' : '✏️ Ubah'}</button>
       </div>
-      ${urus ? `<div class="urus">${d.names.map((n, i) => `<div class="baris-nama"><label class="sr" for="un${i}">Nama</label><input id="un${i}" data-anak-asal="${esc(n)}" value="${esc(n)}" maxlength="${DSAnak.MAX}"><button data-anak-buang="${esc(n)}" aria-label="Padam ${esc(n)}">🗑</button></div>`).join('')}</div>` : ''}
-      <form data-anak-form hidden><label class="sr" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Nama anak" autocomplete="off"><button class="btn kecil">Tambah</button></form>`;
+      ${urus ? `<div class="urus">${d.names.map((n, i) => `<div class="baris-nama"><label class="skip" for="un${i}">Nama</label><input id="un${i}" data-anak-asal="${esc(n)}" value="${esc(n)}" maxlength="${DSAnak.MAX}"><button type="button" data-anak-buang="${esc(n)}" aria-label="Padam ${esc(n)}">🗑</button></div>`).join('')}</div>` : ''}
+      <form data-anak-form hidden><label class="skip" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Nama anak" autocomplete="off"><button class="btn btn-teal btn-sm">Tambah</button></form>`;
   }
   $('anak').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.anakPilih) { DSAnak.choose(t.dataset.anakPilih); renderAnak(); }
     else if ('anakTambah' in t.dataset) {
-      try { sessionStorage.removeItem('ds_anak_nanti'); } catch (er) { /* none */ }
+      try { sessionStorage.removeItem('ds_anak_nanti'); } catch (er) {}
       if (!DSAnak.read().names.length) { renderAnak(); $('anakBaru').focus(); return; }
       const f = $('anak').querySelector('[data-anak-form]'); f.hidden = false; $('anakBaru').focus();
     } else if ('anakUrus' in t.dataset) { urus = !urus; renderAnak(); }
     else if (t.dataset.anakBuang) { if (confirm(`Padam nama ${t.dataset.anakBuang}?`)) { DSAnak.remove(t.dataset.anakBuang); renderAnak(); } }
-    else if ('anakNanti' in t.dataset) { try { sessionStorage.setItem('ds_anak_nanti', '1'); } catch (er) { /* none */ } renderAnak(); }
+    else if ('anakNanti' in t.dataset) { try { sessionStorage.setItem('ds_anak_nanti', '1'); } catch (er) {} renderAnak(); }
   });
   $('anak').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -220,7 +362,6 @@
     if (i) { DSAnak.rename(i.dataset.anakAsal, i.value); renderAnak(); }
   });
   DSAnak.adoptExisting();
-  // A link like /app/?nama=Aisyah sets the name in one tap
   const namaLink = new URLSearchParams(location.search).get('nama');
   if (namaLink) {
     DSAnak.add(namaLink);
@@ -228,7 +369,7 @@
   }
   renderAnak();
 
-  /* ---------- Licence ---------- */
+  /* ---------- Licence (DSLesen) ---------- */
   const reasons = {
     signature: 'Kod ini tidak sah. Semak semula huruf dan nombor, atau tampal seluruh mesej WhatsApp.',
     blocked: 'Kod ini telah dibatalkan. Sila hubungi kami di WhatsApp.',
@@ -254,7 +395,6 @@
     }
   }
   $('aktif').onclick = () => activate($('kod').value);
-  // A link like /app/?lesen=PK1-... activates in one tap
   const fromLink = new URLSearchParams(location.search).get('lesen');
   if (fromLink) {
     $('kod').value = fromLink;
@@ -266,23 +406,21 @@
   /* ---------- Prices ---------- */
   const P = DS.PAKEJ;
   $('pakejNama').textContent = P.name;
-  $('pakejHarga').innerHTML = `${DS.rm(P.price)}<s>${DS.rm(DS.pakejWorth(P))}</s>`;
+  $('pakejHarga').innerHTML = `${DS.rm(P.price)} <s style="font-size:15px;color:var(--muted)">${DS.rm(DS.pakejWorth(P))}</s>`;
   $('pakejNota').textContent = P.note;
-  $('pakejWa').href = DS.waLink(`Assalamualaikum, saya nak beli ${P.name} Dunia Sai (${DS.rm(P.price)}).`);
-  $('harga').innerHTML = DS.PAKEJ_TEMA.map((Q) => `<li><span>${esc(Q.name)}<br><small style="color:var(--muted)">${DS.pakejGames(Q).map((g) => esc(g.name)).join(', ')}</small></span><b>${DS.rm(Q.price)}</b></li>`).join('') +
-    DS.GAMES.filter((g) => g.price > 0 && !g.sekali).map((g) => g.gabung ? `<li><span>Robot Rumble 2D + 3D</span><b>${DS.rm(g.price)}</b></li>` : `<li><span>${esc(g.name)}</span><b>${DS.rm(g.price)}</b></li>`).join('');
+  $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (${DS.rm(P.price)}).`);
   $('waNo').textContent = DS.whatsappText;
 
-  /* ---------- Offline ---------- */
+  /* ---------- Offline PWA Cache (sw.js + files.json) ---------- */
   async function loadList() {
-    try { list = await (await fetch('/files.json', { cache: 'no-cache' })).json(); return; } catch (e) { /* offline */ }
+    try { list = await (await fetch('/files.json', { cache: 'no-cache' })).json(); return; } catch (e) {}
     try {
       for (const k of await caches.keys()) {
         if (!k.startsWith('ds-core-')) continue;
         const r = await (await caches.open(k)).match('/files.json');
         if (r) { list = await r.json(); return; }
       }
-    } catch (e) { /* no cache storage */ }
+    } catch (e) {}
   }
   async function countSaved() {
     if (!list || !('caches' in window)) return;
@@ -319,7 +457,6 @@
     });
   }
 
-  /* ---------- Install ---------- */
   let installEvent = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; $('pasang').hidden = false; });
   $('pasang').onclick = async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; $('pasang').hidden = true; };
@@ -330,14 +467,12 @@
 
   const net = () => $('tiadaNet').classList.toggle('tunjuk', !navigator.onLine);
   addEventListener('online', net); addEventListener('offline', net); net();
-
-  // Licences entered inside a game show here when the child comes back
   addEventListener('pageshow', () => countSaved().then(render));
 
   render();
   loadList().then(countSaved).then(() => {
     render();
-    if (list) $('simpanSemua').textContent = `📥 Simpan semua game untuk main tanpa internet (${mb(Object.values(list.games).reduce((n, g) => n + g.bytes, 0))})`;
+    if (list) $('simpanSemua').textContent = `📥 Simpan semua offline (${mb(Object.values(list.games).reduce((n, g) => n + g.bytes, 0))})`;
   });
 })();
 </script>

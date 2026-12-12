@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.1.0",
+  "brand": "DUNIA S.A.I",
+  "brandExpansion": "Santai Asah Ilmu",
+  "taglineMs": "Laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak",
+  "company": "SgieldSai",
+  "catalogCutoffDate": "2026-12-12",
+  "catalogCutoffLabelMs": "12 Disember 2026",
+  "catalogCutoffLabelEn": "12 December 2026",
+  "whatsapp": "601137865789",
+  "whatsappText": "011-3786 5789",
+  "bundle": {
+    "id": "pakej-lengkap-dunia-sai",
+    "nameMs": "Pakej Semua 10 Game",
+    "nameEn": "All 10 Paid Games Bundle",
+    "priceRM": 50,
+    "worthRM": 109.10,
+    "savingsRM": 59.10,
+    "currency": "RM",
+    "deviceLimit": 5,
+    "includesFutureGames": false,
+    "paidGameCount": 10,
+    "bonusGameIds": ["street-venture"],
+    "freeForeverCount": 4,
+    "totalCatalogCount": 16
+  },
+  "ageFilters": [
+    { "id": "all", "labelMs": "Semua umur", "labelEn": "All ages", "default": true },
+    { "id": "4-6", "labelMs": "4–6 tahun (Prasekolah)", "labelEn": "Ages 4–6 (Preschool)" },
+    { "id": "7-9", "labelMs": "7–9 tahun (Tahap 1)", "labelEn": "Ages 7–9 (Lower Primary)" },
+    { "id": "10-14", "labelMs": "10–14 tahun (Tahap 2+)", "labelEn": "Ages 10–14 (Upper Primary+)" },
+    { "id": "free", "labelMs": "Percuma selamanya", "labelEn": "Free forever" }
+  ],
+  "themeBundles": [
+    {
+      "id": "tadika",
+      "nameMs": "Pakej Tadika",
+      "nameEn": "Preschool Pack",
+      "age": "4–6 tahun",
+      "priceRM": 19.90,
+      "worthRM": 29.80,
+      "leadMs": "Jawi, ABC dan English untuk anak prasekolah.",
+      "leadEn": "Jawi, ABC phonics and English for preschoolers.",
+      "games": ["kenal-jawi", "kenal-abc", "wonder-island"]
+    },
+    {
+      "id": "jawi",
+      "nameMs": "Pakej Jawi",
+      "nameEn": "Complete Jawi Pack",
+      "age": "4–12 tahun",
+      "priceRM": 19.90,
+      "worthRM": 24.80,
+      "leadMs": "Dari kenal 37 huruf hingga 14 kaedah ejaan Jawi DBP.",
+      "leadEn": "From 37 Jawi letters to 14 DBP Jawi spelling rules.",
+      "games": ["kenal-jawi", "nakhoda-jawi"]
+    },
+    {
+      "id": "sekolah",
+      "nameMs": "Pakej Sekolah Rendah",
+      "nameEn": "Primary School Pack",
+      "age": "7–10 tahun",
+      "priceRM": 29.90,
+      "worthRM": 44.60,
+      "leadMs": "Matematik, Sains KSSR, Geografi Malaysia dan kira duit (+ bonus Street Venture).",
+      "leadEn": "KSSR Maths, Science, Malaysian Geography & money math (+ Street Venture bonus).",
+      "games": ["wira-matematik", "hikayat-sungai", "kembara-malaysia", "boss-gerai"]
+    },
+    {
+      "id": "stem",
+      "nameMs": "Pakej STEM",
+      "nameEn": "STEM & Coding Pack",
+      "age": "8–14 tahun",
+      "priceRM": 19.90,
+      "worthRM": 29.70,
+      "leadMs": "Koding Python, robotik fizik dan keusahawanan (+ bonus Street Venture).",
+      "leadEn": "Python coding logic, robotics physics and entrepreneurship (+ Street Venture bonus).",
+      "games": ["ember-code", "robot-rumble", "boss-gerai"]
+    }
+  ],
+  "games": [
+    {
+      "id": "kenal-jawi", "name": "Kenal Jawi", "path": "/app/kenal-jawi/", "img": "/img/kenal-jawi.jpg",
+      "subjectMs": "Jawi", "subjectEn": "Jawi", "focus": "literacy",
+      "ageLabel": "4–6 tahun", "ageBands": ["4-6"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Kenal 37 huruf Jawi DBP sambil bermain, lengkap dengan suara sebutan dan 8 permainan interaktif.",
+      "descEn": "Learn all 37 DBP Jawi letters through play with voice pronunciation and 8 mini-games.",
+      "freeTrialMs": "17 huruf pertama percuma", "freeTrialEn": "First 17 letters free",
+      "accent": "#1b6b4b", "sizeMB": 4
+    },
+    {
+      "id": "kenal-abc", "name": "Kenal ABC", "path": "/app/kenal-abc/", "img": "/img/kenal-abc.jpg",
+      "subjectMs": "Membaca", "subjectEn": "Reading", "focus": "literacy",
+      "ageLabel": "4–6 tahun", "ageBands": ["4-6"], "priceRM": 5.00, "inFullBundle": true, "freeForever": false,
+      "descMs": "Huruf A hingga Z dengan bunyi fonik, gambar berwarna, latihan suku kata dan eja perkataan.",
+      "descEn": "Letters A to Z with phonics sounds, visuals, syllables and word spelling.",
+      "freeTrialMs": "Huruf A hingga Q percuma", "freeTrialEn": "Letters A to Q free",
+      "accent": "#2b6cb0", "sizeMB": 4
+    },
+    {
+      "id": "wira-matematik", "name": "Wira Matematik", "path": "/app/wira-matematik/", "img": "/img/wira-matematik.jpg",
+      "subjectMs": "Matematik", "subjectEn": "Mathematics", "focus": "math",
+      "ageLabel": "5–10 tahun", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "RPG matematik 14 dunia & 42 pertempuran: tambah, tolak, darab, bahagi, wang, masa, pecahan & ukuran. BM & EN.",
+      "descEn": "Math RPG with 14 worlds & 42 battles covering arithmetic, money, time, fractions & data. BM & EN.",
+      "freeTrialMs": "Dunia 1 hingga 5 percuma", "freeTrialEn": "Worlds 1 to 5 free",
+      "accent": "#4c51bf", "sizeMB": 8
+    },
+    {
+      "id": "hikayat-sungai", "name": "Hikayat Sungai Ilmu", "path": "/app/hikayat-sungai/", "img": "/img/hikayat-sungai.jpg",
+      "subjectMs": "Sains KSSR", "subjectEn": "KSSR Science", "focus": "stem",
+      "ageLabel": "7–9 tahun", "ageBands": ["7-9"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Pengembaraan RPG Sains bersama Sang Kancil, selari dengan silibus Sains KSSR. Dwibahasa BM & English.",
+      "descEn": "Science RPG adventure with Sang Kancil aligned to Malaysia's KSSR Science curriculum. BM & EN.",
+      "freeTrialMs": "Bab 1 percuma", "freeTrialEn": "Chapter 1 free",
+      "accent": "#0d7377", "sizeMB": 7
+    },
+    {
+      "id": "wonder-island", "name": "Wonder Island", "path": "/app/wonder-island/", "img": "/img/wonder-island.jpg",
+      "subjectMs": "English", "subjectEn": "English", "focus": "literacy",
+      "ageLabel": "4–7 tahun", "ageBands": ["4-6", "7-9"], "priceRM": 14.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Kuasai kosa kata dan pertuturan asas Bahasa Inggeris melalui 22 permainan mini yang menyeronokkan.",
+      "descEn": "Build foundational English vocabulary naturally through 22 cheerful mini-games.",
+      "freeTrialMs": "Dunia Explore (6 game) percuma", "freeTrialEn": "Explore World (6 games) free",
+      "accent": "#c05621", "sizeMB": 20
+    },
+    {
+      "id": "kembara-malaysia", "name": "Kembara Malaysia Kita", "path": "/app/kembara-malaysia/", "img": "/img/kembara-malaysia.jpg",
+      "subjectMs": "Geografi", "subjectEn": "Geography", "focus": "literacy",
+      "ageLabel": "6–10 tahun", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 14.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Jelajah 16 destinasi Malaysia: kenali bendera negeri, warisan budaya dan haiwan bersama pasport & sijil.",
+      "descEn": "Explore 16 Malaysian destinations: state flags, heritage and wildlife with passport & certificate.",
+      "freeTrialMs": "4 negeri Zon Utara & 3 arked percuma", "freeTrialEn": "4 Northern states & 3 arcades free",
+      "accent": "#b83280", "sizeMB": 6
+    },
+    {
+      "id": "boss-gerai", "name": "Boss Gerai", "path": "/app/boss-gerai/", "img": "/img/boss-gerai.jpg",
+      "subjectMs": "Duit & Niaga", "subjectEn": "Money & Business", "focus": "math",
+      "ageLabel": "6–12 tahun", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Buka gerai di 10 pasar malam Malaysia: gabung bahan, masak 60 menu warisan dan kira baki duit pembeli dengan tepat.",
+      "descEn": "Run stalls across 10 Malaysian night markets: cook 60 local dishes and calculate real change.",
+      "freeTrialMs": "3 lokasi Kuala Lumpur percuma", "freeTrialEn": "3 Kuala Lumpur locations free",
+      "accent": "#b7791f", "sizeMB": 6
+    },
+    {
+      "id": "street-venture", "name": "Street Venture", "path": "/app/street-venture/", "img": "/img/street-venture.jpg",
+      "subjectMs": "Duit & Niaga", "subjectEn": "Money & Business", "focus": "math",
+      "ageLabel": "6–12 tahun", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 9.90, "inFullBundle": false, "sharedWith": "boss-gerai", "freeForever": false,
+      "priceLabelMs": "Percuma bersama lesen Boss Gerai", "priceLabelEn": "Included free with Boss Gerai licence",
+      "descMs": "Versi klasik Boss Gerai: ambil pesanan dalam BM, English & Mandarin, masak, kira baki duit dan urus stok gerai.",
+      "descEn": "Classic Boss Gerai edition: take orders in BM, English & Mandarin, cook, manage stock and give change.",
+      "freeTrialMs": "3 lokasi Kuala Lumpur percuma", "freeTrialEn": "3 Kuala Lumpur locations free",
+      "accent": "#9c4221", "sizeMB": 5
+    },
+    {
+      "id": "ember-code", "name": "Ember Code", "path": "/app/ember-code/", "img": "/img/ember-code.jpg",
+      "subjectMs": "Koding", "subjectEn": "Coding", "focus": "stem",
+      "ageLabel": "7–12 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Tower defence sambil belajar logik kod: susun arahan JIKA, ULANG & SASAR, kemudian lihat padanan kod Python sebenar. 15 peta.",
+      "descEn": "Tower defence meets coding: build IF, REPEAT & TARGET logic, then inspect real Python code across 15 maps.",
+      "freeTrialMs": "Bab 1 (peta 1–3) percuma", "freeTrialEn": "Chapter 1 (maps 1–3) free",
+      "accent": "#6b46c1", "sizeMB": 5
+    },
+    {
+      "id": "nakhoda-jawi", "name": "Nakhoda Jawi", "path": "/app/nakhoda-jawi/", "img": "/img/nakhoda-jawi.jpg",
+      "subjectMs": "Jawi Lanjutan", "subjectEn": "Advanced Jawi", "focus": "literacy",
+      "ageLabel": "7–12 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 14.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Belayar merentas 18 pulau menguasai 14 kaedah ejaan Jawi DBP, 3 Mini Boss & Pulau Lanun bersama suara nakhoda BM.",
+      "descEn": "Sail across 18 islands mastering 14 DBP Jawi spelling rules, 3 mini-bosses and Pirate Island.",
+      "freeTrialMs": "7 pulau pertama percuma", "freeTrialEn": "First 7 islands free",
+      "accent": "#1e6091", "sizeMB": 7
+    },
+    {
+      "id": "robot-rumble", "name": "Robot Rumble", "path": "/app/robot-rumble/", "img": "/img/robot-rumble.jpg",
+      "subjectMs": "Robotik & Fizik", "subjectEn": "Robotics & Physics", "focus": "stem",
+      "ageLabel": "8–14 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 9.90, "inFullBundle": true, "freeForever": false,
+      "descMs": "Bina robot, tulis kod dan uji di 25 misi: fahami tork, geseran, sensor dan tenaga dengan suara BEEP Bahasa Melayu.",
+      "descEn": "Build robots, program logic and test 25 physics missions covering torque, friction, sensors & energy.",
+      "freeTrialMs": "Misi M1 hingga M5 percuma", "freeTrialEn": "Missions M1 to M5 free",
+      "accent": "#2c5282", "sizeMB": 5
+    },
+    {
+      "id": "robot-rumble-3d", "name": "Robot Rumble 3D", "path": "/app/robot-rumble-3d/", "img": "/img/robot-rumble-3d.jpg",
+      "subjectMs": "Robotik 3D", "subjectEn": "3D Robotics", "focus": "stem",
+      "ageLabel": "8–14 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 19.90, "inFullBundle": false, "comboWith": "robot-rumble", "freeForever": false,
+      "priceLabelMs": "Gabungan 2D + 3D RM19.90", "priceLabelEn": "2D + 3D Combo RM19.90",
+      "descMs": "Pandu robot ciptaan sendiri merentas 5 pulau 3D dalam 18 misi dan berlumba bersama sehingga 8 rakan dalam Bilik.",
+      "descEn": "Drive your custom robot across 5 3D islands in 18 missions and race up to 8 friends in Rooms.",
+      "freeTrialMs": "Misi M26 hingga M28 percuma", "freeTrialEn": "Missions M26 to M28 free",
+      "accent": "#285e61", "sizeMB": 6
+    },
+    {
+      "id": "lembah-embun", "name": "Lembah Embun", "path": "/app/lembah-embun/", "img": "/img/lembah-embun.jpg",
+      "subjectMs": "Santai & Jawi", "subjectEn": "Cozy & Jawi", "focus": "cozy",
+      "ageLabel": "Semua umur", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 0, "inFullBundle": true, "freeForever": true,
+      "descMs": "Ladang fantasi kampung halaman: bertani, memancing & tangkap kupu-kupu. Setiap item tercatat dalam Kamus Kampung Rumi & Jawi.",
+      "descEn": "Cozy Malaysian village farm: garden, fish & catch butterflies while collecting a Rumi + Jawi glossary.",
+      "freeTrialMs": "Percuma sepenuhnya selamanya", "freeTrialEn": "100% Free forever",
+      "accent": "#2f855a", "sizeMB": 5
+    },
+    {
+      "id": "awanara", "name": "AWANARA — The Living Isle", "path": "/app/awanara/", "img": "/img/awanara.jpg",
+      "subjectMs": "Santai & Tenang", "subjectEn": "Cozy & Mindful", "focus": "cozy",
+      "ageLabel": "Semua umur", "ageBands": ["4-6", "7-9", "10-14"], "priceRM": 0, "inFullBundle": false, "freeForever": true,
+      "descMs": "Pulau terapung tenang di atas lautan awan: berkebun, bancuh teh untuk tetamu dan Mod Zen tanpa pemasa atau tekanan.",
+      "descEn": "Serene floating island above the clouds: garden, brew tea for guests and enjoy zero-timer Zen Mode.",
+      "freeTrialMs": "Percuma sepenuhnya selamanya", "freeTrialEn": "100% Free forever",
+      "accent": "#3182ce", "sizeMB": 8
+    },
+    {
+      "id": "misi-selamat-ubat", "name": "Misi Selamat Ubat", "path": "/app/misi-selamat-ubat/", "img": "/img/misi-selamat-ubat.jpg",
+      "subjectMs": "Kesihatan & Farmasi", "subjectEn": "Health & Pharmacy", "focus": "cozy",
+      "ageLabel": "9–12 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 0, "inFullBundle": false, "freeForever": true,
+      "descMs": "Belajar simpan ubat selamat di rumah dan jadi pegawai farmasi cilik yang menyemak label, tarikh luput dan ubat rosak.",
+      "descEn": "Practice safe home medicine storage and role-play a junior pharmacist checking labels and expiry dates.",
+      "freeTrialMs": "Percuma sepenuhnya selamanya", "freeTrialEn": "100% Free forever",
+      "accent": "#2b6cb0", "sizeMB": 4
+    },
+    {
+      "id": "skuad-penjaga-sungai", "name": "Skuad Penjaga Sungai", "path": "/app/skuad-penjaga-sungai/", "img": "/img/skuad-penjaga-sungai.jpg",
+      "subjectMs": "Alam Sekitar", "subjectEn": "Environment & STEM", "focus": "cozy",
+      "ageLabel": "7–12 tahun", "ageBands": ["7-9", "10-14"], "priceRM": 0, "inFullBundle": false, "freeForever": true,
+      "descMs": "Asingkan sisa kitar semula sebelum jatuh ke sungai dan cuci penapis air berlapis merentas 15 peta dari hulu kampung ke bakau.",
+      "descEn": "Sort recyclables before they reach the river and clean layered water filters across 15 Malaysian maps.",
+      "freeTrialMs": "Percuma sepenuhnya selamanya", "freeTrialEn": "100% Free forever",
+      "accent": "#0987a0", "sizeMB": 5
+    }
+  ]
+}

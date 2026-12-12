@@ -2,55 +2,70 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Promosi Dunia Sai</title>
-<meta name="theme-color" content="#e5484d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promosi — DUNIA S.A.I (Santai Asah Ilmu)</title>
+<meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/shared/icons/favicon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/shared/css/dunia.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
+<link rel="stylesheet" href="/styles.css?v=24">
 <style>
-  body { background: var(--merah); color: #fff; }
-  .topbar .jenama { color: #fff; }
-  .promo { padding: 12px 0 40px; }
-  .promo h1 { font-size: clamp(2rem, 7vw, 3.2rem); max-width: 18ch; }
-  .promo .lead { font-size: 1.1rem; max-width: 46ch; color: rgb(255 255 255 / .92); }
-  .tawaran { display: grid; gap: 18px; margin-top: 24px; padding: 22px; color: var(--ink); background: #fff; border-radius: 22px; box-shadow: 0 8px 0 rgb(0 0 0 / .18); }
-  @media (min-width: 760px) { .tawaran { grid-template-columns: 1fr auto; align-items: center; } }
-  .tawaran h2 { font-size: 1.4rem; margin: 0 0 4px; }
-  .harga { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--merah); }
-  .harga s { font-size: 1.1rem; font-weight: 600; color: var(--muted); margin-left: 8px; }
-  .tawaran ul { margin: 12px 0 0; padding-left: 1.2em; }
-  .gambar-game { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; margin-top: 14px; }
-  .gambar-game img { border-radius: 10px; aspect-ratio: 1260 / 1000; object-fit: cover; }
-  .masa { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; align-items: center; }
-  .masa .unit { display: grid; place-items: center; min-width: 72px; padding: 10px 8px; border-radius: 14px; background: rgb(0 0 0 / .18); }
-  .masa .unit b { font-size: 1.8rem; line-height: 1; }
-  .masa .ket { width: 100%; font-weight: 700; }
-  .senarai-promo { display: grid; gap: 12px; margin-top: 18px; }
-  .senarai-promo a { display: block; padding: 16px; border-radius: 18px; background: #fff; color: var(--ink); text-decoration: none; }
-  footer.kaki { color: rgb(255 255 255 / .85); }
-  footer.kaki a { color: #fff; }
+  .promo-thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 14px; }
+  .promo-thumb-grid img { border-radius: 10px; aspect-ratio: 945 / 750; object-fit: cover; border: 2px solid #e2e8f0; }
+  .masa { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
+  .masa .unit { display: grid; place-items: center; min-width: 72px; padding: 10px 8px; border-radius: 14px; background: rgba(23, 37, 84, 0.72); color: #ffffff; border: 2px solid #38bdf8; }
+  .masa .unit b { font-size: 1.65rem; line-height: 1; font-family: var(--font-display); }
+  .masa .ket { width: 100%; font-weight: 800; color: #fef08a; }
+  .senarai-promo { display: grid; gap: 12px; margin-top: 16px; }
+  .senarai-promo a { display: block; padding: 16px; border-radius: 18px; background: #ffffff; color: var(--ink); border: 2px solid #e2e8f0; text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <a class="jenama" href="/"><img src="/shared/icons/icon-192.png" alt="">Dunia Sai</a>
-    <a class="btn kecil garis" href="/app/">Cuba percuma</a>
-  </header>
-  <main id="isi"></main>
-</div>
-<footer class="kaki"><div class="wrap">Harga promosi sah untuk tempoh atau kuota yang dinyatakan sahaja. <a href="/#pakej">Lihat semua harga</a> · © SgieldSai</div></footer>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand-link" href="/" aria-label="DUNIA S.A.I — Santai Asah Ilmu">
+      <svg class="brand-rocket" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="26" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+        <path d="M38 12c-8 1.2-15.5 7.5-19 16.5l8 8c9-3.5 15.3-11 16.5-19 0-3.2-2.3-5.5-5.5-5.5z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M38 12c-3.3.5-6.6 2.2-9.2 4.5l9.2 9.2c2.3-2.6 4-5.9 4.5-9.2 0-2.8-1.7-4.5-4.5-4.5z" fill="#f43f5e"/>
+        <circle cx="29.5" cy="26.5" r="4.2" fill="#38bdf8" stroke="#7c3aed" stroke-width="2.2"/>
+        <path d="M19 28.5l-5.5 1.2 4.4 4.4M27 36.5l-1.2 5.5-4.4-4.4" fill="#fbbf24" stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-stack">
+        <span class="brand-sticker">
+          <span class="c1">D</span><span class="c2">U</span><span class="c3">N</span><span class="c4">I</span><span class="c5">A</span>
+          <span class="c-gap"></span>
+          <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
+        </span>
+        <span class="brand-tagline">Santai Asah Ilmu · Pakej Keluarga</span>
+      </span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-play-3d btn-sm" href="/app/">▶ Cuba Demo</a>
+      <a class="btn-parent-lock" href="/">← Katalog</a>
+    </div>
+  </div>
+</header>
 
-<script src="/shared/js/config.js"></script>
+<main class="wrap" id="isi" style="padding-block:24px 48px"></main>
+
+<nav class="bottom-dock" aria-label="Navigasi pantas">
+  <div class="bottom-dock-inner">
+    <a href="/"><span class="dock-ico" aria-hidden="true">🏠</span>Utama</a>
+    <a href="/app/"><span class="dock-ico" aria-hidden="true">📖</span>Pelancar</a>
+    <a href="/#pakej" class="active"><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
+    <a href="/#ibu-bapa"><span class="dock-ico" aria-hidden="true">🔒</span>Ibu Bapa</a>
+  </div>
+</nav>
+
+<script src="/shared/js/config.js?v=24"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script>
 (() => {
-  /*
-   * One template, many campaigns: each entry in DS.PROMOS (shared/js/config.js) is live at /promo/<slug>
-   * through the rewrite in /_redirects. Locally: /promo/template.html?c=<slug>.
-   */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isi = document.getElementById('isi');
   const fromPath = location.pathname.replace(/\/+$/, '').split('/').pop();
@@ -65,42 +80,57 @@
 
   function senaraiLain(kecuali) {
     const live = Object.entries(DS.PROMOS).filter(([s, p]) => s !== kecuali && aktif(p));
-    if (!live.length) return `<p><a class="btn kuning" href="/#pakej">Lihat harga biasa</a></p>`;
+    if (!live.length) return `<p><a class="btn btn-play-3d" href="/#pakej">Lihat Pakej Keluarga RM50</a></p>`;
     return `<div class="senarai-promo">${live.map(([s, p]) =>
-      `<a href="/promo/${encodeURIComponent(s)}"><strong>${esc(p.title)}</strong><br>${p.endsAt ? 'Sehingga ' + tarikh(p.endsAt) : 'Sedang berjalan'}</a>`).join('')}</div>`;
+      `<a href="/promo/${encodeURIComponent(s)}"><strong>${esc(p.title)}</strong><br><span style="color:var(--muted)">${p.endsAt ? 'Sehingga ' + tarikh(p.endsAt) : 'Sedang berjalan'}</span></a>`).join('')}</div>`;
   }
 
   if (!promo) {
-    isi.innerHTML = `<section class="promo"><h1>${slug ? 'Promosi ini tidak dijumpai' : 'Promosi semasa'}</h1>
-      <p class="lead">${slug ? 'Pautan mungkin salah eja. Ini promosi yang sedang berjalan:' : 'Pilih promosi di bawah.'}</p>${senaraiLain()}</section>`;
+    isi.innerHTML = `<div class="order-card"><h1>${slug ? 'Promosi ini tidak dijumpai' : 'Promosi semasa DUNIA S.A.I'}</h1>
+      <p style="color:var(--ink-soft)">${slug ? 'Pautan mungkin salah eja. Ini promosi yang sedang berjalan:' : 'Pilih promosi di bawah.'}</p>${senaraiLain()}</div>`;
     return;
   }
 
   const games = DS.GAMES.filter((g) => (promo.games || []).includes(g.id));
   const belum = now < mula(promo);
   const tamat = now > akhir(promo);
-  document.title = `${promo.title} · Dunia Sai`;
-  const waHref = DS.waLink(`Assalamualaikum, saya nak beli ${promo.title} (RM${promo.price}).`);
+  document.title = `${promo.title} · DUNIA S.A.I (Santai Asah Ilmu)`;
+  const waHref = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya telah membuat bayaran RM${promo.price} melalui DuitNow QR untuk ${promo.title} (5 peranti sekeluarga). Saya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen. Terima kasih!`);
 
-  isi.innerHTML = `<section class="promo">
-    <h1>${esc(promo.title)}</h1>
-    <p class="lead">${esc(promo.lead)}</p>
-    <div class="tawaran">
-      <div>
-        <h2>${esc(promo.heading || games.map((g) => g.name).join(', '))}</h2>
-        <div class="harga" style="margin-top:12px">RM${promo.price}${promo.was ? `<s>RM${promo.was}</s>` : ''}</div>
-        <ul>${(promo.points || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="gambar-game">${games.map((g) => `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy">`).join('')}</div>
+  isi.innerHTML = `<div class="order-hub">
+    <div class="order-card">
+      <span class="parent-pill">🎁 KATALOG SEMASA 12 DISEMBER 2026 · CUMA RM10 / PERANTI</span>
+      <h1 style="font-size:clamp(24px,3.6vw,36px);line-height:1.16;margin:8px 0 10px">${esc(promo.title)} — RM${promo.price}</h1>
+      <p style="color:var(--ink-soft);margin:0 0 14px">${esc(promo.lead)}</p>
+      <ul style="margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-weight:700;font-size:14px">${(promo.points || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="promo-thumb-grid">${games.map((g) => `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy">`).join('')}</div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-play-3d" href="/app/">▶ Cuba Demo Percuma</a>
+        <a class="btn btn-outline" href="/#ibu-bapa">Lihat Semua Pakej &amp; Soalan</a>
       </div>
-      ${tamat ? `<p style="margin:0;font-weight:700">Promosi ini telah tamat pada ${tarikh(promo.endsAt)}.</p>`
-        : belum ? `<p style="margin:0;font-weight:700">Promosi bermula ${tarikh(promo.startsAt)}.</p>`
-        : `<a class="btn wa" target="_blank" rel="noopener" href="${waHref}">Beli melalui WhatsApp</a>`}
     </div>
-    ${tamat ? `<h2 style="margin-top:32px">Promosi lain</h2>${senaraiLain(slug)}`
-      : (belum || promo.endsAt) ? `<div class="masa"><span class="ket">${belum ? 'Bermula dalam' : 'Berakhir dalam'}</span>
-        <div class="unit"><b data-h>0</b><span>hari</span></div><div class="unit"><b data-j>0</b><span>jam</span></div>
-        <div class="unit"><b data-m>0</b><span>minit</span></div><div class="unit"><b data-s>0</b><span>saat</span></div></div>` : ''}
-  </section>`;
+    <div class="qr-wa-card">
+      <div class="duitnow-header">
+        <span class="duitnow-pill">🇲🇾 IMBAS DUITNOW QR</span>
+        <span class="duitnow-amount-badge">RM${promo.price}</span>
+      </div>
+      <div class="qr-frame">
+        <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow DUNIA S.A.I" width="420" height="420">
+        <p class="qr-caption">Imbas atau simpan QR untuk bayaran <b>RM${promo.price}</b> via MAE / CIMB / TNG eWallet / bank Malaysia.</p>
+      </div>
+      <div class="qr-btn-row">
+        <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>
+        <a class="btn btn-outline btn-sm" href="/app/#lesen">🔑 Tampal Kod</a>
+      </div>
+      ${tamat ? `<p style="margin:0;font-weight:800;color:#be123c">Promosi ini telah tamat pada ${tarikh(promo.endsAt)}.</p>`
+        : belum ? `<p style="margin:0;font-weight:800">Promosi bermula ${tarikh(promo.startsAt)}.</p>`
+        : `<div class="wa-dispatch-row"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waHref}">💬 Hantar Resit WhatsApp (011-3786 5789) ↗</a></div>`}
+    </div>
+  </div>
+  ${tamat ? `<div style="margin-top:24px"><h2 style="color:#fff">Promosi lain</h2>${senaraiLain(slug)}</div>`
+    : (belum || promo.endsAt) ? `<div class="masa"><span class="ket">${belum ? 'Bermula dalam' : 'Berakhir dalam'}</span>
+      <div class="unit"><b data-h>0</b><span>hari</span></div><div class="unit"><b data-j>0</b><span>jam</span></div>
+      <div class="unit"><b data-m>0</b><span>minit</span></div><div class="unit"><b data-s>0</b><span>saat</span></div></div>` : ''}`;
 
   const unit = isi.querySelector('.masa');
   if (unit) {

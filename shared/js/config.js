@@ -7,13 +7,17 @@
  */
 (function (global) {
   const DS = {
-    brand: 'Dunia Sai',
+    brand: 'DUNIA S.A.I',
+    brandExpansion: 'Santai Asah Ilmu',
     company: 'SgieldSai',
-    tagline: 'Setiap Permainan, Satu Ilmu',
+    tagline: 'Santai Asah Ilmu · Setiap Permainan, Satu Ilmu',
     storyline: 'Bermula Dengan Jawi, Terus Meneroka',
+    catalogCutoffDate: '2026-12-12',
+    catalogCutoffLabelMs: '12 Disember 2026',
     whatsapp: '601137865789',
     whatsappText: '011-3786 5789',
     itch: 'https://sgield.itch.io',
+    portalUrl: 'https://duniasai.com',
 
     // `lic` mirrors each game's own licence check, so the launcher can unlock games with one paste:
     //   store: the localStorage key the game reads its licence from

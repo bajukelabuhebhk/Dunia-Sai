@@ -2,462 +2,1072 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dunia Sai: Setiap Permainan, Satu Ilmu</title>
-<meta name="description" content="12 game belajar untuk kanak-kanak Malaysia: Jawi, ABC, Matematik, Sains, English, Geografi, Duit, Koding dan Robotik. Cuba percuma, tiada iklan, boleh main tanpa internet. Dibina oleh dua beranak untuk keluarga Malaysia.">
-<meta name="theme-color" content="#0b4f3c">
-<meta property="og:title" content="Dunia Sai: Setiap Permainan, Satu Ilmu">
-<meta property="og:description" content="12 game belajar dalam satu apps. Cuba percuma, tiada iklan, tiada akaun.">
-<meta property="og:image" content="/shared/icons/icon-512.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/shared/icons/favicon.png">
-<link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DUNIA S.A.I (Santai Asah Ilmu) — 16 Game Belajar Kanak-Kanak Malaysia</title>
+<meta name="description" content="DUNIA S.A.I (Santai Asah Ilmu) — laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak melalui 16 permainan pendidikan Malaysia (Jawi DBP, ABC, Matematik KSSR, Sains, Koding &amp; Robotik). Paparan sebenar dalam game, 100% Offline, Tiada Iklan, bayar QR DuitNow &amp; WhatsApp.">
+<link rel="canonical" href="https://dunia-sai.pages.dev/">
+<meta property="og:title" content="DUNIA S.A.I — Santai Asah Ilmu (16 Game Belajar Kanak-Kanak Malaysia)">
+<meta property="og:description" content="Laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak. 16 permainan pendidikan — 4 percuma selamanya, 12 ada demo percuma, 100% offline &amp; tiada iklan.">
+<meta property="og:url" content="https://dunia-sai.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DUNIA S.A.I — Santai Asah Ilmu">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
-<link rel="stylesheet" href="/shared/css/dunia.css">
-<style>
-  /* Rupa laman utama: hijau pekat, emas dan merah songket. Hanya untuk "/" supaya /app/ dan /promo tidak berubah. */
-  :root {
-    --hijau-tua: #0b4f3c;
-    --hijau-malam: #073a2c;
-    --emas: #f2b134;
-    --songket: #8c1d2c;
-    --krim: #fff6e3;
-    --font-tajuk: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
-    /* corak pucuk rebung (segi tiga berjajar), sebagai SVG tersemat */
-    --rebung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 16 14 0l14 16z' fill='%23f2b134'/%3E%3Cpath d='M7 16l7-9 7 9z' fill='%238c1d2c'/%3E%3C/svg%3E");
-    --tenun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 2l16 16-16 16L2 18z' fill='none' stroke='%23f2b134' stroke-opacity='.16' stroke-width='2'/%3E%3Cpath d='M18 12l6 6-6 6-6-6z' fill='%23f2b134' fill-opacity='.14'/%3E%3C/svg%3E");
-  }
-  body { background: var(--krim); }
-  h1, h2, h3 { font-family: var(--font-tajuk); letter-spacing: .1px; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
-  .btn { background: var(--hijau-tua); }
-  .btn.emas { background: var(--emas); color: #2a1a00; box-shadow: 0 4px 0 #b07d10; }
-  .btn.emas:active { box-shadow: 0 2px 0 #b07d10; }
-  .pita { height: 16px; background-image: var(--rebung); background-repeat: repeat-x; background-size: 28px 16px; background-position: bottom; }
-  .pita.songket { background-color: var(--hijau-malam); }
-
-  /* ---------- Bar atas ---------- */
-  .bar { position: sticky; top: 0; z-index: 20; background: var(--hijau-malam); color: #fff; }
-  .bar .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
-  .bar .jenama { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 800 1.4rem/1 var(--font-tajuk); margin-right: auto; }
-  .bar .jenama img { width: 38px; height: 38px; border-radius: 11px; }
-  .bar nav { display: none; gap: 4px; }
-  .bar nav a { color: #fff; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
-  .bar nav a:hover { background: rgb(255 255 255 / .12); }
-  @media (min-width: 820px) { .bar nav { display: flex; } }
-  .bar .btn { white-space: nowrap; }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; background: var(--hijau-tua) var(--tenun); color: #fff; overflow: hidden; }
-  .hero .isi { display: grid; gap: 28px; padding: 38px 0 44px; align-items: center; }
-  @media (min-width: 900px) { .hero .isi { grid-template-columns: 1.15fr 1fr; padding: 56px 0 64px; } }
-  .hero .cerita { display: inline-block; margin: 0 0 12px; padding: 4px 14px; border-radius: 999px; background: var(--songket); font-weight: 800; font-size: .92rem; letter-spacing: .3px; }
-  .hero h1 { font-size: clamp(2.3rem, 7vw, 3.9rem); line-height: 1.02; margin: 0 0 14px; }
-  .hero h1 em { font-style: normal; color: var(--emas); }
-  .hero .lead { font-size: 1.12rem; max-width: 48ch; color: rgb(255 255 255 / .92); margin: 0 0 22px; }
-  .hero .butang { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero .btn.garis-putih { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
-  .yakin { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 20px 0 0; padding: 0; list-style: none; font-weight: 700; font-size: .93rem; color: var(--emas); }
-  .papan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; transform: rotate(-2deg); }
-  .papan figure { margin: 0; border-radius: 14px; overflow: hidden; border: 3px solid var(--emas); box-shadow: 0 6px 0 rgb(0 0 0 / .28); background: #000; }
-  .papan figure:nth-child(even) { transform: translateY(14px); }
-  .papan img { aspect-ratio: 1260 / 1000; width: 100%; object-fit: cover; }
-  @media (max-width: 899px) { .papan { transform: none; } .papan figure:nth-child(n+7) { display: none; } }
-
-  .seksyen { padding: 46px 0; }
-  .seksyen > .wrap > h2, .tajuk-seksyen { font-size: clamp(1.7rem, 4.5vw, 2.4rem); margin-bottom: 6px; color: var(--hijau-tua); }
-  .sub { color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
-
-  /* ---------- Cari ikut umur ---------- */
-  .tapis { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
-  .tapis button { min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--hijau-tua); background: #fff; color: var(--hijau-tua); font: 800 1rem var(--font-tajuk); cursor: pointer; }
-  .tapis button[aria-pressed="true"] { background: var(--hijau-tua); color: #fff; }
-  .kosong { display: none; padding: 18px; background: #fff; border-radius: var(--r); }
-  .kosong.tunjuk { display: block; }
-  #senarai .card { border: 2px solid transparent; transition: transform .15s, border-color .15s; }
-  #senarai .card:hover { transform: translateY(-3px); border-color: var(--emas); }
-  #senarai .card[hidden] { display: none; }
-  #senarai .card .isi { gap: 8px; }
-  .meta-game { font-size: .85rem; color: var(--muted); }
-  .bahagian-percuma { font-size: .85rem; font-weight: 700; color: var(--hijau-tua); }
-  .harga { font-weight: 800; }
-  .lencana.songket { background: var(--songket); color: #fff; }
-
-  /* ---------- Kenapa percaya ---------- */
-  .percaya { background: #fff; border-top: 4px solid var(--emas); border-bottom: 4px solid var(--emas); }
-  .percaya .grid-percaya { display: grid; gap: 14px; }
-  @media (min-width: 640px) { .percaya .grid-percaya { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .percaya .grid-percaya { grid-template-columns: repeat(3, 1fr); } }
-  .percaya .kotak { background: var(--krim); box-shadow: none; border: 2px solid var(--garis); }
-  .percaya .kotak h3 { font-size: 1.2rem; color: var(--hijau-tua); margin-bottom: 4px; }
-  .percaya .kotak p { margin: 0; color: var(--muted); }
-  .ikon { font-size: 1.9rem; line-height: 1; margin-bottom: 8px; }
-
-  /* ---------- Pakej sokongan ---------- */
-  .sokong { background: var(--hijau-tua) var(--tenun); color: #fff; }
-  .seksyen.sokong > .wrap > h2.tajuk-seksyen { color: #fff; }
-  .sokong .sub { color: rgb(255 255 255 / .9); }
-  .utama { display: grid; gap: 20px; background: #fff; color: var(--ink); border-radius: 24px; padding: 24px; border: 4px solid var(--emas); box-shadow: 0 8px 0 rgb(0 0 0 / .25); }
-  @media (min-width: 820px) { .utama { grid-template-columns: 1.4fr 1fr; padding: 32px; } }
-  .utama h3 { font-size: 1.8rem; color: var(--hijau-tua); }
-  .utama ul { margin: 10px 0; padding-left: 1.2em; }
-  .utama li { margin: 4px 0; }
-  .utama .nota { font-size: .92rem; color: var(--muted); border-left: 4px solid var(--songket); padding: 4px 0 4px 12px; margin: 12px 0 0; }
-  .utama .nota p { margin: 4px 0; }
-  .tanda { display: inline-block; background: var(--songket); color: #fff; font-weight: 800; padding: 3px 14px; border-radius: 999px; font-size: .85rem; }
-  .utama .kanan { background: var(--krim); border-radius: 18px; padding: 20px; text-align: center; align-self: start; position: sticky; top: 80px; }
-  .besar { font-family: var(--font-tajuk); font-size: 3rem; font-weight: 800; color: var(--songket); line-height: 1.05; }
-  .besar s { font-size: 1.1rem; color: var(--muted); font-weight: 600; margin-left: 6px; }
-  .katalog { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0; list-style: none; }
-  .katalog li { margin: 0; padding: 3px 11px; border-radius: 999px; background: var(--kuning-muda); font-size: .85rem; font-weight: 700; color: #6b4700; }
-  .tema-tajuk { margin-top: 30px; font-size: 1.4rem; color: #fff; }
-  .tema { display: grid; gap: 14px; margin-top: 12px; }
-  @media (min-width: 640px) { .tema { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .tema { grid-template-columns: repeat(4, 1fr); } }
-  .tema .kotak { color: var(--ink); display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--emas); }
-  .tema h3 { margin: 0; font-size: 1.2rem; color: var(--hijau-tua); }
-  .tema ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .92rem; }
-  .tema .besar { font-size: 1.9rem; margin-top: auto; }
-  .tema .btn { margin-top: 8px; }
-  .satu-game { margin-top: 18px; background: rgb(255 255 255 / .1); border: 2px dashed var(--emas); border-radius: 16px; padding: 16px 18px; }
-  .satu-game p { margin: 0 0 10px; }
-  .satu-game details summary { cursor: pointer; font-weight: 800; color: var(--emas); }
-  .senarai-harga { margin: 10px 0 0; padding: 0; list-style: none; }
-  .senarai-harga li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgb(255 255 255 / .3); }
-  .senarai-harga li:last-child { border: 0; }
-  .soal-jawab { margin-top: 22px; background: #fff; color: var(--ink); border-radius: 18px; padding: 18px 20px; }
-  .soal-jawab h3 { color: var(--hijau-tua); font-size: 1.15rem; }
-  .soal-jawab p { margin: 6px 0 0; }
-
-  /* ---------- Cara beli ---------- */
-  .langkah { counter-reset: l; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-  @media (min-width: 760px) { .langkah { grid-template-columns: repeat(4, 1fr); } }
-  .langkah li { counter-increment: l; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; border-top: 5px solid var(--songket); }
-  .langkah li::before { content: counter(l); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--emas); font: 800 1.2rem var(--font-tajuk); margin-bottom: 8px; }
-
-  /* ---------- Dari kami ---------- */
-  .dari-kami { background: #fff; }
-  .dari-kami .surat { max-width: 70ch; margin: 0 auto; padding: 26px; background: var(--krim); border: 3px solid var(--emas); border-radius: 22px; position: relative; }
-  .dari-kami .surat::before { content: ""; position: absolute; inset: 8px; border: 1px dashed var(--songket); border-radius: 16px; pointer-events: none; }
-  .dari-kami .surat > * { position: relative; }
-  .dari-kami p { margin: 0 0 12px; }
-  .dari-kami .tanda-tangan { font: 800 1.2rem var(--font-tajuk); color: var(--songket); margin: 0; }
-
-  /* ---------- Soalan lazim ---------- */
-  .faq { display: grid; gap: 10px; max-width: 820px; }
-  .faq details { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 4px 18px; }
-  .faq summary { cursor: pointer; font-weight: 800; padding: 14px 0; min-height: 48px; list-style-position: outside; }
-  .faq summary { list-style: none; display: flex; align-items: center; gap: 10px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::before { content: "▸"; color: var(--songket); transition: transform .15s; }
-  .faq details[open] summary::before { transform: rotate(90deg); }
-  .faq details[open] summary { color: var(--songket); }
-  .faq p { margin: 0 0 14px; color: var(--muted); }
-
-  footer.kaki { background: var(--hijau-malam); color: rgb(255 255 255 / .85); padding: 30px 0 calc(30px + env(safe-area-inset-bottom)); }
-  footer.kaki a { color: var(--emas); }
-  footer.kaki .pautan { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; margin: 8px 0 14px; }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-
-  /* ---------- Latar hijau penuh (semakan 14 Nov): semua seksyen berlatarkan corak, kad krim/putih di atasnya ---------- */
-  body { background: var(--hijau-tua) var(--tenun); color: #fff; }
-  .seksyen > .wrap > h2, .seksyen > .wrap > .tajuk-seksyen { color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / .25); }
-  .seksyen .sub { color: rgb(255 255 255 / .88); }
-  .seksyen.alt { background: var(--hijau-malam) var(--tenun); }
-  .seksyen { position: relative; }
-  /* hiasan: bintang songket di sebelah tajuk */
-  .seksyen > .wrap > h2::before, .seksyen > .wrap > .tajuk-seksyen::before { content: "◆"; color: var(--emas); font-size: .6em; margin-right: .5em; vertical-align: .18em; }
-  .dari-kami .surat h2::before { content: "◆"; color: var(--emas); font-size: .6em; margin-right: .5em; vertical-align: .18em; }
-  .dari-kami .surat h2 { text-shadow: none; }
-  .dari-kami { background: var(--hijau-malam) var(--tenun); }
-  .dari-kami .surat { color: var(--ink); }
-  .percaya { background: var(--hijau-malam) var(--tenun); border: 0; }
-  .percaya .kotak { background: var(--krim); }
-  .tapis button { border-color: var(--emas); }
-  .tapis button[aria-pressed="true"] { background: var(--emas); border-color: var(--emas); color: #2a1a00; }
-  .kosong { color: var(--ink); }
-  #senarai .card { box-shadow: 0 6px 0 rgb(0 0 0 / .25); }
-  .langkah li { box-shadow: 0 6px 0 rgb(0 0 0 / .25); color: var(--ink); }
-  .faq details { box-shadow: 0 4px 0 rgb(0 0 0 / .25); color: var(--ink); }
-  .sokong { background: var(--hijau-tua) var(--tenun); }
-  .cara-beli-wa { margin-top: 22px; }
-  /* penutup: pita rebung terbalik di atas kaki laman dan antara seksyen */
-  .pita.atas { background-position: top; transform: scaleY(-1); }
-  .hr-rebung { height: 16px; background-image: var(--rebung); background-repeat: repeat-x; background-size: 28px 16px; opacity: .95; }
-  .penutup { text-align: center; padding: 34px 16px 40px; color: #fff; }
-  .penutup .bintang { color: var(--emas); letter-spacing: .6em; font-size: 1.1rem; }
-  .penutup p { margin: 6px auto 0; max-width: 44ch; color: rgb(255 255 255 / .85); }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DUNIA S.A.I">
+<link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
+<link rel="stylesheet" href="/styles.css?v=24">
+<script defer src="/shared/js/migrate-bridge.js"></script>
+<script defer src="/shared/js/ds-i18n.js"></script>
+<script defer src="/shared/js/ds-save-vault.js"></script>
+<script defer src="/shared/js/storage-guard.js"></script>
+<script defer src="/shared/js/config.js?v=24"></script>
+<script defer src="/shared/js/jejak.js"></script>
+<script defer src="/site.js?v=24"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://duniasai.com/#organization",
+      "name": "DUNIA S.A.I (Santai Asah Ilmu)",
+      "alternateName": ["Dunia Sai", "SgieldSai"],
+      "url": "https://duniasai.com/",
+      "sameAs": [
+        "https://dunia-sai.pages.dev/",
+        "https://makakami.com.my/app/dunia-sai",
+        "https://sgield.itch.io/"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DUNIA S.A.I — Santai Asah Ilmu (16 Permainan Pendidikan Kanak-Kanak)",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://dunia-sai.pages.dev/",
+      "inLanguage": ["ms", "en"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "name": "Pakej Lengkap DUNIA S.A.I (Katalog semasa 12 Disember 2026)",
+        "price": "50.00",
+        "priceCurrency": "MYR",
+        "availability": "https://schema.org/InStock"
+      },
+      "publisher": { "@id": "https://duniasai.com/#organization" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header class="bar">
-  <div class="wrap">
-    <a class="jenama" href="/"><img src="/shared/icons/icon-192.png" alt="">Dunia Sai</a>
-    <nav aria-label="Menu utama">
-      <a href="#game">Game</a>
-      <a href="#pakej">Pakej</a>
-      <a href="#cara">Cara beli</a>
-      <a href="#soalan">Soalan lazim</a>
-    </nav>
-    <a class="btn emas kecil" href="/app/">Buka apps</a>
+<a class="skip" href="#katalog">Terus ke katalog permainan</a>
+
+<!-- KID-FIRST PASTEL TOP HEADER (Matches Mockup: Rocket Logo left + 🔒 Ibu Bapa right) -->
+<header class="site-header" id="utama">
+  <div class="wrap nav-row">
+    <a class="brand-link" href="/" aria-label="DUNIA S.A.I — Santai Asah Ilmu">
+      <svg class="brand-rocket" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="26" fill="#fff7ed" stroke="#fed7aa" stroke-width="2"/>
+        <path d="M38 12c-8 1.2-15.5 7.5-19 16.5l8 8c9-3.5 15.3-11 16.5-19 0-3.2-2.3-5.5-5.5-5.5z" fill="#ffffff" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M38 12c-3.3.5-6.6 2.2-9.2 4.5l9.2 9.2c2.3-2.6 4-5.9 4.5-9.2 0-2.8-1.7-4.5-4.5-4.5z" fill="#f43f5e"/>
+        <circle cx="29.5" cy="26.5" r="4.2" fill="#38bdf8" stroke="#7c3aed" stroke-width="2.2"/>
+        <path d="M19 28.5l-5.5 1.2 4.4 4.4M27 36.5l-1.2 5.5-4.4-4.4" fill="#fbbf24" stroke="#7c3aed" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M17 35.5c-3.5 2.3-5.5 6.8-5.5 6.8s4.5-2 6.8-5.5" fill="#fb923c" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 14l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" fill="#f59e0b"/>
+        <circle cx="44" cy="40" r="2.2" fill="#10b981"/>
+      </svg>
+      <span class="brand-stack">
+        <span class="brand-sticker">
+          <span class="c1">D</span><span class="c2">U</span><span class="c3">N</span><span class="c4">I</span><span class="c5">A</span>
+          <span class="c-gap"></span>
+          <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
+        </span>
+        <span class="brand-tagline">Santai Asah Ilmu · Laman Cilik</span>
+      </span>
+    </a>
+
+    <span class="header-pill-mid">✨ 16 Game Belajar · 0 Iklan · 100% Offline</span>
+
+    <div class="nav-actions">
+      <div class="lang-group" role="group" aria-label="Pilih bahasa dan Jawi">
+        <button type="button" data-lang-btn="ms" aria-pressed="true">BM</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" data-jawi-toggle aria-pressed="false" title="Paparan Jawi DBP">جاوي</button>
+      </div>
+      <button type="button" class="btn-kid-mode" id="enter-kid-mode-header" title="Kunci pautan luar &amp; belian untuk keselamatan anak">🛡️ Mod Anak</button>
+      <a class="btn-parent-lock" href="#ibu-bapa" data-parent-gate-link data-i18n="header.parent">🔒 Ibu Bapa</a>
+    </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap isi">
-    <div>
-      <p class="cerita">Bermula Dengan Jawi, Terus Meneroka</p>
-      <h1>Setiap Permainan, <em>Satu Ilmu</em></h1>
-      <p class="lead" id="heroLead">Game belajar untuk kanak-kanak Malaysia dalam satu apps: Jawi, ABC, Matematik, Sains, English, Geografi, Duit, Koding dan Robotik. Main di telefon, tablet atau komputer.</p>
-      <div class="butang">
-        <a class="btn emas" href="/app/">▶ Cuba percuma sekarang</a>
-        <a class="btn garis-putih" href="#pakej">Lihat pakej</a>
-      </div>
-      <ul class="yakin">
-        <li>✓ Tiada iklan, tiada akaun</li>
-        <li>✓ Boleh main tanpa internet</li>
-        <li>✓ Ejaan Jawi ikut pedoman DBP</li>
-        <li>✓ Selari dengan KSSR</li>
-      </ul>
+<main>
+  <!-- TOP SECTION: STRAIGHT INTO JOYFUL KIDS ARCADE (Matches Mockup!) -->
+  <section id="katalog" class="wrap arcade-stage" aria-labelledby="arcade-heading">
+    <!-- Active Child-Safe Lock Banner (shown when parent activates Mod Anak) -->
+    <div class="kids-lock-banner" id="kids-lock-banner" hidden role="status">
+      <span id="lock-timer-text">🛡️ Mod Anak (Zon Selamat) Aktif — pautan luar &amp; belian dikunci</span>
+      <button type="button" class="btn btn-outline btn-sm" id="unlock-kids-banner-btn">🔓 Buka Kunci Ibu Bapa</button>
     </div>
-    <div class="papan" id="papan" aria-hidden="true"></div>
-  </div>
-  <div class="pita" aria-hidden="true"></div>
-</section>
-
-<section class="seksyen" id="game">
-  <div class="wrap">
-    <h2>Pilih game ikut umur anak</h2>
-    <p class="sub">Tekan umur anak anda untuk tapis. Tekan mana-mana game untuk cuba percuma terus dalam pelayar.</p>
-    <div class="tapis" id="tapis" role="group" aria-label="Tapis game ikut umur"></div>
-    <div class="grid" id="senarai"></div>
-    <p class="kosong" id="kosong">Tiada game untuk pilihan ini. Cuba pilih "Semua umur".</p>
-  </div>
-</section>
-
-<div class="hr-rebung" aria-hidden="true"></div>
-<section class="seksyen percaya" id="percaya">
-  <div class="wrap">
-    <h2>Kenapa ibu bapa percaya Dunia Sai</h2>
-    <p class="sub">Kami dua beranak yang membina, dan kami faham apa yang ibu bapa risaukan.</p>
-    <div class="grid-percaya">
-      <div class="kotak"><div class="ikon">🚫</div><h3>Tiada iklan, tiada akaun</h3><p>Tiada iklan pihak ketiga dalam game. Anak tidak perlu daftar, dan kemajuan disimpan dalam peranti.</p></div>
-      <div class="kotak"><div class="ikon">📶</div><h3>Boleh main tanpa internet</h3><p>Selepas dibuka sekali, game berfungsi di tablet, komputer rumah dan skrin bilik darjah, termasuk di kawasan pedalaman.</p></div>
-      <div class="kotak"><div class="ikon">🇲🇾</div><h3>Kandungan tempatan</h3><p>Dibina untuk kanak-kanak Malaysia: budaya, bahasa dan ejaan Jawi mengikut pedoman rasmi, bukan terjemahan.</p></div>
-      <div class="kotak"><div class="ikon">👨‍👩‍👧</div><h3>Ruang Ibu Bapa</h3><p>Lihat prestasi anak dalam game, dalam paparan khas untuk ibu bapa sahaja.</p></div>
-      <div class="kotak"><div class="ikon">🎁</div><h3>Cuba dahulu, bayar kemudian</h3><p>Setiap game berbayar ada bahagian percuma. Satu kod lesen untuk satu keluarga, tiada langganan.</p></div>
-      <div class="kotak"><div class="ikon">💬</div><h3>Maklum balas terus</h3><p>Ada cadangan? Tekan butang 💬 dalam game, atau WhatsApp kami. Cadangan penyokong dipertimbangkan dahulu.</p></div>
-    </div>
-  </div>
-</section>
-
-<div class="hr-rebung" aria-hidden="true"></div>
-<section class="seksyen sokong" id="pakej">
-  <div class="wrap">
-    <h2 class="tajuk-seksyen">Sokong Pembangunan Dunia Sai</h2>
-    <p class="sub">Setiap sokongan anda membantu kami membina lebih banyak permainan yang membawa ilmu, pengalaman dan manfaat kepada pemain. Dunia Sai dibangunkan dengan satu matlamat: permainan yang bukan sekadar menghiburkan, tetapi turut memberi ilmu dan membina kemahiran.</p>
-
-    <div class="utama">
+    <div class="arcade-welcome">
       <div>
-        <span class="tanda">⭐ Paling berbaloi</span>
-        <h3 style="margin-top:10px" id="pakejNama"></h3>
-        <p style="margin:0" id="pakejLead">Satu pembayaran, satu kod lesen. Pakej sokongan pembangunan yang turut memberi akses kepada semua permainan berbayar dalam katalog semasa.</p>
-        <p style="margin:12px 0 0;font-weight:800">Katalog semasa (<span id="tarikhKatalog"></span>):</p>
-        <ul class="katalog" id="pakejGame"></ul>
-        <p style="margin:0;font-weight:800">Anda dapat:</p>
-        <ul>
-          <li>Akses kepada semua game di atas, untuk satu keluarga sehingga 5 peranti</li>
-          <li>Sokongan kewangan kepada pembangunan Dunia Sai</li>
-          <li>Peluang mencadangkan game yang anda mahu, melalui WhatsApp atau e-mel. Cadangan penyokong dipertimbangkan dahulu</li>
-          <li>Kemas kini pepijat untuk game yang dibeli</li>
-        </ul>
-        <div class="nota">
-          <p><b>Perlu anda tahu:</b> pakej ini hanya merangkumi katalog semasa. Game baharu selepas tarikh di atas tidak termasuk secara automatik.</p>
-          <p>Cadangan dipertimbangkan, tetapi kami tidak boleh menjamin setiap cadangan dibangunkan atau pada tarikh tertentu. Keputusan akhir pada pembangun.</p>
-          <p>Lembah Embun dan AWANARA kekal percuma untuk semua, tanpa perlu membeli apa-apa.</p>
+        <h1 id="arcade-heading" data-i18n="arcade.title" data-i18n-jawi>Pilih Permainan &amp; Jom Santai Asah Ilmu!</h1>
+        <p class="arcade-welcome-sub" data-i18n="arcade.sub">Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan &amp; boleh main 100% offline.</p>
+      </div>
+    </div>
+
+    <!-- CHUNKY 3D CANDY CATEGORY TILES (Matching Mockup!) -->
+    <div class="cat-tiles-bar" role="group" aria-label="Kategori permainan">
+      <button type="button" class="cat-tile t-all" data-cat-filter="all" aria-pressed="true">
+        <span class="cat-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36"><path d="M20 4l4.8 10 11 1.4-8.1 7.6 2.1 11-9.8-5.3L10.2 34l2.1-11L4.2 15.4l11-1.4z" fill="url(#gStar)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><defs><linearGradient id="gStar" x1="4" y1="4" x2="36" y2="34"><stop stop-color="#fb7185"/><stop offset=".45" stop-color="#facc15"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
+        </span>
+        <span>Semua</span>
+      </button>
+
+      <button type="button" class="cat-tile t-jawi" data-cat-filter="jawi" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true" style="font-size:24px;font-weight:800;color:#b91c1c;line-height:1" dir="rtl">ب ت</span>
+        <span>Jawi</span>
+      </button>
+
+      <button type="button" class="cat-tile t-math" data-cat-filter="math" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true" style="font-family:Fredoka,sans-serif;font-size:18px;font-weight:700;color:#9d174d;line-height:1">2+3=</span>
+        <span>Matematik</span>
+      </button>
+
+      <button type="button" class="cat-tile t-abc" data-cat-filter="bahasa" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 44 36" width="40" height="34">
+            <rect x="13" y="2" width="16" height="15" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+            <text x="21" y="13" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">A</text>
+            <rect x="4" y="18" width="16" height="15" rx="4" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+            <text x="12" y="29" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">B</text>
+            <rect x="23" y="18" width="16" height="15" rx="4" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+            <text x="31" y="29" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">C</text>
+          </svg>
+        </span>
+        <span>ABC</span>
+      </button>
+
+      <button type="button" class="cat-tile t-kod" data-cat-filter="koding" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 40 38" width="36" height="34">
+            <line x1="20" y1="3" x2="20" y2="9" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="20" cy="3" r="2.5" fill="#fbbf24"/>
+            <rect x="7" y="9" width="26" height="21" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.4"/>
+            <circle cx="15" cy="18" r="2.8" fill="#0284c7"/>
+            <circle cx="25" cy="18" r="2.8" fill="#0284c7"/>
+            <path d="M15 24c1.6 1.6 8.4 1.6 10 0" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span>Koding</span>
+      </button>
+
+      <button type="button" class="cat-tile t-sains" data-cat-filter="sains" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 40 38" width="34" height="34">
+            <path d="M15 6h10M17 6v9l-7.5 13.5A4 4 0 0 0 13 34h14a4 4 0 0 0 3.5-5.5L23 15V6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M12.5 25h15l2 4.5A2 2 0 0 1 27.7 32H12.3a2 2 0 0 1-1.8-2.5z" fill="#34d399"/>
+            <circle cx="18" cy="21" r="1.8" fill="#a78bfa"/>
+            <circle cx="22" cy="18" r="1.4" fill="#fb7185"/>
+          </svg>
+        </span>
+        <span>Sains</span>
+      </button>
+
+      <button type="button" class="cat-tile t-free" data-cat-filter="free" aria-pressed="false">
+        <span class="cat-tile-ico" aria-hidden="true" style="font-size:27px">🎁</span>
+        <span>Percuma</span>
+      </button>
+    </div>
+
+    <!-- Slim Age + Search Mini Bar -->
+    <div class="arcade-mini-bar">
+      <div class="age-mini-row" role="group" aria-label="Tapis ikut umur">
+        <span class="age-mini-label">Umur:</span>
+        <button type="button" class="age-chip" data-age-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="age-chip" data-age-filter="4-6" aria-pressed="false">4–6 Thn</button>
+        <button type="button" class="age-chip" data-age-filter="7-9" aria-pressed="false">7–9 Thn</button>
+        <button type="button" class="age-chip" data-age-filter="10-14" aria-pressed="false">10–14 Thn</button>
+      </div>
+      <div class="arcade-search-wrap">
+        <input type="search" id="game-search" data-i18n-placeholder="search.placeholder" placeholder="Cari game: Jawi, Sifir, Sains, Robot..." aria-label="Cari permainan">
+      </div>
+      <span class="catalog-status-note" id="catalog-status" aria-live="polite">16 daripada 16 game</span>
+    </div>
+
+    <!-- 16 STATIC TOY-BOX GAME CARTRIDGES WITH REAL IN-GAME SCREENSHOTS (P0-02 Compliant!) -->
+    <div class="game-grid" id="game-grid">
+      <!-- 1. Kenal Jawi -->
+      <article class="game-card" data-frame="gold" data-cat="jawi" data-ages="4-6" data-free="false" data-keywords="kenal jawi huruf dbp prasekolah tadika agama membaca">
+        <div class="card-banner">
+          <h3>Kenal Jawi</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/kenal-jawi.jpg?v=live2" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Kenal Jawi" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 4–6</span><span class="pill-subj">Jawi DBP</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: 17 huruf pertama</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/kenal-jawi/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="kenal-jawi" aria-label="Info Kenal Jawi" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 2. Wira Matematik -->
+      <article class="game-card" data-frame="blue" data-cat="math" data-ages="4-6,7-9,10-14" data-free="false" data-keywords="wira matematik sifir darab bahagi pecahan wang masa kssr rpg">
+        <div class="card-banner">
+          <h3>Wira Matematik</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/wira-matematik.jpg?v=live2" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Wira Matematik" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 5–10</span><span class="pill-subj">Matematik</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Dunia 1–5</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/wira-matematik/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="wira-matematik" aria-label="Info Wira Matematik" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 3. Kenal ABC -->
+      <article class="game-card" data-frame="pink" data-cat="bahasa" data-ages="4-6" data-free="false" data-keywords="kenal abc fonik membaca suku kata tadika prasekolah bahasa">
+        <div class="card-banner">
+          <h3>Kenal ABC</h3>
+          <span class="card-badge-price">RM5</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/kenal-abc.jpg?v=live2" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Kenal ABC" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 4–6</span><span class="pill-subj">ABC &amp; Fonik</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Huruf A–Q</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/kenal-abc/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="kenal-abc" aria-label="Info Kenal ABC" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 4. Boss Gerai -->
+      <article class="game-card" data-frame="orange" data-cat="math" data-ages="4-6,7-9,10-14" data-free="false" data-keywords="boss gerai duit wang baki niaga pasar malam masak matematik">
+        <div class="card-banner">
+          <h3>Boss Gerai</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/boss-gerai.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Boss Gerai" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 6–12</span><span class="pill-subj">Duit &amp; Niaga</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: 3 lokasi KL</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/boss-gerai/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="boss-gerai" aria-label="Info Boss Gerai" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 5. Ember Code -->
+      <article class="game-card" data-frame="purple" data-cat="koding" data-ages="7-9,10-14" data-free="false" data-keywords="ember code koding python logik algoritma tower defence stem">
+        <div class="card-banner">
+          <h3>Ember Code</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/ember-code.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Ember Code" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 7–12</span><span class="pill-subj">Koding Python</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Bab 1 (Peta 1–3)</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/ember-code/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="ember-code" aria-label="Info Ember Code" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 6. Hikayat Sungai Ilmu -->
+      <article class="game-card" data-frame="teal" data-cat="sains" data-ages="7-9" data-free="false" data-keywords="hikayat sungai ilmu sains kssr sang kancil rpg eksperimen">
+        <div class="card-banner">
+          <h3>Hikayat Sungai</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/hikayat-sungai.jpg?v=live2" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Hikayat Sungai Ilmu" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 7–9</span><span class="pill-subj">Sains KSSR</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Bab 1 penuh</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/hikayat-sungai/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="hikayat-sungai" aria-label="Info Hikayat Sungai Ilmu" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 7. Lembah Embun (PERCUMA) -->
+      <article class="game-card" data-frame="mint" data-cat="jawi" data-ages="4-6,7-9,10-14" data-free="true" data-keywords="lembah embun percuma santai kampung ladang kamus jawi rumi">
+        <div class="card-banner">
+          <h3>Lembah Embun</h3>
+          <span class="card-badge-price is-free">PERCUMA</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/lembah-embun.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Lembah Embun" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Semua Umur</span><span class="pill-subj">Santai &amp; Jawi</span></div>
+        </div>
+        <div class="card-trial-txt">✨ 100% Percuma Selamanya!</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/lembah-embun/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="lembah-embun" aria-label="Info Lembah Embun" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 8. Nakhoda Jawi -->
+      <article class="game-card" data-frame="gold" data-cat="jawi" data-ages="7-9,10-14" data-free="false" data-keywords="nakhoda jawi lanjutan ejaan dbp pulau kapal lanun agama">
+        <div class="card-banner">
+          <h3>Nakhoda Jawi</h3>
+          <span class="card-badge-price">RM14.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/nakhoda-jawi.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Nakhoda Jawi" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 7–12</span><span class="pill-subj">Jawi Lanjutan</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: 7 pulau pertama</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/nakhoda-jawi/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="nakhoda-jawi" aria-label="Info Nakhoda Jawi" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 9. Robot Rumble 3D -->
+      <article class="game-card" data-frame="blue" data-cat="koding" data-ages="7-9,10-14" data-free="false" data-keywords="robot rumble 3d memandu lumba bilik kawan stem robotik">
+        <div class="card-banner">
+          <h3>Robot Rumble 3D</h3>
+          <span class="card-badge-price">2D+3D RM19.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/robot-rumble-3d.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Robot Rumble 3D" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 8–14</span><span class="pill-subj">Robotik 3D</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Misi M26–M28</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/robot-rumble-3d/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="robot-rumble-3d" aria-label="Info Robot Rumble 3D" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 10. Wonder Island -->
+      <article class="game-card" data-frame="pink" data-cat="bahasa" data-ages="4-6,7-9" data-free="false" data-keywords="wonder island english bahasa inggeris prasekolah perkataan mini game">
+        <div class="card-banner">
+          <h3>Wonder Island</h3>
+          <span class="card-badge-price">RM14.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/wonder-island.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Wonder Island" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 4–7</span><span class="pill-subj">English</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: 6 mini game</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/wonder-island/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="wonder-island" aria-label="Info Wonder Island" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 11. Kembara Malaysia Kita -->
+      <article class="game-card" data-frame="orange" data-cat="bahasa" data-ages="4-6,7-9,10-14" data-free="false" data-keywords="kembara malaysia kita geografi negeri bendera warisan haiwan">
+        <div class="card-banner">
+          <h3>Kembara Malaysia</h3>
+          <span class="card-badge-price">RM14.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/kembara-malaysia.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Kembara Malaysia Kita" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 6–10</span><span class="pill-subj">Geografi MY</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: 4 negeri Utara</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/kembara-malaysia/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="kembara-malaysia" aria-label="Info Kembara Malaysia Kita" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 12. Robot Rumble -->
+      <article class="game-card" data-frame="purple" data-cat="koding" data-ages="7-9,10-14" data-free="false" data-keywords="robot rumble 2d robotik fizik tork geseran sensor koding stem">
+        <div class="card-banner">
+          <h3>Robot Rumble</h3>
+          <span class="card-badge-price">RM9.90</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/robot-rumble.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Robot Rumble" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 8–14</span><span class="pill-subj">Robotik &amp; Fizik</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Demo percuma: Misi M1–M5</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/robot-rumble/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="robot-rumble" aria-label="Info Robot Rumble" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 13. Street Venture -->
+      <article class="game-card" data-frame="orange" data-cat="math" data-ages="4-6,7-9,10-14" data-free="false" data-keywords="street venture boss gerai klasik pasar malam duit baki bahasa mandarin">
+        <div class="card-banner">
+          <h3>Street Venture</h3>
+          <span class="card-badge-price">Bonus Gerai</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/street-venture.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Street Venture" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 6–12</span><span class="pill-subj">Duit &amp; Niaga</span></div>
+        </div>
+        <div class="card-trial-txt">🎁 Percuma dgn lesen Boss Gerai</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/street-venture/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="street-venture" aria-label="Info Street Venture" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 14. AWANARA (PERCUMA) -->
+      <article class="game-card" data-frame="mint" data-cat="sains" data-ages="4-6,7-9,10-14" data-free="true" data-keywords="awanara percuma santai pulau awan teh mod zen tenang">
+        <div class="card-banner">
+          <h3>AWANARA</h3>
+          <span class="card-badge-price is-free">PERCUMA</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/awanara.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game AWANARA" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Semua Umur</span><span class="pill-subj">Santai &amp; Zen</span></div>
+        </div>
+        <div class="card-trial-txt">✨ 100% Percuma Selamanya!</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/awanara/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="awanara" aria-label="Info AWANARA" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 15. Misi Selamat Ubat (PERCUMA) -->
+      <article class="game-card" data-frame="teal" data-cat="sains" data-ages="7-9,10-14" data-free="true" data-keywords="misi selamat ubat percuma farmasi kesihatan tarikh luput label">
+        <div class="card-banner">
+          <h3>Misi Selamat Ubat</h3>
+          <span class="card-badge-price is-free">PERCUMA</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/misi-selamat-ubat.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Misi Selamat Ubat" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 9–12</span><span class="pill-subj">Kesihatan</span></div>
+        </div>
+        <div class="card-trial-txt">✨ 100% Percuma Selamanya!</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/misi-selamat-ubat/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="misi-selamat-ubat" aria-label="Info Misi Selamat Ubat" title="Info game">i</button>
+        </div>
+      </article>
+
+      <!-- 16. Skuad Penjaga Sungai (PERCUMA) -->
+      <article class="game-card" data-frame="blue" data-cat="sains" data-ages="7-9,10-14" data-free="true" data-keywords="skuad penjaga sungai percuma kitar semula alam sekitar air sains">
+        <div class="card-banner">
+          <h3>Penjaga Sungai</h3>
+          <span class="card-badge-price is-free">PERCUMA</span>
+        </div>
+        <div class="card-screen">
+          <img src="/img/skuad-penjaga-sungai.jpg" onerror="this.onerror=null;this.src='/shared/icons/icon-192.png'" alt="Paparan sebenar dalam game Skuad Penjaga Sungai" loading="lazy" width="945" height="750">
+        </div>
+        <div class="card-meta-row">
+          <div class="meta-pills"><span class="pill-age">Umur 7–12</span><span class="pill-subj">Alam Sekitar</span></div>
+        </div>
+        <div class="card-trial-txt">✨ 100% Percuma Selamanya!</div>
+        <div class="card-actions">
+          <a class="btn btn-play-3d" href="/app/skuad-penjaga-sungai/">▶ MAIN!</a>
+          <button type="button" class="btn-info-round" data-info-id="skuad-penjaga-sungai" aria-label="Info Skuad Penjaga Sungai" title="Info game">i</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty-filter-msg" id="empty-filter-msg" hidden>
+      <p style="margin:0 0 12px;font-weight:800">Tiada permainan padan dengan tapisan anda buat masa ini.</p>
+      <button type="button" class="btn btn-outline btn-sm" id="reset-catalog-btn">Tunjukkan semua 16 permainan</button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       DEDICATED PARENT ZONE BELOW THE GAMES:
+       Sokong / Beli Pakej + Real DuitNow QR + 1-Click Smart WhatsApp (011-3786 5789)
+       ====================================================================== -->
+  <section id="ibu-bapa" class="parent-zone" aria-labelledby="parent-heading">
+    <div class="wrap" id="pakej">
+      <div class="parent-zone-head">
+        <span class="parent-pill">🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I</span>
+        <h2 id="parent-heading">Sokong &amp; Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan</h2>
+        <p>Semua 16 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!</p>
+      </div>
+
+      <!-- 4 Compact Parent Trust Badges -->
+      <div class="trust-strip-4">
+        <div class="trust-mini">
+          <span class="trust-mini-ico" style="background:#e0f2fe" aria-hidden="true">✈️</span>
+          <div><strong>100% Offline</strong><span>Main tanpa Wi-Fi / data</span></div>
+        </div>
+        <div class="trust-mini">
+          <span class="trust-mini-ico" style="background:#ffe4e6" aria-hidden="true">🛡️</span>
+          <div><strong>Tiada Iklan · 0 Akaun</strong><span>Selamat untuk anak kecil</span></div>
+        </div>
+        <div class="trust-mini">
+          <span class="trust-mini-ico" style="background:#fef3c7" aria-hidden="true">👨‍👩‍👧‍👦</span>
+          <div><strong>1 Kod · 5 Peranti</strong><span>Bayar sekali, tiada bulanan</span></div>
+        </div>
+        <div class="trust-mini">
+          <span class="trust-mini-ico" style="background:#d1fae5" aria-hidden="true">📅</span>
+          <div><strong>Katalog Semasa</strong><span>12 Disember 2026</span></div>
         </div>
       </div>
-      <div class="kanan">
-        <div class="besar" id="pakejHarga"></div>
-        <p style="margin:6px 0 14px;color:var(--muted)" id="pakejNota"></p>
-        <a class="btn wa" id="pakejWa" target="_blank" rel="noopener" style="width:100%">Sokong melalui WhatsApp</a>
+
+      <!-- PARENT CONTROLS BAR: Mod Anak (Parental Gate + Soft Screen-Time Timer) + 1-Tap Save Vault Backup -->
+      <div class="parent-controls-grid">
+        <div class="parent-ctrl-card">
+          <h3>🛡️ Kunci Mod Kanak-Kanak (Zon Selamat + Pemasa Lembut)</h3>
+          <p>Aktifkan sebelum serahkan telefon/tablet kepada anak — menyembunyikan semua pautan luar (WhatsApp, bayaran) di belakang <b>Pintu Ibu Bapa</b>.</p>
+          <div class="ctrl-inline-row" style="margin-bottom:8px">
+            <span style="font-size:12px;font-weight:800;color:var(--muted)">Pemasa lembut:</span>
+            <button type="button" class="timer-chip" data-timer-min="0" aria-pressed="false">Tiada Had</button>
+            <button type="button" class="timer-chip" data-timer-min="15" aria-pressed="false">15 min</button>
+            <button type="button" class="timer-chip" data-timer-min="20" aria-pressed="true">20 min</button>
+            <button type="button" class="timer-chip" data-timer-min="30" aria-pressed="false">30 min</button>
+            <button type="button" class="btn btn-teal btn-sm" id="enter-kid-mode-panel">🛡️ Kunci Mod Anak Sekarang</button>
+          </div>
+          <div class="ctrl-inline-row">
+            <input type="password" inputmode="numeric" maxlength="4" class="pin-mini-input" id="parent-pin-input" placeholder="PIN 4-digit" aria-label="Tetapkan PIN 4-digit Ibu Bapa (pilihan)">
+            <button type="button" class="btn btn-outline btn-sm" id="parent-pin-save">Simpan PIN (Pilihan)</button>
+            <span id="parent-pin-status" style="font-size:11.8px;font-weight:700;color:var(--teal-dark)">Lalai: soalan darab dinamik (pilihan PIN untuk anak 9–12 thn)</span>
+          </div>
+        </div>
+
+        <div class="parent-ctrl-card">
+          <h3>💾 Sandaran &amp; Pindah Kemajuan (Tanpa Akaun · PDPA A1727)</h3>
+          <p>Eksport bintang, kemajuan permainan &amp; lesen sebagai fail JSON luar talian — pindah antara telefon/tablet dengan 1 klik.</p>
+          <div class="ctrl-inline-row">
+            <button type="button" class="btn btn-outline btn-sm" id="export-save-btn">📥 Muat Turun Sandaran (.json)</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer">
+              📂 Pulihkan Fail
+              <input type="file" id="import-save-input" accept="application/json,.json" hidden>
+            </label>
+          </div>
+          <div id="vault-status-msg" style="margin-top:7px;font-size:12px;font-weight:700;color:var(--teal-dark)" aria-live="polite">Data disimpan setempat pada peranti ini sahaja.</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3-STEP PARENT CHECKOUT & SMART WHATSAPP HUB -->
+      <div class="order-hub">
+        <!-- LEFT: STEP 1 — PILIH PAKEJ / GAME / PERTANYAAN -->
+        <div class="order-card">
+          <div class="step-badge-row">
+            <span class="step-circle">1</span>
+            <h3>Pilih lesen permainan atau pertanyaan anda</h3>
+          </div>
+
+          <div class="plan-options" role="group" aria-label="Pilih pakej atau keperluan">
+            <button type="button" class="plan-opt featured" data-plan-id="semua" aria-pressed="true">
+              <span class="plan-tag-hot">★ BELIAN PALING JIMAT · CUMA RM10 / PERANTI (JIMAT RM59.10)</span>
+              <div class="plan-top">
+                <span class="plan-title">🏆 Pakej Lengkap Semua 10 Game</span>
+                <span class="plan-price"><s>RM109.10</s>RM50</span>
+              </div>
+              <span class="plan-desc">Lesen keluarga <b>sekali bayar</b> membuka kesemua 10 game berbayar + bonus <b>Street Venture</b> untuk 5 peranti (+ 4 game percuma selamanya).</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="tadika" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🧸 Pakej Tadika (4–6 Thn)</span>
+                <span class="plan-price">RM19.90</span>
+              </div>
+              <span class="plan-desc">Kenal Jawi, Kenal ABC &amp; Wonder Island.</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="jawi" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🌙 Pakej Jawi Lengkap</span>
+                <span class="plan-price">RM19.90</span>
+              </div>
+              <span class="plan-desc">Kenal Jawi (37 huruf) + Nakhoda Jawi (14 kaedah DBP).</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="sekolah" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🎒 Pakej Sekolah Rendah</span>
+                <span class="plan-price">RM29.90</span>
+              </div>
+              <span class="plan-desc">Wira Matematik, Hikayat Sungai, Kembara Malaysia &amp; Boss Gerai (+ Street Venture).</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="stem" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🤖 Pakej STEM &amp; Koding</span>
+                <span class="plan-price">RM19.90</span>
+              </div>
+              <span class="plan-desc">Ember Code, Robot Rumble &amp; Boss Gerai (+ Street Venture).</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="robot3d" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🏎️ Robot Rumble 2D + 3D</span>
+                <span class="plan-price">RM19.90</span>
+              </div>
+              <span class="plan-desc">25 misi 2D + 18 misi 3D &amp; lumba bersama 8 kawan.</span>
+            </button>
+
+            <button type="button" class="plan-opt" data-plan-id="custom" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">🎯 Pilih Game Berasingan</span>
+                <span class="plan-price">RM5–14.90</span>
+              </div>
+              <span class="plan-desc">Tandakan game tertentu sahaja ikut minat anak.</span>
+            </button>
+
+            <button type="button" class="plan-opt wide" data-plan-id="tanya" aria-pressed="false">
+              <div class="plan-top">
+                <span class="plan-title">💬 Tanya / Bantuan Sahaja</span>
+                <span class="plan-price">Percuma</span>
+              </div>
+              <span class="plan-desc">Tanya cadangan umur, pulih kod lesen hilang atau lesen sekolah.</span>
+            </button>
+          </div>
+
+          <!-- Conditional Box A: Individual Game Picker -->
+          <div class="sub-picker-box" id="custom-games-box" hidden>
+            <strong style="font-size:13px;color:var(--teal-dark)">Tandakan game yang anda mahu beli berasingan:</strong>
+            <div class="builder-grid">
+              <label class="builder-item"><span><input type="checkbox" data-game-id="kenal-jawi" data-game-name="Kenal Jawi" data-game-price="9.90"> Kenal Jawi</span><span>RM9.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="kenal-abc" data-game-name="Kenal ABC" data-game-price="5.00"> Kenal ABC</span><span>RM5</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="wira-matematik" data-game-name="Wira Matematik" data-game-price="9.90"> Wira Matematik</span><span>RM9.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="hikayat-sungai" data-game-name="Hikayat Sungai Ilmu" data-game-price="9.90"> Hikayat Sungai</span><span>RM9.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="wonder-island" data-game-name="Wonder Island" data-game-price="14.90"> Wonder Island</span><span>RM14.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="kembara-malaysia" data-game-name="Kembara Malaysia Kita" data-game-price="14.90"> Kembara Malaysia</span><span>RM14.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="boss-gerai" data-game-name="Boss Gerai (+ Street Venture)" data-game-price="9.90"> Boss Gerai (+Bonus)</span><span>RM9.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="ember-code" data-game-name="Ember Code" data-game-price="9.90"> Ember Code</span><span>RM9.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="nakhoda-jawi" data-game-name="Nakhoda Jawi" data-game-price="14.90"> Nakhoda Jawi</span><span>RM14.90</span></label>
+              <label class="builder-item"><span><input type="checkbox" data-game-id="robot-rumble" data-game-name="Robot Rumble" data-game-price="9.90"> Robot Rumble</span><span>RM9.90</span></label>
+            </div>
+            <div class="builder-nudge" id="builder-nudge" hidden>
+              <span id="nudge-copy"></span>
+              <button type="button" class="btn btn-teal btn-sm" id="switch-to-bundle-btn" style="margin-top:8px">Tukar ke Pakej Lengkap RM50</button>
+            </div>
+          </div>
+
+          <!-- Conditional Box B: Inquiry Topic Picker -->
+          <div class="sub-picker-box" id="inquiry-topics-box" hidden>
+            <strong style="font-size:13px;color:var(--teal-dark)">Pilih topik pertanyaan anda (mesej WhatsApp akan ditulis automatik):</strong>
+            <div class="inquiry-chips" role="group" aria-label="Topik pertanyaan">
+              <button type="button" class="inq-chip" data-inq-topic="cadangan" aria-pressed="true">🎯 Cadangan game ikut umur</button>
+              <button type="button" class="inq-chip" data-inq-topic="pulih" aria-pressed="false">🔑 Pulih kod lesen hilang</button>
+              <button type="button" class="inq-chip" data-inq-topic="sekolah" aria-pressed="false">🏫 Lesen guru / tadika</button>
+              <button type="button" class="inq-chip" data-inq-topic="teknikal" aria-pressed="false">📱 Bantuan offline / teknikal</button>
+            </div>
+          </div>
+
+          <!-- Optional Voluntary Support Tip (Separates Product Purchase from Voluntary Support per UX Audit) -->
+          <div class="tip-box" id="voluntary-tip-box">
+            <span class="tip-box-label">💛 Tabung Sokongan Game Baharu (Sukarela — pilihan ibu bapa sahaja):</span>
+            <div class="tip-row" role="group" aria-label="Tambahan sumbangan sukarela">
+              <button type="button" class="tip-chip" data-tip-rm="0" aria-pressed="true">Tiada (+RM0)</button>
+              <button type="button" class="tip-chip" data-tip-rm="10" aria-pressed="false">+RM10 Sokong Studio</button>
+              <button type="button" class="tip-chip" data-tip-rm="20" aria-pressed="false">+RM20 Sokong Studio</button>
+            </div>
+          </div>
+
+          <!-- Payment Status Selector -->
+          <div style="margin-bottom:8px;font-size:12.5px;font-weight:800;color:var(--ink-soft)">Status bayaran anda:</div>
+          <div class="pay-status-row" role="group" aria-label="Status bayaran">
+            <button type="button" class="pay-status-btn" data-pay-status="sudah" aria-pressed="true">✅ Sudah bayar guna QR (hantar resit)</button>
+            <button type="button" class="pay-status-btn" data-pay-status="tanya" aria-pressed="false">💬 Nak tanya / sahkan dahulu</button>
+          </div>
+
+          <!-- Optional Details -->
+          <div class="parent-optional-row">
+            <input type="text" id="parent-name" placeholder="Nama anda (pilihan)" maxlength="40" aria-label="Nama anda (pilihan)">
+            <input type="text" id="child-age" placeholder="Umur anak cth: 6 &amp; 9 thn (pilihan)" maxlength="30" aria-label="Umur anak (pilihan)">
+          </div>
+
+          <div class="cutoff-inline">
+            <b>Katalog semasa (12 Disember 2026):</b> Pakej RM50 membuka 10 game berbayar utama + bonus <i>Street Venture</i> (tidak termasuk game baharu selepas tarikh ini atau gabungan <i>Robot Rumble 3D</i>). Pembeli Pakej 5 Game lama menerima naik taraf percuma. <a href="/polisi/"><b>Baca polisi lesen →</b></a>
+          </div>
+        </div>
+
+        <!-- RIGHT: STEP 2 & 3 — REAL DUITNOW QR + 1-CLICK WHATSAPP (011-3786 5789) -->
+        <div class="qr-wa-card" id="hubungi">
+          <div class="duitnow-header">
+            <span class="duitnow-pill">🇲🇾 LANGKAH 2 · IMBAS DUITNOW QR</span>
+            <span class="duitnow-amount-badge" id="qr-amount-badge">RM50</span>
+          </div>
+
+          <div class="qr-frame">
+            <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I untuk bayaran pakej keluarga" width="420" height="420">
+            <p class="qr-caption">Imbas guna <b>MAE, CIMB OCTO, TNG eWallet, Bank Islam</b> atau mana-mana aplikasi bank Malaysia.</p>
+          </div>
+
+          <div class="qr-btn-row">
+            <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>
+            <button type="button" class="btn btn-outline btn-sm" id="qr-zoom-open">🔍 Besarkan QR</button>
+          </div>
+
+          <div class="wa-preview-box">
+            <div class="wa-preview-label">
+              <span>LANGKAH 3 · MESEJ WHATSAPP SIAP TERISI</span>
+              <span>011-3786 5789</span>
+            </div>
+            <p class="wa-preview-text" id="wa-preview-text"></p>
+          </div>
+
+          <div class="wa-dispatch-row">
+            <a class="btn btn-wa" id="wa-send-btn" href="https://wa.me/601137865789" rel="noopener">💬 Hantar Resit &amp; Ambil Kod Lesen (RM50) ↗</a>
+            <button type="button" class="btn btn-outline btn-sm" id="wa-copy-btn">📋 Salin Mesej</button>
+          </div>
+
+          <div class="wa-helper-links">
+            <span>Sudah ada kod? <a href="/app/#lesen"><b>Tampal kod lesen di sini →</b></a></span>
+            <a href="/app/">Buka Pelancar Apps ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-STAGE CURRICULUM ROADMAP (KSPK & KSSR — Per UX Deep Research!) -->
+      <div class="parent-sub-band" id="kurikulum">
+        <div class="sub-band-head">
+          <h3>Peta Laluan Kurikulum Malaysia (Ikut Peringkat Umur Anak)</h3>
+          <p>Direka mengikut keupayaan motor &amp; kognitif 3 peringkat perkembangan (KSPK Prasekolah, KSSR Tahap 1 &amp; Tahap 2) bersama pedoman ejaan Jawi DBP.</p>
+        </div>
+        <div class="roadmap-3">
+          <div class="roadmap-card">
+            <span class="roadmap-stage s1">Peringkat 1 · Umur 3–6 Tahun (Prasekolah / KSPK)</span>
+            <h4>Asas Huruf, Bunyi &amp; Jawi</h4>
+            <p>Sasaran sentuhan ekstra besar, narasi suara Bahasa Melayu &amp; kesilapan selamat tanpa memarahi anak.</p>
+            <ul>
+              <li>Kenal Jawi (37 huruf tunggal DBP + 8 aktiviti)</li>
+              <li>Kenal ABC (fonik A–Z, suku kata KV+KV)</li>
+              <li>Wonder Island (22 mini game English asas)</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <span class="roadmap-stage s2">Peringkat 2 · Umur 6–9 Tahun (Tahap 1 / Tahun 1–3)</span>
+            <h4>Operasi Matematik, Sains &amp; Duit</h4>
+            <p>Sesi pendek 2–5 minit dengan visual konkrit, ganjaran bintang sihat &amp; konteks kehidupan Malaysia.</p>
+            <ul>
+              <li>Wira Matematik (14 dunia KSSR, tambah–pecahan)</li>
+              <li>Hikayat Sungai Ilmu (RPG Sains bersama Sang Kancil)</li>
+              <li>Boss Gerai &amp; Kembara Malaysia Kita (Ringgit &amp; Negeri)</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <span class="roadmap-stage s3">Peringkat 3 · Umur 9–14 Tahun (Tahap 2+ / Tahun 4–6)</span>
+            <h4>Jawi Lanjutan, Koding Python &amp; Robotik</h4>
+            <p>Cabaran pemikiran komputasional &amp; fizik yang matang tanpa gaya terlalu kebudak-budakan.</p>
+            <ul>
+              <li>Nakhoda Jawi (14 kaedah ejaan Jawi DBP, 18 pulau)</li>
+              <li>Ember Code (logik JIKA/ULANG &amp; padanan Python)</li>
+              <li>Robot Rumble 2D &amp; 3D + Misi Selamat Ubat &amp; Penjaga Sungai</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANIFESTO ZON SELAMAT KANAK-KANAK MALAYSIA 2026 (ONSA Akta 866 / CPC + PDPA Act A1727) -->
+      <div class="parent-sub-band" id="zon-selamat">
+        <div class="sub-band-head">
+          <h3>Manifesto Zon Selamat Kanak-Kanak Malaysia 2026</h3>
+          <p>Selaras semangat <b>Akta Keselamatan Dalam Talian 2025 (ONSA, Akta 866) / Kod Perlindungan Kanak-Kanak (CPC) 2026</b> dan <b>PDPA Pindaan 2024 (Akta A1727)</b>. <a href="/privasi/"><b>Baca Dasar Privasi penuh →</b></a></p>
+        </div>
+        <div class="manifesto-grid">
+          <div class="manifesto-card">
+            <h4>🚫 Sifar Iklan &amp; Sifar Corak Gelap</h4>
+            <p>Tiada iklan pihak ketiga, tiada <i>lootbox/gacha</i>, tiada <i>streak</i> menghukum FOMO, dan tiada pembelian menyamar sebagai langkah permainan. Dasar CSP pelayar menyekat skrip penjejak luar.</p>
+          </div>
+          <div class="manifesto-card">
+            <h4>🔒 Privasi Setempat 100% (Zero-Server)</h4>
+            <p>Tiada pengumpulan nama anak, e-mel, lokasi, kamera, atau biometrik suara ke pelayan luar. Semua kemajuan kekal di dalam peranti anda dengan eksport JSON 1-klik (Portabiliti Data).</p>
+          </div>
+          <div class="manifesto-card">
+            <h4>🛡️ Sifar Sembang &amp; Pintu Ibu Bapa</h4>
+            <p>Tiada sembang orang asing atau algoritma suapan luar. Dalam <b>Mod Anak</b>, semua pautan keluar dan ruangan bayaran dikunci kemas di belakang Pintu Ibu Bapa dinamik.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFF-SCREEN PRINTABLE PDF BRIDGE + 2-STEP PWA OFFLINE GUIDE -->
+      <div class="parent-sub-band">
+        <div class="bridge-2">
+          <div class="bridge-card">
+            <h4>🖍️ Jambatan Aktiviti Luar Skrin (PDF A4 Percuma)</h4>
+            <p>Imbangi masa skrin anak dengan helaian aktiviti mewarna <b>Batik, Songket &amp; Mandala</b> sedia cetak (PDF A4 percuma) daripada portal keluarga kami — sesuai untuk aktiviti santai di rumah atau bilik darjah.</p>
+            <a class="btn btn-outline btn-sm" href="https://duniasai.com/studio-kreatif/cetak/" rel="noopener">Muat Turun Helaian Mewarna PDF A4 Percuma ↗</a>
+          </div>
+          <div class="bridge-card">
+            <h4>📲 Panduan 2 Langkah Simpan PWA Luar Talian (Offline)</h4>
+            <p style="margin-bottom:6px"><b>Android (Chrome):</b> Tekan menu <b>⋮</b> → pilih <b>Tambah ke Skrin Utama / Pasang App</b> → buka <code>/app/</code> sekali.</p>
+            <p style="margin-bottom:10px"><b>iPhone / iPad (Safari):</b> Tekan ikon <b>Kongsi (↑)</b> → pilih <b>Tambah ke Skrin Utama</b> (melindungi kemajuan daripada pembersihan automatik Safari 7 hari).</p>
+            <a class="btn btn-teal btn-sm" href="/app/">Buka Pelancar &amp; Simpan Offline (/app/) →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 SIMPLE ACTIVATION STEPS -->
+      <div class="parent-sub-band" id="cara">
+        <div class="sub-band-head">
+          <h3>Cara aktifkan kod lesen selepas bayar (kurang 2 minit)</h3>
+          <p>Tiada pendaftaran akaun atau kata laluan — kod lesen disimpan terus dalam pelayar peranti anak.</p>
+        </div>
+        <div class="steps-4">
+          <div class="step-bento"><div class="step-num">1</div><h4>Imbas QR DuitNow</h4><p>Pilih pakej di atas, imbas atau simpan QR DuitNow, dan buat bayaran mengikut jumlah pilihan anda.</p></div>
+          <div class="step-bento"><div class="step-num">2</div><h4>Klik Butang WhatsApp</h4><p>Mesej sudah siap terisi — anda cuma perlu klik hantar ke <b>011-3786 5789</b> &amp; lampirkan resit.</p></div>
+          <div class="step-bento"><div class="step-num">3</div><h4>Terima 1 Kod Lesen</h4><p>Kami sahkan dan balas 1 kod lesen (<code>PK2-...</code>) yang sah untuk sehingga <b>5 peranti sekeluarga</b>.</p></div>
+          <div class="step-bento"><div class="step-num">4</div><h4>Tampal Sekali di /app/</h4><p>Buka <a href="/app/#lesen"><b>/app/#lesen</b></a>, tampal mesej kod sekali sahaja — semua game terus terbuka &amp; boleh main offline!</p></div>
+        </div>
+      </div>
+
+      <!-- VALUE COMPARISON TABLE -->
+      <div class="parent-sub-band">
+        <div class="sub-band-head">
+          <h3>Mengapa ibu bapa Malaysia memilih DUNIA S.A.I</h3>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Perbandingan</th>
+                <th class="hl">DUNIA S.A.I (Pakej RM50)</th>
+                <th>App Langganan Luar Negara</th>
+                <th>App Percuma Penuh Iklan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Kos untuk 1 tahun</td><td class="hl">RM50 sekali bayar (tiada bil bulanan)</td><td>RM240 – RM480 setahun</td><td>Percuma dengan iklan &amp; pop-up</td></tr>
+              <tr><td>Bilangan peranti</td><td class="hl">Sehingga 5 peranti sekeluarga</td><td>Biasanya 1–2 profil</td><td>Terikat akaun kedai aplikasi</td></tr>
+              <tr><td>Iklan &amp; akaun anak</td><td class="hl">0 Iklan · 0 Akaun · 100% Selamat</td><td>Perlu akaun &amp; kad kredit</td><td>Iklan video mengganggu fokus</td></tr>
+              <tr><td>Silibus tempatan</td><td class="hl">Jawi DBP, KSSR, Ringgit &amp; Budaya MY</td><td>Silibus luar negara</td><td>Kandungan umum</td></tr>
+              <tr><td>Kegunaan offline</td><td class="hl">Ya — 100% tanpa Wi-Fi selepas simpan</td><td>Perlu internet untuk semak langganan</td><td>Gagal dimuat tanpa internet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2027 R&D COMING SOON WAITLIST -->
+      <div class="parent-sub-band" id="akan-datang">
+        <div class="sub-band-head">
+          <h3>Akan datang 2027 — daftar minat percuma</h3>
+          <p>Permainan baharu yang sedang dibangunkan hasil kajian ibu bapa &amp; guru Malaysia.</p>
+        </div>
+        <div class="rd-grid">
+          <div class="rd-card">
+            <span class="rd-pill">Jawi &amp; Tilawah · Umur 5–12</span>
+            <h4>e-Tasmik &amp; Penjejak Iqra' 1–6 Pintar</h4>
+            <p>Rekod bacaan Iqra' 1–6 &amp; Al-Quran luar talian dengan laporan kemajuan automatik untuk guru &amp; ibu bapa.</p>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/601137865789?text=Salam%20DUNIA%20S.A.I%2C%20saya%20minat%20senarai%20menunggu%20e-Tasmik%20Iqra." rel="noopener">Daftar Minat via WhatsApp ↗</a>
+          </div>
+          <div class="rd-card">
+            <span class="rd-pill">Literasi Kewangan · Umur 6–10</span>
+            <h4>Misi Kantin &amp; Tabung Cilik</h4>
+            <p>Simulasi bajet kantin sekolah (RM3–RM5 sehari, keperluan vs kehendak) + Lejar 3 Tabung ibu bapa tanpa langganan.</p>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/601137865789?text=Salam%20DUNIA%20S.A.I%2C%20saya%20minat%20akses%20awal%20Misi%20Kantin%20%26%20Tabung%20Cilik." rel="noopener">Daftar Minat via WhatsApp ↗</a>
+          </div>
+          <div class="rd-card">
+            <span class="rd-pill">Matematik KSSR · Guru &amp; Homeschool</span>
+            <h4>Peta Haba Sifir &amp; Diagnostik Kelas</h4>
+            <p>Kesan fakta sifir yang belum dikuasai (sehingga 50 murid) dengan lembaran latihan pemulihan PDF satu klik.</p>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/601137865789?text=Salam%20DUNIA%20S.A.I%2C%20saya%20minat%20Peta%20Haba%20Sifir%20Kelas." rel="noopener">Daftar Minat via WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT (2 BERANAK) + FAQ -->
+      <div class="parent-sub-band" id="tentang">
+        <div class="story-faq">
+          <div class="story-bento">
+            <span class="parent-pill" style="margin-bottom:6px">👨‍👧 TENTANG KAMI · DUA BERANAK</span>
+            <h3 style="font-size:22px;margin-bottom:6px">DUNIA S.A.I — Santai Asah Ilmu</h3>
+            <p><b>DUNIA S.A.I</b> dibina oleh pasukan dua beranak di Malaysia (<b>SgieldSai</b>) sebagai laman cilik yang membantu anak-anak mengembangkan dan mengasah kemahiran sebenar secara santai, ceria dan selamat.</p>
+            <p>Kami percaya skrin boleh menjadi ruang belajar yang sihat apabila bebas daripada iklan, bebas tekanan pemasa yang menakutkan, dan dekat dengan budaya kita sendiri — daripada huruf Jawi DBP dan pasar malam hingga koding Python &amp; robotik 3D.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <a class="btn btn-outline btn-sm" href="/polisi/">Polisi Lesen &amp; Bayaran Balik →</a>
+              <a class="btn btn-outline btn-sm" href="/promo/pakej-5-game/">Info Pakej RM50 →</a>
+            </div>
+          </div>
+
+          <div id="soalan">
+            <h3 style="font-size:22px;margin-bottom:10px">Soalan lazim ibu bapa</h3>
+            <div class="faq-list">
+              <details open>
+                <summary>Berapa peranti boleh guna satu kod lesen?</summary>
+                <p>1 kod lesen sah untuk <b>1 keluarga (sehingga 5 peranti)</b> — telefon ibu, ayah, tablet anak dan komputer riba. Bayar sekali, tiada caj bulanan.</p>
+              </details>
+              <details>
+                <summary>Bolehkah main tanpa internet (offline)?</summary>
+                <p>Ya! Buka <a href="/app/"><b>/app/</b></a>, simpan untuk kegunaan offline dan main bila-bila masa tanpa Wi-Fi. Pada iPhone/iPad, tekan <i>Kongsi → Tambah ke Skrin Utama</i> supaya Safari tidak membersihkan storan selepas 7 hari.</p>
+              </details>
+              <details>
+                <summary>Bagaimana jika kod lesen terpadam atau tukar telefon?</summary>
+                <p>Pilih pilihan <b>Tanya / Bantuan → Pulih kod lesen hilang</b> di atas atau WhatsApp kami di <b>011-3786 5789</b> — kami hantar semula kod anda secara percuma.</p>
+              </details>
+              <details>
+                <summary>Adakah Pakej RM50 termasuk game baharu masa depan?</summary>
+                <p>Pakej RM50 merangkumi <b>katalog semasa setakat 12 Disember 2026</b> (10 game berbayar + bonus Street Venture). 4 game percuma kekal percuma selamanya.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sister Portal Bridge -->
+        <div class="sister-bento">
+          <div>
+            <strong style="font-size:12px;color:var(--teal-dark);letter-spacing:0.6px">PORTAL KELUARGA · DUNIASAI.COM</strong>
+            <h4 style="font-size:18px;margin-top:3px">Perlukan alat web harian percuma untuk ibu bapa &amp; guru?</h4>
+            <p style="margin:3px 0 0;color:var(--ink-soft);font-size:13.5px">Lawati <b>duniasai.com</b> — 12 alat web percuma termasuk Studio Foto 4K, Jurnal Bayi <i>Hikayat Si Kecil</i>, <i>CukupTak</i>, <i>DapurKu</i>, <i>SyifSaya</i> &amp; <i>Jana Jadual</i>.</p>
+          </div>
+          <a class="btn btn-outline" href="https://duniasai.com/" rel="noopener">Lawati duniasai.com ↗</a>
+        </div>
       </div>
     </div>
+  </section>
+</main>
 
-    <h3 class="tema-tajuk">Atau pilih pakej ikut umur dan bidang</h3>
-    <p class="sub" style="color:rgb(255 255 255 / .85);margin:4px 0 0">Setiap pembelian turut membantu pembangunan game seterusnya, walaupun tidak untuk satu game tertentu.</p>
-    <div class="tema" id="pakejTema"></div>
-
-    <div class="satu-game">
-      <p><b>Hanya mahu satu game?</b> Boleh. Harga RM5 hingga RM15 ikut saiz game, dan lesen untuk game itu sahaja.</p>
-      <details><summary>Lihat harga setiap game</summary><ul class="senarai-harga" id="harga"></ul></details>
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <span class="brand-sticker" style="font-size:21px">
+        <span class="c1">D</span><span class="c2">U</span><span class="c3">N</span><span class="c4">I</span><span class="c5">A</span>
+        <span class="c-gap"></span>
+        <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
+      </span>
+      <p style="font-size:13px;color:var(--ink-soft);margin:8px 0 0;max-width:340px"><b>Santai Asah Ilmu</b> — laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak Malaysia oleh SgieldSai (2 beranak). 100% bebas iklan.</p>
+      <a class="makakami-badge" href="https://makakami.com.my/app/dunia-sai" rel="noopener" target="_blank">★ Disenaraikan di MakaKami Malaysia ↗</a>
     </div>
 
-    <div class="soal-jawab">
-      <h3>Adakah ini pembelian permainan?</h3>
-      <p>Ya. Pakej RM50 ialah pakej sokongan pembangunan yang turut memberikan akses kepada semua permainan dalam katalog semasa, dan anda menerima kod lesen yang berfungsi sepenuhnya. Bagi yang hanya berminat dengan permainan tertentu, pembelian individu juga disediakan. Anda tidak diwajibkan menyokong untuk menikmati permainan percuma.</p>
+    <div class="footer-col">
+      <h4>Pautan Pantas</h4>
+      <a href="/app/">Buka Pelancar Apps (/app/)</a>
+      <a href="/app/#lesen">Tampal &amp; Aktifkan Kod Lesen</a>
+      <a href="#pakej">Bayar QR DuitNow &amp; Pakej RM50</a>
+      <a href="/privasi/">Dasar Privasi &amp; Zon Selamat Kanak-Kanak</a>
+      <a href="/polisi/">Polisi Lesen &amp; Bayaran Balik</a>
     </div>
-  </div>
-</section>
 
-<div class="hr-rebung" aria-hidden="true"></div>
-<section class="seksyen alt" id="cara">
-  <div class="wrap">
-    <h2>Cara beli</h2>
-    <p class="sub">Mudah dan manusiawi: kami layan setiap pembelian melalui WhatsApp.</p>
-    <ol class="langkah">
-      <li><b>WhatsApp kami</b><br><span id="waNo"></span>, beritahu game atau pakej yang dipilih.</li>
-      <li><b>Bayar</b> melalui DuitNow atau online banking, dan hantar resit.</li>
-      <li><b>Terima kod lesen</b> di WhatsApp.</li>
-      <li><b>Tampal kod</b> dalam apps Dunia Sai untuk buka versi penuh game yang anda beli.</li>
-    </ol>
-    <p class="cara-beli-wa"><a class="btn wa" id="heroWa" target="_blank" rel="noopener">Beli melalui WhatsApp</a></p>
-  </div>
-</section>
-
-<div class="hr-rebung" aria-hidden="true"></div>
-<section class="seksyen dari-kami" id="dari-kami">
-  <div class="wrap">
-    <div class="surat">
-      <h2 class="tajuk-seksyen">Dari Kami</h2>
-      <p>Dunia Sai bermula daripada keinginan kami untuk membina permainan yang bukan sekadar menghiburkan, tetapi turut memberikan ilmu dan pengalaman berguna kepada pemain.</p>
-      <p>Kami percaya permainan boleh menjadi medium pembelajaran yang menyeronokkan, terutama untuk kanak-kanak. Kami mahu menghasilkan permainan yang mempunyai tujuan, nilai dan manfaat, bukan sekadar mengejar jumlah pemain.</p>
-      <p>Dunia Sai dibangunkan oleh kami berdua dengan kemampuan dan sumber yang ada. Setiap permainan memerlukan masa, usaha dan proses penambahbaikan. Melalui sokongan anda, kami berharap dapat terus membangunkan permainan berkualiti, sambil menjadikan harganya lebih mampu milik supaya lebih ramai keluarga berpeluang menikmatinya.</p>
-      <p>Kami bukan sebuah studio permainan yang besar. Kami hanya dua orang yang berkongsi impian untuk membina permainan yang mampu memberikan sesuatu yang bermakna. Terima kasih kerana mempercayai usaha kecil kami dan menjadi sebahagian daripada perjalanan Dunia Sai.</p>
-      <p class="tanda-tangan">Pengasas Dunia Sai</p>
+    <div class="footer-col">
+      <h4>Hubungi &amp; Ekosistem</h4>
+      <a href="https://wa.me/601137865789" rel="noopener">WhatsApp: 011-3786 5789 ↗</a>
+      <a href="https://duniasai.com/" rel="noopener">Portal Alat Keluarga (duniasai.com) ↗</a>
+      <a href="https://duniasai.com/hubungi" rel="noopener">Borang Maklum Balas ↗</a>
+      <a href="https://sgield.itch.io/" rel="noopener">Halaman itch.io (SgieldSai) ↗</a>
     </div>
   </div>
-</section>
-
-<div class="hr-rebung" aria-hidden="true"></div>
-<section class="seksyen alt" id="soalan">
-  <div class="wrap">
-    <h2>Soalan lazim</h2>
-    <div class="faq">
-      <details><summary>Berapa peranti boleh guna satu kod?</summary><p>Satu kod untuk satu keluarga, sehingga 5 peranti.</p></details>
-      <details><summary>Boleh main tanpa internet?</summary><p>Boleh. Selepas game dibuka sekali di peranti itu, ia disimpan dan boleh dimainkan tanpa internet. Di halaman apps ada butang untuk simpan semua game awal.</p></details>
-      <details><summary>Kod saya hilang atau saya tukar telefon.</summary><p>WhatsApp kami dengan bukti pembelian, kami hantar semula kod yang sama tanpa caj.</p></details>
-      <details><summary>Adakah game baharu termasuk dalam pakej RM50?</summary><p>Tidak, pakej hanya merangkumi katalog semasa. Penyokong boleh mencadangkan game baharu.</p></details>
-      <details><summary>Bagaimana saya beri cadangan game?</summary><p>Hantar melalui WhatsApp <span class="fnWa"></span> atau e-mel <a href="mailto:mtkstorefiq@gmail.com">mtkstorefiq@gmail.com</a> bersama kod anda. Cadangan penyokong dipertimbangkan dahulu, tetapi tidak dijamin dibangunkan.</p></details>
-      <details><summary>Ada iklan? Anak perlu daftar akaun?</summary><p>Tiada iklan pihak ketiga dalam game, dan tiada akaun. Kemajuan disimpan dalam peranti.</p></details>
-      <details><summary>Bagaimana jika saya mahu bayaran balik?</summary><p>Lihat <a href="/polisi/">Polisi Bayaran Balik</a> kami. Kami balas aduan dalam 3 hari bekerja.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="penutup" aria-label="Penutup">
-  <div class="bintang" aria-hidden="true">◆ ◆ ◆</div>
-  <h2 style="color:#fff;margin:8px 0 0;font-size:1.6rem">Setiap Permainan, Satu Ilmu</h2>
-  <p>Terima kasih kerana bersama kami membina permainan yang membawa ilmu untuk anak-anak Malaysia.</p>
-  <p style="margin-top:16px"><a class="btn emas" href="/app/">▶ Cuba percuma sekarang</a></p>
-</section>
-
-<footer class="kaki">
-  <div class="pita" aria-hidden="true" style="margin:-30px 0 24px"></div>
-  <div class="wrap" style="text-align:center">
-    <a class="lencana" href="https://makakami.com.my/app/dunia-sai" target="_blank" rel="noopener">
-      <img src="https://makakami.com.my/badge/dunia-sai.svg?theme=dark" alt="Listed on MakaKami" width="150" height="40" loading="lazy" decoding="async">
-    </a>
-    <div class="pautan">
-      <a href="/app/">Buka apps</a>
-      <a href="/polisi/">Polisi bayaran balik</a>
-      <a href="mailto:mtkstorefiq@gmail.com">mtkstorefiq@gmail.com</a>
-      <a id="itch" target="_blank" rel="noopener">itch.io</a>
-    </div>
-    Kemajuan anak dan kod lesen disimpan dalam peranti ini.<br>© SgieldSai · WhatsApp <span class="fnWa"></span>
+  <div class="wrap footer-bottom">
+    <span>© 2026 DUNIA S.A.I (Santai Asah Ilmu) oleh SgieldSai · Katalog semasa 12 Disember 2026</span>
+    <span>100% Bebas Iklan · Tiada Akaun · 100% Offline</span>
   </div>
 </footer>
 
-<script src="/shared/js/config.js"></script>
-<script src="/shared/js/jejak.js" defer></script>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const P = DS.PAKEJ;
-  const SOKONG = 'Pakej Sokongan Penuh';
-  const worth = (Q) => DS.rm(DS.pakejWorth(Q));
-
-  // Bilangan game dan tajuk hero mengikut config
-  const jum = DS.GAMES.length;
-  $('heroLead').textContent = `${jum} game belajar untuk kanak-kanak Malaysia dalam satu apps: Jawi, ABC, Matematik, Sains, English, Geografi, Duit, Koding dan Robotik. Main di telefon, tablet atau komputer.`;
-
-  // Papan gambar hero: gambar sebenar semua game
-  $('papan').innerHTML = DS.GAMES.map((g) => `<figure><img src="${g.img}" alt="" loading="lazy"></figure>`).join('');
-
-  // Tapis ikut umur
-  const jangka = (g) => { const m = String(g.age).match(/(\d+)\D+(\d+)/); return m ? [+m[1], +m[2]] : [0, 99]; };
-  const TAPIS = [
-    { k: 'semua', t: 'Semua umur' },
-    { k: '4-6', t: '4 hingga 6 tahun', a: 4, b: 6 },
-    { k: '7-9', t: '7 hingga 9 tahun', a: 7, b: 9 },
-    { k: '10-14', t: '10 tahun ke atas', a: 10, b: 99 },
-    { k: 'percuma', t: 'Percuma' },
-  ];
-  const kad = (g) => `
-    <a class="card" href="${g.path}" data-id="${g.id}">
-      <div class="gambar"><img src="${g.img}" alt="${esc(g.name)}" loading="lazy"></div>
-      <div class="isi">
-        <h3>${esc(g.name)}</h3>
-        <p>${esc(g.desc)}</p>
-        <span class="meta-game">${esc(g.subject)} · ${esc(g.age)}</span>
-        ${g.free && g.price ? `<span class="bahagian-percuma">🎁 Percuma: ${esc(g.free)}</span>` : ''}
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px">
-          <span class="harga">${g.hargaLabel ? esc(g.hargaLabel) : g.sekali ? `Satu lesen dengan ${esc((DS.game(g.sekali) || {}).name || '')}` : g.price ? `Versi penuh ${DS.rm(g.price)}` : 'Percuma sepenuhnya'}</span>
-          ${g.gabung ? '<span class="lencana songket">Bersama 2D</span>' : g.price ? '<span class="lencana songket">Dalam pakej</span>' : '<span class="lencana hijau">Percuma</span>'}
-        </div>
+<!-- GAME INFO MODAL (Real In-Game Screenshot + Direct Tunnel to DuitNow QR/WhatsApp!) -->
+<div class="modal-backdrop" id="game-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gm-title">
+  <div class="game-modal">
+    <div class="gm-cover">
+      <img id="gm-img" src="/img/kenal-jawi.jpg?v=live2" alt="">
+      <button type="button" class="gm-close" id="gm-close" aria-label="Tutup">×</button>
+    </div>
+    <div class="gm-body">
+      <div class="meta-pills" id="gm-tags" style="margin-bottom:7px"></div>
+      <h3 id="gm-title">Kenal Jawi</h3>
+      <p id="gm-desc"></p>
+      <div class="gm-facts">
+        <div class="gm-fact"><strong>Demo Percuma</strong><span id="gm-trial"></span></div>
+        <div class="gm-fact"><strong>Harga Versi Penuh</strong><span id="gm-price"></span></div>
+        <div class="gm-fact"><strong>Saiz Offline</strong><span id="gm-size"></span></div>
+        <div class="gm-fact"><strong>Status Pakej</strong><span id="gm-bundle"></span></div>
       </div>
-    </a>`;
-  $('senarai').innerHTML = DS.GAMES.map(kad).join('');
-  $('tapis').innerHTML = TAPIS.map((f, i) => `<button type="button" data-k="${f.k}" aria-pressed="${i === 0}">${f.t}</button>`).join('');
-  $('tapis').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-k]');
-    if (!b) return;
-    const f = TAPIS.find((x) => x.k === b.dataset.k);
-    $('tapis').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    let tunjuk = 0;
-    DS.GAMES.forEach((g) => {
-      const [a, z] = jangka(g);
-      const ok = f.k === 'semua' ? true : f.k === 'percuma' ? !g.price : (a <= f.b && z >= f.a);
-      $('senarai').querySelector(`[data-id="${g.id}"]`).hidden = !ok;
-      if (ok) tunjuk++;
-    });
-    $('kosong').classList.toggle('tunjuk', tunjuk === 0);
-  });
+      <div class="gm-actions">
+        <a class="btn btn-play-3d" id="gm-play" href="/app/">▶ MAIN DEMO!</a>
+        <button type="button" class="btn btn-duitnow" id="gm-buy-btn">🎁 Beli / QR DuitNow</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-  // Pakej Sokongan Penuh (RM50)
-  const tarikh = '14 November 2026'; // kemas kini bila katalog berubah
-  $('tarikhKatalog').textContent = `setakat ${tarikh}: ${DS.pakejGames(P).length} game berbayar`;
-  $('pakejNama').textContent = `${SOKONG} Dunia Sai`;
-  $('pakejGame').innerHTML = DS.pakejGames(P).map((g) => `<li>${esc(g.name)}</li>`).join('');
-  $('pakejHarga').innerHTML = `${DS.rm(P.price)}<s>${worth(P)}</s>`;
-  $('pakejNota').textContent = `Nilai jika beli satu-satu ${worth(P)}. Satu kod, sehingga 5 peranti.`;
-  $('pakejWa').href = DS.waLink(`Assalamualaikum, saya nak beli ${SOKONG} Dunia Sai (${DS.rm(P.price)}).`);
+<!-- FULLSCREEN DUITNOW QR ZOOM MODAL -->
+<div class="modal-backdrop" id="qr-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="qr-zoom-title">
+  <div class="qr-zoom-box">
+    <button type="button" class="gm-close" id="qr-zoom-close" aria-label="Tutup QR" style="top:12px;right:12px">×</button>
+    <span class="duitnow-pill">🇲🇾 DUITNOW QR RASMI DUNIA S.A.I</span>
+    <h3 id="qr-zoom-title" style="font-size:20px;margin:8px 0 2px">Imbas Untuk Membayar</h3>
+    <div id="qr-zoom-amount" style="font-weight:800;color:var(--duitnow);font-size:15px">Jumlah pilihan anda: RM50</div>
+    <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow DUNIA S.A.I bersaiz besar">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR ke Galeri</a>
+      <a class="btn btn-wa btn-sm" href="#hubungi" onclick="document.getElementById('qr-modal-backdrop').hidden=true">💬 Hantar Resit WhatsApp</a>
+    </div>
+  </div>
+</div>
 
-  $('pakejTema').innerHTML = DS.PAKEJ_TEMA.map((Q) => `
-    <div class="kotak">
-      <span class="lencana" style="align-self:flex-start">${esc(Q.age)}</span>
-      <h3>${esc(Q.name)}</h3>
-      <p style="margin:0;color:var(--muted)">${esc(Q.lead)}</p>
-      <ul>${DS.pakejGames(Q).map((g) => `<li>${esc(g.name)}</li>`).join('')}</ul>
-      <div class="besar">${DS.rm(Q.price)}<s>${worth(Q)}</s></div>
-      <a class="btn wa" target="_blank" rel="noopener" href="${DS.waLink(`Assalamualaikum, saya nak beli ${Q.name} Dunia Sai (${DS.rm(Q.price)}).`)}">Beli melalui WhatsApp</a>
-    </div>`).join('');
+<!-- DYNAMIC PARENTAL GATE MODAL (Apple Kids / Designed for Families Compliant) -->
+<div class="modal-backdrop" id="parent-gate-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <button type="button" class="gm-close" id="gate-close" aria-label="Tutup" style="top:12px;right:12px">×</button>
+    <span class="parent-pill">🔒 PINTU KESELAMATAN IBU BAPA</span>
+    <h3 id="gate-title" style="font-size:21px;margin:6px 0 4px">Pengesahan Dewasa</h3>
+    <p id="gate-desc" style="margin:0;font-size:13px;color:var(--ink-soft)">Jawab soalan darab ini untuk membuka Zon Ibu Bapa:</p>
+    <div class="gate-question" id="gate-question">7 × 8 = ?</div>
+    <form id="parent-gate-form">
+      <input type="text" inputmode="numeric" class="gate-input" id="gate-input" placeholder="Taip jawapan nombor" autocomplete="off">
+      <div class="gate-err" id="gate-err" aria-live="polite"></div>
+      <button type="submit" class="btn btn-teal" style="width:100%">🔓 Buka Zon Ibu Bapa</button>
+    </form>
+    <button type="button" class="btn btn-outline btn-sm" id="gate-switch-math" hidden style="margin-top:8px;width:100%">Lupa PIN? Guna Soalan Darab</button>
+  </div>
+</div>
 
-  $('harga').innerHTML = DS.GAMES.filter((g) => g.price && !g.sekali).map((g) => g.gabung ? `<li><span>Robot Rumble 2D + 3D<br><small>Pemilik 2D naik taraf ke 3D: RM12.90</small></span><b>${DS.rm(g.price)}</b></li>` : `<li><span>${esc(g.name)}</span><b>${DS.rm(g.price)}</b></li>`).join('');
+<!-- GENTLE SCREEN-TIME BREAK MODAL (UNICEF RITEC / UK ICO Standard 13 Positive Nudge) -->
+<div class="modal-backdrop" id="break-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="break-title">
+  <div class="gate-box" style="border-color:#10b981">
+    <div style="font-size:46px;line-height:1;margin-bottom:6px" aria-hidden="true">🌙✨</div>
+    <span class="parent-pill" style="background:#d1fae5;border-color:#10b981;color:#065f46">MASA REHAT MATA</span>
+    <h3 id="break-title" style="font-size:22px;margin:8px 0 6px">Hebat! Masa Santai Asah Ilmu Tamat</h3>
+    <p style="margin:0 0 16px;font-size:13.8px;color:var(--ink-soft)">Jom rehatkan mata, minum air dan tunjukkan pencapaian hari ini kepada Ibu atau Ayah!</p>
+    <div style="display:grid;gap:8px">
+      <button type="button" class="btn btn-play-3d" id="break-rest-btn">🌙 Tutup &amp; Rehat Sekarang</button>
+      <button type="button" class="btn btn-outline btn-sm" id="break-extend-btn">🔒 Ibu Bapa: Sambung +10 Minit</button>
+    </div>
+  </div>
+</div>
 
-  // Cara beli, WhatsApp, itch
-  $('heroWa').href = DS.waLink('Assalamualaikum, saya nak tahu tentang game Dunia Sai.');
-  $('waNo').innerHTML = `<a href="https://wa.me/${DS.whatsapp}" target="_blank" rel="noopener">${DS.whatsappText}</a>`;
-  document.querySelectorAll('.fnWa').forEach((el) => { el.innerHTML = `<a href="https://wa.me/${DS.whatsapp}" target="_blank" rel="noopener">${DS.whatsappText}</a>`; });
-  $('itch').href = DS.itch;
-
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
-})();
-</script>
+<!-- PERSISTENT WARM-CREAM BOTTOM NAVIGATION DOCK (Matches iPad & iPhone Mockup!) -->
+<nav class="bottom-dock" aria-label="Navigasi pantas">
+  <div class="bottom-dock-inner">
+    <a href="#utama" class="active"><span class="dock-ico" aria-hidden="true">🏠</span>Utama</a>
+    <a href="#katalog"><span class="dock-ico" aria-hidden="true">📖</span>Katalog</a>
+    <a href="#pakej" class="dock-pack-link" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
+    <a href="#ibu-bapa" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🔒</span>Ibu Bapa</a>
+  </div>
+</nav>
 </body>
 </html>

@@ -1,0 +1,113 @@
+/* /shared/ds-kids-ui.css — Dunia Sai Kids Ergonomics, Dynamic Viewport, Safe Area & BiDi Polish v1.0 (DS-RD-20261212-1400-06 & 1300-05) */
+:root {
+  --ds-tap-hud: 44px;
+  --ds-tap-kid: 56px;
+  --ds-tap-early: 68px;
+  --ds-safe-top: env(safe-area-inset-top, 0px);
+  --ds-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ds-safe-left: env(safe-area-inset-left, 0px);
+  --ds-safe-right: env(safe-area-inset-right, 0px);
+  --ds-focus: #c4922a;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Dynamic viewport shell preventing iOS/Android address-bar clipping */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: calc(12px + var(--ds-safe-top));
+  padding-bottom: calc(16px + var(--ds-safe-bottom));
+  padding-left: calc(12px + var(--ds-safe-left));
+  padding-right: calc(12px + var(--ds-safe-right));
+}
+
+/* Prevent double-tap zoom delay without disabling WCAG pinch-zoom */
+button, [role="button"], a, input, select {
+  touch-action: manipulation;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* Chromebook / keyboard high-contrast focus ring */
+button:focus-visible, [role="button"]:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+/* Responsive wrapping topbar for 360px phones + BM/EN/Jawi labels */
+.topbar {
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.icon-btn {
+  min-width: var(--ds-tap-hud);
+  min-height: var(--ds-tap-hud);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Kid-sized primary action targets with Jawi-safe vertical expansion */
+.choice-btn, .primary-btn, .secondary-btn, .pin-btn {
+  min-height: var(--ds-tap-kid);
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  padding: 12px 16px;
+}
+
+/* Early-learner modifier (<body data-age-tier="early">) */
+[data-age-tier="early"] .choice-btn,
+[data-age-tier="early"] .primary-btn {
+  min-height: var(--ds-tap-early);
+  font-size: clamp(1.125rem, 4.2vw, 1.5rem);
+}
+
+/* BiDi isolation for DBP Jawi overlays and Ringgit amounts */
+.ds-jawi-sub {
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Arabic Typesetting", serif;
+  font-size: 1.15em;
+  line-height: 1.45;
+  margin-inline-start: 0.35em;
+  vertical-align: middle;
+}
+
+.ds-ltr-num {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* One-handed thumb dock on narrow phones */
+@media (max-width: 600px) {
+  .ds-thumb-dock {
+    position: sticky;
+    bottom: calc(8px + var(--ds-safe-bottom));
+    z-index: 20;
+    background: rgba(255, 253, 248, 0.96);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: 0 -4px 16px rgba(15, 32, 24, 0.14);
+  }
+}
+
+/* Sensory-safe reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
