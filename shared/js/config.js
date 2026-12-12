@@ -41,7 +41,7 @@
         lic: { store: 'abc_licence', v1: 2, pk1: true, pk2: 2 },
       },
       {
-        id: 'wira-matematik', name: 'Wira Matematik', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg',
+        id: 'wira-matematik', name: 'Wira Matematik', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg?v=paid1',
         subject: 'Matematik', age: '5 hingga 10 tahun', price: 9.9, pakej: true,
         desc: 'RPG matematik: 14 dunia, 42 pertempuran. Tambah, tolak, darab, bahagi, wang, masa, pecahan, ukuran dan data. BM dan English.',
         free: 'Dunia 1 hingga 5',
