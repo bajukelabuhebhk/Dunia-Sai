@@ -473,6 +473,21 @@ html,body{height:100%}html{overflow:hidden}body{overflow-y:auto;overscroll-behav
 .ftr.foe .sprite .hsw.foe-img { height: 1.7em; }
 .maker-preview img { height: 190px; width: auto; }
 @media (max-width: 560px) { .maker-preview img { height: 130px; width: auto; } }
+/* Sprint 1 Pelan Induk: Ulang Suara & Mod Santai / Cabaran 45s */
+.speak-btn { display: inline-flex; align-items: center; gap: 4px; flex: none; font: 900 .76rem var(--body); color: #195b52; background: #e6f9f0; border: 2px solid #8bd4ba; border-radius: 999px; padding: 4px 10px; cursor: pointer; box-shadow: 0 2px 0 #76bfa4; white-space: nowrap; }
+.speak-btn:active { transform: translateY(2px); box-shadow: none; }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.battle-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.battle-qrow, .why-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.battle-qrow .q, .why-row > span { flex: 1; min-width: 0; }
+.mode-pill { display: inline-flex; align-items: center; gap: 5px; font: 900 .75rem var(--body); color: #1f5f55; background: #e8f8f0; border: 2px solid #96d8c0; border-radius: 999px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.mode-pill.cabaran { background: #fff2d4; border-color: #e8b053; color: #844e10; }
+.timer.santai { display: none; }
+.timer.soft i { background: linear-gradient(90deg, #44c9a3, #ffd45e); }
+.timer-note { font: 800 .75rem var(--body); color: #547e77; margin: -4px 0 0; }
+@media (max-width: 560px) { .speak-btn, .mode-pill { padding: 3px 8px; font-size: .7rem; } .wrap .hud { flex-wrap: wrap; overflow-x: visible; gap: 5px; } }
+@media (min-width: 901px) { .wrap .below .opts { grid-template-columns: minmax(0, 1fr); gap: 7px; } }
+.opt { overflow: hidden; } .opt span:last-child { min-width: 0; overflow-wrap: break-word; word-break: break-word; }
 </style>
 
 <div class="wrap">
@@ -482,6 +497,7 @@ html,body{height:100%}html{overflow:hidden}body{overflow-y:auto;overscroll-behav
     <span class="chip"><span id="lvl"></span><span class="xpbar"><i id="xp"></i></span></span>
     <span class="chip" id="stars"></span>
     <button class="icon-btn arcade-head" id="arcade" type="button" aria-label="Science Arcade">🧪 <span id="arcadeLabel">Makmal Mini</span></button>
+    <button class="icon-btn arcade-head" id="petaBtn" type="button">🗺️ <span id="petaLabel">Peta Wilayah</span></button>
     <button class="icon-btn" id="wardBtn" type="button">👕 <span id="wardLabel">Almari</span></button>
     <button class="icon-btn demo-chip" id="licBtn" type="button"></button>
     <button class="icon-btn" id="mute" type="button" aria-label="Sound">🔊</button>
@@ -629,12 +645,44 @@ var KJL2=(function(){
   const HS_CLIPS = {"di sebuah kampung di tepi sungai ilmu air sungai semakin surut dari hari ke hari":0,"adik syukur kamu datang sang buaya lumpur membina empangan di hulu sungai":1,"kita mesti menyeberang sungai cari 3 bahan yang terapung di kampung untuk bina rakit":2,"cari kilauan di tanah uji setiap bahan dalam air dahulu":3,"kita perlukan 1 lagi bahan yang terapung lihat kilauan di sekitar kampung":4,"kita perlukan 2 lagi bahan yang terapung lihat kilauan di sekitar kampung":5,"kita perlukan 3 lagi bahan yang terapung lihat kilauan di sekitar kampung":6,"cukup 3 bahan terapung saya sudah ikat rakit di jeti":7,"bahan yang kurang tumpat daripada air terapung jadi rakit kita tidak tenggelam jom menyeberang":8,"awas batang kayu hanyut di sungai tunggu ia lalu kemudian cepat menyeberang":9,"hati hati dengan lintah lumpur di jambatan paya di seberang sana":10,"eh adik mari cakap dengan saya dahulu":11,"hehehe jambatan ini aku punya jawab soalan aku kalau berani":12,"aduh kamu memang bijak lalulah":13,"adik mak cik nak buat telur masin tapi air garam mak cik tak cukup masin":14,"kalau air cukup masin telur akan terapung boleh tolong mak cik":15,"pandai garam yang larut buat air lebih tumpat daripada telur":16,"ambil telur masin ni ketam batu yang jaga gua di utara suka telur masin":17,"terima kasih adik hati hati dalam gua yang gelap tu":18,"krek krek aku lapar bawakan telur masin mak cik timah dahulu":19,"telur masin sedapnya tapi kamu tetap kena jawab soalan aku untuk masuk gua":20,"baiklah baiklah gua ini gelap bawa cahaya ilmu kamu":21,"kancil hantar budak kecil hahaha empangan aku takkan runtuh":22,"ilmu sains akan pecahkan empangan kamu":23,"tidaaak empangan aku":24,"empangan lumpur runtuh dan air sungai ilmu mengalir semula ke kampung":25,"sebuah peti harta jawab soalan untuk membukanya":26,"air sungai terlalu dalam untuk diseberangi tanpa rakit":27,"aduh kamu kepenatan kamu berehat di titik semak terakhir penuh semula":28,"pintu batu tertutup rapat ada dua plat batu di lantai gua":29,"mungkin kalau batu besar ditolak ke atas plat itu pintu akan terbuka":30,"batu ini berat saya boleh menolaknya dengan berjalan ke arahnya":31,"batu ajaib bercahaya semua batu besar kembali ke tempat asal":32,"pintu kayu berkunci mungkin ada kunci yang tenggelam di kampung":33,"kunci dipusing klik pintu terbuka":34,"sang buaya mengamuk":35,"kayu dalam air tawar terapung atau tenggelam":36,"kayu kurang tumpat daripada air jadi ia terapung":37,"syiling dalam air tawar terapung atau tenggelam":38,"syiling lebih tumpat daripada air jadi ia tenggelam":39,"kelapa dalam air tawar terapung atau tenggelam":40,"kelapa kurang tumpat daripada air jadi ia terapung":41,"kunci dalam air tawar terapung atau tenggelam":42,"kunci lebih tumpat daripada air jadi ia tenggelam":43,"ais dalam air tawar terapung atau tenggelam":44,"ais kurang tumpat daripada air jadi ia terapung":45,"batu dalam air tawar terapung atau tenggelam":46,"batu lebih tumpat daripada air jadi ia tenggelam":47,"buluh dalam air tawar terapung atau tenggelam":48,"buluh kurang tumpat daripada air jadi ia terapung":49,"telur dalam air tawar terapung atau tenggelam":50,"telur lebih tumpat daripada air jadi ia tenggelam":51,"objek yang kurang tumpat daripada air akan":52,"objek kurang tumpat terapung objek lebih tumpat tenggelam":53,"apabila garam dilarutkan dalam air ketumpatan air":54,"garam yang larut menjadikan air lebih tumpat":55,"magnet boleh menarik":56,"magnet menarik objek besi":57,"dua kutub utara magnet didekatkan apa berlaku":58,"kutub sama menolak kutub berlainan menarik":59,"bahan manakah menyerap air":60,"span menyerap air plastik kaca dan besi tidak":61,"peringkat selepas ulat beluncas ialah":62,"telur ulat beluncas pupa rama rama":63,"mentol tidak menyala kerana":64,"suis terbuka memutuskan litar":65,"gigi untuk memotong makanan ialah":66,"gigi kacip memotong taring mengoyak geraham mengunyah":67,"haiwan herbivor ialah":68,"lembu makan tumbuhan sahaja":69,"bahan manakah larut dalam air":70,"gula larut pasir dan batu tidak":71,"planet paling dekat dengan matahari ialah":72,"utarid ialah planet pertama dari matahari":73,"litmus biru bertukar merah bahan itu ialah":74,"asid menukar litmus biru kepada merah":75,"bayang bayang terbentuk apabila":76,"objek legap menghalang cahaya":77,"kelas makanan yang memberi tenaga ialah":78,"nasi dan roti ialah karbohidrat":79,"bola a dan bola b sama saiz a tenggelam b terapung bola mana lebih berat":80,"saiz sama jadi bola yang tenggelam lebih tumpat dan lebih berat":81,"bola plastisin tenggelam bagaimana membuatnya terapung":82,"bentuk perahu ada ruang udara dan menolak lebih banyak air":83,"kapal besi yang berat boleh terapung kerana":84,"ruang udara menjadikan kapal secara keseluruhan kurang tumpat daripada air":85,"jisim 30 g isi padu 60 cm air 1 g cm objek ini":86,"30 60 0 5 kurang daripada 1 jadi ia terapung":87,"air mengalir paling cepat melalui tanah":88,"butiran pasir besar dan ada banyak ruang jadi air mengalir cepat":89,"dua sel kering disambung bersiri mentol menjadi":90,"lebih banyak sel kering bersiri memberi lebih banyak tenaga kepada mentol":91,"bahagian magnet yang paling kuat ialah":92,"daya magnet paling kuat di kutub iaitu di hujung magnet":93,"tumbuhan membuat makanan sendiri dengan bantuan":94,"tumbuhan menggunakan cahaya matahari air dan udara untuk membuat makanan":95,"ais terapung di atas air ini bermaksud ais":96,"ais kurang tumpat daripada air cecair sebab itu ia terapung":97,"telur tenggelam dalam air paip apa perlu dilakukan supaya ia terapung":98,"garam menjadikan air lebih tumpat daripada telur":99,"antara berikut yang manakah konduktor elektrik":100,"logam seperti besi membenarkan arus elektrik mengalir":101};
   // Makmal Mini voice (ElevenLabs, Syalala, Nov 2026): tasks, feedback and explanations, clips 102-150.
   Object.assign(HS_CLIPS, {"ketik semua objek yang boleh ditarik oleh magnet": 102, "lengkapkan litar elektrik": 103, "ketik ikut urutan pengeluar pengguna pemangsa": 104, "pilih kertas litmus ketik bahan untuk mencelup celup kedua dua kertas kemudian labelkan": 105, "ketik cermin untuk memusingkannya halakan alur cahaya ke pintu kristal": 106, "tekan tuang perhatikan air mengalir ke dalam bikar kemudian jawab soalan tanah mana menyalirkan air paling cepat ketik corongnya": 107, "tekan tuang perhatikan air mengalir ke dalam bikar kemudian jawab soalan sang buaya mahu dinding empangan yang tidak bocor tanah mana paling sesuai": 108, "tekan tuang perhatikan air mengalir ke dalam bikar kemudian jawab soalan lihat bikar di bawah tanah kebun berapa ml air yang terkumpul selepas 30 saat": 109, "seret kanta ke atas spesimen tahan kanta pada benda kecil untuk menelitinya permukaan bawah daun cari 3 stoma": 110, "seret kanta ke atas spesimen tahan kanta pada benda kecil untuk menelitinya bawah daun paku pakis cari 3 kelompok spora": 111, "seret kanta ke atas spesimen tahan kanta pada benda kecil untuk menelitinya setitis air sungai cari 3 hidupan seni": 112, "pilih bahan pengalir bagi menyambung wayar": 113, "betul bahan ini mengalirkan elektrik": 114, "belum tepat mulakan dengan tumbuhan kemudian haiwan yang memakannya": 115, "bagus rantai makanan semakin lengkap": 116, "bahan ini penebat jadi arus tidak dapat mengalir": 117, "teruskan ikut alur cahaya dari lampu": 118, "ketik cermin untuk memusingkannya": 119, "sekarang celup kertas litmus yang satu lagi": 120, "belum tepat lihat semula warna kedua dua kertas": 121, "cuba objek lain magnet tidak menarik bahan itu": 122, "ya magnet menarik besi dan keluli": 123, "masa tamat sekarang jawab soalan di atas": 124, "baca semula paras air dalam bikar tanah kebun": 125, "perhatikan bikar di bawah setiap corong": 126, "ketik suis untuk menutup litar": 127, "jumpa satu stoma": 128, "jumpa kelompok spora": 129, "jumpa hidupan seni": 130, "belum tepat lihat bikar mana yang paling cepat penuh": 131, "belum tepat pilih tanah yang paling sedikit membenarkan air lalu": 132, "betul ini asid": 133, "betul ini alkali": 134, "betul ini neutral": 135, "kertas litmus biru bertukar menjadi merah": 136, "kertas litmus merah bertukar menjadi biru": 137, "kertas litmus biru tidak berubah warna": 138, "kertas litmus merah tidak berubah warna": 139, "arus elektrik hanya mengalir dalam litar yang lengkap dan menggunakan pengalir": 140, "tenaga bermula daripada matahari disimpan oleh tumbuhan dan berpindah kepada haiwan yang memakannya": 141, "cahaya bergerak lurus dan dipantulkan oleh cermin sudut tuju sama dengan sudut pantulan": 142, "asid menukar litmus biru kepada merah alkali menukar litmus merah kepada biru bahan neutral tidak mengubah warna kedua duanya": 143, "magnet menarik besi dan kebanyakan keluli bukan semua logam": 144, "stoma ialah liang halus pada daun melaluinya tumbuhan bertukar gas dan membebaskan wap air": 145, "paku pakis tidak berbunga ia membiak melalui spora yang tersimpan di bawah daunnya": 146, "mikroorganisma terlalu kecil untuk dilihat dengan mata kasar kita memerlukan kanta pembesar atau mikroskop": 147, "pasir mempunyai butiran besar dan banyak ruang udara jadi air mengalir paling cepat": 148, "tanah liat mempunyai butiran yang sangat halus dan rapat jadi air sukar meresap sebab itu ia sesuai untuk empangan": 149, "tanah kebun menyalirkan 1 8 ml sesaat dalam 30 saat 1 8 30 54 ml": 150});
-  let curV = null, musicBattle = false;
-  function stopVoice() { if (curV) { try { curV.pause(); } catch {} curV = null; } }
-  function voice(o) {
-    stopVoice(); if (muted || lang !== 'ms' || !o || !/^https?:$/.test(location.protocol)) return;
-    const n = HS_CLIPS[String(o.ms).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()]; if (n == null) return;
-    const a = new Audio('audio/hs-' + n + '.mp3'); curV = a; const p = a.play(); if (p && p.catch) p.catch(() => {});
+  let curV = null, musicBattle = false, ttsTmo = null;
+  function stopVoice() {
+    clearTimeout(ttsTmo);
+    if (curV) { try { curV.pause(); curV.currentTime = 0; } catch {} curV = null; }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch {}
+  }
+  function voice(o, opts) {
+    stopVoice();
+    const onEnd = typeof opts === 'function' ? opts : (opts && opts.onEnd);
+    const force = !!(opts && opts.force);
+    const finish = () => { clearTimeout(ttsTmo); if (onEnd) onEnd(); };
+    if ((muted && !force) || !o) { finish(); return; }
+    const text = typeof o === 'string' ? o : (o[lang] || o.ms || '');
+    if (lang === 'ms' && o.ms && /^https?:$/.test(location.protocol)) {
+      const n = HS_CLIPS[String(o.ms).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()];
+      if (n != null) {
+        const a = new Audio('audio/hs-' + n + '.mp3'); curV = a;
+        let done = false;
+        const doneA = () => { if (done) return; done = true; finish(); };
+        a.onended = doneA; a.onerror = doneA;
+        const p = a.play(); if (p && p.catch) p.catch(doneA);
+        return;
+      }
+    }
+    const clean = String(text).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim();
+    if (!clean || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') { finish(); return; }
+    try {
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = lang === 'ms' ? 'ms-MY' : 'en-MY';
+      const vs = speechSynthesis.getVoices() || [];
+      const prefs = lang === 'ms' ? ['ms-MY', 'ms', 'id-ID'] : ['en-MY', 'en-SG', 'en-GB', 'en-US'];
+      for (const p of prefs) { const hit = vs.find(v => v.lang && v.lang.toLowerCase().startsWith(p.toLowerCase())); if (hit) { u.voice = hit; break; } }
+      u.rate = 0.94; u.pitch = 1.04;
+      let done = false; const doneT = () => { if (done) return; done = true; finish(); };
+      u.onend = doneT; u.onerror = doneT;
+      ttsTmo = setTimeout(doneT, Math.max(2200, Math.min(9000, clean.length * 85)));
+      speechSynthesis.speak(u);
+    } catch { finish(); }
   }
   function tone(f, d, type = 'sine', vol = 0.08, when = 0, slide = 0) {
     if (muted) return;
@@ -798,6 +846,19 @@ var KJL2=(function(){
     doorLocked: [S('narr', 'Pintu kayu berkunci. Mungkin ada kunci yang tenggelam di kampung?', 'A locked wooden door. Maybe there is a key that sinks somewhere in the village?')],
     doorOpen: [S('narr', 'Kunci dipusing... klik! Pintu terbuka.', 'The key turns... click! The door opens.')],
     rageOn: L('Sang Buaya mengamuk!', 'The Crocodile is enraged!'),
+    // Peta besar (Pelan Induk Fasa 1): cerita Raja Kemarau dan jalan ke Laluan Kompas
+    kemarau: [
+      S('narr', 'Di celah lumpur empangan, sesuatu bersinar biru... 💎', 'In the mud of the broken dam, something shines blue... 💎'),
+      S('kancil', 'Mutiara Sungai! Inilah yang membuat sungai kita mengalir.', 'A River Pearl! This is what makes our river flow.'),
+      S('buaya', 'Hmph! Itu cuma satu. Raja Kemarau sudah sorok lima lagi di seluruh lembah!', 'Hmph! That is only one. The Drought King has hidden five more across the valley!'),
+      S('kancil', 'Raja Kemarau? Kalau semua 6 Mutiara Sungai dipulangkan ke Mata Air, Sungai Ilmu akan mengalir penuh semula!', 'The Drought King? If all 6 River Pearls go back to the Spring, the River of Knowledge will flow full again!'),
+      S('kancil', 'Papan tanda 🧭 di hujung barat kampung menuju Laluan Kompas. Jom kita kembara!', 'The 🧭 sign at the west end of the village leads to the Compass Trail. Let\'s go!'),
+    ],
+    exitTutup: [
+      S('narr', 'Papan tanda: "Laluan Kompas ➜ Pekan Bukit Besi". Kabus tebal menutup jalan.', 'Signpost: "Compass Trail ➜ Iron Hill Town". Thick fog covers the road.'),
+      S('kancil', 'Kita selamatkan kampung dahulu. Kalahkan Sang Buaya di empangan! Adik juga boleh intai Peta Wilayah 🗺️ di atas.', 'Let\'s save the village first. Beat Sang Buaya at the dam! You can also preview the Region Map 🗺️ above.'),
+    ],
+    exitBuka: [S('kancil', 'Jom ke Laluan Kompas! Pekan Bukit Besi ada di seberang kabus.', 'To the Compass Trail! Iron Hill Town is beyond the fog.')],
   };
   const TAUNTS = {
     lintah: [L('Slurrp! Soalan seterusnya!', 'Slurrp! Next question!'), L('Kamu takkan lalu!', 'You shall not pass!')],
@@ -849,7 +910,24 @@ var KJL2=(function(){
   const fresh = () => ({ xp: 0, stars: 0, f: {}, raft: [], gone: [], chests: [], arcade: {}, pos: [9, 15], cp: [9, 15] });
   let st = (() => { try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(SAVE) || '{}')); } catch { return fresh(); } })();
   st.arcade = st.arcade || {};
-  const save = () => { try { st.pos = [P.x, P.y]; localStorage.setItem(SAVE, JSON.stringify(st)); } catch {} };
+  st.dunia = Object.assign({ at: 'bandar-1', from: null, visited: [], mutiara: [], f: {}, gone: [], pos: {}, timerMode: 'santai', mastery: {} }, st.dunia || {});
+  if (st.dunia.timerMode !== 'cabaran') st.dunia.timerMode = 'santai';
+  st.dunia.mastery = st.dunia.mastery || {};
+  function mirrorVault(val) {
+    try {
+      if (!window.indexedDB) return;
+      const req = indexedDB.open('ds_hikayat_vault_v1', 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('saves')) req.result.createObjectStore('saves'); };
+      req.onsuccess = () => { try { const tx2 = req.result.transaction('saves', 'readwrite'); tx2.objectStore('saves').put(val, SAVE); } catch {} };
+    } catch {}
+  }
+  const save = () => { try { st.pos = [P.x, P.y]; st.updatedAt = Date.now(); localStorage.setItem(SAVE, JSON.stringify(st)); mirrorVault(st); } catch {} };
+  const recordB1Mastery = (topic, ok) => {
+    const m = st.dunia.mastery;
+    m[topic] = m[topic] || { ok: 0, total: 0 };
+    m[topic].total += 1; if (ok) m[topic].ok += 1; m[topic].lastAt = Date.now();
+    save();
+  };
   const level = () => 1 + Math.floor(st.xp / 100);
   const maxH = () => Math.min(5, 2 + level());   // levelling up grows your hearts: 3, 4, then 5
   let hearts = maxH();
@@ -940,6 +1018,8 @@ var KJL2=(function(){
     { id: 'lab-soil', em: '🪣', x: LAB_POS.soil[0], y: LAB_POS.soil[1], solid: true, kind: 'lab', lab: 'soil' },
     { id: 'lab-light', em: '💎', x: LAB_POS.light[0], y: LAB_POS.light[1], solid: true, kind: 'lab', lab: 'light' },
     { id: 'lab-kanta', em: '🔬', x: LAB_POS.kanta[0], y: LAB_POS.kanta[1], solid: true, kind: 'lab', lab: 'kanta' },
+    // Peta besar: papan tanda ke Laluan Kompas (dunia.html#laluan-1), dibuka selepas Sang Buaya
+    { id: 'ke-laluan1', em: '🧭', x: 2, y: 9, solid: true, kind: 'exit1' },
   ];
   const ROCKS = ENT.filter(e => e.kind === 'rock');
   const placeRocks = () => ROCKS.forEach((r, i) => { [r.x, r.y] = (st.gone.includes('gate') ? PLATES : ROCK_HOME)[i]; });
@@ -1452,6 +1532,18 @@ var KJL2=(function(){
       if (onPlate(e.x, e.y)) { ctx.fillStyle = `rgba(125,249,255,${.35 + .2 * Math.sin(time / 200)})`; ctx.beginPath(); ctx.arc(X, Y, 9, 0, 7); ctx.fill(); }
       return;
     }
+    if (e.kind === 'exit1') {
+      const open = !!st.f.buaya && full;
+      if (open) { ctx.fillStyle = `rgba(255,214,110,${.3 + .2 * Math.sin(time / 260)})`; ctx.beginPath(); ctx.ellipse(X, Y + 5, 10, 4.5, 0, 0, 7); ctx.fill(); }
+      shadow(X, Y + 6, 5, 1.8);
+      ctx.fillStyle = '#2a170a'; ctx.fillRect(X - 1.5, Y - 3, 3, 10); ctx.fillStyle = '#7a4e28'; ctx.fillRect(X - .8, Y - 3, 1.6, 10);
+      ctx.fillStyle = '#2a170a'; ctx.beginPath(); ctx.moveTo(X + 8, Y - 12); ctx.lineTo(X - 5, Y - 12); ctx.lineTo(X - 10, Y - 7.5); ctx.lineTo(X - 5, Y - 3); ctx.lineTo(X + 8, Y - 3); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = open ? '#ffd76f' : '#d6cfbf'; ctx.beginPath(); ctx.moveTo(X + 7, Y - 11); ctx.lineTo(X - 4.5, Y - 11); ctx.lineTo(X - 8.6, Y - 7.5); ctx.lineTo(X - 4.5, Y - 4); ctx.lineTo(X + 7, Y - 4); ctx.closePath(); ctx.fill();
+      // Custom painted mini compass dial (sifar emoji)
+      ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = '#5c3410'; ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(X + 1.5, Y - 7.5, 3, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d32f2f'; ctx.beginPath(); ctx.moveTo(X + 1.5, Y - 9.8); ctx.lineTo(X + 2.5, Y - 7.5); ctx.lineTo(X + .5, Y - 7.5); ctx.closePath(); ctx.fill();
+      return;
+    }
     if (e.kind === 'rune') {
       ctx.fillStyle = `rgba(190,140,255,${.25 + .2 * Math.sin(time / 300)})`; ctx.beginPath(); ctx.arc(X, Y, 10, 0, 7); ctx.fill();
       drawSprite('🔮', X, Y - 2 + b, 13); return;
@@ -1512,14 +1604,16 @@ var KJL2=(function(){
     $('touchTip').textContent = isMs ? '👆 Ketuk atau leret pada peta' : '👆 Tap or swipe on the map';
     refreshTouchAction();
     $('arcadeLabel').textContent = lang === 'ms' ? 'Makmal Mini' : 'Science Arcade';
+    $('petaLabel').textContent = lang === 'ms' ? 'Peta Wilayah' : 'Region Map';
     $('wardLabel').textContent = lang === 'ms' ? 'Almari' : 'Wardrobe';
     $('licBtn').textContent = full ? lT().licBtn : lT().lockBtn; $('licBtn').classList.toggle('demo-chip', !full);
     const q = t().q, f = st.f;
     const raftN = st.raft.length;
     const line = !f.talked ? q.talk : !f.raft ? q.raft(raftN) : !f.lintah ? q.cross : !f.egg ? q.egg : !f.ketam ? q.ketam : !st.gone.includes('gate') ? q.gate : !f.buaya ? q.buaya : q.done(st.chests.length);
+    const newRoute = f.buaya && full && !(st.dunia && (st.dunia.visited || []).includes('laluan-1'));
     const stageN = !f.talked ? 0 : !f.raft ? 1 : !f.lintah ? 2 : !f.egg ? 3 : !f.ketam ? 4 : !st.gone.includes('gate') ? 5 : !f.buaya ? 6 : 7;
-    $('quest').innerHTML = `<div class="quest-heading"><span>🧭 ${esc(t().quest)} ${Math.min(stageN + 1, 7)}/7</span><span>✨ ${Object.keys(st.arcade || {}).filter(k => st.arcade[k]).length}/7</span></div><div class="quest-text">${esc(line)}</div><div class="quest-progress"><i style="width:${stageN / 7 * 100}%"></i></div>`;
-    if (!full && st.f.lintah) $('quest').querySelector('.quest-text').textContent = lang === 'ms' ? 'Bab 1 selesai! Buka versi penuh untuk meneruskan kisah.' : 'Chapter 1 done! Unlock the full version to continue the story.';
+    $('quest').innerHTML = `<div class="quest-heading"><span>🧭 ${esc(t().quest)} ${Math.min(stageN + 1, 7)}/7</span><span>✨ ${Object.keys(st.arcade || {}).filter(k => st.arcade[k]).length}/7</span></div><div class="quest-text">${esc(newRoute ? (lang === 'ms' ? 'Baharu! Ikut papan tanda 🧭 di hujung barat kampung ke Laluan Kompas' : 'New! Follow the 🧭 sign at the west end of the village to the Compass Trail') : line)}</div><div class="quest-progress"><i style="width:${stageN / 7 * 100}%"></i></div>`;
+    if (!full && st.f.lintah) $('quest').querySelector('.quest-text').textContent = lang === 'ms' ? 'Bab 1 selesai! Intai Peta Wilayah 🗺️ atau buka versi penuh untuk meneruskan kisah.' : 'Chapter 1 done! Preview the Region Map 🗺️ or unlock the full version to continue.';
   }
   function gainXP(n) { const b = level(); st.xp += n; save(); hud(); if (level() > b) { toast(t().levelUp(level())); SFX.win(); } }
   function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; $('stage').appendChild(d); setTimeout(() => d.remove(), 1700); }
@@ -1535,12 +1629,14 @@ var KJL2=(function(){
       const keepOpen = !$('ov').hidden && $('ov').dataset.keep;
       const show = () => {
         const ln = lines[i], w = WHO[ln.who], text = tx(ln.text); voice(ln.text);
-        const o = openOv('', `<div class="dlg" data-adv role="button" tabindex="0"><span class="face">${w.face}</span><div class="body"><b>${esc(tx(w.name))}</b><p id="dl"></p></div><span class="more">▼</span></div>`);
-        const el = $('dl'); let k = 0; full = false; clearInterval(timer);
+        const o = openOv('', `<div class="dlg" data-adv role="button" tabindex="0"><span class="face">${w.face}</span><div class="body"><div class="dlg-head"><b>${esc(tx(w.name))}</b><button class="speak-btn" id="dlgSpeak" type="button">🔊 ${esc(lang === 'ms' ? 'Ulang Suara' : 'Replay Voice')}</button></div><p id="dl"></p></div><span class="more">▼</span></div>`);
+        const el = $('dl'), spk = $('dlgSpeak'); let k = 0; full = false; clearInterval(timer);
+        if (spk) spk.onclick = ev => { ev.stopPropagation(); voice(ln.text, { force: true }); };
         if (reduce) { el.textContent = text; full = true; }
         else timer = setInterval(() => { k += 2; el.textContent = text.slice(0, k); if (k % 6 === 0) SFX.talk(); if (k >= text.length) { clearInterval(timer); full = true; } }, 24);
         o.querySelector('.dlg').onclick = () => {
           if (!full) { clearInterval(timer); el.textContent = text; full = true; return; }
+          stopVoice();
           i++; if (i < lines.length) show(); else { closeOv(); res(); }
         };
         o.querySelector('.dlg').focus();
@@ -1731,22 +1827,53 @@ var KJL2=(function(){
         raged = true; o.classList.add('rage'); deck = shuffle(POOLS.hard); qi = 0; limit = foe.rageTime;
         SFX.bad(); fx('stage', 'shake'); banner(tx(TEXT.rageOn)); await wait(1500);
       };
+      const CABARAN_MS = 45000;
+      const stopTimer = () => { clearTimeout(tmo); tmo = null; if (timerAnim) { try { timerAnim.cancel(); } catch {} timerAnim = null; } };
+      const startSoftTimer = () => {
+        stopTimer();
+        if (st.dunia.timerMode !== 'cabaran') return;
+        const tm = $('tm'), note = $('tmNote');
+        if (!tm) return;
+        if (tm.animate) timerAnim = tm.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: CABARAN_MS, fill: 'forwards' });
+        tmo = setTimeout(() => {
+          combo = 0;
+          const cb = $('comboTxt'); if (cb) cb.textContent = '';
+          if (note) note.textContent = lang === 'ms' ? '⏱️ Masa bonus 45s tamat — tak apa! Hati kekal selamat, pilih jawapan dengan tenang.' : '⏱️ 45s bonus ended — no worries! Hearts stay safe, take your time.';
+        }, CABARAN_MS);
+      };
       const ask = () => {
+        stopTimer();
         if (qi >= deck.length) { deck = shuffle(raged ? POOLS.hard : POOLS[foe.pool]); qi = 0; }
         const q = deck[qi++];
         const opts = q.keep ? q.o.map((x, i) => ({ x, i })) : shuffle(q.o.map((x, i) => ({ x, i })));
-        $('below').innerHTML = `<div class="row" style="justify-content:space-between"><small>${esc(t().turn)}${raged ? ' · 🔥 ' + esc(t().rage) : ''}</small><span class="combo">${combo >= 2 ? esc(t().combo(combo)) : ''}</span></div>
-          <div class="timer"><i id="tm"></i></div><p class="q">${esc(tx(q.q))}</p>${(voice(q.q), '')}
+        const isCab = st.dunia.timerMode === 'cabaran';
+        const lblSantai = lang === 'ms' ? '🌿 Mod Santai' : '🌿 Relaxed Mode';
+        const lblCab = lang === 'ms' ? '⏱️ Cabaran 45s' : '⏱️ 45s Challenge';
+        const lblReplay = lang === 'ms' ? 'Ulang Suara' : 'Replay Voice';
+        $('below').innerHTML = `<div class="battle-meta"><small>${esc(t().turn)}${raged ? ' · 🔥 ' + esc(t().rage) : ''}</small><div class="row" style="gap:6px"><span class="combo" id="comboTxt">${combo >= 2 ? esc(t().combo(combo)) : ''}</span><button class="mode-pill${isCab ? ' cabaran' : ''}" id="modeToggle" type="button">${esc(isCab ? lblCab : lblSantai)}</button></div></div>
+          <div class="timer soft${isCab ? '' : ' santai'}" id="tmWrap"><i id="tm"></i></div>
+          <p class="timer-note" id="tmNote">${esc(isCab ? (lang === 'ms' ? 'Pemasa 45s bermula selepas suara tamat · Hati tidak ditolak jika masa habis.' : '45s bonus starts after voice ends · No heart loss on timeout.') : (lang === 'ms' ? 'Mod Santai · Jawab berturut-turut untuk serangan Kombo 2×!' : 'Relaxed Mode · Answer in a row for a 2× Combo attack!'))}</p>
+          <div class="battle-qrow"><p class="q">${esc(tx(q.q))}</p><button class="speak-btn" id="qSpeak" type="button">🔊 ${esc(lblReplay)}</button></div>
           <div class="opts">${opts.map(({ x }, k) => `<button class="opt" type="button" id="o${k}"><span class="em">${x[0]}</span><span>${esc(lang === 'ms' ? x[1] : x[2])}</span></button>`).join('')}</div>`;
-        const tm = $('tm'); if (tm.animate) timerAnim = tm.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: limit, fill: 'forwards' });
-        clearTimeout(tmo); tmo = setTimeout(() => choose(q, -1, -1, opts), limit);
+        $('qSpeak').onclick = () => voice(q.q, { force: true });
+        $('modeToggle').onclick = () => {
+          st.dunia.timerMode = st.dunia.timerMode === 'cabaran' ? 'santai' : 'cabaran'; save();
+          const nowCab = st.dunia.timerMode === 'cabaran';
+          $('modeToggle').className = 'mode-pill' + (nowCab ? ' cabaran' : '');
+          $('modeToggle').textContent = nowCab ? lblCab : lblSantai;
+          $('tmWrap').classList.toggle('santai', !nowCab);
+          $('tmNote').textContent = nowCab ? (lang === 'ms' ? 'Pemasa 45s aktif · Hati tidak ditolak jika masa habis.' : '45s bonus active · No heart loss on timeout.') : (lang === 'ms' ? 'Mod Santai aktif · Jawab berturut-turut untuk Kombo 2×!' : 'Relaxed Mode active · Build streaks for 2× Combo!');
+          if (nowCab) startSoftTimer(); else stopTimer();
+        };
+        voice(q.q, { onEnd: () => { if (st.dunia.timerMode === 'cabaran') startSoftTimer(); } });
         opts.forEach(({ i }, k) => { $('o' + k).onclick = () => choose(q, i, k, opts); });
         taunt();
       };
       const choose = async (q, i, k, opts) => {
-        clearTimeout(tmo); if (timerAnim) timerAnim.pause();
+        stopTimer(); stopVoice();
         $('below').querySelectorAll('.opt').forEach(b => b.disabled = true);
         const ok = i === q.a;
+        recordB1Mastery('ketumpatan', ok);
         if (k >= 0) $('o' + k).classList.add(ok ? 'right' : 'wrong');
         if (ok) {
           combo++; const big = combo >= 3, dmg = big ? 2 : 1;
@@ -1765,9 +1892,12 @@ var KJL2=(function(){
           const fl = document.createElement('div'); fl.className = 'flash'; o.appendChild(fl); setTimeout(() => fl.remove(), 500);
           if (raged && hp < foe.hp) { hp++; setTimeout(() => pop('fs', t().heal), 250); }   // the enraged boss heals on your mistakes
           bars(); await wait(400);
-          $('below').insertAdjacentHTML('beforeend', `<div class="why"><b>${esc(i === -1 ? t().timeout : t().hurt)}</b> ${esc(t().know)} ${esc(tx(q.why))}${(voice(q.why), '')}</div><div class="row"><button class="btn" id="cn" type="button" data-adv>${esc(hearts ? t().go : t().retry)}</button></div>`);
+          $('below').insertAdjacentHTML('beforeend', `<div class="why"><div class="why-row"><span><b>${esc(t().hurt)}</b> ${esc(t().know)} ${esc(tx(q.why))}</span><button class="speak-btn" id="whySpeak" type="button">🔊 ${esc(lang === 'ms' ? 'Ulang Suara' : 'Replay Voice')}</button></div></div><div class="row"><button class="btn" id="cn" type="button" data-adv>${esc(hearts ? t().go : t().retry)}</button></div>`);
+          voice(q.why);
+          $('whySpeak').onclick = () => voice(q.why, { force: true });
           $('cn').focus();
           $('cn').onclick = () => {
+            stopVoice();
             if (hearts > 0) return ask();
             $('below').innerHTML = `<p class="q">${esc(t().lose)}</p><div class="row"><button class="btn" id="rt" type="button" data-adv>${esc(t().retry)}</button></div>`;
             $('rt').focus(); $('rt').onclick = () => { hearts = maxH(); hp = foe.hp; combo = 0; raged = false; limit = foe.time; o.classList.remove('rage'); deck = shuffle(POOLS[foe.pool]); qi = 0; bars(); ask(); };
@@ -1813,6 +1943,7 @@ var KJL2=(function(){
       if (e.id === 'kancil') {
         if (!f.talked) { await dialog(TEXT.intro); f.talked = true; save(); gainXP(10); grant('cap'); }
         else if (!f.raft) await dialog(TEXT.kancilMore(3 - st.raft.length));
+        else if (f.buaya && !f.kemarau) { await dialog(TEXT.kemarau); f.kemarau = true; save(); }
         else await dialog(TEXT.kancilAfter);
       } else if (e.id === 'lintah') {
         await dialog(TEXT.lintahIn); await battle('lintah'); await dialog(TEXT.lintahOut); f.lintah = true; st.gone.push('lintah'); save(); grant('goggles');
@@ -1825,7 +1956,7 @@ var KJL2=(function(){
         else { await dialog(TEXT.ketamIn); await battle('ketam'); await dialog(TEXT.ketamOut); f.ketam = true; st.gone.push('ketam'); save(); grant('helmet'); }
       } else if (e.id === 'buaya') {
         await dialog(TEXT.buayaIn); await battle('buaya'); f.buaya = true; st.gone.push('buaya'); save(); grant('crown'); grant('royal');
-        await dialog(TEXT.buayaOut); ending();
+        await dialog(TEXT.buayaOut); await dialog(TEXT.kemarau); f.kemarau = true; save(); ending();
       } else if (e.kind === 'chest') {
         await dialog(TEXT.chestIn); await chest(e);
       } else if (e.kind === 'gate') {
@@ -1837,6 +1968,9 @@ var KJL2=(function(){
       } else if (e.kind === 'lab') {
         if (arcadeLocked(e.lab)) { setTimeout(() => demoEnd('locked')); return; }
         arcadeOrigin = 'world'; startArcade(e.lab);
+      } else if (e.kind === 'exit1') {
+        if (!f.buaya || !full) await dialog(TEXT.exitTutup);
+        else { if (!f.kemarau) { await dialog(TEXT.kemarau); f.kemarau = true; save(); } await dialog(TEXT.exitBuka); keLaluan1(); }
       } else if (e.kind === 'door') {
         if (!f.key) await dialog(TEXT.doorLocked);
         else { SFX.pick(); st.gone.push('door'); save(); await dialog(TEXT.doorOpen); gainXP(10); }
@@ -1850,9 +1984,22 @@ var KJL2=(function(){
     for (let i = 0; i < 30; i++) particles.push({ x: 31 * TS + 8, y: 4 * TS + 8, vx: (Math.random() - .5) * 3, vy: (Math.random() - .5) * 3, life: 40, c: 'rgba(200,190,170,.9)', r: 2 });
   }
 
+  // Peta besar SPA: pindah lancar ke Laluan Kompas (dunia.html#laluan-1)
+  function keLaluan1() {
+    st.dunia = Object.assign(st.dunia || {}, { from: 'bandar-1' }); save();
+    openOv('title-screen', `<div class="hero-content"><div class="art">🧭</div><div class="eyebrow">✦ ${lang === 'ms' ? 'MENUJU KE' : 'HEADING TO'} ✦</div><h1>${lang === 'ms' ? 'Laluan<br><span>Kompas</span>' : 'Compass<br><span>Trail</span>'}</h1></div>`);
+    $('controls').hidden = true; MUSIC.play(null);
+    setTimeout(() => { location.href = 'dunia.html' + location.search + '#laluan-1'; }, 550);
+  }
   function ending() {
     const o = openOv('title-screen', `<div class="art">${wImg('kancil')}${avImg()}${wImg('timah')}</div><h1>${esc(t().end)}</h1><p>${esc(t().endSub(st.stars, st.chests.length))}</p>
-      <div class="row" style="justify-content:center"><button class="btn" id="ex" type="button" data-adv>${esc(t().explore)}</button><button class="btn ghost" id="ag" type="button">${esc(t().again)}</button></div>`);
+      <div class="row" style="justify-content:center"><button class="btn" id="ex" type="button" data-adv>${esc(t().explore)}</button><button class="btn ghost" id="ag" type="button">${esc(t().again)}</button></div>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        ${full ? `<button class="btn" id="kl1" type="button">🧭 ${lang === 'ms' ? 'Teruskan kembara ke Laluan Kompas' : 'Continue to Compass Trail'}</button>` : ''}
+        <button class="btn secondary" id="kpeta" type="button">🗺️ ${lang === 'ms' ? 'Lihat Peta Wilayah' : 'View Region Map'}</button>
+      </div>`);
+    if ($('kl1')) $('kl1').onclick = keLaluan1;
+    if ($('kpeta')) $('kpeta').onclick = () => { st.dunia = Object.assign(st.dunia || {}, { at: 'bandar-1' }); save(); location.href = 'dunia.html' + location.search + '#peta'; };
     $('ex').onclick = closeOv;
     $('ag').onclick = () => { st = fresh(); save(); location.reload(); };
   }
@@ -2508,8 +2655,14 @@ var KJL2=(function(){
   const BLOCKED = [];   // licence IDs ("HS-XXXXX-XXXXX") that were leaked publicly
   const LIC_KEY = 'hikayat_licence';
   let licence = null, full = false;
-  const checkLicence = s => { try { const b=KJL2.find(s);return b?KJL2.verify(b,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(s,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl); } catch (e) { return { ok: false, reason: 'error' }; } };
+  const checkLicence = s => { try { const b=KJL2.find(s);return b?KJL2.verify(b,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(s,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl,true); } catch (e) { return { ok: false, reason: 'error' }; } };
   { let s = null; try { s = localStorage.getItem(LIC_KEY); } catch (e) {} if (s) { const r = checkLicence(s); if (r.ok) { licence = r; full = true; } } }
+  // Peta besar: mod uji Afiq pada pratonton (*.dunia-sai.pages.dev & localhost sahaja, tiada di laman live)
+  try {
+    const ujiHost = /\.dunia-sai\.pages\.dev$/.test(location.hostname) || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (ujiHost && /[?&]uji=1/.test(location.search)) sessionStorage.setItem('hs-uji', '1');
+    if (ujiHost && sessionStorage.getItem('hs-uji') === '1') full = true;
+  } catch (e) {}
   const LT = {
     ms: { lockBtn: '🔒 Versi penuh', licBtn: '👨‍👩‍👧 Lesen', demoTag: 'Versi percubaan · Bab 1 percuma',
       demoDoneT: 'Tamat Bab 1! 🎉', demoDone: 'Syabas! Kamu berjaya menyeberang sungai dan menewaskan Lintah Lumpur. Kisah ini bersambung dalam versi penuh.',
@@ -2749,11 +2902,12 @@ var KJL2=(function(){
   }
   function openWardrobe() { if (mode === 'busy' && !arcadeOpen && $('ov').className.indexOf('lic-screen') < 0) return; licBack = null; wardrobe(); }
   $('wardBtn').onclick = openWardrobe;
+  $('petaBtn').onclick = () => { if (mode === 'busy' && !arcadeOpen && $('ov').className.indexOf('title-screen') < 0) return; st.dunia = Object.assign(st.dunia || {}, { at: 'bandar-1' }); save(); try { sessionStorage.setItem('hs-lang', lang); } catch {} location.href = 'dunia.html' + location.search + '#peta'; };
   refreshHero();
 
   $('mute').onclick = () => { muted = !muted; if (muted) stopVoice(); MUSIC.setMuted(muted); $('mute').textContent = muted ? '🔇' : '🔊'; };
   $('arcade').onclick = () => { if (arcadeOpen) showArcadeHub(); else if (mode === 'world' || mode === 'title') showArcadeHub(); };
-  $('lang').onclick = () => { lang = lang === 'ms' ? 'en' : 'ms'; hud(); if (arcadeOpen) { if (arcadeGame) drawArcadeLevel(); else showArcadeHub(); } else if (mode === 'title') title(); };
+  $('lang').onclick = () => { lang = lang === 'ms' ? 'en' : 'ms'; try { sessionStorage.setItem('hs-lang', lang); } catch {} hud(); if (arcadeOpen) { if (arcadeGame) drawArcadeLevel(); else showArcadeHub(); } else if (mode === 'title') title(); };
 
   if (false) window.__hk = { st: () => st, P, ENT, walkTo, interact, mode: () => mode, setPos: (x, y) => { P.x = x; P.y = y; P.moving = false; }, hearts: () => hearts, god: ms => { invulnUntil = now + ms; }, push: (dx, dy) => tryMove(dx, dy), ROCKS };
 
@@ -2820,7 +2974,15 @@ var KJL2=(function(){
     MUSIC.play(musicBattle ? 'battle' : (mode !== 'title' && !arcadeOpen && inCave(P.x, P.y)) ? 'cave' : 'field');
     MUSIC.setDuck(!!(curV && !curV.paused)); }, 400);
 
-  hud(); title(); requestAnimationFrame(frame);
+  // Peta besar SPA: datang balik dari Laluan Kompas / Peta Wilayah (index.html#main) terus ke peta
+  if (st.dunia) st.dunia.at = 'bandar-1';
+  if (location.hash === '#main' && st.av) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    if (st.dunia && st.dunia.from === 'laluan-1') { P.x = 3; P.y = 9; P.px = P.x * TS; P.py = P.y * TS; P.face = 1; }
+    if (st.dunia) st.dunia.from = null;
+    save(); hud(); closeOv();
+  } else { hud(); title(); }
+  requestAnimationFrame(frame);
 })();
 </script>
 
