@@ -11,22 +11,22 @@
   const PIN_KEY = 'ds_parent_pin_v1';
 
   const GAMES = [
-    { id: 'kenal-jawi', name: 'Kenal Jawi', path: '/app/kenal-jawi/', img: '/img/kenal-jawi.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6'], ageText: 'Umur 4–6', subject: 'Jawi DBP', free: false, price: 'RM9.90', priceNum: 9.9, trial: '17 huruf pertama percuma', size: '4 MB', inBundle: true, desc: 'Kenal 37 huruf Jawi DBP sambil bermain, lengkap dengan suara sebutan yang jelas dan 8 permainan mini interaktif.' },
-    { id: 'wira-matematik', name: 'Wira Matematik', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 5–10', subject: 'Matematik KSSR', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Dunia 1 hingga 5 percuma', size: '8 MB', inBundle: true, desc: 'RPG Matematik 14 dunia & 42 pertempuran: tambah, tolak, darab, bahagi, wang, masa, pecahan, ukuran dan data. Dwibahasa BM & English.' },
-    { id: 'kenal-abc', name: 'Kenal ABC', path: '/app/kenal-abc/', img: '/img/kenal-abc.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6'], ageText: 'Umur 4–6', subject: 'ABC & Fonik', free: false, price: 'RM5', priceNum: 5, trial: 'Huruf A hingga Q percuma', size: '4 MB', inBundle: true, desc: 'Asas huruf A hingga Z dengan bunyi fonik, gambar berwarna, latihan suku kata KV+KV dan eja perkataan.' },
-    { id: 'boss-gerai', name: 'Boss Gerai', path: '/app/boss-gerai/', img: '/img/boss-gerai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–12', subject: 'Duit & Niaga', free: false, price: 'RM9.90', priceNum: 9.9, trial: '3 lokasi Kuala Lumpur percuma', size: '6 MB', inBundle: true, desc: 'Buka gerai di 10 pasar malam Malaysia: gabung bahan, masak 60 menu warisan dan kira baki duit pembeli dengan tepat. Lesen ini turut membuka Street Venture!' },
-    { id: 'ember-code', name: 'Ember Code', path: '/app/ember-code/', img: '/img/ember-code.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', subject: 'Koding Python', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 (peta 1–3) percuma', size: '5 MB', inBundle: true, desc: 'Tower defence sambil belajar kod: susun arahan JIKA, ULANG & SASAR supaya menara berfikir sendiri, kemudian lihat padanan kod Python sebenar. 15 peta.' },
-    { id: 'hikayat-sungai', name: 'Hikayat Sungai Ilmu', path: '/app/hikayat-sungai/', img: '/img/hikayat-sungai.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9'], ageText: 'Umur 7–9', subject: 'Sains KSSR', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 penuh percuma', size: '7 MB', inBundle: true, desc: 'Pengembaraan RPG Sains bersama Sang Kancil berlatar kampung lukisan tangan, selari dengan silibus Sains KSSR Malaysia. Dwibahasa BM & English.' },
-    { id: 'lembah-embun', name: 'Lembah Embun', path: '/app/lembah-embun/', img: '/img/lembah-embun.jpg', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6', '7-9', '10-14'], ageText: 'Semua Umur', subject: 'Santai & Jawi', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', size: '5 MB', inBundle: true, desc: 'Ladang fantasi di kampung halaman: bertani, memancing, bela ayam & tangkap kupu-kupu. Setiap item tercatat dalam Kamus Kampung Rumi & Jawi.' },
-    { id: 'nakhoda-jawi', name: 'Nakhoda Jawi', path: '/app/nakhoda-jawi/', img: '/img/nakhoda-jawi.jpg', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', subject: 'Jawi Lanjutan', free: false, price: 'RM14.90', priceNum: 14.9, trial: '7 pulau pertama percuma', size: '7 MB', inBundle: true, desc: 'Belayar merentas 18 pulau menguasai 14 kaedah ejaan Jawi DBP, 3 Mini Boss dan Pulau Lanun dengan suara nakhoda BM.' },
-    { id: 'robot-rumble-3d', name: 'Robot Rumble 3D', path: '/app/robot-rumble-3d/', img: '/img/robot-rumble-3d.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 8–14', subject: 'Robotik 3D', free: false, price: '2D + 3D RM19.90', priceNum: 19.9, trial: 'Misi M26 hingga M28 percuma', size: '6 MB', inBundle: false, desc: 'Sambungan 3D Robot Rumble: pandu robot ciptaan sendiri merentas 5 pulau dalam 18 misi dan berlumba bersama sehingga 8 rakan dalam Bilik.' },
-    { id: 'wonder-island', name: 'Wonder Island', path: '/app/wonder-island/', img: '/img/wonder-island.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6', '7-9'], ageText: 'Umur 4–7', subject: 'English', free: false, price: 'RM14.90', priceNum: 14.9, trial: 'Dunia Explore (6 game) percuma', size: '20 MB', inBundle: true, desc: 'Belajar kosa kata dan ungkapan Bahasa Inggeris secara semula jadi melalui 22 permainan mini yang ceria.' },
-    { id: 'kembara-malaysia', name: 'Kembara Malaysia Kita', path: '/app/kembara-malaysia/', img: '/img/kembara-malaysia.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–10', subject: 'Geografi MY', free: false, price: 'RM14.90', priceNum: 14.9, trial: '4 negeri Utara & 3 arked percuma', size: '6 MB', inBundle: true, desc: 'Jelajah 16 destinasi Malaysia: kenali bendera negeri, mercu tanda, warisan budaya dan haiwan bersama pasport & sijil.' },
-    { id: 'robot-rumble', name: 'Robot Rumble', path: '/app/robot-rumble/', img: '/img/robot-rumble.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 8–14', subject: 'Robotik & Fizik', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Misi M1 hingga M5 percuma', size: '5 MB', inBundle: true, desc: 'Bina robot, tulis kod dan uji di 25 misi: kuasai tork, geseran, sensor dan tenaga dengan suara BEEP Bahasa Melayu.' },
-    { id: 'street-venture', name: 'Street Venture', path: '/app/street-venture/', img: '/img/street-venture.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–12', subject: 'Duit & Niaga', free: false, price: 'Bonus Boss Gerai', priceNum: 9.9, trial: '3 lokasi Kuala Lumpur percuma', size: '5 MB', inBundle: true, desc: 'Versi klasik Boss Gerai: ambil pesanan dalam BM, English & Mandarin, masak, kira baki duit dan urus stok gerai. Dibuka percuma dengan lesen Boss Gerai!' },
-    { id: 'awanara', name: 'AWANARA — The Living Isle', path: '/app/awanara/', img: '/img/awanara.jpg', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['4-6', '7-9', '10-14'], ageText: 'Semua Umur', subject: 'Santai & Zen', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', size: '8 MB', inBundle: true, desc: 'Pulau terapung yang tenang di atas lautan awan: berkebun, bancuh teh untuk tetamu Cloudrest dan Mod Zen tanpa pemasa atau tekanan.' },
-    { id: 'misi-selamat-ubat', name: 'Misi Selamat Ubat', path: '/app/misi-selamat-ubat/', img: '/img/misi-selamat-ubat.jpg?v=live3', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9', '10-14'], ageText: 'Umur 9–12', subject: 'Kesihatan', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', size: '4 MB', inBundle: true, desc: 'Belajar simpan ubat selamat di rumah dan jadi pegawai farmasi cilik yang menyemak label, tarikh luput dan ubat rosak di kaunter.' },
-    { id: 'skuad-penjaga-sungai', name: 'Skuad Penjaga Sungai', path: '/app/skuad-penjaga-sungai/', img: '/img/skuad-penjaga-sungai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', subject: 'Alam Sekitar', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', size: '5 MB', inBundle: true, desc: 'Asingkan sisa kitar semula sebelum jatuh ke sungai dan cuci penapis air berlapis merentas 15 peta dari hulu kampung ke hutan bakau.' }
+    { id: 'kenal-jawi', name: 'Kenal Jawi', nameEn: 'Kenal Jawi', nameJawi: 'كنل جاوي', path: '/app/kenal-jawi/', img: '/img/kenal-jawi.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'Jawi DBP', subjEn: 'Malay Jawi', subjJawi: 'جاوي د.ب.ڤ', free: false, price: 'RM9.90', priceNum: 9.9, trial: '17 huruf pertama percuma', trialCard: '🎁 Demo percuma: 17 huruf pertama', trialEn: '🎁 Free demo: first 17 letters', trialJawi: '🎁 ديمو ڤرچوما: 17 حروف ڤرتام', size: '4 MB', inBundle: true, desc: 'Kenal 37 huruf Jawi DBP sambil bermain, lengkap dengan suara sebutan yang jelas dan 8 permainan mini interaktif.', descEn: 'Learn all 37 DBP Malay Jawi letters through play, with clear voice pronunciation and 8 interactive mini-games.', descJawi: 'كنل 37 حروف جاوي د.ب.ڤ سمبيل برماءين، لڠكڤ دڠن سوارا سبوتن يڠ جلس دان 8 ڤرماءينن ميني اينتركتيف.' },
+    { id: 'wira-matematik', name: 'Wira Matematik', nameEn: 'Math Hero (Wira Matematik)', nameJawi: 'ويرا ماتماتيك', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 5–10', ageEn: 'Ages 5–10', ageJawi: 'عمور 5–10', subject: 'Matematik KSSR', subjEn: 'KSSR Maths', subjJawi: 'ماتماتيك', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Dunia 1 hingga 5 percuma', trialCard: '🎁 Demo percuma: Dunia 1–5', trialEn: '🎁 Free demo: Worlds 1–5', trialJawi: '🎁 ديمو ڤرچوما: دنيا 1–5', size: '8 MB', inBundle: true, desc: 'RPG Matematik 14 dunia & 42 pertempuran: tambah, tolak, darab, bahagi, wang, masa, pecahan, ukuran dan data. Dwibahasa BM & English.', descEn: 'Math RPG with 14 worlds & 42 battles: addition, subtraction, multiplication, division, money, time, fractions & data. Bilingual BM & EN.', descJawi: 'ار.ڤي.جي ماتماتيك 14 دنيا دان 42 ڤرتمڤورن: تمبه، تولق، ضرب، بهاڬي، واڠ، ماس، ڤچهن دان داتا.' },
+    { id: 'kenal-abc', name: 'Kenal ABC', nameEn: 'Kenal ABC Phonics', nameJawi: 'كنل ABC', path: '/app/kenal-abc/', img: '/img/kenal-abc.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'ABC & Fonik', subjEn: 'ABC & Phonics', subjJawi: 'ABC دان فونيك', free: false, price: 'RM5', priceNum: 5, trial: 'Huruf A hingga Q percuma', trialCard: '🎁 Demo percuma: Huruf A–Q', trialEn: '🎁 Free demo: Letters A–Q', trialJawi: '🎁 ديمو ڤرچوما: حروف A–Q', size: '4 MB', inBundle: true, desc: 'Asas huruf A hingga Z dengan bunyi fonik, gambar berwarna, latihan suku kata KV+KV dan eja perkataan.', descEn: 'A to Z letter foundations with phonics sounds, colorful visuals, syllable blending (KV+KV), and spelling practice.', descJawi: 'اساس حروف A هيڠڬ Z دڠن بوڽي فونيك، ڬمبر برورنا، لاتيهن سوكو كات دان ايجاءن ڤركاتاءن.' },
+    { id: 'boss-gerai', name: 'Boss Gerai', nameEn: 'Boss Gerai (Stall Boss)', nameJawi: 'بوس ڬراي', path: '/app/boss-gerai/', img: '/img/boss-gerai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–12', ageEn: 'Ages 6–12', ageJawi: 'عمور 6–12', subject: 'Duit & Niaga', subjEn: 'Money & Shop', subjJawi: 'دويت دان نياڬ', free: false, price: 'RM9.90', priceNum: 9.9, trial: '3 lokasi Kuala Lumpur percuma', trialCard: '🎁 Demo percuma: 3 lokasi KL', trialEn: '🎁 Free demo: 3 KL locations', trialJawi: '🎁 ديمو ڤرچوما: 3 لوكاسي KL', size: '6 MB', inBundle: true, desc: 'Buka gerai di 10 pasar malam Malaysia: gabung bahan, masak 60 menu warisan dan kira baki duit pembeli dengan tepat. Lesen ini turut membuka Street Venture!', descEn: 'Run a stall across 10 Malaysian night markets: combine ingredients, cook 60 heritage dishes, and calculate exact Ringgit change. Unlocks Street Venture free!', descJawi: 'بوك ڬراي د 10 ڤاسر مالم مليسيا: ماسق 60 مينو واريثن دان كيرا باقي دويت ڤمبلي دڠن تڤت.' },
+    { id: 'ember-code', name: 'Ember Code', nameEn: 'Ember Code', nameJawi: 'ايمبر كود', path: '/app/ember-code/', img: '/img/ember-code.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Koding Python', subjEn: 'Python Coding', subjJawi: 'كوديڠ ڤايثون', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 (peta 1–3) percuma', trialCard: '🎁 Demo percuma: 3 peta awal', trialEn: '🎁 Free demo: first 3 maps', trialJawi: '🎁 ديمو ڤرچوما: 3 ڤتا اول', size: '5 MB', inBundle: true, desc: 'Tower defence sambil belajar kod: susun arahan JIKA, ULANG & SASAR supaya menara berfikir sendiri, kemudian lihat padanan kod Python sebenar. 15 peta.', descEn: 'Tower defense meets real coding: program IF, LOOP & TARGET logic for smart towers, then see the real Python equivalent across 15 maps.', descJawi: 'بلاجر كوديڠ سمبيل برماءين: سوسون ارهن جك، اولڠ دان ساسر، كمودين ليهت كود ڤايثون سبنر.' },
+    { id: 'hikayat-sungai', name: 'Hikayat Sungai Ilmu', nameEn: 'River of Science RPG', nameJawi: 'حكايت سوڠاي علمو', path: '/app/hikayat-sungai/', img: '/img/hikayat-sungai.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9'], ageText: 'Umur 7–9', ageEn: 'Ages 7–9', ageJawi: 'عمور 7–9', subject: 'Sains KSSR', subjEn: 'KSSR Science', subjJawi: 'ساءينس KSSR', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 penuh percuma', trialCard: '🎁 Demo percuma: Bab 1 penuh', trialEn: '🎁 Free demo: full Chapter 1', trialJawi: '🎁 ديمو ڤرچوما: باب 1 ڤنوه', size: '7 MB', inBundle: true, desc: 'Pengembaraan RPG Sains bersama Sang Kancil berlatar kampung lukisan tangan, selari dengan silibus Sains KSSR Malaysia. Dwibahasa BM & English.', descEn: 'Hand-painted Malaysian kampung Science RPG with Sang Kancil, aligned to Malaysia KSSR Science syllabus. Bilingual BM & English.', descJawi: 'ڤڠمباراءن ساءينس برسام سڠ كنچيل برلاتركن كمڤوڠ لوكيسن تاڠن مڠيكوت سيليبوس ساءينس مليسيا.' },
+    { id: 'lembah-embun', name: 'Lembah Embun', nameEn: 'Lembah Embun (Dew Valley)', nameJawi: 'لمبه امبون', path: '/app/lembah-embun/', img: '/img/lembah-embun.jpg', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6', '7-9', '10-14'], ageText: 'Semua Umur', ageEn: 'All Ages', ageJawi: 'سموا عمور', subject: 'Santai & Jawi', subjEn: 'Cozy & Jawi', subjJawi: 'سنتاي دان جاوي', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', trialCard: '✨ 100% Percuma Selamanya!', trialEn: '✨ 100% Free Forever!', trialJawi: '✨ 100% ڤرچوما سلاماڽ!', size: '5 MB', inBundle: true, desc: 'Ladang fantasi di kampung halaman: bertani, memancing, bela ayam & tangkap kupu-kupu. Setiap item tercatat dalam Kamus Kampung Rumi & Jawi.', descEn: 'Cozy kampung farming adventure: plant crops, go fishing, raise chickens & catch butterflies — with a built-in Rumi & Jawi Kampung Dictionary.', descJawi: 'لادڠ سنتاي د كمڤوڠ هلامن: برتاني، ممنچيڠ دان تڠكڤ كوڤو-كوڤو برسام قاموس رومي دان جاوي.' },
+    { id: 'nakhoda-jawi', name: 'Nakhoda Jawi', nameEn: 'Nakhoda Jawi (Jawi Captain)', nameJawi: 'نخدا جاوي', path: '/app/nakhoda-jawi/', img: '/img/nakhoda-jawi.jpg', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Jawi Lanjutan', subjEn: 'Advanced Jawi', subjJawi: 'جاوي لنجوتن', free: false, price: 'RM14.90', priceNum: 14.9, trial: '7 pulau pertama percuma', trialCard: '🎁 Demo percuma: 7 pulau awal', trialEn: '🎁 Free demo: first 7 islands', trialJawi: '🎁 ديمو ڤرچوما: 7 ڤولاو اول', size: '7 MB', inBundle: true, desc: 'Belayar merentas 18 pulau menguasai 14 kaedah ejaan Jawi DBP, 3 Mini Boss dan Pulau Lanun dengan suara nakhoda BM.', descEn: 'Sail across 18 islands mastering 14 official DBP Malay Jawi spelling rules, 3 Mini Bosses, and Pirate Island with Malay voice narration.', descJawi: 'بلاير مرنتس 18 ڤولاو مڠواساءي 14 قاعده ايجاءن جاوي د.ب.ڤ دڠن سوارا نخدا.' },
+    { id: 'robot-rumble-3d', name: 'Robot Rumble 3D', nameEn: 'Robot Rumble 3D', nameJawi: 'روبوت رمبل 3D', path: '/app/robot-rumble-3d/', img: '/img/robot-rumble-3d.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 8–14', ageEn: 'Ages 8–14', ageJawi: 'عمور 8–14', subject: 'Robotik 3D', subjEn: '3D Robotics', subjJawi: 'روبوتيك 3D', free: false, price: '2D + 3D RM19.90', priceNum: 19.9, trial: 'Misi M26 hingga M28 percuma', trialCard: '🎁 Demo percuma: Misi M26–M28', trialEn: '🎁 Free demo: Missions M26–M28', trialJawi: '🎁 ديمو ڤرچوما: ميسي M26–M28', size: '6 MB', inBundle: false, desc: 'Sambungan 3D Robot Rumble: pandu robot ciptaan sendiri merentas 5 pulau dalam 18 misi dan berlumba bersama sehingga 8 rakan dalam Bilik.', descEn: '3D sequel to Robot Rumble: drive your custom-built robot across 5 islands in 18 missions and race up to 8 friends in private rooms.', descJawi: 'سمبوڠن 3D روبوت رمبل: ڤندو روبوت چيڤتاءن سنديري مرنتس 5 ڤولاو دالم 18 ميسي.' },
+    { id: 'wonder-island', name: 'Wonder Island', nameEn: 'Wonder Island', nameJawi: 'وندر اءيلند', path: '/app/wonder-island/', img: '/img/wonder-island.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6', '7-9'], ageText: 'Umur 4–7', ageEn: 'Ages 4–7', ageJawi: 'عمور 4–7', subject: 'English', subjEn: 'English', subjJawi: 'بهاس ايڠڬريس', free: false, price: 'RM14.90', priceNum: 14.9, trial: 'Dunia Explore (6 game) percuma', trialCard: '🎁 Demo percuma: 6 mini game', trialEn: '🎁 Free demo: 6 mini-games', trialJawi: '🎁 ديمو ڤرچوما: 6 ڬيم ميني', size: '20 MB', inBundle: true, desc: 'Belajar kosa kata dan ungkapan Bahasa Inggeris secara semula jadi melalui 22 permainan mini yang ceria.', descEn: 'Build everyday English vocabulary and phrases naturally through 22 cheerful, kid-friendly mini-games.', descJawi: 'بلاجر كوسا كات دان اوڠكڤن بهاس ايڠڬريس سچارا سمولا جادي ملالوءي 22 ڤرماءينن ميني.' },
+    { id: 'kembara-malaysia', name: 'Kembara Malaysia Kita', nameEn: 'Explore Our Malaysia', nameJawi: 'كمبارا مليسيا كيت', path: '/app/kembara-malaysia/', img: '/img/kembara-malaysia.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–10', ageEn: 'Ages 6–10', ageJawi: 'عمور 6–10', subject: 'Geografi MY', subjEn: 'MY Geography', subjJawi: 'جيوڬرافي مليسيا', free: false, price: 'RM14.90', priceNum: 14.9, trial: '4 negeri Utara & 3 arked percuma', trialCard: '🎁 Demo percuma: 4 negeri Utara', trialEn: '🎁 Free demo: 4 Northern states', trialJawi: '🎁 ديمو ڤرچوما: 4 نڬري اوتارا', size: '6 MB', inBundle: true, desc: 'Jelajah 16 destinasi Malaysia: kenali bendera negeri, mercu tanda, warisan budaya dan haiwan bersama pasport & sijil.', descEn: 'Explore 16 Malaysian destinations: discover state flags, landmarks, cultural heritage, and wildlife with a collectible passport & certificate.', descJawi: 'جلاجه 16 ديستيناسي مليسيا: كنلي بنديرا نڬري، مرچو تندا، واريثن بودايا دان حيوان.' },
+    { id: 'robot-rumble', name: 'Robot Rumble', nameEn: 'Robot Rumble', nameJawi: 'روبوت رمبل', path: '/app/robot-rumble/', img: '/img/robot-rumble.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 8–14', ageEn: 'Ages 8–14', ageJawi: 'عمور 8–14', subject: 'Robotik & Fizik', subjEn: 'Robotics & Physics', subjJawi: 'روبوتيك دان فيزيك', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Misi M1 hingga M5 percuma', trialCard: '🎁 Demo percuma: Misi M1–M5', trialEn: '🎁 Free demo: Missions M1–M5', trialJawi: '🎁 ديمو ڤرچوما: ميسي M1–M5', size: '5 MB', inBundle: true, desc: 'Bina robot, tulis kod dan uji di 25 misi: kuasai tork, geseran, sensor dan tenaga dengan suara BEEP Bahasa Melayu.', descEn: 'Build robots, write code, and test across 25 physics missions: master torque, friction, sensors, and energy with BEEP voice guidance.', descJawi: 'بينا روبوت، توليس كود دان اوجي د 25 ميسي: كواساءي تورك، ڬيسيرن، سينسور دان تناڬ.' },
+    { id: 'street-venture', name: 'Street Venture', nameEn: 'Street Venture', nameJawi: 'ستريت ۏينچر', path: '/app/street-venture/', img: '/img/street-venture.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–12', ageEn: 'Ages 6–12', ageJawi: 'عمور 6–12', subject: 'Duit & Niaga', subjEn: 'Money & Shop', subjJawi: 'دويت دان نياڬ', free: false, price: 'Bonus Boss Gerai', priceNum: 9.9, trial: '3 lokasi Kuala Lumpur percuma', trialCard: '🎁 Percuma dgn lesen Boss Gerai', trialEn: '🎁 Free bonus with Boss Gerai', trialJawi: '🎁 ڤرچوما دڠن ليسين بوس ڬراي', size: '5 MB', inBundle: true, desc: 'Versi klasik Boss Gerai: ambil pesanan dalam BM, English & Mandarin, masak, kira baki duit dan urus stok gerai. Dibuka percuma dengan lesen Boss Gerai!', descEn: 'Classic edition of Boss Gerai: take orders in BM, English & Mandarin, cook dishes, count change, and manage stall stock. Unlocked free with Boss Gerai!', descJawi: 'ۏرسي كلاسيك بوس ڬراي: امبيل ڤسنن دالم BM، ايڠڬريس دان مندرين سرتا كيرا باقي دويت.' },
+    { id: 'awanara', name: 'AWANARA — The Living Isle', nameEn: 'AWANARA — The Living Isle', nameJawi: 'اوانارا — ڤولاو هيدوڤ', path: '/app/awanara/', img: '/img/awanara.jpg', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['4-6', '7-9', '10-14'], ageText: 'Semua Umur', ageEn: 'All Ages', ageJawi: 'سموا عمور', subject: 'Santai & Zen', subjEn: 'Cozy & Zen', subjJawi: 'سنتاي دان زين', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', trialCard: '✨ 100% Percuma Selamanya!', trialEn: '✨ 100% Free Forever!', trialJawi: '✨ 100% ڤرچوما سلاماڽ!', size: '8 MB', inBundle: true, desc: 'Pulau terapung yang tenang di atas lautan awan: berkebun, bancuh teh untuk tetamu Cloudrest dan Mod Zen tanpa pemasa atau tekanan.', descEn: 'A peaceful floating island above the clouds: garden, brew tea for Cloudrest guests, and unwind in Zen Mode with zero timers or pressure.', descJawi: 'ڤولاو تراڤوڠ يڠ تنڠ د اتس لاوتن اون: بركبون، بنچوه تيه دان مود زين تنڤا تكنن.' },
+    { id: 'misi-selamat-ubat', name: 'Misi Selamat Ubat', nameEn: 'Safe Medicine Mission', nameJawi: 'ميسي سلامت اوبت', path: '/app/misi-selamat-ubat/', img: '/img/misi-selamat-ubat.jpg?v=live3', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9', '10-14'], ageText: 'Umur 9–12', ageEn: 'Ages 9–12', ageJawi: 'عمور 9–12', subject: 'Kesihatan', subjEn: 'Health Safety', subjJawi: 'كصيحتن', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', trialCard: '✨ 100% Percuma Selamanya!', trialEn: '✨ 100% Free Forever!', trialJawi: '✨ 100% ڤرچوما سلاماڽ!', size: '4 MB', inBundle: true, desc: 'Belajar simpan ubat selamat di rumah dan jadi pegawai farmasi cilik yang menyemak label, tarikh luput dan ubat rosak di kaunter.', descEn: 'Learn safe home medicine storage and play as a junior pharmacist checking labels, expiry dates, and damaged medicines at the clinic counter.', descJawi: 'بلاجر سيمڤن اوبت سلامت د رومه دان جادي ڤڬاواي فارماسي چيليق مڽيمق لابيل دان تاريخ لوڤوت.' },
+    { id: 'skuad-penjaga-sungai', name: 'Skuad Penjaga Sungai', nameEn: 'River Guardians Squad', nameJawi: 'سكواد ڤنجاڬ سوڠاي', path: '/app/skuad-penjaga-sungai/', img: '/img/skuad-penjaga-sungai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Alam Sekitar', subjEn: 'Environment', subjJawi: 'عالم سكيتر', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', trialCard: '✨ 100% Percuma Selamanya!', trialEn: '✨ 100% Free Forever!', trialJawi: '✨ 100% ڤرچوما سلاماڽ!', size: '5 MB', inBundle: true, desc: 'Asingkan sisa kitar semula sebelum jatuh ke sungai dan cuci penapis air berlapis merentas 15 peta dari hulu kampung ke hutan bakau.', descEn: 'Sort recyclable waste before it enters the river and backwash layered water filters across 15 maps from kampung streams to mangrove forests.', descJawi: 'اسيڠكن سيسا كيتر سمولا سبلوم جاتوه ك سوڠاي دان چوچي ڤناڤيس اءير مرنتس 15 ڤتا.' }
   ];
 
   const PLANS = {
@@ -47,10 +47,80 @@
 
   if (window.DSI18n) {
     window.DSI18n.register({
+      'brand.tagline': { ms: 'Santai Asah Ilmu · Laman Cilik', en: 'Playful Learning · Kids Portal', jawi: 'سنتاي اسه علمو · لامن چيليق' },
+      'header.pill': { ms: '✨ 16 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 16 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 16 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
+      'header.kidmode': { ms: '🛡️ Mod Anak', en: '🛡️ Kids Mode', jawi: '🛡️ مود انق' },
+      'header.parent': { ms: '🔒 Ibu Bapa', en: '🔒 Parents', jawi: '🔒 ايبو باڤ' },
       'arcade.title': { ms: 'Pilih Permainan & Jom Santai Asah Ilmu!', en: 'Pick a Game & Play to Learn!', jawi: 'ڤيليه ڤرماءينن دان جوم سنتاي اسه علمو!' },
-      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 16 Malaysian kids learning games · zero ads & 100% offline-ready.' },
-      'header.parent': { ms: '🔒 Ibu Bapa', en: '🔒 Parents' },
-      'search.placeholder': { ms: 'Cari game: Jawi, Sifir, Sains, Robot...', en: 'Search games: Jawi, Maths, Science, Robot...' }
+      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 16 Malaysian kids learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
+      'cat.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
+      'cat.jawi': { ms: 'Jawi', en: 'Jawi', jawi: 'جاوي' },
+      'cat.math': { ms: 'Matematik', en: 'Maths', jawi: 'ماتماتيك' },
+      'cat.abc': { ms: 'ABC', en: 'ABC', jawi: 'ABC' },
+      'cat.coding': { ms: 'Koding', en: 'Coding', jawi: 'كوديڠ' },
+      'cat.science': { ms: 'Sains', en: 'Science', jawi: 'ساءينس' },
+      'cat.free': { ms: 'Percuma', en: 'Free', jawi: 'ڤرچوما' },
+      'age.label': { ms: 'Umur:', en: 'Age:', jawi: 'عمور:' },
+      'age.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
+      'age.4_6': { ms: '4–6 Thn', en: '4–6 Yrs', jawi: '4–6 تاهون' },
+      'age.7_9': { ms: '7–9 Thn', en: '7–9 Yrs', jawi: '7–9 تاهون' },
+      'age.10_14': { ms: '10–14 Thn', en: '10–14 Yrs', jawi: '10–14 تاهون' },
+      'search.placeholder': { ms: 'Cari game: Jawi, Sifir, Sains, Robot...', en: 'Search games: Jawi, Maths, Science, Robot...', jawi: 'چاري ڬيم: جاوي، سيفير، ساءينس، روبوت...' },
+      'empty.msg': { ms: 'Tiada permainan padan dengan tapisan anda buat masa ini.', en: 'No games match your filter right now.', jawi: 'تياد ڤرماءينن ڤادن دڠن تاڤيسن اندا بوات ماس اين.' },
+      'empty.reset': { ms: 'Tunjukkan semua 16 permainan', en: 'Show all 16 games', jawi: 'تونجوقكن سموا 16 ڤرماءينن' },
+      'parent.pill': { ms: '🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I', en: '🔒 PARENTS ZONE · SUPPORT DUNIA S.A.I', jawi: '🔒 رواڠ ايبو باڤ · سوكوڠ ڤمباڠونن دنيا S.A.I' },
+      'parent.heading': { ms: 'Sokong & Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan', en: 'Support & Unlock Family License — Pay Once, Play Ad-Free', jawi: 'سوكوڠ دان داڤتكن ليسين كلوارڬ — باير سكالي، ماءين تنڤا ايكلن' },
+      'parent.sub': { ms: 'Semua 16 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 16 games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 16 ڬيم بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
+      'trust.1.t': { ms: '100% Offline', en: '100% Offline', jawi: '100% لوار تالين' },
+      'trust.1.s': { ms: 'Main tanpa Wi-Fi / data', en: 'Play without Wi-Fi or data', jawi: 'ماءين تنڤا Wi-Fi اتاو داتا' },
+      'trust.2.t': { ms: 'Tiada Iklan · 0 Akaun', en: 'Zero Ads · 0 Accounts', jawi: 'تياد ايكلن · 0 اكاءون' },
+      'trust.2.s': { ms: 'Selamat untuk anak kecil', en: 'Safe for young kids', jawi: 'سلامت اونتوق انق كچيل' },
+      'trust.3.t': { ms: '1 Kod · 5 Peranti', en: '1 Code · 5 Devices', jawi: '1 كود · 5 ڤرنتي' },
+      'trust.3.s': { ms: 'Bayar sekali, tiada bulanan', en: 'Pay once, no subscriptions', jawi: 'باير سكالي، تياد بولنن' },
+      'trust.4.t': { ms: 'Katalog Semasa', en: 'Current Catalog', jawi: 'كاتالوڬ سماس' },
+      'trust.4.s': { ms: '12 Disember 2026', en: '12 December 2026', jawi: '12 ديسيمبر 2026' },
+      'ctrl.kid.t': { ms: '🛡️ Kunci Mod Kanak-Kanak (Zon Selamat + Pemasa Lembut)', en: '🛡️ Kids Safe-Zone Lock + Soft Screen-Time Timer', jawi: '🛡️ كونچي مود كانق-كانق (زون سلامت + ڤماسا لمبوت)' },
+      'ctrl.kid.s': { ms: 'Aktifkan sebelum serahkan telefon/tablet kepada anak — menyembunyikan semua pautan luar (WhatsApp, bayaran) di belakang Pintu Ibu Bapa.', en: 'Turn on before handing the phone/tablet to your child — locks external links and checkout behind a dynamic Parental Gate.', jawi: 'اكتيفكن سبلوم سرهكن تيليفون كڤد انق — مڽمبوڽيكن سموا ڤاءوتن لوار د بلاكڠ ڤينتو ايبو باڤ.' },
+      'ctrl.timer': { ms: 'Pemasa lembut:', en: 'Soft timer:', jawi: 'ڤماسا لمبوت:' },
+      'ctrl.nolimit': { ms: 'Tiada Had', en: 'No Limit', jawi: 'تياد حد' },
+      'ctrl.kid.btn': { ms: '🛡️ Kunci Mod Anak Sekarang', en: '🛡️ Lock Kids Mode Now', jawi: '🛡️ كونچي مود انق سكارڠ' },
+      'ctrl.pin.save': { ms: 'Simpan PIN (Pilihan)', en: 'Save PIN (Optional)', jawi: 'سيمڤن ڤين (ڤيليهن)' },
+      'ctrl.pin.default': { ms: 'Lalai: soalan darab dinamik (pilihan PIN untuk anak 9–12 thn)', en: 'Default: dynamic multiplication gate (optional PIN for ages 9–12)', jawi: 'لالاي: سوءالن ضرب ديناميك (ڤيليهن ڤين اونتوق انق 9–12 تاهون)' },
+      'ctrl.vault.t': { ms: '💾 Sandaran & Pindah Kemajuan (Tanpa Akaun · PDPA A1727)', en: '💾 Backup & Transfer Progress (Account-Free · PDPA A1727)', jawi: '💾 سندرن دان ڤينده كماجوان (تنڤا اكاءون)' },
+      'ctrl.vault.s': { ms: 'Eksport bintang, kemajuan permainan & lesen sebagai fail JSON luar talian — pindah antara telefon/tablet dengan 1 klik.', en: 'Export stars, progress & license as an offline JSON file — move across phones or tablets in 1 tap.', jawi: 'ايكسڤورت بينتڠ، كماجوان ڤرماءينن دان ليسين سباڬاي فايل JSON لوار تالين.' },
+      'ctrl.vault.export': { ms: '📥 Muat Turun Sandaran (.json)', en: '📥 Download Backup (.json)', jawi: '📥 موات تورون سندرن (.json)' },
+      'ctrl.vault.import': { ms: '📂 Pulihkan Fail', en: '📂 Restore File', jawi: '📂 ڤوليهكن فايل' },
+      'ctrl.vault.status': { ms: 'Data disimpan setempat pada peranti ini sahaja.', en: 'Data stays stored locally on this device only.', jawi: 'داتا دسيمڤن ستمڤت ڤد ڤرنتي اين سهاج.' },
+      'step1.title': { ms: 'Pilih lesen permainan atau pertanyaan anda', en: 'Choose your game bundle or inquiry', jawi: 'ڤيليه ليسين ڤرماءينن اتاو ڤرتاڽاءن اندا' },
+      'step2.pill': { ms: '🇲🇾 LANGKAH 2 · IMBAS DUITNOW QR', en: '🇲🇾 STEP 2 · SCAN DUITNOW QR', jawi: '🇲🇾 لڠكه 2 · ايمبس DUITNOW QR' },
+      'step2.caption': { ms: 'Imbas guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.', en: 'Scan with MAE, CIMB OCTO, TNG eWallet, Bank Islam, or any Malaysian bank app.', jawi: 'ايمبس ڬونا MAE، CIMB OCTO، TNG eWallet اتاو مان-مان اڤليكاسي بڠك مليسيا.' },
+      'step2.save': { ms: '📥 Simpan QR', en: '📥 Save QR', jawi: '📥 سيمڤن QR' },
+      'step2.zoom': { ms: '🔍 Besarkan QR', en: '🔍 Enlarge QR', jawi: '🔍 بسركن QR' },
+      'step3.label': { ms: 'LANGKAH 3 · MESEJ WHATSAPP SIAP TERISI', en: 'STEP 3 · PRE-FILLED WHATSAPP MESSAGE', jawi: 'لڠكه 3 · ميسيج WHATSAPP سياڤ ترايسي' },
+      'step3.copy': { ms: '📋 Salin Mesej', en: '📋 Copy Message', jawi: '📋 سالين ميسيج' },
+      'step3.havecode': { ms: 'Sudah ada kod?', en: 'Already have a code?', jawi: 'سوده اد كود؟' },
+      'step3.pastecode': { ms: 'Tampal kod lesen di sini →', en: 'Paste license code here →', jawi: 'تمڤل كود ليسين د سيني →' },
+      'step3.launcher': { ms: 'Buka Pelancar Apps ↗', en: 'Open App Launcher ↗', jawi: 'بوك ڤلنچر اڤس ↗' },
+      'road.title': { ms: 'Peta Laluan Kurikulum Malaysia (Ikut Peringkat Umur Anak)', en: 'Malaysian Curriculum Roadmap (By Age Stage)', jawi: 'ڤتا لالوان كوريكولوم مليسيا (ايكوت ڤريڠكت عمور انق)' },
+      'road.sub': { ms: 'Direka mengikut keupayaan motor & kognitif 3 peringkat perkembangan (KSPK Prasekolah, KSSR Tahap 1 & Tahap 2) bersama pedoman ejaan Jawi DBP.', en: 'Designed across 3 developmental stages (Preschool KSPK, Primary Level 1 & Level 2 KSSR) with official DBP Jawi spelling.', jawi: 'دريكا مڠيكوت كاوڤاياءن 3 ڤريڠكت ڤركمبڠن برسام ڤدومن ايجاءن جاوي د.ب.ڤ.' },
+      'safe.title': { ms: 'Manifesto Zon Selamat Kanak-Kanak Malaysia 2026', en: 'Malaysia 2026 Child Safe-Zone Manifesto', jawi: 'مانيفيستو زون سلامت كانق-كانق مليسيا 2026' },
+      'safe.link': { ms: 'Baca Dasar Privasi penuh →', en: 'Read full Privacy Policy →', jawi: 'باچ داسر ڤريۏاسي ڤنوه →' },
+      'cara.title': { ms: 'Cara aktifkan kod lesen selepas bayar (kurang 2 minit)', en: 'How to activate your license code (under 2 minutes)', jawi: 'چارا اكتيفكن كود ليسين سلڤس باير (كورڠ 2 مينيت)' },
+      'cara.sub': { ms: 'Tiada pendaftaran akaun atau kata laluan — kod lesen disimpan terus dalam pelayar peranti anak.', en: 'No accounts or passwords needed — your license code stays saved right inside the device browser.', jawi: 'تياد ڤندفترن اكاءون اتاو كات لالوان — كود ليسين دسيمڤن تروس دالم ڤلاير ڤرنتي انق.' },
+      'compare.title': { ms: 'Mengapa ibu bapa Malaysia memilih DUNIA S.A.I', en: 'Why Malaysian parents choose DUNIA S.A.I', jawi: 'مڠاڤ ايبو باڤ مليسيا مميليه دنيا S.A.I' },
+      'soon.title': { ms: 'Akan datang 2027 — daftar minat percuma', en: 'Coming in 2027 — free waitlist', jawi: 'اكن داتڠ 2027 — دفتر مينت ڤرچوما' },
+      'soon.sub': { ms: 'Permainan baharu yang sedang dibangunkan hasil kajian ibu bapa & guru Malaysia.', en: 'Upcoming learning games built from research with Malaysian parents & teachers.', jawi: 'ڤرماءينن بهارو يڠ سدڠ دباڠونكن حاصيل كاجين ايبو باڤ دان ڬورو مليسيا.' },
+      'faq.title': { ms: 'Soalan lazim ibu bapa', en: 'Parent FAQ', jawi: 'سوءالن لازيم ايبو باڤ' },
+      'footer.quick': { ms: 'Pautan Pantas', en: 'Quick Links', jawi: 'ڤاءوتن ڤنتس' },
+      'footer.contact': { ms: 'Hubungi & Ekosistem', en: 'Contact & Ecosystem', jawi: 'هوبوڠي دان ايكوسيستم' },
+      'modal.trial': { ms: 'Demo Percuma', en: 'Free Demo', jawi: 'ديمو ڤرچوما' },
+      'modal.price': { ms: 'Harga Versi Penuh', en: 'Full Version Price', jawi: 'هرڬ ۏرسي ڤنوه' },
+      'modal.size': { ms: 'Saiz Offline', en: 'Offline Size', jawi: 'ساءيز لوار تالين' },
+      'modal.bundle': { ms: 'Status Pakej', en: 'Bundle Status', jawi: 'ستاتوس ڤاكيج' },
+      'dock.home': { ms: 'Utama', en: 'Home', jawi: 'اوتام' },
+      'dock.catalog': { ms: 'Katalog', en: 'Games', jawi: 'كاتالوڬ' },
+      'dock.bundle': { ms: 'Pakej', en: 'Bundles', jawi: 'ڤاكيج' },
+      'dock.parent': { ms: 'Ibu Bapa', en: 'Parents', jawi: 'ايبو باڤ' }
     });
   }
 
@@ -95,8 +165,77 @@
 
       catBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-cat-filter') === activeCat)));
       ageBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-age-filter') === activeAge)));
-      if (statusEl) statusEl.textContent = `${shown} daripada ${cards.length} game`;
+      const curLang = window.DSI18n ? window.DSI18n.getState().uiLang : 'ms';
+      if (statusEl) {
+        if (curLang === 'en') {
+          statusEl.textContent = `${shown} of ${cards.length} games`;
+        } else if (curLang === 'jawi') {
+          statusEl.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${shown} درڤد ${cards.length} ڬيم</bdi>`;
+        } else {
+          statusEl.textContent = `${shown} daripada ${cards.length} game`;
+        }
+      }
       if (emptyMsg) emptyMsg.hidden = shown > 0;
+    }
+
+    function applyCardsLang() {
+      const lang = window.DSI18n ? window.DSI18n.getState().uiLang : 'ms';
+      const byId = new Map(GAMES.map(g => [g.id, g]));
+
+      cards.forEach(card => {
+        const infoBtn = card.querySelector('[data-info-id]');
+        const id = infoBtn ? infoBtn.getAttribute('data-info-id') : '';
+        const g = byId.get(id);
+        if (!g) return;
+
+        const titleEl = card.querySelector('.card-banner h3');
+        const badgeEl = card.querySelector('.card-badge-price');
+        const ageEl = card.querySelector('.pill-age');
+        const subjEl = card.querySelector('.pill-subj');
+        const trialEl = card.querySelector('.card-trial-txt');
+        const playEl = card.querySelector('.btn-play-3d');
+
+        if (titleEl) {
+          if (lang === 'jawi' && g.nameJawi) {
+            titleEl.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.nameJawi}</bdi>`;
+          } else {
+            titleEl.textContent = lang === 'en' ? (g.nameEn || g.name) : g.name;
+          }
+        }
+        if (badgeEl) {
+          if (g.free) {
+            badgeEl.innerHTML = lang === 'jawi'
+              ? '<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">ڤرچوما</bdi>'
+              : (lang === 'en' ? 'FREE' : 'PERCUMA');
+          } else if (g.id === 'street-venture') {
+            badgeEl.innerHTML = lang === 'jawi'
+              ? '<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">بونوس ڬراي</bdi>'
+              : (lang === 'en' ? 'Free Bonus' : 'Bonus Gerai');
+          }
+        }
+        if (ageEl) {
+          ageEl.innerHTML = lang === 'jawi'
+            ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.ageJawi}</bdi>`
+            : (lang === 'en' ? g.ageEn : g.ageText);
+        }
+        if (subjEl) {
+          subjEl.innerHTML = lang === 'jawi'
+            ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.subjJawi}</bdi>`
+            : (lang === 'en' ? g.subjEn : g.subject);
+        }
+        if (trialEl) {
+          trialEl.innerHTML = lang === 'jawi'
+            ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.trialJawi}</bdi>`
+            : (lang === 'en' ? g.trialEn : g.trialCard);
+        }
+        if (playEl) {
+          playEl.innerHTML = lang === 'jawi'
+            ? '<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">▶ ماءين!</bdi>'
+            : (lang === 'en' ? '▶ PLAY!' : '▶ MAIN!');
+        }
+      });
+
+      applyFilters();
     }
 
     catBtns.forEach(btn => btn.addEventListener('click', () => { activeCat = btn.getAttribute('data-cat-filter') || 'all'; applyFilters(); }));
@@ -484,28 +623,55 @@
     function openGameModal(id) {
       const g = GAMES.find(item => item.id === id);
       if (!g || !gmBackdrop) return;
+      const lang = window.DSI18n ? window.DSI18n.getState().uiLang : 'ms';
       currentModalGame = g;
       if (gmImg) {
         gmImg.src = g.img;
         gmImg.onerror = () => { gmImg.onerror = null; gmImg.src = g.fallback; };
         gmImg.alt = `Paparan sebenar dalam game ${g.name}`;
       }
-      if (gmTitle) gmTitle.textContent = g.name;
-      if (gmTags) gmTags.innerHTML = `<span class="pill-age">${g.ageText}</span><span class="pill-subj">${g.subject}</span>`;
-      if (gmDesc) gmDesc.textContent = g.desc;
-      if (gmTrial) gmTrial.textContent = g.trial;
-      if (gmPrice) gmPrice.textContent = g.price;
+      if (gmTitle) {
+        if (lang === 'jawi' && g.nameJawi) {
+          gmTitle.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.nameJawi}</bdi>`;
+        } else {
+          gmTitle.textContent = lang === 'en' ? (g.nameEn || g.name) : g.name;
+        }
+      }
+      const ageDisp = lang === 'jawi' ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.ageJawi}</bdi>` : (lang === 'en' ? g.ageEn : g.ageText);
+      const subjDisp = lang === 'jawi' ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.subjJawi}</bdi>` : (lang === 'en' ? g.subjEn : g.subject);
+      if (gmTags) gmTags.innerHTML = `<span class="pill-age">${ageDisp}</span><span class="pill-subj">${subjDisp}</span>`;
+      if (gmDesc) {
+        if (lang === 'jawi' && g.descJawi) {
+          gmDesc.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.descJawi}</bdi>`;
+        } else {
+          gmDesc.textContent = lang === 'en' ? (g.descEn || g.desc) : g.desc;
+        }
+      }
+      if (gmTrial) gmTrial.innerHTML = lang === 'jawi' ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.trialJawi}</bdi>` : (lang === 'en' ? g.trialEn : g.trial);
+      if (gmPrice) gmPrice.textContent = g.free ? (lang === 'en' ? 'Free Forever' : lang === 'jawi' ? 'ڤرچوما سلاماڽ' : g.price) : g.price;
       if (gmSize) gmSize.textContent = `${g.size} · 100% Offline`;
-      if (gmBundle) gmBundle.textContent = g.free ? 'Percuma selamanya' : g.inBundle ? 'Termasuk Pakej RM50' : 'Gabungan 2D + 3D RM19.90';
+      if (gmBundle) {
+        if (lang === 'en') {
+          gmBundle.textContent = g.free ? 'Free forever' : g.inBundle ? 'Included in RM50 Bundle' : '2D + 3D Pack RM19.90';
+        } else if (lang === 'jawi') {
+          gmBundle.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${g.free ? 'ڤرچوما سلاماڽ' : g.inBundle ? 'ترماسوق ڤاكيج RM50' : 'ڬابوڠن 2D + 3D RM19.90'}</bdi>`;
+        } else {
+          gmBundle.textContent = g.free ? 'Percuma selamanya' : g.inBundle ? 'Termasuk Pakej RM50' : 'Gabungan 2D + 3D RM19.90';
+        }
+      }
       if (gmPlay) {
         gmPlay.href = g.path;
-        gmPlay.textContent = g.free ? '▶ MAIN PERCUMA!' : '▶ MAIN DEMO!';
+        gmPlay.innerHTML = lang === 'jawi'
+          ? (g.free ? '<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">▶ ماءين ڤرچوما!</bdi>' : '<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">▶ ماءين ديمو!</bdi>')
+          : lang === 'en'
+            ? (g.free ? '▶ PLAY FREE!' : '▶ PLAY DEMO!')
+            : (g.free ? '▶ MAIN PERCUMA!' : '▶ MAIN DEMO!');
       }
       if (gmBuyBtn) {
         gmBuyBtn.hidden = g.free || isKidsLockOn();
-        gmBuyBtn.textContent = g.id === 'robot-rumble-3d'
-          ? '🎁 Beli Gabungan 2D+3D (RM19.90)'
-          : `🎁 Beli / QR DuitNow (${g.price})`;
+        gmBuyBtn.textContent = lang === 'en'
+          ? (g.id === 'robot-rumble-3d' ? '🎁 Buy 2D+3D Combo (RM19.90)' : `🎁 Buy / DuitNow QR (${g.price})`)
+          : (g.id === 'robot-rumble-3d' ? '🎁 Beli Gabungan 2D+3D (RM19.90)' : `🎁 Beli / QR DuitNow (${g.price})`);
       }
       gmBackdrop.hidden = false;
       if (gmClose) gmClose.focus();
@@ -563,6 +729,19 @@
         dockLinks.forEach(l => l.classList.remove('active'));
         link.classList.add('active');
       });
+    });
+
+    // ---------- 8. Language & DBP Jawi Live Switcher ----------
+    if (window.DSI18n) {
+      window.DSI18n.bindControls();
+      window.DSI18n.applyDOM();
+    }
+    applyCardsLang();
+    window.addEventListener('ds:langchange', () => {
+      applyCardsLang();
+      if (currentModalGame && gmBackdrop && !gmBackdrop.hidden) {
+        openGameModal(currentModalGame.id);
+      }
     });
 
     // Register Dunia Sai PWA service worker so offline caching activates cleanly

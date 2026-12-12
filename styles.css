@@ -378,6 +378,24 @@ h1, h2, h3, h4 {
   text-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
 }
 
+.ds-jawi-txt {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Tahoma", var(--font-body);
+  letter-spacing: 0 !important;
+  line-height: 1.5;
+}
+
+html[data-lang="jawi"] .cat-tile span:last-child,
+html[data-lang="jawi"] .bottom-dock a,
+html[data-lang="jawi"] .btn-play-3d,
+html[data-lang="jawi"] .card-badge-price {
+  letter-spacing: 0;
+}
+
+.lang-group button[data-jawi-toggle] {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif;
+  font-size: 13px;
+}
+
 .arcade-welcome-sub {
   margin: 2px 0 0;
   font-size: 13px;
