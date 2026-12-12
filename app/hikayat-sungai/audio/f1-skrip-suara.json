@@ -1,0 +1,1377 @@
+{
+  "title": "Hikayat Sungai Ilmu — Fasa 1 Voice Production Script Manifest",
+  "spec": {
+    "format": "AAC-LC (.m4a) 48 kbps mono 24 kHz (universal iOS Safari + Android Chrome)",
+    "naming": "audio/f1/<id>-ms.m4a and audio/f1/<id>-en.m4a",
+    "commercialCompliance": "Gunakan ElevenLabs Starter (hak komersial penuh) atau Azure AI Speech S0 (ms-MY-YasminNeural / ms-MY-OsmanNeural). JANGAN guna edge-tts untuk produksi komersial.",
+    "runtimeFallback": "Web Speech API (ms-MY / en-MY) aktif automatik sementara fail .m4a belum dimuat naik."
+  },
+  "stats": {
+    "totalClipIds": 109,
+    "totalFilesBmAndEn": 218,
+    "totalCharsMs": 6439,
+    "totalCharsEn": 6064,
+    "totalCharsAll": 12503,
+    "estimatedSizeKbAt48kbps": 5358
+  },
+  "clips": [
+    {
+      "id": "f1-l1-sg1",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Simpang 1: Ke Pekan Bukit Besi, ikut arah TIMUR.",
+      "en": "Junction 1: To Iron Hill Town, go EAST."
+    },
+    {
+      "id": "f1-l1-sg2",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Simpang 2: Jalan ke UTARA dan ke TIMUR berpusing dalam kabus. Jangan patah balik ke BARAT. Ikut arah yang tinggal.",
+      "en": "Junction 2: The NORTH and EAST paths spin in the fog. Do not go back WEST. Take the path that is left."
+    },
+    {
+      "id": "f1-l1-sg3",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Simpang 3: Ikut arah matahari TERBIT.",
+      "en": "Junction 3: Follow the direction where the Sun RISES."
+    },
+    {
+      "id": "f1-l1-sg4",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Simpang 4: Ikut arah jarum kompas menuding.",
+      "en": "Junction 4: Go the way the compass needle points."
+    },
+    {
+      "id": "f1-l1-kabus-block",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kabus",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada misteri)",
+        "en": "en-GB-ThomasNeural"
+      },
+      "ms": "Hooo... tiada siapa boleh lalu tanpa melawan aku!",
+      "en": "Hooo... nobody passes without facing me!"
+    },
+    {
+      "id": "f1-l1-kancil-1",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Inilah Laluan Kompas. Kabusnya tebal, mudah sesat di sini!",
+      "en": "This is the Compass Trail. The fog is thick, it is easy to get lost!"
+    },
+    {
+      "id": "f1-l1-kancil-2",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Ambil kompas ini. Jarumnya magnet kecil, ia sentiasa menuding ke UTARA.",
+      "en": "Take this compass. Its needle is a tiny magnet, it always points NORTH."
+    },
+    {
+      "id": "f1-l1-kancil-3",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Lihat kompas di penjuru peta. Utara di atas, Selatan di bawah, Timur di kanan, Barat di kiri.",
+      "en": "Look at the compass in the corner. North is up, South is down, East is right, West is left."
+    },
+    {
+      "id": "f1-l1-kancil-4",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Baca papan tanda di setiap simpang. Kalau salah jalan, kabus akan memusingkan kita balik ke simpang!",
+      "en": "Read the sign at every junction. Take a wrong path and the fog spins us back to the junction!"
+    },
+    {
+      "id": "f1-l1-kancil-5",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Utara di atas, Timur di kanan. Baca papan tanda, kemudian lihat kompas!",
+      "en": "North is up, East is right. Read the sign, then check the compass!"
+    },
+    {
+      "id": "f1-l1-musa-1",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Assalamualaikum, adik. Pak cik gembala kambing di padang ini.",
+      "en": "Peace be upon you. I herd goats on this meadow."
+    },
+    {
+      "id": "f1-l1-musa-2",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Tiga ekor kambing pak cik sesat dalam kabus. Mungkin di hujung jalan yang salah...",
+      "en": "Three of my goats got lost in the fog. Maybe at the end of the wrong paths..."
+    },
+    {
+      "id": "f1-l1-musa-3",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Kalau jumpa, kambing itu akan berlari pulang sendiri. Pak cik akan beri hadiah!",
+      "en": "If you find them, they will run home by themselves. I will give you a reward!"
+    },
+    {
+      "id": "f1-l1-musa-4",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Sudah ${kambing()} ekor pulang. Cuba lihat di jalan yang salah, sebelum kabus berpusing.",
+      "en": "${kambing()} are home. Look along the wrong paths, before the fog spins you."
+    },
+    {
+      "id": "f1-l1-musa-5",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Semua kambing pak cik selamat. Terima kasih, adik!",
+      "en": "All my goats are safe. Thank you!"
+    },
+    {
+      "id": "f1-l1-musa-6",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Adik! Ketiga-tiga kambing pak cik dah pulang. Syukur!",
+      "en": "All three of my goats are home. Thank goodness!"
+    },
+    {
+      "id": "f1-l1-musa-7",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "musa",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Ambil tanglung ini. Cahayanya menembusi kabus, jadi adik boleh nampak lebih jauh.",
+      "en": "Take this lantern. Its light cuts through the fog, so you can see further."
+    },
+    {
+      "id": "f1-l1-kabus-1",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kabus",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada misteri)",
+        "en": "en-GB-ThomasNeural"
+      },
+      "ms": "Hooo... aku Si Kabus Kelabu, hamba Raja Kemarau. Kamu sudah jauh tersesat!",
+      "en": "Hooo... I am the Grey Mist, servant of the Drought King. You are lost!"
+    },
+    {
+      "id": "f1-l1-adik-1",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "adik",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (nada kanak-kanak)",
+        "en": "en-GB-MaisieNeural"
+      },
+      "ms": "Tidak! Saya ada kompas dan ilmu arah. Ke tepi!",
+      "en": "No! I have a compass and I know my directions. Step aside!"
+    },
+    {
+      "id": "f1-l1-kabus-2",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kabus",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada misteri)",
+        "en": "en-GB-ThomasNeural"
+      },
+      "ms": "Hooo... kabus aku menipis... Raja Kemarau di Puncak Mata Air takkan suka ini...",
+      "en": "Hooo... my mist fades... the Drought King at Spring Peak will not like this..."
+    },
+    {
+      "id": "f1-l1-kancil-6",
+      "map": "laluan-1",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Hebat, adik! Jalan ke timur sudah terbuka. Pekan Bukit Besi di depan!",
+      "en": "Brilliant! The way east is open. Iron Hill Town is ahead!"
+    },
+    {
+      "id": "f1-l1-q1",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Jarum kompas sentiasa menuding ke arah mana?",
+      "en": "Which way does a compass needle always point?"
+    },
+    {
+      "id": "f1-l1-w1",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Jarum kompas ialah magnet kecil. Ia menuding ke arah Utara.",
+      "en": "A compass needle is a tiny magnet. It points North."
+    },
+    {
+      "id": "f1-l1-q2",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Matahari terbit di sebelah mana?",
+      "en": "Where does the Sun rise?"
+    },
+    {
+      "id": "f1-l1-w2",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Setiap pagi matahari terbit di sebelah Timur.",
+      "en": "Every morning the Sun rises in the East."
+    },
+    {
+      "id": "f1-l1-q3",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Matahari terbenam di sebelah mana?",
+      "en": "Where does the Sun set?"
+    },
+    {
+      "id": "f1-l1-w3",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Matahari terbenam di sebelah Barat pada waktu petang.",
+      "en": "The Sun sets in the West in the evening."
+    },
+    {
+      "id": "f1-l1-q4",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Jarum kompas sebenarnya ialah...",
+      "en": "A compass needle is really..."
+    },
+    {
+      "id": "f1-l1-w4",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Jarum kompas ialah magnet. Sebab itu ia boleh menuding ke Utara.",
+      "en": "The needle is a magnet. That is why it can point North."
+    },
+    {
+      "id": "f1-l1-q5",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Arah yang bertentangan dengan Utara ialah...",
+      "en": "The opposite of North is..."
+    },
+    {
+      "id": "f1-l1-w5",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Utara dan Selatan bertentangan. Timur dan Barat juga bertentangan.",
+      "en": "North and South are opposites. So are East and West."
+    },
+    {
+      "id": "f1-l1-q6",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kamu menghadap ke Utara. Timur di sebelah...",
+      "en": "You face North. East is on your..."
+    },
+    {
+      "id": "f1-l1-w6",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bila menghadap Utara, Timur di kanan dan Barat di kiri.",
+      "en": "Facing North, East is on your right and West on your left."
+    },
+    {
+      "id": "f1-l1-q7",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bahan manakah ditarik oleh magnet?",
+      "en": "Which one does a magnet pull?"
+    },
+    {
+      "id": "f1-l1-w7",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Magnet menarik bahan besi seperti paku.",
+      "en": "Magnets pull iron things like nails."
+    },
+    {
+      "id": "f1-l1-q8",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Dua kutub magnet ialah...",
+      "en": "The two poles of a magnet are..."
+    },
+    {
+      "id": "f1-l1-w8",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Setiap magnet ada kutub Utara (U) dan kutub Selatan (S).",
+      "en": "Every magnet has a North pole (N) and a South pole (S)."
+    },
+    {
+      "id": "f1-l1-q9",
+      "map": "laluan-1",
+      "kind": "question",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Pada waktu pagi, kamu menghadap matahari. Kamu menghadap ke...",
+      "en": "In the morning you face the Sun. You are facing..."
+    },
+    {
+      "id": "f1-l1-w9",
+      "map": "laluan-1",
+      "kind": "explanation",
+      "topik": "arah",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Pagi-pagi matahari di sebelah Timur, tempat ia terbit.",
+      "en": "In the morning the Sun is in the East, where it rises."
+    },
+    {
+      "id": "f1-b2-sg1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Selamat datang ke Pekan Bukit Besi. Lombong di utara, bengkel Pak Ali di selatan dataran.",
+      "en": "Welcome to Iron Hill Town. The mine is north, Uncle Ali's workshop is south of the square."
+    },
+    {
+      "id": "f1-b2-sg2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bengkel Pak Ali: kren magnet, baiki basikal, tampal tayar.",
+      "en": "Uncle Ali's Workshop: magnet crane, bike repairs, tyre patching."
+    },
+    {
+      "id": "f1-b2-sg3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "sign",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Lombong Bukit Besi. Awas: gelap di dalam!",
+      "en": "Iron Hill Mine. Careful: it is dark inside!"
+    },
+    {
+      "id": "f1-b2-intro-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Inilah Pekan Bukit Besi! Eh... kenapa gelap sangat? Semua lampu pekan padam.",
+      "en": "This is Iron Hill Town! Huh... why is it so dark? All the town lamps are out."
+    },
+    {
+      "id": "f1-b2-intro-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Orang kata Sang Kumbang Besi mencuri Mutiara Sungai kedua, dan menyedut semua besi di sini.",
+      "en": "People say the Iron Beetle stole the second River Pearl and sucked up all the iron here."
+    },
+    {
+      "id": "f1-b2-intro-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Jom cari Kak Nurul, juruelektrik pekan. Dia di dataran.",
+      "en": "Let's find Nurul, the town electrician. She is in the square."
+    },
+    {
+      "id": "f1-b2-kancil-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Kak Nurul ada di dataran pekan, sebelah kiri.",
+      "en": "Nurul is in the town square, on the left."
+    },
+    {
+      "id": "f1-b2-kancil-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Litar mesti lengkap: bateri, wayar, mentol, tanpa ruang kosong!",
+      "en": "A circuit must be complete: battery, wire, bulb, no gaps!"
+    },
+    {
+      "id": "f1-b2-kancil-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Kutub sama menolak, kutub berlainan menarik. Ingat itu di bengkel Pak Ali!",
+      "en": "Like poles push, unlike poles pull. Remember that at Uncle Ali's workshop!"
+    },
+    {
+      "id": "f1-b2-kancil-4",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Dua Mutiara Sungai! Laluan ke Gua Batu Tolak akan dibuka tidak lama lagi.",
+      "en": "Two River Pearls! The road to Boulder Cave opens soon."
+    },
+    {
+      "id": "f1-b2-nurul-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Assalamualaikum, adik! Syukur ada orang datang membantu.",
+      "en": "Peace be upon you! I am so glad someone came to help."
+    },
+    {
+      "id": "f1-b2-nurul-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Sang Kumbang Besi tarik paku dan wayar dari tiang lampu. Sekarang litarnya tak lengkap.",
+      "en": "The Iron Beetle pulled nails and wires out of the lamp posts. Now the circuits are broken."
+    },
+    {
+      "id": "f1-b2-nurul-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Tolong akak baiki 3 tiang lampu. Guna bahan yang mengalirkan elektrik, iaitu konduktor.",
+      "en": "Please help me fix 3 lamp posts. Use materials that let electricity flow: conductors."
+    },
+    {
+      "id": "f1-b2-nurul-4",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Sudah ${lampuOk()} lampu menyala. Logam ialah konduktor, kayu dan plastik ialah penebat.",
+      "en": "${lampuOk()} lamps are on. Metals are conductors, wood and plastic are insulators."
+    },
+    {
+      "id": "f1-b2-nurul-5",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Pekan kita terang semula! Terima kasih, adik.",
+      "en": "Our town is bright again! Thank you."
+    },
+    {
+      "id": "f1-b2-nurul-6",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Sang Kumbang Besi bersembunyi dalam lombong utara. Tapi pintunya ditutup batu besi yang sangat besar.",
+      "en": "The Iron Beetle hides in the north mine. But its door is blocked by a huge iron rock."
+    },
+    {
+      "id": "f1-b2-nurul-7",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Jumpa Pak Ali di bengkel, selatan dataran. Dia ada kren magnet!",
+      "en": "See Uncle Ali at the workshop, south of the square. He has a magnet crane!"
+    },
+    {
+      "id": "f1-b2-nurul-8",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "nurul",
+      "voice": {
+        "ms": "ms-MY-YasminNeural",
+        "en": "en-SG-LunaNeural"
+      },
+      "ms": "Hati-hati di lombong, adik. Akak doakan!",
+      "en": "Be careful in the mine!"
+    },
+    {
+      "id": "f1-b2-lamp-off",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "narr",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Tiang lampu ini padam. Wayarnya tercabut.",
+      "en": "This lamp post is dark. Its wire has been pulled out."
+    },
+    {
+      "id": "f1-b2-lamp-on",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "narr",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Lampu ini sudah menyala terang!",
+      "en": "This lamp is shining bright!"
+    },
+    {
+      "id": "f1-b2-ali-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Bengkel pak cik gelap gelita. Baiki lampu pekan dulu, nanti pak cik tolong.",
+      "en": "My workshop is pitch dark. Fix the town lamps first, then I will help."
+    },
+    {
+      "id": "f1-b2-ali-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Batu besi di pintu lombong? Kren magnet pak cik boleh angkat!",
+      "en": "An iron rock at the mine door? My magnet crane can lift it!"
+    },
+    {
+      "id": "f1-b2-ali-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Tapi pak cik perlukan pembantu yang faham kutub magnet. Adik boleh cuba?",
+      "en": "But I need a helper who understands magnet poles. Can you try?"
+    },
+    {
+      "id": "f1-b2-ali-4",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Tak apa, cuba lagi bila sedia.",
+      "en": "No worries, try again when you are ready."
+    },
+    {
+      "id": "f1-b2-ali-5",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Hebat! Kren dah sedia. Mari ke pintu lombong di utara!",
+      "en": "Brilliant! The crane is ready. Let's go to the mine door up north!"
+    },
+    {
+      "id": "f1-b2-ali-6",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Kutub berlainan menarik, kutub sama menolak. Itu rahsia kren pak cik!",
+      "en": "Unlike poles pull, like poles push. That is my crane's secret!"
+    },
+    {
+      "id": "f1-b2-batu-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "narr",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Batu besi yang sangat besar menutup pintu lombong. Terlalu berat untuk ditolak.",
+      "en": "A huge iron rock blocks the mine door. It is far too heavy to push."
+    },
+    {
+      "id": "f1-b2-batu-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "ali",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Turunkan magnet... kutub berlainan... ANGKAT!",
+      "en": "Lower the magnet... unlike poles... LIFT!"
+    },
+    {
+      "id": "f1-b2-batu-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "narr",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kren magnet Pak Ali menarik batu besi itu ke atas. Pintu lombong terbuka!",
+      "en": "Uncle Ali's magnet crane pulls the iron rock up. The mine door is open!"
+    },
+    {
+      "id": "f1-b2-kumbang-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kumbang",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada garang lucu)",
+        "en": "en-GB-ThomasNeural"
+      },
+      "ms": "Krrr! Siapa berani masuk lombong aku? Semua besi di sini milik aku dan Raja Kemarau!",
+      "en": "Krrr! Who dares enter my mine? All the iron here belongs to me and the Drought King!"
+    },
+    {
+      "id": "f1-b2-adik-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "adik",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (nada kanak-kanak)",
+        "en": "en-GB-MaisieNeural"
+      },
+      "ms": "Kami datang ambil semula Mutiara Sungai!",
+      "en": "We have come to take back the River Pearl!"
+    },
+    {
+      "id": "f1-b2-kumbang-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kumbang",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada garang lucu)",
+        "en": "en-GB-ThomasNeural"
+      },
+      "ms": "Aduh... magnet aku dah lemah...",
+      "en": "Ouch... my magnet is weak..."
+    },
+    {
+      "id": "f1-b2-kumbang-3",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "narr",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Sang Kumbang Besi menjatuhkan Mutiara Sungai kedua. Ia bersinar biru seperti air sungai.",
+      "en": "The Iron Beetle drops the second River Pearl. It shines blue like river water."
+    },
+    {
+      "id": "f1-b2-kancil-5",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "kancil",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (atau ElevenLabs Watak Ceria)",
+        "en": "en-SG-LunaNeural / ElevenLabs"
+      },
+      "ms": "Dua mutiara! Raja Kemarau pasti marah. Jalan seterusnya ke Gua Batu Tolak di timur.",
+      "en": "Two pearls! The Drought King will be angry. Next stop: Boulder Cave in the east."
+    },
+    {
+      "id": "f1-b2-atuk-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "atuk",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada lembut warga emas)",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Atuk dulu pelombong. Magnet menarik besi dan keluli. Aluminium dan tembaga pun logam, tapi magnet tidak menariknya!",
+      "en": "I was a miner. Magnets pull iron and steel. Aluminium and copper are metals too, but magnets do not pull them!"
+    },
+    {
+      "id": "f1-b2-atuk-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "atuk",
+      "voice": {
+        "ms": "ms-MY-OsmanNeural (nada lembut warga emas)",
+        "en": "en-GB-RyanNeural"
+      },
+      "ms": "Lombong kita selamat semula. Terima kasih, cucu!",
+      "en": "Our mine is safe again. Thank you, dear!"
+    },
+    {
+      "id": "f1-b2-aiman-2",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "aiman",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (nada kanak-kanak)",
+        "en": "en-GB-MaisieNeural"
+      },
+      "ms": "Yeay, terang! Jangan sentuh suis dengan tangan basah tau. Air boleh mengalirkan elektrik!",
+      "en": "Yay, it is bright! Never touch a switch with wet hands. Water can carry electricity!"
+    },
+    {
+      "id": "f1-b2-aiman-1",
+      "map": "bandar-2",
+      "kind": "dialog",
+      "speaker": "aiman",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (nada kanak-kanak)",
+        "en": "en-GB-MaisieNeural"
+      },
+      "ms": "Gelapnya... Aiman takut. Tolong nyalakan lampu pekan!",
+      "en": "It is so dark... I am scared. Please turn the town lamps back on!"
+    },
+    {
+      "id": "f1-b2-q1",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Dua kutub Utara magnet didekatkan. Apa berlaku?",
+      "en": "Two North poles are brought close. What happens?"
+    },
+    {
+      "id": "f1-b2-w1",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kutub sama menolak antara satu sama lain.",
+      "en": "Like poles push each other away."
+    },
+    {
+      "id": "f1-b2-q2",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kutub Utara dan kutub Selatan didekatkan. Apa berlaku?",
+      "en": "A North pole and a South pole are brought close. What happens?"
+    },
+    {
+      "id": "f1-b2-w2",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kutub berlainan menarik antara satu sama lain.",
+      "en": "Unlike poles pull each other."
+    },
+    {
+      "id": "f1-b2-q3",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Benda manakah TIDAK ditarik oleh magnet?",
+      "en": "Which one is NOT pulled by a magnet?"
+    },
+    {
+      "id": "f1-b2-w3",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Plastik tidak ditarik oleh magnet. Besi dan keluli ditarik.",
+      "en": "Plastic is not pulled by magnets. Iron and steel are."
+    },
+    {
+      "id": "f1-b2-q4",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Adakah magnet menarik tin minuman aluminium?",
+      "en": "Does a magnet pull an aluminium drink can?"
+    },
+    {
+      "id": "f1-b2-w4",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Aluminium ialah logam, tetapi magnet tidak menariknya.",
+      "en": "Aluminium is a metal, but magnets do not pull it."
+    },
+    {
+      "id": "f1-b2-q5",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bahagian magnet yang paling kuat tarikannya ialah...",
+      "en": "The strongest part of a magnet is..."
+    },
+    {
+      "id": "f1-b2-w5",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Daya magnet paling kuat di kutub, iaitu di hujung magnet.",
+      "en": "Magnetic force is strongest at the poles, at the ends."
+    },
+    {
+      "id": "f1-b2-q6",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Di manakah kita guna magnet di rumah?",
+      "en": "Where do we use magnets at home?"
+    },
+    {
+      "id": "f1-b2-w6",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Pintu peti sejuk ada jalur magnet supaya ia tertutup rapat.",
+      "en": "Fridge doors have a magnetic strip so they shut tight."
+    },
+    {
+      "id": "f1-b2-q7",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bahan manakah konduktor elektrik?",
+      "en": "Which material is an electrical conductor?"
+    },
+    {
+      "id": "f1-b2-w7",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Logam seperti besi membenarkan arus elektrik mengalir.",
+      "en": "Metals like iron let electric current flow."
+    },
+    {
+      "id": "f1-b2-q8",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Mentol TIDAK menyala apabila suis...",
+      "en": "The bulb does NOT light when the switch is..."
+    },
+    {
+      "id": "f1-b2-w8",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Suis yang dibuka memutuskan litar, jadi arus tidak mengalir.",
+      "en": "An open switch breaks the circuit, so no current flows."
+    },
+    {
+      "id": "f1-b2-q9",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Apakah sumber tenaga dalam litar ringkas?",
+      "en": "What is the energy source in a simple circuit?"
+    },
+    {
+      "id": "f1-b2-w9",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bateri membekalkan tenaga elektrik kepada litar.",
+      "en": "The battery gives electrical energy to the circuit."
+    },
+    {
+      "id": "f1-b2-q10",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bahan manakah penebat elektrik?",
+      "en": "Which material is an electrical insulator?"
+    },
+    {
+      "id": "f1-b2-w10",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Getah tidak mengalirkan elektrik. Ia penebat.",
+      "en": "Rubber does not carry electricity. It is an insulator."
+    },
+    {
+      "id": "f1-b2-q11",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Mengapa wayar elektrik dibalut plastik?",
+      "en": "Why are electric wires wrapped in plastic?"
+    },
+    {
+      "id": "f1-b2-w11",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Plastik ialah penebat. Ia melindungi kita daripada kejutan elektrik.",
+      "en": "Plastic is an insulator. It protects us from electric shocks."
+    },
+    {
+      "id": "f1-b2-q12",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Mengapa kita tidak boleh sentuh suis dengan tangan basah?",
+      "en": "Why must we not touch a switch with wet hands?"
+    },
+    {
+      "id": "f1-b2-w12",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Air yang biasa kita guna boleh mengalirkan elektrik. Ia berbahaya!",
+      "en": "Everyday water can carry electricity. It is dangerous!"
+    },
+    {
+      "id": "f1-b2-q13",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Paku besi digosok dengan magnet berkali-kali, sehala. Paku itu akan...",
+      "en": "An iron nail is stroked with a magnet many times, one way. The nail will..."
+    },
+    {
+      "id": "f1-b2-w13",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Menggosok paku besi dengan magnet boleh menjadikannya magnet buat sementara.",
+      "en": "Stroking an iron nail with a magnet can make it a magnet for a while."
+    },
+    {
+      "id": "f1-b2-q14",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kompas diletakkan dekat magnet besar. Jarum kompas akan...",
+      "en": "A compass is put near a big magnet. The needle will..."
+    },
+    {
+      "id": "f1-b2-w14",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Jarum kompas ialah magnet, jadi ia ditarik oleh magnet lain yang dekat.",
+      "en": "The needle is a magnet, so a nearby magnet pulls it."
+    },
+    {
+      "id": "f1-b2-q15",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Bahan manakah boleh melengkapkan litar?",
+      "en": "Which one can complete a circuit?"
+    },
+    {
+      "id": "f1-b2-w15",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "elektrik",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Logam ialah konduktor, jadi kunci logam melengkapkan litar.",
+      "en": "Metal is a conductor, so a metal key completes the circuit."
+    },
+    {
+      "id": "f1-b2-q16",
+      "map": "bandar-2",
+      "kind": "question",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kutub Selatan magnet A MENOLAK magnet B. Kutub B yang didekatkan ialah...",
+      "en": "The South pole of magnet A PUSHES magnet B. The pole of B nearby is..."
+    },
+    {
+      "id": "f1-b2-w16",
+      "map": "bandar-2",
+      "kind": "explanation",
+      "topik": "magnet",
+      "speaker": "quiz",
+      "voice": {
+        "ms": "ms-MY-YasminNeural (Pencerita Kuiz)",
+        "en": "en-GB-SoniaNeural"
+      },
+      "ms": "Kutub sama menolak. Selatan menolak Selatan.",
+      "en": "Like poles push. South pushes South."
+    }
+  ]
+}
