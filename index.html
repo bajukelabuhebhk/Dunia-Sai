@@ -15,21 +15,21 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DUNIA S.A.I">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=24">
+<link rel="stylesheet" href="/styles.css?v=25">
 <script defer src="/shared/js/migrate-bridge.js"></script>
-<script defer src="/shared/js/ds-i18n.js"></script>
+<script defer src="/shared/js/ds-i18n.js?v=25"></script>
 <script defer src="/shared/js/ds-save-vault.js"></script>
 <script defer src="/shared/js/storage-guard.js"></script>
 <script defer src="/shared/js/config.js?v=24"></script>
 <script defer src="/shared/js/jejak.js"></script>
-<script defer src="/site.js?v=24"></script>
+<script defer src="/site.js?v=25"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,11 +90,11 @@
           <span class="c-gap"></span>
           <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
         </span>
-        <span class="brand-tagline">Santai Asah Ilmu · Laman Cilik</span>
+        <span class="brand-tagline" data-i18n="brand.tagline">Santai Asah Ilmu · Laman Cilik</span>
       </span>
     </a>
 
-    <span class="header-pill-mid">✨ 16 Game Belajar · 0 Iklan · 100% Offline</span>
+    <span class="header-pill-mid" data-i18n="header.pill">✨ 16 Game Belajar · 0 Iklan · 100% Offline</span>
 
     <div class="nav-actions">
       <div class="lang-group" role="group" aria-label="Pilih bahasa dan Jawi">
@@ -102,7 +102,7 @@
         <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
         <button type="button" data-jawi-toggle aria-pressed="false" title="Paparan Jawi DBP">جاوي</button>
       </div>
-      <button type="button" class="btn-kid-mode" id="enter-kid-mode-header" title="Kunci pautan luar &amp; belian untuk keselamatan anak">🛡️ Mod Anak</button>
+      <button type="button" class="btn-kid-mode" id="enter-kid-mode-header" data-i18n="header.kidmode" title="Kunci pautan luar &amp; belian untuk keselamatan anak">🛡️ Mod Anak</button>
       <a class="btn-parent-lock" href="#ibu-bapa" data-parent-gate-link data-i18n="header.parent">🔒 Ibu Bapa</a>
     </div>
   </div>
@@ -129,17 +129,17 @@
         <span class="cat-tile-ico" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="36" height="36"><path d="M20 4l4.8 10 11 1.4-8.1 7.6 2.1 11-9.8-5.3L10.2 34l2.1-11L4.2 15.4l11-1.4z" fill="url(#gStar)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><defs><linearGradient id="gStar" x1="4" y1="4" x2="36" y2="34"><stop stop-color="#fb7185"/><stop offset=".45" stop-color="#facc15"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
         </span>
-        <span>Semua</span>
+        <span data-i18n="cat.all">Semua</span>
       </button>
 
       <button type="button" class="cat-tile t-jawi" data-cat-filter="jawi" aria-pressed="false">
         <span class="cat-tile-ico" aria-hidden="true" style="font-size:24px;font-weight:800;color:#b91c1c;line-height:1" dir="rtl">ب ت</span>
-        <span>Jawi</span>
+        <span data-i18n="cat.jawi">Jawi</span>
       </button>
 
       <button type="button" class="cat-tile t-math" data-cat-filter="math" aria-pressed="false">
         <span class="cat-tile-ico" aria-hidden="true" style="font-family:Fredoka,sans-serif;font-size:18px;font-weight:700;color:#9d174d;line-height:1">2+3=</span>
-        <span>Matematik</span>
+        <span data-i18n="cat.math">Matematik</span>
       </button>
 
       <button type="button" class="cat-tile t-abc" data-cat-filter="bahasa" aria-pressed="false">
@@ -153,7 +153,7 @@
             <text x="31" y="29" text-anchor="middle" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700" font-size="11">C</text>
           </svg>
         </span>
-        <span>ABC</span>
+        <span data-i18n="cat.abc">ABC</span>
       </button>
 
       <button type="button" class="cat-tile t-kod" data-cat-filter="koding" aria-pressed="false">
@@ -167,7 +167,7 @@
             <path d="M15 24c1.6 1.6 8.4 1.6 10 0" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
-        <span>Koding</span>
+        <span data-i18n="cat.coding">Koding</span>
       </button>
 
       <button type="button" class="cat-tile t-sains" data-cat-filter="sains" aria-pressed="false">
@@ -179,23 +179,23 @@
             <circle cx="22" cy="18" r="1.4" fill="#fb7185"/>
           </svg>
         </span>
-        <span>Sains</span>
+        <span data-i18n="cat.science">Sains</span>
       </button>
 
       <button type="button" class="cat-tile t-free" data-cat-filter="free" aria-pressed="false">
         <span class="cat-tile-ico" aria-hidden="true" style="font-size:27px">🎁</span>
-        <span>Percuma</span>
+        <span data-i18n="cat.free">Percuma</span>
       </button>
     </div>
 
     <!-- Slim Age + Search Mini Bar -->
     <div class="arcade-mini-bar">
       <div class="age-mini-row" role="group" aria-label="Tapis ikut umur">
-        <span class="age-mini-label">Umur:</span>
-        <button type="button" class="age-chip" data-age-filter="all" aria-pressed="true">Semua</button>
-        <button type="button" class="age-chip" data-age-filter="4-6" aria-pressed="false">4–6 Thn</button>
-        <button type="button" class="age-chip" data-age-filter="7-9" aria-pressed="false">7–9 Thn</button>
-        <button type="button" class="age-chip" data-age-filter="10-14" aria-pressed="false">10–14 Thn</button>
+        <span class="age-mini-label" data-i18n="age.label">Umur:</span>
+        <button type="button" class="age-chip" data-age-filter="all" aria-pressed="true" data-i18n="age.all">Semua</button>
+        <button type="button" class="age-chip" data-age-filter="4-6" aria-pressed="false" data-i18n="age.4_6">4–6 Thn</button>
+        <button type="button" class="age-chip" data-age-filter="7-9" aria-pressed="false" data-i18n="age.7_9">7–9 Thn</button>
+        <button type="button" class="age-chip" data-age-filter="10-14" aria-pressed="false" data-i18n="age.10_14">10–14 Thn</button>
       </div>
       <div class="arcade-search-wrap">
         <input type="search" id="game-search" data-i18n-placeholder="search.placeholder" placeholder="Cari game: Jawi, Sifir, Sains, Robot..." aria-label="Cari permainan">
@@ -511,8 +511,8 @@
     </div>
 
     <div class="empty-filter-msg" id="empty-filter-msg" hidden>
-      <p style="margin:0 0 12px;font-weight:800">Tiada permainan padan dengan tapisan anda buat masa ini.</p>
-      <button type="button" class="btn btn-outline btn-sm" id="reset-catalog-btn">Tunjukkan semua 16 permainan</button>
+      <p style="margin:0 0 12px;font-weight:800" data-i18n="empty.msg">Tiada permainan padan dengan tapisan anda buat masa ini.</p>
+      <button type="button" class="btn btn-outline btn-sm" id="reset-catalog-btn" data-i18n="empty.reset">Tunjukkan semua 16 permainan</button>
     </div>
   </section>
 
@@ -523,62 +523,62 @@
   <section id="ibu-bapa" class="parent-zone" aria-labelledby="parent-heading">
     <div class="wrap" id="pakej">
       <div class="parent-zone-head">
-        <span class="parent-pill">🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I</span>
-        <h2 id="parent-heading">Sokong &amp; Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan</h2>
-        <p>Semua 16 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!</p>
+        <span class="parent-pill" data-i18n="parent.pill">🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I</span>
+        <h2 id="parent-heading" data-i18n="parent.heading">Sokong &amp; Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan</h2>
+        <p data-i18n="parent.sub">Semua 16 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!</p>
       </div>
 
       <!-- 4 Compact Parent Trust Badges -->
       <div class="trust-strip-4">
         <div class="trust-mini">
           <span class="trust-mini-ico" style="background:#e0f2fe" aria-hidden="true">✈️</span>
-          <div><strong>100% Offline</strong><span>Main tanpa Wi-Fi / data</span></div>
+          <div><strong data-i18n="trust.1.t">100% Offline</strong><span data-i18n="trust.1.s">Main tanpa Wi-Fi / data</span></div>
         </div>
         <div class="trust-mini">
           <span class="trust-mini-ico" style="background:#ffe4e6" aria-hidden="true">🛡️</span>
-          <div><strong>Tiada Iklan · 0 Akaun</strong><span>Selamat untuk anak kecil</span></div>
+          <div><strong data-i18n="trust.2.t">Tiada Iklan · 0 Akaun</strong><span data-i18n="trust.2.s">Selamat untuk anak kecil</span></div>
         </div>
         <div class="trust-mini">
           <span class="trust-mini-ico" style="background:#fef3c7" aria-hidden="true">👨‍👩‍👧‍👦</span>
-          <div><strong>1 Kod · 5 Peranti</strong><span>Bayar sekali, tiada bulanan</span></div>
+          <div><strong data-i18n="trust.3.t">1 Kod · 5 Peranti</strong><span data-i18n="trust.3.s">Bayar sekali, tiada bulanan</span></div>
         </div>
         <div class="trust-mini">
           <span class="trust-mini-ico" style="background:#d1fae5" aria-hidden="true">📅</span>
-          <div><strong>Katalog Semasa</strong><span>12 Disember 2026</span></div>
+          <div><strong data-i18n="trust.4.t">Katalog Semasa</strong><span data-i18n="trust.4.s">12 Disember 2026</span></div>
         </div>
       </div>
 
       <!-- PARENT CONTROLS BAR: Mod Anak (Parental Gate + Soft Screen-Time Timer) + 1-Tap Save Vault Backup -->
       <div class="parent-controls-grid">
         <div class="parent-ctrl-card">
-          <h3>🛡️ Kunci Mod Kanak-Kanak (Zon Selamat + Pemasa Lembut)</h3>
-          <p>Aktifkan sebelum serahkan telefon/tablet kepada anak — menyembunyikan semua pautan luar (WhatsApp, bayaran) di belakang <b>Pintu Ibu Bapa</b>.</p>
+          <h3 data-i18n="ctrl.kid.t">🛡️ Kunci Mod Kanak-Kanak (Zon Selamat + Pemasa Lembut)</h3>
+          <p data-i18n="ctrl.kid.s">Aktifkan sebelum serahkan telefon/tablet kepada anak — menyembunyikan semua pautan luar (WhatsApp, bayaran) di belakang Pintu Ibu Bapa.</p>
           <div class="ctrl-inline-row" style="margin-bottom:8px">
-            <span style="font-size:12px;font-weight:800;color:var(--muted)">Pemasa lembut:</span>
-            <button type="button" class="timer-chip" data-timer-min="0" aria-pressed="false">Tiada Had</button>
+            <span style="font-size:12px;font-weight:800;color:var(--muted)" data-i18n="ctrl.timer">Pemasa lembut:</span>
+            <button type="button" class="timer-chip" data-timer-min="0" aria-pressed="false" data-i18n="ctrl.nolimit">Tiada Had</button>
             <button type="button" class="timer-chip" data-timer-min="15" aria-pressed="false">15 min</button>
             <button type="button" class="timer-chip" data-timer-min="20" aria-pressed="true">20 min</button>
             <button type="button" class="timer-chip" data-timer-min="30" aria-pressed="false">30 min</button>
-            <button type="button" class="btn btn-teal btn-sm" id="enter-kid-mode-panel">🛡️ Kunci Mod Anak Sekarang</button>
+            <button type="button" class="btn btn-teal btn-sm" id="enter-kid-mode-panel" data-i18n="ctrl.kid.btn">🛡️ Kunci Mod Anak Sekarang</button>
           </div>
           <div class="ctrl-inline-row">
             <input type="password" inputmode="numeric" maxlength="4" class="pin-mini-input" id="parent-pin-input" placeholder="PIN 4-digit" aria-label="Tetapkan PIN 4-digit Ibu Bapa (pilihan)">
-            <button type="button" class="btn btn-outline btn-sm" id="parent-pin-save">Simpan PIN (Pilihan)</button>
-            <span id="parent-pin-status" style="font-size:11.8px;font-weight:700;color:var(--teal-dark)">Lalai: soalan darab dinamik (pilihan PIN untuk anak 9–12 thn)</span>
+            <button type="button" class="btn btn-outline btn-sm" id="parent-pin-save" data-i18n="ctrl.pin.save">Simpan PIN (Pilihan)</button>
+            <span id="parent-pin-status" style="font-size:11.8px;font-weight:700;color:var(--teal-dark)" data-i18n="ctrl.pin.default">Lalai: soalan darab dinamik (pilihan PIN untuk anak 9–12 thn)</span>
           </div>
         </div>
 
         <div class="parent-ctrl-card">
-          <h3>💾 Sandaran &amp; Pindah Kemajuan (Tanpa Akaun · PDPA A1727)</h3>
-          <p>Eksport bintang, kemajuan permainan &amp; lesen sebagai fail JSON luar talian — pindah antara telefon/tablet dengan 1 klik.</p>
+          <h3 data-i18n="ctrl.vault.t">💾 Sandaran &amp; Pindah Kemajuan (Tanpa Akaun · PDPA A1727)</h3>
+          <p data-i18n="ctrl.vault.s">Eksport bintang, kemajuan permainan &amp; lesen sebagai fail JSON luar talian — pindah antara telefon/tablet dengan 1 klik.</p>
           <div class="ctrl-inline-row">
-            <button type="button" class="btn btn-outline btn-sm" id="export-save-btn">📥 Muat Turun Sandaran (.json)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="export-save-btn" data-i18n="ctrl.vault.export">📥 Muat Turun Sandaran (.json)</button>
             <label class="btn btn-outline btn-sm" style="cursor:pointer">
-              📂 Pulihkan Fail
+              <span data-i18n="ctrl.vault.import">📂 Pulihkan Fail</span>
               <input type="file" id="import-save-input" accept="application/json,.json" hidden>
             </label>
           </div>
-          <div id="vault-status-msg" style="margin-top:7px;font-size:12px;font-weight:700;color:var(--teal-dark)" aria-live="polite">Data disimpan setempat pada peranti ini sahaja.</div>
+          <div id="vault-status-msg" style="margin-top:7px;font-size:12px;font-weight:700;color:var(--teal-dark)" aria-live="polite" data-i18n="ctrl.vault.status">Data disimpan setempat pada peranti ini sahaja.</div>
         </div>
       </div>
 
@@ -588,7 +588,7 @@
         <div class="order-card">
           <div class="step-badge-row">
             <span class="step-circle">1</span>
-            <h3>Pilih lesen permainan atau pertanyaan anda</h3>
+            <h3 data-i18n="step1.title">Pilih lesen permainan atau pertanyaan anda</h3>
           </div>
 
           <div class="plan-options" role="group" aria-label="Pilih pakej atau keperluan">
@@ -721,23 +721,23 @@
         <!-- RIGHT: STEP 2 & 3 — REAL DUITNOW QR + 1-CLICK WHATSAPP (011-3786 5789) -->
         <div class="qr-wa-card" id="hubungi">
           <div class="duitnow-header">
-            <span class="duitnow-pill">🇲🇾 LANGKAH 2 · IMBAS DUITNOW QR</span>
+            <span class="duitnow-pill" data-i18n="step2.pill">🇲🇾 LANGKAH 2 · IMBAS DUITNOW QR</span>
             <span class="duitnow-amount-badge" id="qr-amount-badge">RM50</span>
           </div>
 
           <div class="qr-frame">
             <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I untuk bayaran pakej keluarga" width="420" height="420">
-            <p class="qr-caption">Imbas guna <b>MAE, CIMB OCTO, TNG eWallet, Bank Islam</b> atau mana-mana aplikasi bank Malaysia.</p>
+            <p class="qr-caption" data-i18n="step2.caption">Imbas guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.</p>
           </div>
 
           <div class="qr-btn-row">
-            <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>
-            <button type="button" class="btn btn-outline btn-sm" id="qr-zoom-open">🔍 Besarkan QR</button>
+            <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png" data-i18n="step2.save">📥 Simpan QR</a>
+            <button type="button" class="btn btn-outline btn-sm" id="qr-zoom-open" data-i18n="step2.zoom">🔍 Besarkan QR</button>
           </div>
 
           <div class="wa-preview-box">
             <div class="wa-preview-label">
-              <span>LANGKAH 3 · MESEJ WHATSAPP SIAP TERISI</span>
+              <span data-i18n="step3.label">LANGKAH 3 · MESEJ WHATSAPP SIAP TERISI</span>
               <span>011-3786 5789</span>
             </div>
             <p class="wa-preview-text" id="wa-preview-text"></p>
@@ -745,12 +745,12 @@
 
           <div class="wa-dispatch-row">
             <a class="btn btn-wa" id="wa-send-btn" href="https://wa.me/601137865789" rel="noopener">💬 Hantar Resit &amp; Ambil Kod Lesen (RM50) ↗</a>
-            <button type="button" class="btn btn-outline btn-sm" id="wa-copy-btn">📋 Salin Mesej</button>
+            <button type="button" class="btn btn-outline btn-sm" id="wa-copy-btn" data-i18n="step3.copy">📋 Salin Mesej</button>
           </div>
 
           <div class="wa-helper-links">
-            <span>Sudah ada kod? <a href="/app/#lesen"><b>Tampal kod lesen di sini →</b></a></span>
-            <a href="/app/">Buka Pelancar Apps ↗</a>
+            <span><span data-i18n="step3.havecode">Sudah ada kod?</span> <a href="/app/#lesen"><b data-i18n="step3.pastecode">Tampal kod lesen di sini →</b></a></span>
+            <a href="/app/" data-i18n="step3.launcher">Buka Pelancar Apps ↗</a>
           </div>
         </div>
       </div>
@@ -758,8 +758,8 @@
       <!-- 3-STAGE CURRICULUM ROADMAP (KSPK & KSSR — Per UX Deep Research!) -->
       <div class="parent-sub-band" id="kurikulum">
         <div class="sub-band-head">
-          <h3>Peta Laluan Kurikulum Malaysia (Ikut Peringkat Umur Anak)</h3>
-          <p>Direka mengikut keupayaan motor &amp; kognitif 3 peringkat perkembangan (KSPK Prasekolah, KSSR Tahap 1 &amp; Tahap 2) bersama pedoman ejaan Jawi DBP.</p>
+          <h3 data-i18n="road.title">Peta Laluan Kurikulum Malaysia (Ikut Peringkat Umur Anak)</h3>
+          <p data-i18n="road.sub">Direka mengikut keupayaan motor &amp; kognitif 3 peringkat perkembangan (KSPK Prasekolah, KSSR Tahap 1 &amp; Tahap 2) bersama pedoman ejaan Jawi DBP.</p>
         </div>
         <div class="roadmap-3">
           <div class="roadmap-card">
@@ -798,8 +798,8 @@
       <!-- MANIFESTO ZON SELAMAT KANAK-KANAK MALAYSIA 2026 (ONSA Akta 866 / CPC + PDPA Act A1727) -->
       <div class="parent-sub-band" id="zon-selamat">
         <div class="sub-band-head">
-          <h3>Manifesto Zon Selamat Kanak-Kanak Malaysia 2026</h3>
-          <p>Selaras semangat <b>Akta Keselamatan Dalam Talian 2025 (ONSA, Akta 866) / Kod Perlindungan Kanak-Kanak (CPC) 2026</b> dan <b>PDPA Pindaan 2024 (Akta A1727)</b>. <a href="/privasi/"><b>Baca Dasar Privasi penuh →</b></a></p>
+          <h3 data-i18n="safe.title">Manifesto Zon Selamat Kanak-Kanak Malaysia 2026</h3>
+          <p>Selaras semangat <b>Akta Keselamatan Dalam Talian 2025 (ONSA, Akta 866) / Kod Perlindungan Kanak-Kanak (CPC) 2026</b> dan <b>PDPA Pindaan 2024 (Akta A1727)</b>. <a href="/privasi/"><b data-i18n="safe.link">Baca Dasar Privasi penuh →</b></a></p>
         </div>
         <div class="manifesto-grid">
           <div class="manifesto-card">
@@ -837,8 +837,8 @@
       <!-- 4 SIMPLE ACTIVATION STEPS -->
       <div class="parent-sub-band" id="cara">
         <div class="sub-band-head">
-          <h3>Cara aktifkan kod lesen selepas bayar (kurang 2 minit)</h3>
-          <p>Tiada pendaftaran akaun atau kata laluan — kod lesen disimpan terus dalam pelayar peranti anak.</p>
+          <h3 data-i18n="cara.title">Cara aktifkan kod lesen selepas bayar (kurang 2 minit)</h3>
+          <p data-i18n="cara.sub">Tiada pendaftaran akaun atau kata laluan — kod lesen disimpan terus dalam pelayar peranti anak.</p>
         </div>
         <div class="steps-4">
           <div class="step-bento"><div class="step-num">1</div><h4>Imbas QR DuitNow</h4><p>Pilih pakej di atas, imbas atau simpan QR DuitNow, dan buat bayaran mengikut jumlah pilihan anda.</p></div>
@@ -851,7 +851,7 @@
       <!-- VALUE COMPARISON TABLE -->
       <div class="parent-sub-band">
         <div class="sub-band-head">
-          <h3>Mengapa ibu bapa Malaysia memilih DUNIA S.A.I</h3>
+          <h3 data-i18n="compare.title">Mengapa ibu bapa Malaysia memilih DUNIA S.A.I</h3>
         </div>
         <div class="compare-wrap">
           <table class="compare-table">
@@ -877,8 +877,8 @@
       <!-- 2027 R&D COMING SOON WAITLIST -->
       <div class="parent-sub-band" id="akan-datang">
         <div class="sub-band-head">
-          <h3>Akan datang 2027 — daftar minat percuma</h3>
-          <p>Permainan baharu yang sedang dibangunkan hasil kajian ibu bapa &amp; guru Malaysia.</p>
+          <h3 data-i18n="soon.title">Akan datang 2027 — daftar minat percuma</h3>
+          <p data-i18n="soon.sub">Permainan baharu yang sedang dibangunkan hasil kajian ibu bapa &amp; guru Malaysia.</p>
         </div>
         <div class="rd-grid">
           <div class="rd-card">
@@ -917,7 +917,7 @@
           </div>
 
           <div id="soalan">
-            <h3 style="font-size:22px;margin-bottom:10px">Soalan lazim ibu bapa</h3>
+            <h3 style="font-size:22px;margin-bottom:10px" data-i18n="faq.title">Soalan lazim ibu bapa</h3>
             <div class="faq-list">
               <details open>
                 <summary>Berapa peranti boleh guna satu kod lesen?</summary>
@@ -967,7 +967,7 @@
     </div>
 
     <div class="footer-col">
-      <h4>Pautan Pantas</h4>
+      <h4 data-i18n="footer.quick">Pautan Pantas</h4>
       <a href="/app/">Buka Pelancar Apps (/app/)</a>
       <a href="/app/#lesen">Tampal &amp; Aktifkan Kod Lesen</a>
       <a href="#pakej">Bayar QR DuitNow &amp; Pakej RM50</a>
@@ -976,7 +976,7 @@
     </div>
 
     <div class="footer-col">
-      <h4>Hubungi &amp; Ekosistem</h4>
+      <h4 data-i18n="footer.contact">Hubungi &amp; Ekosistem</h4>
       <a href="https://wa.me/601137865789" rel="noopener">WhatsApp: 011-3786 5789 ↗</a>
       <a href="https://duniasai.com/" rel="noopener">Portal Alat Keluarga (duniasai.com) ↗</a>
       <a href="https://duniasai.com/hubungi" rel="noopener">Borang Maklum Balas ↗</a>
@@ -1001,10 +1001,10 @@
       <h3 id="gm-title">Kenal Jawi</h3>
       <p id="gm-desc"></p>
       <div class="gm-facts">
-        <div class="gm-fact"><strong>Demo Percuma</strong><span id="gm-trial"></span></div>
-        <div class="gm-fact"><strong>Harga Versi Penuh</strong><span id="gm-price"></span></div>
-        <div class="gm-fact"><strong>Saiz Offline</strong><span id="gm-size"></span></div>
-        <div class="gm-fact"><strong>Status Pakej</strong><span id="gm-bundle"></span></div>
+        <div class="gm-fact"><strong data-i18n="modal.trial">Demo Percuma</strong><span id="gm-trial"></span></div>
+        <div class="gm-fact"><strong data-i18n="modal.price">Harga Versi Penuh</strong><span id="gm-price"></span></div>
+        <div class="gm-fact"><strong data-i18n="modal.size">Saiz Offline</strong><span id="gm-size"></span></div>
+        <div class="gm-fact"><strong data-i18n="modal.bundle">Status Pakej</strong><span id="gm-bundle"></span></div>
       </div>
       <div class="gm-actions">
         <a class="btn btn-play-3d" id="gm-play" href="/app/">▶ MAIN DEMO!</a>
@@ -1063,10 +1063,10 @@
 <!-- PERSISTENT WARM-CREAM BOTTOM NAVIGATION DOCK (Matches iPad & iPhone Mockup!) -->
 <nav class="bottom-dock" aria-label="Navigasi pantas">
   <div class="bottom-dock-inner">
-    <a href="#utama" class="active"><span class="dock-ico" aria-hidden="true">🏠</span>Utama</a>
-    <a href="#katalog"><span class="dock-ico" aria-hidden="true">📖</span>Katalog</a>
-    <a href="#pakej" class="dock-pack-link" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
-    <a href="#ibu-bapa" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🔒</span>Ibu Bapa</a>
+    <a href="#utama" class="active"><span class="dock-ico" aria-hidden="true">🏠</span><span data-i18n="dock.home">Utama</span></a>
+    <a href="#katalog"><span class="dock-ico" aria-hidden="true">📖</span><span data-i18n="dock.catalog">Katalog</span></a>
+    <a href="#pakej" class="dock-pack-link" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🎁</span><span data-i18n="dock.bundle">Pakej</span></a>
+    <a href="#ibu-bapa" data-parent-gate-link><span class="dock-ico" aria-hidden="true">🔒</span><span data-i18n="dock.parent">Ibu Bapa</span></a>
   </div>
 </nav>
 </body>

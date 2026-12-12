@@ -1,5 +1,5 @@
 {
- "version": "9e85f2f3ff",
+ "version": "7c4b2ed171",
  "core": {
   "files": {
    "/app/": "d404977c4a01",
@@ -22,7 +22,7 @@
    "/img/street-venture.jpg": "5136ff6f0e7c",
    "/img/wira-matematik.jpg": "0c1df028e759",
    "/img/wonder-island.jpg": "1ae683e5f7e8",
-   "/": "259062585822",
+   "/": "af8b8ffd4e6a",
    "/llms.txt": "e8e66e2d9a74",
    "/manifest.json": "4b13d3d6fa29",
    "/polisi/": "c91697ecfb6a",
@@ -39,7 +39,7 @@
    "/shared/js/anak.js": "b26ad114d73c",
    "/shared/js/balik.js": "b25251d8c79c",
    "/shared/js/config.js": "585ab8ca5e0c",
-   "/shared/js/ds-i18n.js": "e5c15c5cf97b",
+   "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
    "/shared/js/ds-save-vault.js": "8aefecae63fd",
    "/shared/js/jejak.js": "993517d588a5",
@@ -50,11 +50,11 @@
    "/shared/js/migrate-bridge.js": "2f88003ad43b",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "9b96be15b41a",
+   "/site.js": "69bd048ba684",
    "/sitemap.xml": "f26a8c992f75",
-   "/styles.css": "13463fe15f32"
+   "/styles.css": "de9a7a68fbf2"
   },
-  "bytes": 2169517
+  "bytes": 2201177
  },
  "games": {
   "awanara": {
