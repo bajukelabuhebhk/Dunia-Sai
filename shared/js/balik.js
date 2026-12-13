@@ -49,6 +49,21 @@
   // Games opened directly (not from the launcher) still get offline support
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
 
+  // Record last-played game locally for 1-Tap "Sambung Main" in /app/ (Zero-PII)
+  try {
+    const gm = /^\/app\/([a-z0-9-]+)\//.exec(location.pathname);
+    if (gm && gm[1] && window.localStorage) {
+      const id = gm[1], ts = Date.now();
+      localStorage.setItem('ds_last_game', JSON.stringify({ id, ts }));
+      const raw = JSON.parse(localStorage.getItem('ds_anak') || 'null');
+      if (raw && raw.active) {
+        raw.profiles = raw.profiles && typeof raw.profiles === 'object' ? raw.profiles : {};
+        raw.profiles[raw.active] = Object.assign({ avatar: '🦌', zone: 'semua' }, raw.profiles[raw.active], { lastGame: id, lastPlayedAt: ts });
+        localStorage.setItem('ds_anak', JSON.stringify(raw));
+      }
+    }
+  } catch (e) { /* private mode */ }
+
   // Anonymous open/play counts for the owner's dashboard (/pantau/)
   const j = document.createElement('script');
   j.src = '/shared/js/jejak.js';

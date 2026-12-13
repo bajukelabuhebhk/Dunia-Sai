@@ -1,8 +1,8 @@
 {
- "version": "8fa72ab1bf",
+ "version": "2cea1fa982",
  "core": {
   "files": {
-   "/app/": "d3a10a794cc9",
+   "/app/": "36bba258b6cd",
    "/catalog.json": "a4c84fb9fb15",
    "/favicon.svg": "9f53ca60c22d",
    "/img/ashes-of-the-veyr.jpg": "768324166cb7",
@@ -39,25 +39,26 @@
    "/shared/icons/icon-192.png": "b097bae06ec7",
    "/shared/icons/icon-512.png": "388fdf84b4ce",
    "/shared/icons/maskable-512.png": "78d51897dd77",
-   "/shared/js/anak.js": "b26ad114d73c",
-   "/shared/js/balik.js": "b25251d8c79c",
+   "/shared/js/anak.js": "6c6dca9c8a5c",
+   "/shared/js/balik.js": "3278d83c84b4",
    "/shared/js/config.js": "d3a0f054dc55",
    "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
-   "/shared/js/ds-save-vault.js": "2f009712d388",
+   "/shared/js/ds-save-vault.js": "818b7008faf6",
    "/shared/js/jejak.js": "993517d588a5",
    "/shared/js/lesen-lib.js": "e619bb38f141",
    "/shared/js/lesen.js": "c8d02311c45b",
    "/shared/js/main-tv.js": "2375fd8ca23c",
    "/shared/js/maklum-balas.js": "87d261af59ac",
    "/shared/js/migrate-bridge.js": "2f88003ad43b",
+   "/shared/js/qr-svg.js": "855ccfa557dd",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "b6fd9a202e11",
+   "/site.js": "ff6bdcb60e5e",
    "/sitemap.xml": "f26a8c992f75",
    "/styles.css": "a482acd8073a"
   },
-  "bytes": 2677866
+  "bytes": 2742381
  },
  "games": {
   "ashes-of-the-veyr": {
