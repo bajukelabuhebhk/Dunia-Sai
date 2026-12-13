@@ -22,15 +22,15 @@
     "paidGameCount": 12,
     "includedGameIds": ["kenal-jawi", "kenal-abc", "wira-matematik", "hikayat-sungai", "wonder-island", "kembara-malaysia", "boss-gerai", "ember-code", "nakhoda-jawi", "robot-rumble", "robot-rumble-3d", "taman-sekata"],
     "bonusGameIds": ["street-venture"],
-    "excludedGameIds": [],
+    "excludedGameIds": ["ashes-of-the-veyr"],
     "freeForeverCount": 4,
-    "totalCatalogCount": 17
+    "totalCatalogCount": 18
   },
   "ageFilters": [
     { "id": "all", "labelMs": "Semua umur", "labelEn": "All ages", "default": true },
     { "id": "4-6", "labelMs": "4–6 tahun (Prasekolah)", "labelEn": "Ages 4–6 (Preschool)" },
     { "id": "7-9", "labelMs": "7–9 tahun (Tahap 1)", "labelEn": "Ages 7–9 (Lower Primary)" },
-    { "id": "10-14", "labelMs": "10–14 tahun (Tahap 2+)", "labelEn": "Ages 10–14 (Upper Primary+)" },
+    { "id": "10-14", "labelMs": "10–17 tahun (Tahap 2 & Remaja)", "labelEn": "Ages 10–17 (Upper Primary & Teens)" },
     { "id": "free", "labelMs": "Percuma selamanya", "labelEn": "Free forever" }
   ],
   "themeBundles": [
@@ -198,6 +198,16 @@
       "descEn": "Handcrafted KSSR Years 1–6 fractions workshop set in a festive Malaysian kampung: slice kuih, build bridges, mesh brass gears, pour sirap & scale batik banners with Kancil-Bot and PBD tracking.",
       "freeTrialMs": "Bab 1 (Kuih Raya) & Kotak Pasir Bebas percuma", "freeTrialEn": "Chapter 1 (Kuih Raya) & Free-Play Sandbox free",
       "accent": "#b7791f", "sizeMB": 3
+    },
+    {
+      "id": "ashes-of-the-veyr", "name": "Ashes of the Veyr", "path": "/app/ashes-of-the-veyr/", "img": "/img/ashes-of-the-veyr.jpg",
+      "subjectMs": "Taktik & Sastera Melayu", "subjectEn": "Tactical RPG & Literature", "focus": "literacy",
+      "ageLabel": "12–17 tahun", "ageBands": ["10-14"], "priceRM": 14.90, "inFullBundle": false, "freeForever": false,
+      "priceLabelMs": "RM14.90 (Dijual berasingan di luar Pakej RM50)", "priceLabelEn": "RM14.90 (Sold separately outside RM50 Pack)",
+      "descMs": "RPG taktikal berasaskan grid dengan 15 pertempuran, 3 sinematik, peribahasa Melayu & KOMSAS, teka-teki risikan lapangan dan kawalan penuh mudah alih & desktop. Dwibahasa BM & English.",
+      "descEn": "Grid-based tactical RPG featuring 15 battles, 3 cinematics, Malay literary proverbs (KOMSAS), field deduction cases, and full mobile & desktop controls. Bilingual BM & English.",
+      "freeTrialMs": "Prolog & Bab 1 (3 pertempuran, ~67 minit demo) percuma", "freeTrialEn": "Prologue & Chapter 1 (3 battles, ~67 min demo) free",
+      "accent": "#6b46c1", "sizeMB": 11
     },
     {
       "id": "lembah-embun", "name": "Lembah Embun", "path": "/app/lembah-embun/", "img": "/img/lembah-embun.jpg",

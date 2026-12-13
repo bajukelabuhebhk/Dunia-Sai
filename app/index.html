@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pelancar Apps — 17 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
-<meta name="description" content="Semua 17 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
+<title>Pelancar Apps — 18 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
+<meta name="description" content="Semua 18 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -179,14 +179,14 @@
 
   <!-- Quick Filter Pills -->
   <div class="l-filter-row" role="group" aria-label="Tapis pelancar">
-    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (17)</button>
+    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (18)</button>
     <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
     <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma (4)</button>
     <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
     <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Matematik, Sains &amp; STEM</button>
   </div>
 
-  <!-- 17 Real Game Cartridges -->
+  <!-- 18 Real Game Cartridges -->
   <div class="game-grid" id="senarai"></div>
 
   <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Private Feedback -->
@@ -235,14 +235,14 @@
   </div>
 </nav>
 
-<script src="/shared/js/config.js?v=27"></script>
+<script src="/shared/js/config.js?v=28"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script src="/shared/js/anak.js"></script>
-<script src="/shared/js/lesen-lib.js"></script>
+<script src="/shared/js/lesen-lib.js?v=28"></script>
 <script src="/shared/js/lesen.js"></script>
 <script src="/shared/js/maklum-balas.js"></script>
 <script src="/shared/js/main-tv.js"></script>
-<script src="/shared/js/ds-save-vault.js"></script>
+<script src="/shared/js/ds-save-vault.js?v=28"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -252,7 +252,7 @@
     'kenal-jawi': 'gold', 'kenal-abc': 'pink', 'wira-matematik': 'blue', 'hikayat-sungai': 'teal',
     'wonder-island': 'pink', 'kembara-malaysia': 'orange', 'boss-gerai': 'orange', 'street-venture': 'orange',
     'ember-code': 'purple', 'nakhoda-jawi': 'gold', 'robot-rumble': 'purple', 'robot-rumble-3d': 'blue',
-    'taman-sekata': 'gold', 'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal',
+    'taman-sekata': 'gold', 'ashes-of-the-veyr': 'purple', 'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal',
     'skuad-penjaga-sungai': 'blue'
   };
 
@@ -279,7 +279,7 @@
       const isFree = !g.lic || g.price === 0;
       const unlocked = isFree || full;
       const subj = (g.subject || '').toLowerCase();
-      const isJawi = /jawi|membaca|english|geografi/.test(subj);
+      const isJawi = /jawi|membaca|english|geografi|sastera/.test(subj);
       const isStem = /matematik|sains|koding|robotik|duit/.test(subj);
       const show =
         activeFilter === 'all' ||
@@ -419,7 +419,7 @@
       `<div class="plan-title-chips">${paidGames.map((g) => `<span class="plan-title-chip${g.id === 'taman-sekata' || g.id === 'robot-rumble-3d' ? ' is-new' : ''}">${esc(g.name)}</span>`).join('')}</div>` +
     `</div>` +
     `<div class="plan-meta-line is-bonus">🎁 Bonus percuma: <b>${bonusGames.map((g) => esc(g.name)).join(', ') || 'Street Venture'}</b> (terbuka automatik bersama lesen Boss Gerai) + 4 game percuma selamanya</div>` +
-    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Tidak termasuk game baharu selepas 13 Disember 2026.</div>`;
+    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Tidak termasuk <b>Ashes of the Veyr</b> (dijual berasingan RM14.90) &amp; game baharu selepas 13 Disember 2026.</div>`;
   $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture) (${DS.rm(P.price)}).`);
   $('waNo').textContent = DS.whatsappText;
 

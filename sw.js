@@ -8,7 +8,7 @@
  *
  * VERSION is set by `node tools/kemas-kini.mjs`; do not edit it by hand.
  */
-const VERSION = '3deaf9182e';
+const VERSION = '8d09e49805';
 const CORE = `ds-core-${VERSION}`;
 const GAMES = 'ds-games';
 const LIST = '/files.json';
@@ -154,7 +154,7 @@ async function fromCacheFirst(event, cacheName, key) {
   return res;
 }
 
-// Small pages: try the network briefly so updates show, else the cached copy
+// Small pages & core scripts/styles: try the network briefly so updates show on first load, else cached copy
 async function fromNetworkFirst(event, key) {
   const cache = await caches.open(CORE);
   try {
@@ -165,9 +165,14 @@ async function fromNetworkFirst(event, key) {
     if (res.ok && !res.redirected) cache.put(key, res.clone());
     return res;
   } catch (e) {
-    return (await cache.match(key)) || (await cache.match('/app/')) ||
-      new Response('<meta name="viewport" content="width=device-width"><h1>Tiada internet</h1><p>Buka semula apabila dalam talian.</p>',
-        { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    const cached = await cache.match(key);
+    if (cached) return cached;
+    if (event.request.mode === 'navigate') {
+      return (await cache.match('/app/')) ||
+        new Response('<meta name="viewport" content="width=device-width"><h1>Tiada internet</h1><p>Buka semula apabila dalam talian.</p>',
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+    return new Response('', { status: 503 });
   }
 }
 
@@ -196,7 +201,7 @@ self.addEventListener('fetch', (event) => {
       return fromCacheFirst(event, GAMES, path);
     }
     if (path in list.core.files) {
-      if (req.mode === 'navigate') return fromNetworkFirst(event, path);
+      if (req.mode === 'navigate' || /\.(js|css|json)$/.test(path)) return fromNetworkFirst(event, path);
       return fromCacheFirst(event, CORE, path);
     }
     return fetch(req);

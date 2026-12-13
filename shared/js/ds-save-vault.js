@@ -129,6 +129,8 @@
         k === 'ds_child_name' ||
         k === 'dunia_sai_nama' ||
         k === 'sekata_ecd_v2' ||
+        k === 'ashes_of_the_veyr_save_slot_0' ||
+        k === 'ashes_veyr_lang' ||
         k.endsWith('_licence') ||
         k.endsWith('_lesen')
       )

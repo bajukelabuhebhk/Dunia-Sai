@@ -1,12 +1,12 @@
-# DUNIA S.A.I (Santai Asah Ilmu) — 17 Permainan Pendidikan Kanak-Kanak Malaysia (oleh SgieldSai)
+# DUNIA S.A.I (Santai Asah Ilmu) — 18 Permainan Pendidikan Kanak-Kanak & Remaja Malaysia (oleh SgieldSai)
 
 > Part of the Dunia Sai Malaysian ecosystem (sister family utility portal: https://duniasai.com/).
 > **Brand Meaning**: **DUNIA S.A.I** = **Santai Asah Ilmu** (*"laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak"* · *"Setiap Permainan, Satu Ilmu"*).
-> 17 educational web games for children aged 4–14 aligned to Malaysia's KSSR curriculum and DBP Jawi orthography. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
+> 18 educational web games for children & teens aged 4–17 aligned to Malaysia's KSSR curriculum, DBP Jawi orthography, and Malay KOMSAS literary proverbs. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
 
 ## Catalog Summary (Cutoff: 13 Disember 2026)
-- **Total Games:** 17 (all 12 paid games including Robot Rumble 3D & Bengkel Pecahan Taman Sekata in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 4 completely free-forever games).
-- **Pricing:** Unified RM50 one-time family support pack (up to 5 devices, worth RM129 individually), plus themed packs from RM19.90–RM29.90 and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
+- **Total Games:** 18 (12 paid games including Robot Rumble 3D & Bengkel Pecahan Taman Sekata in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 1 standalone teen flagship tactical RPG **Ashes of the Veyr** at RM14.90 outside the RM50 bundle + 4 completely free-forever games).
+- **Pricing:** Unified RM50 one-time family support pack (up to 5 devices, worth RM129 individually), standalone **Ashes of the Veyr** (ages 12–17, bilingual BM & EN, PK2 slot #14) at RM14.90, themed packs from RM19.90–RM29.90, and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
 - **4 Completely Free Forever Games:** Lembah Embun, AWANARA — The Living Isle, Misi Selamat Ubat, Skuad Penjaga Sungai.
 - **Game Launcher & 1-Paste License Activator:** https://dunia-sai.pages.dev/app/
 - **Refund & License Policy:** https://dunia-sai.pages.dev/polisi/
