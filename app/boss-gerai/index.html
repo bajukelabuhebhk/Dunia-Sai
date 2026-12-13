@@ -1099,8 +1099,7 @@ function licenceForm(){
  lOpen(`<h2>🔓 Aktifkan Versi Penuh</h2><p>Tampal lesen yang anda terima selepas pembelian (bermula dengan <b>PK2-</b>). Anda boleh tampal seluruh mesej WhatsApp. Satu lesen untuk semua telefon dan tablet keluarga anda.</p>
   <textarea class="lic" id="licIn" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>
   <div class="lrow"><button class="big" id="licGo">🔑 Aktifkan</button><button class="big grey" data-tutup>↶ Kembali</button></div><div class="licmsg" id="licMsg" aria-live="polite"></div>
-  <div class="buy"><b>Hanya ${SALE.price}</b><br>Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.
-  <a class="wa" href="https://wa.me/${SALE.wa}?text=${encodeURIComponent(SALE.msg)}" target="_blank" rel="noopener">💬 WhatsApp untuk beli</a></div>`);
+  <div class="buy">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div>`);
  const go=()=>{const r=checkLicence($('licIn').value),out=$('licMsg');
   if(r.ok){LIC.full=true;LIC.info=r;try{localStorage.setItem(LIC.STORE,r.text);}catch(e){}sfx('yay');out.className='licmsg good';out.textContent='🎉 Berjaya! Semua 10 pasar sudah dibuka.';
    setTimeout(()=>{lClose();renderTajuk();},1600);}

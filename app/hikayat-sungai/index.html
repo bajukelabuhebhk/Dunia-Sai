@@ -2515,11 +2515,11 @@ var KJL2=(function(){
       demoDoneT: 'Tamat Bab 1! 🎉', demoDone: 'Syabas! Kamu berjaya menyeberang sungai dan menewaskan Lintah Lumpur. Kisah ini bersambung dalam versi penuh.',
       lockedT: 'Dalam versi penuh 🔒', locked: 'Bahagian ini dibuka dalam versi penuh.',
       fullHas: ['🥚 Makmal telur masin Mak Cik Timah', '🦀 Pertarungan Ketam Batu di gua', '🪨 Teka-teki batu dalam gua yang gelap', '🐊 Boss Sang Buaya dengan 2 fasa', '🎁 Semua peti harta dan pintu berkunci', '💡 Wira Litar dan 🌱 Rantai Makanan di Makmal Mini'],
-      buy: n => `Buka semua · ${n}`, keep: 'Terus menjelajah',
+      buy: () => 'Buka versi penuh', keep: 'Terus menjelajah',
       parents: 'Untuk ibu bapa', hold: 'Tekan dan tahan butang di bawah selama 3 saat.', holdBtn: 'Tahan di sini', back: '← Kembali',
-      fullT: 'Versi penuh', fullSub: 'Buka Bab 2 hingga 4, semua pertarungan dan semua permainan Makmal Mini, pada semua telefon dan tablet keluarga anda. Sekali bayar.',
-      paste: 'Salin lesen yang anda terima selepas pembelian (bermula dengan HS1-, atau PK1- untuk Pakej Semua Game) dan tampal di sini.', activate: 'Aktifkan',
-      only: n => `Hanya ${n}`, noLic: 'Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.', wa: 'WhatsApp untuk beli',
+      fullT: 'Versi penuh', fullSub: 'Buka Bab 2 hingga 4, semua pertarungan dan semua permainan Makmal Mini, pada semua telefon dan tablet keluarga anda.',
+      paste: 'Salin lesen yang anda terima (bermula dengan HS1-, PK1- atau PK2-) dan tampal di sini.', activate: 'Aktifkan',
+      only: () => 'Untuk ibu bapa', noLic: 'Belum ada lesen? Pembelian hanya dibuat di laman web rasmi DUNIA S.A.I (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.', wa: '',
       ok: 'Berjaya! Versi penuh sudah dibuka.', activeT: 'Versi penuh aktif', yourId: 'ID lesen anda:', issued: (d, m, y) => `Dikeluarkan ${d}/${m}/${y}. Sebut ID ini jika anda menghubungi kami. Simpan mesej lesen anda untuk peranti lain atau jika data pelayar dipadam.`,
       giveAway: 'Memberi peranti ini kepada orang lain? Buang lesen dahulu. Bintang dan kemajuan anak tidak akan dipadam.', remove: 'Buang lesen dari peranti ini', sure: 'Ya, buang lesen', confirm: 'Tekan sekali lagi untuk mengesahkan.',
       otherGame: g => `Ini lesen ${g}, bukan Hikayat Sungai Ilmu. Setiap permainan ada lesen sendiri.`,
@@ -2530,11 +2530,11 @@ var KJL2=(function(){
       demoDoneT: 'Chapter 1 complete! 🎉', demoDone: 'Well done! You crossed the river and beat the Mud Leech. The story continues in the full version.',
       lockedT: 'In the full version 🔒', locked: 'This part opens in the full version.',
       fullHas: ['🥚 Auntie Timah\'s salted egg lab', '🦀 The Rock Crab battle at the cave', '🪨 Boulder puzzle in the dark cave', '🐊 Two-phase Crocodile boss', '🎁 Every treasure chest and locked door', '💡 Circuit Heroes and 🌱 Food Chain in the Science Arcade'],
-      buy: n => `Unlock everything · ${n}`, keep: 'Keep exploring',
+      buy: () => 'Unlock full version', keep: 'Keep exploring',
       parents: 'For parents', hold: 'Press and hold the button below for 3 seconds.', holdBtn: 'Hold here', back: '← Back',
-      fullT: 'Full version', fullSub: 'Unlock chapters 2 to 4, every battle and every Science Arcade game, on all your family\'s phones and tablets. One-time payment.',
-      paste: 'Copy the licence you received after buying (it starts with HS1-, or PK1- for the All Games Bundle) and paste it here.', activate: 'Activate',
-      only: n => `Only ${n}`, noLic: 'No licence yet? Buy the full version on the store page where you found this game, or message us on WhatsApp.', wa: 'WhatsApp to buy',
+      fullT: 'Full version', fullSub: 'Unlock chapters 2 to 4, every battle and every Science Arcade game, on all your family\'s phones and tablets.',
+      paste: 'Copy the licence you received (starts with HS1-, PK1- or PK2-) and paste it here.', activate: 'Activate',
+      only: () => 'For parents', noLic: 'No licence yet? Purchases are only made on the official DUNIA S.A.I website (dunia-sai.pages.dev). Once you have your code, paste it above.', wa: '',
       ok: 'Done! The full version is unlocked.', activeT: 'Full version active', yourId: 'Your licence ID:', issued: (d, m, y) => `Issued ${d}/${m}/${y}. Quote this ID if you contact us. Keep your licence message for other devices or if browser data is cleared.`,
       giveAway: 'Giving this device away? Remove the licence first. Your child\'s stars and progress stay.', remove: 'Remove licence from this device', sure: 'Yes, remove it', confirm: 'Press again to confirm.',
       otherGame: g => `This is a ${g} licence, not Hikayat Sungai Ilmu. Each game has its own licence.`,
@@ -2577,8 +2577,7 @@ var KJL2=(function(){
       <textarea class="lic" id="lic" placeholder="HS1-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>
       <div class="hero-actions"><button class="btn" id="lcGo" type="button">${esc(lT().activate)}</button><button class="btn secondary" id="lcBack" type="button">${esc(lT().back)}</button></div>
       <div class="lic-msg" id="lcMsg" aria-live="polite"></div>
-      <div class="lic-buy"><b>${esc(lT().only(SHOP.price))}</b><p class="lic-hint">${esc(lT().noLic)}</p>
-      <a class="btn" href="https://wa.me/${SHOP.wa}?text=${encodeURIComponent(SHOP.msg)}" target="_blank" rel="noopener">${esc(lT().wa)}</a></div>`);
+      <div class="lic-buy"><p class="lic-hint">${esc(lT().noLic)}</p></div>`);
     const inp = $('lic'), msg = $('lcMsg');
     $('lcBack').onclick = leaveLic;
     const tryIt = () => {

@@ -12,8 +12,8 @@
     company: 'SgieldSai',
     tagline: 'Santai Asah Ilmu · Setiap Permainan, Satu Ilmu',
     storyline: 'Bermula Dengan Jawi, Terus Meneroka',
-    catalogCutoffDate: '2026-12-12',
-    catalogCutoffLabelMs: '12 Disember 2026',
+    catalogCutoffDate: '2026-12-13',
+    catalogCutoffLabelMs: '13 Disember 2026',
     whatsapp: '601137865789',
     whatsappText: '011-3786 5789',
     itch: 'https://sgield.itch.io',
@@ -107,19 +107,28 @@
         lic: { store: 'robot_rumble_lesen', pk2: 11 },
       },
       {
-        // 17 Nov 2026 (Afiq): 3D TIDAK dijual asing. Gabungan 2D + 3D RM19.90 (3D bernilai RM29.90),
-        // Tiada naik taraf (Afiq, 24 Nov 2026). Kod gabungan = PK2 game 11 + 12. Pakej STEM/Semua kekal 2D sahaja.
+        // 13 Dis 2026 (Afiq): Robot Rumble 3D kini TERMASUK dalam Pakej Lengkap RM50 (PK2 game 12).
+        // Masih boleh dibeli secara gabungan 2D + 3D RM19.90. Peringatan: Room/Bilik multiplayer percuma untuk sementara sahaja.
         id: 'robot-rumble-3d', name: 'Robot Rumble 3D', path: '/app/robot-rumble-3d/', img: '/img/robot-rumble-3d.jpg',
-        subject: 'Robotik dan memandu', age: '8 hingga 14 tahun', price: 19.9, pakej: false, gabung: 'robot-rumble',
+        subject: 'Robotik dan memandu', age: '8 hingga 14 tahun', price: 19.9, pakej: true, gabung: 'robot-rumble',
         hargaLabel: '2D + 3D RM19.90',
-        desc: 'Sambungan Robot Rumble: pandu robot sendiri merentas 5 pulau dalam dunia 3D, 18 misi, dan lumba bersama sehingga 8 kawan dalam 👥 Bilik.',
+        notice: '⚠️ Peringatan: Bilik berbilang pemain (Room) 3D Rumble hanyalah percuma untuk sementara waktu sahaja.',
+        desc: 'Sambungan Robot Rumble: pandu robot sendiri merentas 5 pulau dalam dunia 3D, 18 misi, dan lumba bersama sehingga 8 kawan dalam 👥 Bilik. Peringatan: Bilik berbilang pemain (Room) 3D Rumble hanyalah percuma untuk sementara waktu sahaja.',
         free: 'Misi M26 hingga M28',
         lic: { store: 'robot_rumble_lesen', pk2: 12 },
       },
       {
+        // 13 Dis 2026 (Afiq): Bengkel Pecahan Taman Sekata (Sekata Workshop) — PK2 game 13, termasuk Pakej Lengkap RM50.
+        id: 'taman-sekata', name: 'Bengkel Pecahan Taman Sekata', path: '/app/taman-sekata/', img: '/img/taman-sekata.jpg',
+        subject: 'Matematik pecahan', age: '7 hingga 12 tahun', price: 9.9, pakej: true,
+        desc: 'Bengkel pecahan interaktif KSSR Tahun 1–6 berlatar Malam Raya kampung: potong kuih lapis, bina jambatan, gear tembaga, air sirap & sepanduk batik bersama Kancil-Bot dan papan PBD.',
+        free: 'Bab 1 (Kuih Raya) & Kotak Pasir Bebas',
+        lic: { store: 'taman_sekata_lesen', pk2: 13 },
+      },
+      {
         // Percuma sepenuhnya: tiada `lic`, jadi launcher terus anggap versi penuh dan tidak minta kod
         id: 'lembah-embun', name: 'Lembah Embun', path: '/app/lembah-embun/', img: '/img/lembah-embun.jpg',
-        subject: 'Santai dan Jawi', age: 'Semua umur', price: 0, pakej: true,
+        subject: 'Santai dan Jawi', age: 'Semua umur', price: 0, pakej: false,
         desc: 'Ladang fantasi di kampung halaman: bertani, memancing, bela ayam dan tangkap kupu-kupu. Setiap barang yang ditemui tercatat dalam Kamus Kampung, Rumi dan Jawi.',
         free: 'Percuma sepenuhnya',
       },
@@ -152,9 +161,11 @@
     // Penjana lesen (/mnt/project-files/game/penjana-lesen-dunia-sai.html) ada senarai yang sama: ubah kedua-dua tempat.
     // Game percuma (tiada `lic`) tidak masuk mana-mana pakej.
     PAKEJ: {
-      id: 'semua', name: 'Pakej Semua 10 Game', price: 50,
-      games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble'],
-      note: '1 kod lesen buka kesemua 10 game berbayar Dunia Sai. Pembeli Pakej 5 Game sebelum ini dapat naik taraf percuma.',
+      id: 'semua', name: 'Pakej Semua 12 Game', price: 50,
+      games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
+      bonusGames: ['street-venture'],
+      excludedGames: [],
+      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk game baharu selepas 13 Disember 2026.',
     },
     PAKEJ_TEMA: [
       { id: 'tadika', name: 'Pakej Tadika', age: '4 hingga 6 tahun', price: 19.9,
@@ -170,19 +181,22 @@
     // Promo campaigns, each live at /promo/<slug>. Dates are Malaysia time (+08:00).
     // `endsAt` is optional: without it the page shows no countdown.
     PROMOS: {
-      // Slug lama dikekalkan supaya pautan iklan lama masih berfungsi; kini Pakej Semua 10 Game.
+      // Slug lama dikekalkan supaya pautan iklan lama masih berfungsi; kini Pakej Semua 12 Game.
       'pakej-5-game': {
-        title: 'Pakej Semua 10 Game',
-        heading: 'Pakej Semua 10 Game',
-        lead: 'Jawi, ABC, Matematik, Sains, English, Geografi, Duit, Koding dan Robotik dalam satu apps. 10 game, satu kod, RM50 sahaja.',
+        title: 'Pakej Semua 12 Game',
+        heading: 'Pakej Semua 12 Game',
+        lead: 'Jawi, ABC, Matematik, Pecahan, Sains, English, Geografi, Duit, Koding & Robotik 2D+3D dalam satu apps. 12 game berbayar termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus Street Venture, satu kod, RM50 sahaja.',
         price: 50,
-        games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble'],
+        games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
+        bonusGames: ['street-venture'],
+        excludedGames: [],
         startsAt: '2026-10-26T00:00:00+08:00',
         points: [
-          '1 kod lesen buka kesemua 10 game berbayar Dunia Sai',
-          'Kod yang sama boleh dipakai di semua telefon, tablet dan komputer di rumah',
-          'Bayar sekali, tiada langganan, tiada iklan',
-          'Boleh dimainkan tanpa internet selepas dibuka kali pertama',
+          '1 kod lesen buka kesemua 12 game berbayar: Kenal Jawi, Kenal ABC, Wira Matematik, Hikayat Sungai Ilmu, Wonder Island, Kembara Malaysia Kita, Boss Gerai, Ember Code, Nakhoda Jawi, Robot Rumble, Robot Rumble 3D & Bengkel Pecahan Taman Sekata',
+          'Bonus percuma: Street Venture turut terbuka automatik bersama lesen Boss Gerai (+ 4 game percuma selamanya)',
+          'Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D hanyalah percuma untuk sementara waktu sahaja',
+          'Kod yang sama boleh dipakai di sehingga 5 peranti sekeluarga — bayar sekali, tiada langganan, tiada iklan, 100% offline',
+          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk permainan baharu selepas tarikh ini)',
         ],
       },
     },
@@ -191,8 +205,21 @@
   DS.waLink = (text) => `https://wa.me/${DS.whatsapp}?text=${encodeURIComponent(text)}`;
   DS.game = (id) => DS.GAMES.find((g) => g.id === id);
   DS.pakejGames = (P) => (P || DS.PAKEJ).games.map(DS.game).filter(Boolean);
-  // Jumlah jika beli game dalam pakej satu-satu
-  DS.pakejWorth = (P) => DS.pakejGames(P).reduce((a, g) => a + g.price, 0);
+  DS.pakejBonusGames = (P) => ((P || DS.PAKEJ).bonusGames || []).map(DS.game).filter(Boolean);
+  DS.pakejExcludedGames = (P) => ((P || DS.PAKEJ).excludedGames || []).map(DS.game).filter(Boolean);
+  // Jumlah jika beli game dalam pakej satu-satu (elak kira berganda bagi gabungan 2D+3D)
+  DS.pakejWorth = (P) => {
+    const list = DS.pakejGames(P);
+    const ids = new Set(list.map((g) => g.id));
+    const sum = list.reduce((a, g) => {
+      if (g.gabung && ids.has(g.gabung)) {
+        const base = DS.game(g.gabung);
+        return a + Math.max(0, g.price - (base ? base.price : 0));
+      }
+      return a + g.price;
+    }, 0);
+    return Math.round(sum * 100) / 100;
+  };
   // 9.9 -> "RM9.90", 50 -> "RM50"
   DS.rm = (n) => 'RM' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
 

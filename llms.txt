@@ -1,12 +1,12 @@
-# DUNIA S.A.I (Santai Asah Ilmu) — 16 Permainan Pendidikan Kanak-Kanak Malaysia (oleh SgieldSai)
+# DUNIA S.A.I (Santai Asah Ilmu) — 17 Permainan Pendidikan Kanak-Kanak Malaysia (oleh SgieldSai)
 
 > Part of the Dunia Sai Malaysian ecosystem (sister family utility portal: https://duniasai.com/).
 > **Brand Meaning**: **DUNIA S.A.I** = **Santai Asah Ilmu** (*"laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak"* · *"Setiap Permainan, Satu Ilmu"*).
-> 16 educational web games for children aged 4–14 aligned to Malaysia's KSSR curriculum and DBP Jawi orthography. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
+> 17 educational web games for children aged 4–14 aligned to Malaysia's KSSR curriculum and DBP Jawi orthography. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
 
-## Catalog Summary (Cutoff: 12 Disember 2026)
-- **Total Games:** 16 (10 core paid games in RM50 Pakej Semua + Street Venture free bonus with Boss Gerai + Robot Rumble 2D+3D combo RM19.90 + 4 completely free-forever games).
-- **Pricing:** Unified RM50 one-time family support pack (up to 5 devices, worth RM109.10 individually), plus themed packs from RM19.90–RM29.90 and individual games RM5–RM14.90.
+## Catalog Summary (Cutoff: 13 Disember 2026)
+- **Total Games:** 17 (all 12 paid games including Robot Rumble 3D & Bengkel Pecahan Taman Sekata in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 4 completely free-forever games).
+- **Pricing:** Unified RM50 one-time family support pack (up to 5 devices, worth RM129 individually), plus themed packs from RM19.90–RM29.90 and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
 - **4 Completely Free Forever Games:** Lembah Embun, AWANARA — The Living Isle, Misi Selamat Ubat, Skuad Penjaga Sungai.
 - **Game Launcher & 1-Paste License Activator:** https://dunia-sai.pages.dev/app/
 - **Refund & License Policy:** https://dunia-sai.pages.dev/polisi/

@@ -5972,24 +5972,24 @@ var KJL2=(function(){
   const needLicence = id => id > FREE_MISSIONS && !LIC.full;
   const LT = {
     bm: {
-      strip_free: `🎁 Percubaan: M1–M${FREE_MISSIONS} percuma · Versi penuh ${SALE.price}`, strip_full: '✅ Versi penuh aktif · 25 misi',
+      strip_free: `🎁 Percubaan: M1–M${FREE_MISSIONS} percuma`, strip_full: '✅ Versi penuh aktif · 25 misi',
       btn_full: '🔓 Versi penuh', btn_lic: 'Lesen', locked: id => `M${id} ada dalam versi penuh`, all: 'Buka semua 25 misi',
       body: `Versi percubaan: misi M1 hingga M${FREE_MISSIONS}. Versi penuh membuka 20 misi lagi, termasuk Sensor IR, Pintu Kilang, Ribut, Tenaga Suria dan cabaran EKSTREM sehingga M25.`,
       parents: 'Untuk ibu bapa sahaja 👨‍👩‍👧', hold: '✋ Tahan di sini (3 saat)', back: '← Kembali',
-      form_t: '🔓 Aktifkan Versi Penuh', form_p: 'Tampal lesen yang anda terima selepas pembelian (bermula dengan <b>PK2-</b>). Anda boleh tampal seluruh mesej WhatsApp. Satu lesen untuk semua telefon dan tablet keluarga anda.',
-      go: '🔑 Aktifkan', only: 'Hanya', buy: 'Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.', wa: '💬 WhatsApp untuk beli',
+      form_t: '🔓 Aktifkan Versi Penuh', form_p: 'Tampal lesen yang anda terima (bermula dengan <b>PK2-</b>). Anda boleh tampal seluruh mesej. Satu lesen untuk semua telefon dan tablet keluarga anda.',
+      go: '🔑 Aktifkan', only: '', buy: 'Belum ada lesen? Pembelian hanya dibuat di laman web rasmi DUNIA S.A.I (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.', wa: '',
       ok: '🎉 Berjaya! Semua 25 misi sudah dibuka.', act_t: '✅ Versi Penuh Aktif', id: 'ID lesen anda:', issued: 'dikeluarkan',
       keep: 'Sebut ID ini jika menghubungi kami. Simpan mesej lesen anda untuk peranti lain.',
       give: 'Memberi peranti ini kepada orang lain? Buang lesen dahulu. Kemajuan anak tidak akan dipadam.', rm: 'Buang lesen dari peranti ini', rm2: 'Tekan sekali lagi untuk buang',
       msg: { empty: 'Sila tampal lesen anda dahulu.', format: 'Lesen tidak lengkap. Pastikan anda menyalin semuanya, dari PK2- hingga huruf terakhir.', unknown: 'Lesen ini untuk versi lain. Sila dapatkan versi game yang terkini.', blocked: 'Lesen ini telah disekat. Sila hubungi kami.', 'not-in-bundle': 'Lesen pakej ini tidak termasuk Robot Rumble.', bad: 'Lesen ini tidak sah. Semak semula atau hubungi kami.' }
     },
     en: {
-      strip_free: `🎁 Trial: M1–M${FREE_MISSIONS} free · Full version ${SALE.price}`, strip_full: '✅ Full version active · 25 missions',
+      strip_free: `🎁 Trial: M1–M${FREE_MISSIONS} free`, strip_full: '✅ Full version active · 25 missions',
       btn_full: '🔓 Full version', btn_lic: 'Licence', locked: id => `M${id} is in the full version`, all: 'Unlock all 25 missions',
       body: `Trial: missions M1 to M${FREE_MISSIONS}. The full version opens 20 more missions, including IR sensors, Factory Gates, Storms, Solar Energy and the EXTREME challenges up to M25.`,
       parents: 'For parents only 👨‍👩‍👧', hold: '✋ Hold here (3 seconds)', back: '← Back',
-      form_t: '🔓 Activate Full Version', form_p: 'Paste the licence you received after buying (it starts with <b>PK2-</b>). You can paste the whole WhatsApp message. One licence covers every phone and tablet in your family.',
-      go: '🔑 Activate', only: 'Only', buy: 'No licence yet? WhatsApp us. Pay by DuitNow or bank transfer and your family licence will be sent to you.', wa: '💬 WhatsApp to buy',
+      form_t: '🔓 Activate Full Version', form_p: 'Paste the licence you received (it starts with <b>PK2-</b>). You can paste the whole message. One licence covers every phone and tablet in your family.',
+      go: '🔑 Activate', only: '', buy: 'No licence yet? Purchases are only made on the official DUNIA S.A.I website (dunia-sai.pages.dev). Once you have your code, paste it above.', wa: '',
       ok: '🎉 Done! All 25 missions are open.', act_t: '✅ Full Version Active', id: 'Your licence ID:', issued: 'issued',
       keep: 'Quote this ID if you contact us. Keep your licence message for other devices.',
       give: 'Giving this device to someone else? Remove the licence first. Progress is not deleted.', rm: 'Remove licence from this device', rm2: 'Tap again to remove',
@@ -6037,7 +6037,7 @@ var KJL2=(function(){
   }
   function licenceForm() {
     const L = LL();
-    licCard(`<h3>${L.form_t}</h3><p class="privacy">${L.form_p}</p><textarea class="lic-in" id="lic-in" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea><button class="btn btn-amber" type="button" id="lic-go">${L.go}</button><div class="lic-msg" id="lic-msg" aria-live="polite"></div><div class="lic-buy"><b class="lic-price">${L.only} ${SALE.price}</b>${L.buy}<a class="btn lic-wa" href="https://wa.me/${SALE.wa}?text=${encodeURIComponent(SALE.msg)}" target="_blank" rel="noopener">${L.wa}</a></div><button class="btn" type="button" id="lic-back">${L.back}</button>`);
+    licCard(`<h3>${L.form_t}</h3><p class="privacy">${L.form_p}</p><textarea class="lic-in" id="lic-in" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea><button class="btn btn-amber" type="button" id="lic-go">${L.go}</button><div class="lic-msg" id="lic-msg" aria-live="polite"></div><div class="lic-buy">${L.buy}</div><button class="btn" type="button" id="lic-back">${L.back}</button>`);
     licBack();
     const go = () => {
       const r = checkLicence($('lic-in').value), out = $('lic-msg');

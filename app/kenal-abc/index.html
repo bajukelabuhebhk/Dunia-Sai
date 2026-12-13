@@ -1373,9 +1373,7 @@ function unlockScreen(){
     <div class="row"><button class="btn" id="go">Aktifkan</button><button class="btn" id="hm">🏠</button></div>
     <div class="msg" id="msg"></div>
     <div class="buy stack" style="gap:8px">
-      <div class="word" style="font-size:1.5rem">Hanya ${SHOP.price}</div>
-      <div class="hint">Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.</div>
-      <a class="btn wa" href="https://wa.me/${SHOP.wa}?text=${encodeURIComponent(SHOP.msg)}" target="_blank" rel="noopener">WhatsApp untuk beli</a>
+      <div class="hint">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div>
     </div></div>`;
   const inp=document.getElementById('lic'),msg=document.getElementById('msg');
   document.getElementById('hm').onclick=home;

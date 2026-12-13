@@ -967,8 +967,7 @@ var KJL2=(function(){
       '<div class="lic-wrap"><p style="margin:0;font-weight:750;line-height:1.55">Tampal lesen yang anda terima selepas pembelian (bermula dengan KM1-, atau PK2- untuk pakej yang termasuk Kembara Malaysia Kita). Satu lesen untuk semua telefon dan tablet keluarga anda.</p>'+
       '<textarea class="lic-area" id="licInput" placeholder="KM1-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>'+
       '<button type="button" class="pill green" id="licGo" style="min-height:48px">🔑 Aktifkan</button><div class="lic-msg" id="licMsg" aria-live="polite"></div>'+
-      '<div class="lic-buy"><span class="price">Hanya '+SHOP.price+'</span><span>Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.</span>'+
-      '<a class="wa" href="https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(SHOP.msg)+'" target="_blank" rel="noopener">💬 WhatsApp untuk beli</a></div></div>');
+      '<div class="lic-buy"><span>Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</span></div></div>');
     var inp=$('licInput'),out=$('licMsg');
     function tryIt(){var r=checkLicence(inp.value);
       // A parent may paste the whole WhatsApp message: pick out the licence

@@ -296,11 +296,29 @@ if (saved) { var r0 = check(saved); if (r0.ok) { L.full = true; L.info = r0; } }
 L.locked = function (i) { return !L.full && i >= L.FREE; };
 
 var WHY = { format: 'Lesen tidak dikenali. Lesen bermula dengan PK2-.', length: 'Lesen tidak lengkap. Salin semula seluruh lesen.',
-  signature: 'Lesen tidak sah.', blocked: 'Lesen ini telah dibatalkan.', game: 'Lesen ini tidak termasuk Robot Rumble 3D. Dapatkan kod 2D + 3D.',
-  'not-in-bundle': 'Lesen ini tidak termasuk Robot Rumble 3D. Dapatkan kod 2D + 3D.', error: 'Tidak dapat menyemak lesen. Muat semula halaman.' };
+  signature: 'Lesen tidak sah.', blocked: 'Lesen ini telah dibatalkan.', game: 'Lesen ini tidak termasuk Robot Rumble 3D.',
+  'not-in-bundle': 'Lesen ini tidak termasuk Robot Rumble 3D.', error: 'Tidak dapat menyemak lesen. Muat semula halaman.' };
 function why(r) { return WHY[r.reason] || (r.reason && /game|bundle|product/.test(r.reason) ? WHY.game : 'Lesen tidak sah atau bukan untuk Robot Rumble 3D.'); }
-function wa(t) { return window.DS ? window.DS.waLink(t) : 'https://wa.me/601137865789?text=' + encodeURIComponent(t); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function holdGate(g, then) {
+  var f = g.querySelector('i'), t0 = 0, raf = 0;
+  function stop() { cancelAnimationFrame(raf); t0 = 0; if (f) f.style.width = '0%'; }
+  function step(tt) {
+    if (!t0 || !g.isConnected) return;
+    var p = Math.min(1, (tt - t0) / 3000);
+    if (f) f.style.width = (p * 100) + '%';
+    if (p >= 1) { stop(); then(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function start() { if (t0) return; t0 = performance.now(); raf = requestAnimationFrame(step); }
+  g.addEventListener('pointerdown', function (e) { e.preventDefault(); try { g.setPointerCapture(e.pointerId); } catch (_) {} start(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { g.addEventListener(n, stop); });
+  g.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
+  g.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+  g.addEventListener('blur', stop);
+  g.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+}
 
 var box;
 function ensure() {
@@ -309,39 +327,48 @@ function ensure() {
   css.textContent = '#licBox{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.8);padding:12px}#licBox[hidden]{display:none}' +
     '#licCard{width:min(440px,100%);max-height:100%;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:18px;padding:18px;color:#e2e8f0}' +
     '#licCard h2{margin:0 0 6px;font-size:20px;color:#fbbf24}#licCard p{margin:6px 0;font-size:14px;line-height:1.5;color:#cbd5e1}' +
-    '.lic-harga{display:flex;gap:8px;margin:10px 0}.lic-harga div{flex:1;background:#111c33;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:#94a3b8}.lic-harga b{display:block;font-size:20px;color:#fff}.lic-harga s{color:#64748b}' +
+    '.lic-gate{position:relative;overflow:hidden;width:100%;min-height:52px;margin:10px 0;border:2px solid #f59e0b;border-radius:14px;background:#1e293b;color:#fff;font:800 15px inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}' +
+    '.lic-gate i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#f59e0b,#22c55e);opacity:.65;pointer-events:none}.lic-gate span{position:relative;z-index:1}' +
+    '.lic-note{background:#111c33;border:1px solid #334155;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#cbd5e1;margin-top:10px}' +
     '#licText{width:100%;min-height:84px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;font:14px ui-monospace,monospace;padding:10px;box-sizing:border-box}' +
-    '.lic-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.lic-row .btn,.lic-row a{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}' +
-    '.lic-wa{background:#16a34a!important;color:#fff!important;border-radius:12px;font-weight:800}#licMsg{min-height:1.2em;font-weight:800;font-size:13px;margin-top:8px}';
+    '.lic-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.lic-row .btn{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center}' +
+    '#licMsg{min-height:1.2em;font-weight:800;font-size:13px;margin-top:8px}';
   document.head.appendChild(css);
   box = document.createElement('div'); box.id = 'licBox'; box.hidden = true; box.innerHTML = '<div id="licCard" role="dialog" aria-modal="true" aria-label="Versi penuh"></div>';
   document.body.appendChild(box);
   box.addEventListener('click', function (e) { if (e.target === box) box.hidden = true; });
+}
+function renderForm(c) {
+  c.innerHTML = '<h2>🔑 Aktifkan Robot Rumble 3D</h2>' +
+    '<p>Tampal lesen <b>PK2-</b> yang anda terima (boleh tampal seluruh mesej). Satu lesen sah untuk sehingga 5 peranti sekeluarga.</p>' +
+    '<textarea id="licText" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>' +
+    '<div id="licMsg" aria-live="polite"></div><div class="lic-row"><button class="btn btn-go" id="licGo" type="button">🔑 Aktifkan</button><button class="btn" id="licClose" type="button">Tutup</button></div>' +
+    '<div class="lic-note">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div>';
+  document.getElementById('licGo').onclick = function () {
+    var t = document.getElementById('licText').value, r = check(t), m = document.getElementById('licMsg');
+    if (!r.ok) { m.style.color = '#fda4af'; m.textContent = why(r); return; }
+    set(r.text); L.full = true; L.info = r; m.style.color = '#4ade80'; m.textContent = '✅ Versi penuh aktif! Semua misi dibuka.';
+    setTimeout(function () { box.hidden = true; if (L.onChange) L.onChange(); }, 1200);
+  };
+  document.getElementById('licClose').onclick = function () { box.hidden = true; };
 }
 L.open = function () {
   ensure();
   var c = document.getElementById('licCard');
   if (L.full) {
     c.innerHTML = '<h2>✅ Versi penuh aktif</h2><p>Semua 18 misi Robot Rumble 3D dibuka pada peranti ini.</p><p style="font-family:ui-monospace,monospace;font-size:13px">ID lesen: ' + esc(L.info && L.info.id) + '</p>' +
-      '<div class="lic-row"><button class="btn" id="licClose">Tutup</button></div>';
+      '<div class="lic-row"><button class="btn" id="licClose" type="button">Tutup</button></div>';
+    document.getElementById('licClose').onclick = function () { box.hidden = true; };
   } else {
-    c.innerHTML = '<h2>🔓 Robot Rumble 3D versi penuh</h2>' +
+    c.innerHTML = '<h2>🔐 Robot Rumble 3D versi penuh</h2>' +
       '<p>Demo: misi M26 hingga M28 percuma. Versi penuh membuka semua 18 misi, 5 pulau dan semua komponen.</p>' +
-      '<p>Robot Rumble 3D dijual <b>bersama</b> Robot Rumble 2D: 2D beri ilmu fizik dan kod, 3D beri pengalaman memandu robot sendiri.</p>' +
-      '<div class="lic-harga"><div>2D + 3D<b>RM19.90</b><s>RM29.90 (3D)</s></div></div>' +
-      '<div class="lic-row"><a class="lic-wa" target="_blank" rel="noopener" href="' + wa('Assalamualaikum, saya nak beli Robot Rumble 2D + 3D Dunia Sai (RM19.90).') + '">💬 Beli 2D + 3D</a>' +
-      '</div>' +
-      '<p style="margin-top:14px"><b>Sudah ada lesen?</b> Tampal lesen PK2- (atau seluruh mesej WhatsApp) di bawah.</p>' +
-      '<textarea id="licText" placeholder="PK2-…" autocomplete="off" spellcheck="false"></textarea>' +
-      '<div id="licMsg"></div><div class="lic-row"><button class="btn btn-go" id="licGo">🔑 Aktifkan</button><button class="btn" id="licClose">Tutup</button></div>';
-    document.getElementById('licGo').onclick = function () {
-      var t = document.getElementById('licText').value, r = check(t), m = document.getElementById('licMsg');
-      if (!r.ok) { m.style.color = '#fda4af'; m.textContent = why(r); return; }
-      set(r.text); L.full = true; L.info = r; m.style.color = '#4ade80'; m.textContent = '✅ Versi penuh aktif! Semua misi dibuka.';
-      setTimeout(function () { box.hidden = true; if (L.onChange) L.onChange(); }, 1200);
-    };
+      '<p style="background:#1e293b;border:1px solid #f59e0b;border-radius:10px;padding:8px 10px;color:#fde68a;font-size:12.5px">⚠️ <b>Peringatan:</b> Bilik berbilang pemain (Room) 3D Rumble hanyalah percuma untuk sementara waktu sahaja.</p>' +
+      '<p style="text-align:center;font-weight:800;margin-top:10px">Untuk ibu bapa sahaja 👨‍👩‍👧</p>' +
+      '<button type="button" class="lic-gate" id="licGate3d"><i></i><span>✋ Tahan di sini (3 saat)</span></button>' +
+      '<div class="lic-row"><button class="btn" id="licClose" type="button">Tutup</button></div>';
+    holdGate(document.getElementById('licGate3d'), function () { renderForm(c); });
+    document.getElementById('licClose').onclick = function () { box.hidden = true; };
   }
-  document.getElementById('licClose').onclick = function () { box.hidden = true; };
   box.hidden = false;
 };
 })();
@@ -3251,6 +3278,7 @@ function missionIdx(id) { var M = RR.app.missions; for (var i = 0; i < M.length;
 function showJoin(code, err) {
   var nm = ls(NAME_KEY) || '';
   card('<h2>👥 Main Bersama</h2><div class="sub">2–8 jurutera, setiap orang guna phone sendiri. Lumba serentak, robot kawan nampak di trek.</div>' +
+    '<div style="background:#1e293b;border:1px solid #f59e0b;border-radius:10px;padding:8px 10px;margin-bottom:10px;color:#fde68a;font-size:12.5px;font-weight:700">⚠️ Peringatan: Bilik berbilang pemain (Room) 3D Rumble hanyalah percuma untuk sementara waktu sahaja.</div>' +
     '<label for="mpName">Nama di trek</label><input id="mpName" maxlength="12" autocomplete="off" value="' + esc(nm) + '" placeholder="Contoh: Aisyah">' +
     '<div class="mp-row"><button class="btn btn-go btn-big" id="mpNew">➕ Cipta bilik</button></div>' +
     '<label for="mpCode">Ada kod bilik kawan?</label><input id="mpCode" maxlength="4" autocomplete="off" inputmode="text" value="' + esc(code || '') + '" placeholder="ABCD">' +
