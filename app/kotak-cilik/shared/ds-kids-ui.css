@@ -1,0 +1,780 @@
+/* ==========================================================================
+   /shared/ds-kids-ui.css — Kotak Cilik S.A.I (DUNIA S.A.I) Shared Design System v1.0
+   Combines dunia-sai.pages.dev Songket Emerald + Candy 3D tactile tokens
+   with DS-RD-20261212-1400-06 (P3-04) mobile ergonomics & WCAG 2.2 AA/AAA.
+   ========================================================================== */
+
+:root {
+  /* Dunia Sai Songket Emerald & Warm Cream Surfaces */
+  --ds-hijau-tua: #0b4f3c;
+  --ds-hijau-malam: #073a2c;
+  --ds-hijau: #0f7a5c;
+  --ds-hijau-gelap: #0a5a44;
+  --ds-bg: #0f4c3a;
+  --ds-bg2: #14634b;
+  --ds-krim: #fdf6e3;
+  --ds-krim-soft: #fff8ec;
+  --ds-garis: #ead9bd;
+  --ds-emas: #f2b134;
+  --ds-emas-lip: #c58410;
+  --ds-songket: #8c1d2c;
+  --ds-songket-lip: #61111d;
+
+  /* Ink & Readability */
+  --ds-ink: #123b2e;
+  --ds-ink-deep: #23314a;
+  --ds-soft: #4a6b5e;
+  --ds-muted: #9fd3bf;
+
+  /* Candy 3D Push-Button Palette (Kenal Jawi / Wira Matematik) */
+  --ds-mango: #ffb703;
+  --ds-mango-lip: #c98a00;
+  --ds-mango-ink: #2a1a00;
+  --ds-leaf: #3fbf7f;
+  --ds-leaf-lip: #24865a;
+  --ds-sky: #5ec8e5;
+  --ds-sky-lip: #2f93ad;
+  --ds-coral: #ef6f6c;
+  --ds-coral-lip: #b24745;
+  --ds-pink: #ff7eb0;
+  --ds-pink-lip: #c94f80;
+  --ds-orange: #ff9f43;
+  --ds-orange-lip: #c47220;
+  --ds-grape: #a78bfa;
+  --ds-grape-lip: #7357d1;
+
+  /* Typography */
+  --ds-font-display: "Baloo 2", "Fredoka", "Trebuchet MS", "Rounded Mplus 1c", system-ui, sans-serif;
+  --ds-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --ds-font-jawi: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Arabic Typesetting", serif;
+
+  /* Touch Target Ergonomics (P3-04 / WCAG 2.2 / NN/g Kids) */
+  --ds-tap-hud: 44px;
+  --ds-tap-kid: 56px;
+  --ds-tap-early: 68px;
+
+  /* Safe-Area Insets */
+  --ds-safe-top: env(safe-area-inset-top, 0px);
+  --ds-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ds-safe-left: env(safe-area-inset-left, 0px);
+  --ds-safe-right: env(safe-area-inset-right, 0px);
+
+  /* Focus Ring */
+  --ds-focus: #ffd166;
+
+  /* Repeating Tenun Songket Diamond SVG Pattern */
+  --ds-tenun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f2b134' stroke-opacity='0.14' stroke-width='1.5'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f2b134' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Pucuk Rebung Divider SVG */
+  --ds-pita-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpolygon points='0,16 16,0 32,16' fill='%23f2b134'/%3E%3Cpolygon points='8,16 16,6 24,16' fill='%238c1d2c'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: var(--ds-font-body);
+  color: var(--ds-ink);
+  background-color: var(--ds-bg);
+  overflow-x: hidden;
+}
+
+/* Emerald Tenun Backdrop with Soft Ambient Circles (Kenal Jawi style) */
+body.ds-theme-emerald {
+  background-color: var(--ds-hijau-tua);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(94, 200, 229, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 88%, rgba(242, 177, 52, 0.15) 0%, transparent 44%),
+    var(--ds-tenun);
+  background-size: auto, auto, 64px 64px;
+}
+
+/* Dynamic Viewport Shell (never uses bare 100vh) */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: calc(12px + var(--ds-safe-top));
+  padding-bottom: calc(20px + var(--ds-safe-bottom));
+  padding-left: calc(12px + var(--ds-safe-left));
+  padding-right: calc(12px + var(--ds-safe-right));
+  gap: 12px;
+}
+
+/* Decorative Pucuk Rebung Ribbon */
+.ds-pita {
+  height: 16px;
+  width: 100%;
+  background-image: var(--ds-pita-svg);
+  background-repeat: repeat-x;
+  background-size: 32px 16px;
+  flex-shrink: 0;
+}
+
+/* Prevent double-tap zoom delay without blocking pinch-zoom */
+button, [role="button"], a, input, select {
+  touch-action: manipulation;
+  font-family: inherit;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* High-Contrast Keyboard / Chromebook Focus Ring */
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+
+/* Responsive Wrapping Top HUD Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  background: rgba(7, 58, 44, 0.88);
+  border: 2px solid rgba(242, 177, 52, 0.45);
+  border-radius: 22px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.topbar-title strong {
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.08rem, 3.2vw, 1.32rem);
+  font-weight: 800;
+  color: #fff8e7;
+  letter-spacing: -0.01em;
+}
+
+.topbar-title small {
+  font-size: 0.74rem;
+  color: var(--ds-muted);
+  font-weight: 600;
+}
+
+.hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Tactile 3D HUD Square & Pill Buttons (>= 44x44px) */
+.ds-hud-btn,
+.icon-btn {
+  min-width: var(--ds-tap-hud);
+  min-height: var(--ds-tap-hud);
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 14px;
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.ds-hud-btn:hover,
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.ds-hud-btn:active,
+.icon-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+
+.ds-hud-btn.is-mango {
+  background: var(--ds-mango);
+  color: var(--ds-mango-ink);
+  box-shadow: 0 4px 0 var(--ds-mango-lip);
+}
+
+.ds-hud-btn.is-active {
+  background: var(--ds-emas);
+  color: var(--ds-mango-ink);
+  box-shadow: 0 4px 0 var(--ds-emas-lip);
+}
+
+.ds-hud-btn.is-quiet-on {
+  background: var(--ds-sky);
+  color: #073042;
+  box-shadow: 0 4px 0 var(--ds-sky-lip);
+}
+
+/* Translucent Star Pill (Kenal Jawi / Wira Matematik HUD) */
+.ds-star-pill {
+  min-height: var(--ds-tap-hud);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid rgba(242, 177, 52, 0.5);
+  color: #ffe28a;
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm Cream Prompt & Stage Cards */
+.ds-card {
+  background: var(--ds-krim);
+  color: var(--ds-ink);
+  border: 3px solid rgba(242, 177, 52, 0.55);
+  border-radius: 26px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Tactile 3D Candy Action Buttons */
+.ds-btn {
+  min-height: var(--ds-tap-kid);
+  height: auto;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 20px;
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 3.4vw, 1.25rem);
+  line-height: 1.3;
+  white-space: normal;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.ds-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.ds-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.ds-btn-mango {
+  background: var(--ds-mango);
+  color: var(--ds-mango-ink);
+  box-shadow: 0 6px 0 var(--ds-mango-lip);
+}
+.ds-btn-mango:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-mango-lip); }
+
+.ds-btn-leaf {
+  background: var(--ds-leaf);
+  color: #062b1a;
+  box-shadow: 0 6px 0 var(--ds-leaf-lip);
+}
+.ds-btn-leaf:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-leaf-lip); }
+
+.ds-btn-sky {
+  background: var(--ds-sky);
+  color: #073042;
+  box-shadow: 0 6px 0 var(--ds-sky-lip);
+}
+.ds-btn-sky:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-sky-lip); }
+
+.ds-btn-coral {
+  background: var(--ds-coral);
+  color: #ffffff;
+  box-shadow: 0 6px 0 var(--ds-coral-lip);
+}
+.ds-btn-coral:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-coral-lip); }
+
+.ds-btn-grape {
+  background: var(--ds-grape);
+  color: #1f1047;
+  box-shadow: 0 6px 0 var(--ds-grape-lip);
+}
+.ds-btn-grape:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-grape-lip); }
+
+.ds-btn-pink {
+  background: var(--ds-pink);
+  color: #420821;
+  box-shadow: 0 6px 0 var(--ds-pink-lip);
+}
+.ds-btn-pink:active:not(:disabled) { box-shadow: 0 2px 0 var(--ds-pink-lip); }
+
+.ds-btn-cream {
+  background: #ffffff;
+  color: var(--ds-ink);
+  border: 2px solid var(--ds-garis);
+  box-shadow: 0 5px 0 #d6c3a3;
+}
+.ds-btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #d6c3a3; }
+
+/* Early Learner Tier (Ages 4–6: >= 68px touch targets) */
+[data-age-tier="early"] .choice-btn,
+[data-age-tier="early"] .primary-btn {
+  min-height: var(--ds-tap-early);
+  font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+}
+
+/* DBP Jawi BiDi-Isolated Typography (DS-RD-20261212-1300-05) */
+.ds-jawi-sub {
+  display: inline-block;
+  unicode-bidi: isolate;
+  direction: rtl;
+  font-family: var(--ds-font-jawi);
+  font-size: 1.18em;
+  line-height: 1.5;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.ds-jawi-block {
+  display: block;
+  unicode-bidi: isolate;
+  direction: rtl;
+  font-family: var(--ds-font-jawi);
+  font-size: 1.28em;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+[data-jawi="off"] .ds-jawi-only {
+  display: none !important;
+}
+
+.ds-ltr-num {
+  unicode-bidi: isolate;
+  direction: ltr;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating Left-Edge Dunia Sai Return Tab (visible on wider viewports) */
+.ds-edge-dock {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 248, 236, 0.94);
+  border: 2px solid var(--ds-emas);
+  border-left: 0;
+  border-radius: 0 16px 16px 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+@media (min-width: 960px) {
+  .ds-edge-dock {
+    display: flex;
+  }
+}
+
+.ds-edge-dock a,
+.ds-edge-dock button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--ds-krim-soft);
+  color: var(--ds-ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.ds-edge-dock a:hover,
+.ds-edge-dock button:hover {
+  background: #ffe9b0;
+}
+
+/* Accessible Live Caption Banner (Mod Kelas / Offline TTS Fallback) */
+.ds-caption-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + var(--ds-safe-bottom));
+  transform: translateX(-50%) translateY(16px);
+  z-index: 60;
+  max-width: min(92vw, 540px);
+  background: #073a2c;
+  color: #fff8ec;
+  border: 2px solid var(--ds-emas);
+  border-radius: 18px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ds-caption-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+body.ds-classroom-mode .ds-caption-toast {
+  font-size: 1.08rem;
+  padding: 12px 18px;
+  border-width: 3px;
+}
+
+/* Utility Helpers */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sensory-Safe Reduced Motion (syncs with ds-audio-juice.js) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body.ds-reduced-motion *,
+body.ds-reduced-motion *::before,
+body.ds-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ==========================================================================
+   R&D Modals: Dynamic Parental Gate, Ruang Ibu Bapa, Soft Break & Smartboard
+   (Audit UX ONSA 2025 + DS-RD-20261212-1500-07 + DS-RD-20261212-1800-10)
+   ========================================================================== */
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(7, 36, 27, 0.72);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.ds-modal-card {
+  width: min(94vw, 430px);
+  background: #fdf6e3;
+  color: #163a2e;
+  border: 4px solid #0b4f3c;
+  border-radius: 26px;
+  padding: 22px 20px;
+  box-shadow: 0 12px 0 #073a2c, 0 22px 44px rgba(0, 0, 0, 0.38);
+  text-align: center;
+  font-family: var(--ds-font-body);
+}
+
+.ds-modal-title {
+  margin: 6px 0 8px;
+  font-family: var(--ds-font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0b4f3c;
+}
+
+.ds-modal-desc {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #2f4f43;
+}
+
+.ds-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ds-modal-actions .ds-btn {
+  flex: 1 1 150px;
+  font-size: 1rem;
+  padding: 11px 14px;
+}
+
+.ds-gate-badge {
+  display: inline-block;
+  background: #0b4f3c;
+  color: #ffe28a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.ds-gate-prompt {
+  margin: 8px 0 14px;
+  font-family: var(--ds-font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #163a2e;
+  background: #fff8e6;
+  border: 2px dashed #e2a93b;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.ds-gate-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ds-gate-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 3px solid #0b4f3c;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  color: #163a2e;
+  background: #ffffff;
+}
+
+.ds-gate-submit {
+  min-height: 52px;
+  min-width: 88px;
+  padding: 10px 16px;
+  font-size: 1.05rem;
+}
+
+.ds-gate-feedback {
+  min-height: 22px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.ds-gate-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ds-gate-link {
+  background: transparent;
+  border: 0;
+  color: #0e6249;
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.ds-break-emoji {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+/* Ruang Ibu Bapa compact dashboard box */
+.ds-report-box {
+  background: #fffdf6;
+  border: 2px solid #e6d5b8;
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.ds-report-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ds-report-kpi {
+  background: #eef8f3;
+  border: 1.5px solid #b6e0cc;
+  border-radius: 13px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.ds-report-kpi strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0b4f3c;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-report-kpi span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #36594d;
+}
+
+.ds-report-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-report-skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #fdf6e3;
+  border-radius: 12px;
+  font-size: 0.84rem;
+}
+
+.ds-report-skill strong {
+  display: block;
+  color: #163a2e;
+}
+
+.ds-report-meta {
+  font-size: 0.74rem;
+  color: #4d6b5f;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-tier-chip {
+  background: #0b4f3c;
+  color: #ffe28a;
+  font-weight: 800;
+  font-size: 0.74rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Storage Guard non-intrusive pill (iOS 7-day / WebView) */
+.ds-storage-guard-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + var(--ds-safe-bottom));
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(94vw, 520px);
+  background: rgba(7, 58, 44, 0.94);
+  color: #fff8ec;
+  border: 2px solid #f2b134;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.ds-storage-guard-pill button {
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  color: #fff8ec;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* DELIMa Smartboard & Projector High-Contrast Mode (DS-RD-20261212-1800-10) */
+html.ds-smartboard {
+  font-size: 114%;
+}
+
+html.ds-smartboard .ds-card,
+html.ds-smartboard .ds-modal-card {
+  border-width: 4px;
+  border-color: #062f23;
+  background: #ffffff;
+  color: #06241b;
+}
+
+@media (min-width: 1280px) and (max-height: 820px) {
+  /* DELIMa 1366x768 Chromebook zero-scroll compaction */
+  .ds-modal-card {
+    padding: 16px 18px;
+  }
+}
+
+[hidden] { display: none !important; }

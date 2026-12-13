@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tanglung Ingatan — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Tanglung Ingatan — Balai Bintang Burung Hantu (3D Card Flip & Starlight Simon)
+       100% Bespoke 2D Storybook WebP Artwork — ZERO Emojis or Stickers!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #132145;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .mm-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #132145 url("./assets/bg-starlight-kampung.webp") center center / cover no-repeat;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 12;
+      pointer-events: auto;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .mm-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .mm-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .mm-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.48rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .mm-sq-btn:active { transform: translateY(4px); }
+
+    .mm-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.28);
+    }
+    .mm-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .mm-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.28);
+    }
+    .mm-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .mm-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .mm-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: BALAI BINTANG BURUNG HANTU ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      pointer-events: none;
+    }
+    .hub-screen > * { pointer-events: auto; }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #1d3268 0%, #101d42 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 22px 8px;
+      box-shadow: 0 6px 0 #081028, 0 12px 24px rgba(0, 0, 0, 0.36);
+      color: #ffe89e;
+      font-size: clamp(1.06rem, 2.4vw, 1.48rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.92fr) minmax(300px, 1.18fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      padding: 12px;
+    }
+
+    .hub-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .owl-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+      animation: owlFloat 2.8s ease-in-out infinite;
+    }
+    .owl-btn.is-hop { animation: owlHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .owl-btn img { display: block; width: clamp(150px, 22vw, 224px); height: auto; }
+
+    .charm-preview-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      margin-bottom: 40px;
+      filter: drop-shadow(0 10px 16px rgba(250, 204, 21, 0.34));
+      animation: charmHover 2.3s ease-in-out infinite;
+    }
+    .charm-preview-btn.is-spin { animation: charmSpin 0.55s ease; }
+    .charm-preview-btn img { display: block; width: clamp(82px, 11vw, 118px); height: auto; }
+
+    .hub-tap-hint {
+      margin-top: 8px;
+      background: rgba(255, 251, 238, 0.95);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes owlFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes owlHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-28px) scale(1.08, 0.95); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes charmHover {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-13px) rotate(5deg); }
+    }
+    @keyframes charmSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(360deg) translateY(-16px); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .hub-panel {
+      background: rgba(255, 251, 238, 0.95);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 9px 0 #0c1836, 0 18px 34px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #1e3a5f;
+      gap: 8px;
+    }
+    .tray-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .charm-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .charm-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 18px;
+      padding: 8px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 98px;
+      transition: transform 0.12s ease;
+    }
+    .charm-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .charm-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .charm-card.is-locked img.charm-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .charm-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .charm-card img.charm-thumb { width: 52px; height: 52px; object-fit: contain; display: block; }
+    .charm-name { font-size: 0.72rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.1; }
+    .charm-price {
+      font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .charm-card.is-equipped .charm-price { background: #15803d; color: #ffffff; }
+    .charm-card.is-owned:not(.is-equipped) .charm-price { background: #e2e8f0; color: #163a2e; }
+
+    .mode-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 16px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+    }
+    .mode-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .mode-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .mode-pill img { width: 32px; height: 32px; object-fit: contain; display: block; }
+    .mode-pill .mp-tt { font-size: 0.8rem; font-weight: 900; text-align: center; line-height: 1.15; }
+    .mode-pill .mp-sb { font-size: 0.68rem; font-weight: 700; color: #0e6b4f; }
+
+    .btn-start-play {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.22rem, 2.5vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.26);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-play:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: ACTIVE PLAY ARENA ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(14px + var(--ds-safe-right)) calc(18px + var(--ds-safe-bottom)) calc(14px + var(--ds-safe-left));
+      gap: 12px;
+      pointer-events: none;
+    }
+    .play-screen > * { pointer-events: auto; }
+
+    .play-status-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: rgba(255, 251, 238, 0.96);
+      border: 3.5px solid #163a2e;
+      border-radius: 20px;
+      padding: 6px 16px;
+      box-shadow: 0 5px 0 #0c1836;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 170px);
+    }
+    .play-status-text {
+      font-size: clamp(0.86rem, 2vw, 1.05rem);
+      font-weight: 900;
+      color: #163a2e;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .combo-pill {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 2.5px solid #163a2e;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #163a2e;
+    }
+
+    .play-cheer-banner {
+      background: rgba(255, 253, 245, 0.95);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 7px 18px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.24);
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      font-weight: 900;
+      color: #0e6b4f;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==================== 3D MEMORY CARD GRID (BULLETPROOF CHROMIUM SIZING) ==================== */
+    .pairs-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.8vw, 16px);
+      width: min(620px, 94vw);
+      perspective: 1000px;
+    }
+    .cards-grid.is-hard {
+      width: min(560px, 94vw);
+      gap: clamp(8px, 1.3vw, 12px);
+    }
+
+    .mem-card-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: clamp(104px, 19.5dvh, 148px);
+      border-radius: 20px;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      perspective: 900px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .cards-grid.is-hard .mem-card-wrap {
+      height: clamp(82px, 14.5dvh, 114px);
+    }
+
+    .mem-card-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .mem-card-wrap.is-open .mem-card-inner,
+    .mem-card-wrap.is-matched .mem-card-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-card-wrap.is-hint .mem-face-back {
+      box-shadow: 0 6px 0 #0a4d38, 0 0 0 5px #fde047;
+      animation: hintShake 0.45s ease infinite;
+    }
+    @keyframes hintShake {
+      0%, 100% { transform: rotateY(0deg) rotate(0deg); }
+      25% { transform: rotateY(0deg) rotate(-3deg); }
+      75% { transform: rotateY(0deg) rotate(3deg); }
+    }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .mem-face-back {
+      transform: rotateY(0deg);
+      background: linear-gradient(155deg, #1f7b5f 0%, #0d4534 100%);
+      border-color: #f2b134;
+      box-shadow: 0 6px 0 #06291e, 0 12px 20px rgba(0, 0, 0, 0.34);
+      padding: 10px;
+    }
+    .mem-face-back img {
+      width: 78%;
+      height: 78%;
+      max-width: 108px;
+      max-height: 108px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .mem-face-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #fffdf5 0%, #fef9c3 100%);
+      box-shadow: 0 6px 0 #b45309, 0 12px 20px rgba(0, 0, 0, 0.28);
+      padding: 8px 6px 6px;
+    }
+    .mem-card-wrap.is-matched .mem-face-front {
+      background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
+      border-color: #15803d;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .mem-art {
+      width: 66%;
+      height: 62%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
+    }
+    .mem-word {
+      font-size: clamp(0.74rem, 1.6vw, 0.92rem);
+      font-weight: 900;
+      color: #163a2e;
+      line-height: 1.08;
+    }
+    .mem-jawi { font-size: 0.78rem; color: #0e6b4f; line-height: 1; }
+
+    /* ==================== MUSICAL STARLIGHT SIMON STAGE ==================== */
+    .seq-stage {
+      width: min(480px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .seq-beads {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 29, 66, 0.76);
+      border: 2.5px solid #f2b134;
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .seq-bead {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .seq-bead.is-done { background: #fde047; transform: scale(1.18); }
+
+    .seq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .seq-pad {
+      position: relative;
+      min-height: clamp(124px, 20dvh, 158px);
+      border-radius: 26px;
+      border: 4px solid #163a2e;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 7px 0 #163a2e, 0 12px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.12s ease;
+    }
+    .seq-pad:active { transform: translateY(4px); box-shadow: 0 2px 0 #163a2e; }
+    .seq-pad.is-lit {
+      transform: scale(1.06);
+      filter: brightness(1.2);
+      box-shadow: 0 0 0 6px #fde047, 0 0 28px rgba(253, 224, 71, 0.85), 0 7px 0 #163a2e;
+    }
+    .seq-pad .sp-key {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #163a2e;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .seq-pad img.sp-art {
+      width: clamp(64px, 11vw, 84px);
+      height: clamp(64px, 11vw, 84px);
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+    }
+    .seq-pad .sp-lb { font-size: 1rem; font-weight: 900; }
+
+    .btn-replay-seq {
+      min-height: 48px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 3px solid #163a2e;
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #163a2e;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #b87900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-replay-seq:active { transform: translateY(3px); box-shadow: 0 1px 0 #b87900; }
+
+    /* Corner Cheering Owl */
+    .corner-owl {
+      position: absolute;
+      left: calc(14px + var(--ds-safe-left));
+      bottom: calc(10px + var(--ds-safe-bottom));
+      z-index: 26;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
+    }
+    .corner-owl img { width: clamp(88px, 12vw, 134px); height: auto; display: block; }
+    .corner-owl.is-cheer { animation: owlHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(11, 20, 48, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      width: min(460px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.42);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-sprites { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+    .win-sprites img.ws-owl { width: 104px; height: auto; }
+    .win-sprites img.ws-charm { width: 66px; height: auto; margin-bottom: 14px; }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.6rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.98rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.9rem; font-weight: 900; color: #854d0e;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(11, 20, 48, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title {
+      font-size: 0.8rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px;
+    }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 150px; padding: 4px; }
+      .owl-btn img { width: 122px; }
+      .charm-preview-btn { margin-bottom: 18px; }
+      .charm-preview-btn img { width: 72px; }
+      .hub-sign { font-size: 1rem; padding: 5px 14px; }
+      .charm-tray { gap: 6px; }
+      .charm-card { min-height: 86px; padding: 6px 4px; }
+      .charm-card img.charm-thumb { width: 42px; height: 42px; }
+      .play-status-bar { top: calc(68px + var(--ds-safe-top)); max-width: calc(100% - 20px); }
+      .play-screen { padding-top: calc(122px + var(--ds-safe-top)); }
+      .corner-owl { display: none; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="mm-root">
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="mm-hud">
+      <div class="mm-hud-group">
+        <button type="button" class="mm-sq-btn mm-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="mm-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="mm-hud-group">
+        <button type="button" class="mm-sq-btn mm-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: BALAI BINTANG BURUNG HANTU ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Balai Bintang Tanglung Ingatan">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/pad-star.webp" width="200" height="195" decoding="async" alt="">
+        <span id="lbl-hub-sign">BALAI BINTANG MEMORI</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <div class="hub-pair">
+            <button type="button" class="owl-btn" id="btn-owl-hero" aria-label="Sentuh Burung Hantu">
+              <img src="./assets/owl-mascot.webp" width="320" height="318" decoding="async" alt="Burung Hantu Bijak">
+            </button>
+            <button type="button" class="charm-preview-btn" id="btn-charm-preview" aria-label="Sentuh Azimat Kad">
+              <img id="img-charm-preview" src="./assets/charm-wau.webp" width="246" height="260" decoding="async" alt="Azimat Kad Memori">
+            </button>
+          </div>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh Burung Hantu atau Azimat Kad!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-charm-shop">Azimat Belakang Kad</span>
+            </span>
+            <span id="lbl-charm-active">Wau Bintang</span>
+          </div>
+          <div class="charm-tray" id="charm-tray" role="group" aria-label="Pilih Azimat Kad"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+              <span id="lbl-mode-pick">Pilih Cabaran Tanglung</span>
+            </span>
+            <span id="lbl-mode-best">0 Misi Selesai</span>
+          </div>
+          <div class="mode-picker" id="mode-picker" role="group" aria-label="Pilih Cabaran Tanglung"></div>
+
+          <button type="button" class="btn-start-play" id="btn-start-play">
+            <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+            <span id="lbl-start-play">MULA MISI!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: ACTIVE PLAY ARENA ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Pentas Tanglung Ingatan">
+      <div class="play-status-bar">
+        <span class="play-status-text">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-play-status">Padanan: 0 / 6</span>
+        </span>
+        <span class="combo-pill hidden" id="hud-combo-pill">x2!</span>
+      </div>
+
+      <div class="play-cheer-banner" id="play-cheer-banner">Intip sekejap kedudukan kad!</div>
+
+      <!-- 3D Pairs Stage -->
+      <div class="pairs-stage hidden" id="stage-pairs">
+        <div class="cards-grid" id="cards-grid"></div>
+      </div>
+
+      <!-- Musical Starlight Sequence Stage -->
+      <div class="seq-stage hidden" id="stage-seq">
+        <div class="seq-beads" id="seq-beads" aria-label="Langkah turutan"></div>
+        <div class="seq-grid" id="seq-grid"></div>
+        <button type="button" class="btn-replay-seq" id="btn-replay-seq">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt="">
+          <span id="lbl-replay-seq">Ulang Corak</span>
+        </button>
+      </div>
+
+      <!-- Sideline Cheering Owl -->
+      <div class="corner-owl" id="corner-owl" aria-hidden="true">
+        <img src="./assets/owl-mascot.webp" width="320" height="318" decoding="async" alt="">
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== WIN CELEBRATION OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <div class="win-sprites">
+        <img class="ws-owl" src="./assets/owl-mascot.webp" width="320" height="318" decoding="async" alt="Burung Hantu">
+        <img class="ws-charm" id="win-charm-img" src="./assets/charm-wau.webp" width="246" height="260" decoding="async" alt="Azimat">
+      </div>
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Hebat! Ingatan Super!</h2>
+      <p class="win-sub" id="win-sub">+30 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-play-again" style="flex:1;min-width:148px;">MAIN LAGI!</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">BALAI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis anywhere!
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':     { ms: 'BALAI BINTANG MEMORI', en: 'STARLIGHT MEMORY HALL', jawi: 'بالاي بينتڠ' },
+      'hub.hint':     { ms: 'Sentuh Burung Hantu atau Azimat Kad!', en: 'Tap the Owl or Card Charm!', jawi: '' },
+      'hub.charms':   { ms: 'Azimat Belakang Kad', en: 'Card-Back Charms', jawi: '' },
+      'hub.modes':    { ms: 'Pilih Cabaran Tanglung', en: 'Choose Memory Mission', jawi: '' },
+      'hub.doneCount':{ ms: '{n} Misi Selesai', en: '{n} Missions Cleared', jawi: '' },
+      'hub.play':     { ms: 'MULA MISI!', en: 'START MISSION!', jawi: 'مولا ميسي' },
+      'hub.bought':   { ms: 'Azimat baharu dibuka: {label}!', en: 'Unlocked new charm: {label}!', jawi: '' },
+      'hub.needMore': { ms: 'Perlukan {price} bintang untuk buka {label}. Main cabaran tanglung!', en: 'Need {price} stars for {label}. Play missions to earn stars!', jawi: '' },
+      'pairs.peek':   { ms: 'Intip sekejap kedudukan kad!', en: 'Quick peek! Remember where they hide!', jawi: '' },
+      'pairs.go':     { ms: 'Buka dua kad yang sama!', en: 'Flip two matching cards!', jawi: '' },
+      'pairs.match':  { ms: 'Sepadan! {word}!', en: 'Match! {word}!', jawi: '' },
+      'pairs.miss':   { ms: 'Ingat kedudukannya — cuba lagi!', en: 'Remember where it was — try again!', jawi: '' },
+      'pairs.status': { ms: 'Padanan: {done} / {total}', en: 'Matches: {done} / {total}', jawi: '' },
+      'seq.watch':    { ms: 'Perhatikan corak tanglung bercahaya...', en: 'Watch the glowing lantern pattern...', jawi: '' },
+      'seq.turn':     { ms: 'Giliran adik! Sentuh ikut turutan!', en: 'Your turn! Tap in the same order!', jawi: '' },
+      'seq.great':    { ms: 'Tepat! Bersedia pusingan seterusnya!', en: 'Spot on! Get ready for the next round!', jawi: '' },
+      'seq.retry':    { ms: 'Tidak mengapa! Lihat semula corak tadi!', en: 'No worries! Watch the pattern again!', jawi: '' },
+      'seq.status':   { ms: 'Turutan {r} / {total} ({steps} langkah)', en: 'Pattern {r} / {total} ({steps} steps)', jawi: '' },
+      'seq.replay':   { ms: 'Ulang Corak', en: 'Replay Pattern', jawi: '' },
+      'win.title':    { ms: 'Hebat, {name}! Ingatan Super!', en: 'Super Memory, {name}!', jawi: 'ايڠتن سوڤر' },
+      'win.sub':      { ms: '+{earned} bintang terkumpul! Cabaran tanglung berjaya!', en: '+{earned} stars earned! Memory mission complete!', jawi: '' },
+      'win.canBuy':   { ms: 'Bintang cukup untuk buka Azimat Kad baharu di Balai!', en: 'Enough stars to unlock a new Card Charm!', jawi: '' },
+      'win.again':    { ms: 'MAIN LAGI!', en: 'PLAY AGAIN!', jawi: '' },
+      'win.hub':      { ms: 'BALAI', en: 'HALL', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Bespoke 2D Illustrated WebP Cards & Sequence Pads (0 Emojis!)
+    // ------------------------------------------------------------------
+    const SYMBOLS = [
+      { id: 'lion',       src: './assets/card-lion.webp',       w: 200, h: 196, ms: 'Singa',     en: 'Lion',       jawi: 'سيڠا' },
+      { id: 'panda',      src: './assets/card-panda.webp',      w: 162, h: 200, ms: 'Panda',     en: 'Panda',      jawi: 'ڤندا' },
+      { id: 'apple',      src: './assets/card-apple.webp',      w: 171, h: 200, ms: 'Epal',      en: 'Apple',      jawi: 'ايڤل' },
+      { id: 'rocket',     src: './assets/card-rocket.webp',     w: 181, h: 200, ms: 'Roket',     en: 'Rocket',     jawi: 'روكيت' },
+      { id: 'rainbow',    src: './assets/card-rainbow.webp',    w: 200, h: 129, ms: 'Pelangi',   en: 'Rainbow',    jawi: 'ڤلاڠي' },
+      { id: 'butterfly',  src: './assets/card-butterfly.webp',  w: 200, h: 157, ms: 'Rama-rama', en: 'Butterfly',  jawi: 'راما-راما' },
+      { id: 'ball',       src: './assets/card-ball.webp',       w: 200, h: 199, ms: 'Bola',      en: 'Ball',       jawi: 'بولا' },
+      { id: 'strawberry', src: './assets/card-strawberry.webp', w: 160, h: 200, ms: 'Strawberi', en: 'Strawberry', jawi: 'ستراوبيري' },
+    ];
+
+    const SEQ_PADS = [
+      { id: 0, src: './assets/pad-star.webp',   w: 200, h: 195, ms: 'Bintang', en: 'Star',   jawi: 'بينتڠ', bg: 'linear-gradient(180deg, #fef08a 0%, #facc15 100%)', freq: 523.25 },
+      { id: 1, src: './assets/pad-moon.webp',   w: 192, h: 200, ms: 'Bulan',   en: 'Moon',   jawi: 'بولن',  bg: 'linear-gradient(180deg, #bae6fd 0%, #60a5fa 100%)', freq: 587.33 },
+      { id: 2, src: './assets/pad-flower.webp', w: 200, h: 171, ms: 'Bunga',   en: 'Flower', jawi: 'بوڠا',  bg: 'linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%)', freq: 659.25 },
+      { id: 3, src: './assets/pad-leaf.webp',   w: 177, h: 200, ms: 'Daun',    en: 'Leaf',   jawi: 'داءون', bg: 'linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%)', freq: 783.99 },
+    ];
+
+    const MODES = [
+      { id: 'pairs-easy', src: './assets/card-lion.webp',   w: 200, h: 196, ms: 'Padanan Mudah', en: 'Easy Pairs',    subMs: '6 pasang',   subEn: '6 pairs' },
+      { id: 'pairs-hard', src: './assets/card-rocket.webp', w: 181, h: 200, ms: 'Padanan Hebat', en: 'Super Pairs',   subMs: '8 pasang',   subEn: '8 pairs' },
+      { id: 'sequence',   src: './assets/pad-star.webp',    w: 200, h: 195, ms: 'Ingat Turutan', en: 'Light Pattern', subMs: '5 pusingan', subEn: '5 rounds' },
+    ];
+
+    const CHARM_SHOP = [
+      { id: 'wau',     price: 0,  ms: 'Wau Bintang',    en: 'Star Wau',       src: './assets/charm-wau.webp',     w: 246, h: 260 },
+      { id: 'lantern', price: 25, ms: 'Tanglung Bulan', en: 'Moon Lantern',   src: './assets/charm-lantern.webp', w: 191, h: 260 },
+      { id: 'cat',     price: 40, ms: 'Kucing Ajaib',   en: 'Magic Kitten',   src: './assets/charm-cat.webp',     w: 212, h: 260 },
+      { id: 'dragon',  price: 60, ms: 'Naga Pelangi',   en: 'Rainbow Dragon', src: './assets/charm-dragon.webp',  w: 225, h: 260 },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_tanglung_ingatan', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        mode: 'pairs-easy',
+        charm: 'wau',
+        ownedCharms: ['wau'],
+        missionsCleared: 0,
+      },
+    });
+    let saved = vault.load().data;
+
+    const meta = DSMetaProgress.createEngine('misi_memori', {
+      skillLabels: {
+        'pairs-easy': { ms: 'Padanan Visual (Mudah)', en: 'Visual Pairs (Easy)' },
+        'pairs-hard': { ms: 'Padanan Visual (Hebat)', en: 'Visual Pairs (Super)' },
+        'sequence':   { ms: 'Ingatan Turutan Bunyi',  en: 'Audio-Visual Sequence' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 4. DOM References & Game State
+    // ------------------------------------------------------------------
+    const el = {
+      fxCanvas: document.getElementById('fx-canvas'),
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblCharmShop: document.getElementById('lbl-charm-shop'),
+      lblCharmActive: document.getElementById('lbl-charm-active'),
+      lblModePick: document.getElementById('lbl-mode-pick'),
+      lblModeBest: document.getElementById('lbl-mode-best'),
+      lblStartPlay: document.getElementById('lbl-start-play'),
+      btnOwlHero: document.getElementById('btn-owl-hero'),
+      btnCharmPreview: document.getElementById('btn-charm-preview'),
+      imgCharmPreview: document.getElementById('img-charm-preview'),
+      charmTray: document.getElementById('charm-tray'),
+      modePicker: document.getElementById('mode-picker'),
+      btnStartPlay: document.getElementById('btn-start-play'),
+      hudPlayStatus: document.getElementById('hud-play-status'),
+      hudComboPill: document.getElementById('hud-combo-pill'),
+      playCheerBanner: document.getElementById('play-cheer-banner'),
+      stagePairs: document.getElementById('stage-pairs'),
+      cardsGrid: document.getElementById('cards-grid'),
+      stageSeq: document.getElementById('stage-seq'),
+      seqBeads: document.getElementById('seq-beads'),
+      seqGrid: document.getElementById('seq-grid'),
+      btnReplaySeq: document.getElementById('btn-replay-seq'),
+      lblReplaySeq: document.getElementById('lbl-replay-seq'),
+      cornerOwl: document.getElementById('corner-owl'),
+      winOverlay: document.getElementById('win-overlay'),
+      winCharmImg: document.getElementById('win-charm-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnPlayAgain: document.getElementById('btn-play-again'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const fxCtx = el.fxCanvas.getContext('2d');
+
+    const starSprite = new Image();
+    starSprite.src = '../../shared/assets/ui-star.webp';
+
+    const game = {
+      screen: 'hub',
+      mode: saved.mode || 'pairs-easy',
+      earnedThisGame: 0,
+      cards: [],
+      cardEls: [],
+      flipped: [],
+      matchedCount: 0,
+      pairCount: 6,
+      moves: 0,
+      streak: 0,
+      missStreak: 0,
+      locked: false,
+      seqList: [],
+      seqRound: 1,
+      seqStep: 0,
+      seqPlaying: false,
+      seqTimers: [],
+      fireflies: [],
+      particles: [],
+      flyingStars: [],
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeCharmDef() {
+      return CHARM_SHOP.find((c) => c.id === saved.charm) || CHARM_SHOP[0];
+    }
+
+    function hasAffordableCharm() {
+      return CHARM_SHOP.some((c) => !saved.ownedCharms.includes(c.id) && saved.totalStars >= c.price);
+    }
+
+    function clearSeqTimers() {
+      game.seqTimers.forEach((id) => clearTimeout(id));
+      game.seqTimers = [];
+    }
+
+    function playMarimba(freq, dur = 0.28) {
+      const ac = DSAudio.unlock();
+      if (!ac || DSAudio.prefs.classroomMode) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisGame += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 65 + Math.random() * 145;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 45,
+          size: 4.5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.9 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function cheerOwl() {
+      el.cornerOwl.classList.remove('is-cheer');
+      void el.cornerOwl.offsetWidth;
+      el.cornerOwl.classList.add('is-cheer');
+    }
+
+    // ------------------------------------------------------------------
+    // 5. Hub & Illustrated Charm Shop UI
+    // ------------------------------------------------------------------
+    function handleCharmSelect(charm) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? charm.en : charm.ms;
+      const owned = charm.price === 0 || saved.ownedCharms.includes(charm.id);
+      if (owned) {
+        saved.charm = charm.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnCharmPreview.classList.remove('is-spin');
+        void el.btnCharmPreview.offsetWidth;
+        el.btnCharmPreview.classList.add('is-spin');
+        return;
+      }
+      if (saved.totalStars >= charm.price) {
+        saved.totalStars -= charm.price;
+        saved.ownedCharms.push(charm.id);
+        saved.charm = charm.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnCharmPreview.classList.remove('is-spin');
+        void el.btnCharmPreview.offsetWidth;
+        el.btnCharmPreview.classList.add('is-spin');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: charm.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const charm = activeCharmDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblCharmShop.textContent = DSI18n.t('hub.charms');
+      el.lblCharmActive.textContent = lang === 'en' ? charm.en : charm.ms;
+      el.lblModePick.textContent = DSI18n.t('hub.modes');
+      el.lblModeBest.textContent = DSI18n.t('hub.doneCount', { n: saved.missionsCleared || 0 });
+      el.lblStartPlay.textContent = DSI18n.t('hub.play');
+      el.lblReplaySeq.textContent = DSI18n.t('seq.replay');
+
+      el.imgCharmPreview.src = charm.src;
+      el.imgCharmPreview.width = charm.w;
+      el.imgCharmPreview.height = charm.h;
+
+      el.charmTray.innerHTML = '';
+      CHARM_SHOP.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedCharms.includes(item.id);
+        const equipped = saved.charm === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'charm-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'charm-thumb';
+        im.src = item.src;
+        im.width = item.w;
+        im.height = item.h;
+        im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'charm-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'charm-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128;
+          st.height = 124;
+          st.decoding = 'async';
+          st.alt = '';
+          st.style.width = '14px';
+          st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleCharmSelect(item));
+        el.charmTray.appendChild(btn);
+      });
+
+      el.modePicker.innerHTML = '';
+      MODES.forEach((m) => {
+        const active = (saved.mode || 'pairs-easy') === m.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mode-pill';
+        btn.setAttribute('aria-pressed', String(active));
+
+        const ic = document.createElement('img');
+        ic.src = m.src;
+        ic.width = m.w;
+        ic.height = m.h;
+        ic.decoding = 'async';
+        ic.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'mp-tt';
+        tt.textContent = lang === 'en' ? m.en : m.ms;
+
+        const sb = document.createElement('span');
+        sb.className = 'mp-sb';
+        sb.textContent = lang === 'en' ? m.subEn : m.subMs;
+
+        btn.append(ic, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          saved.mode = m.id;
+          game.mode = m.id;
+          vault.save(saved);
+          syncHubUI();
+        });
+        el.modePicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 6. 3D Memory Pairs Mode (6 Pairs & 8 Pairs + 1.8s Peek!)
+    // ------------------------------------------------------------------
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startPairs(pairCount) {
+      game.pairCount = pairCount;
+      game.matchedCount = 0;
+      game.moves = 0;
+      game.streak = 0;
+      game.missStreak = 0;
+      game.flipped = [];
+      game.locked = true;
+
+      const chosen = SYMBOLS.slice(0, pairCount);
+      game.cards = shuffle([...chosen, ...chosen]).map((sym, idx) => ({
+        idx,
+        sym,
+        open: true,
+        matched: false,
+      }));
+
+      el.stagePairs.classList.remove('hidden');
+      el.stageSeq.classList.add('hidden');
+      el.cardsGrid.classList.toggle('is-hard', pairCount > 6);
+      el.hudComboPill.classList.add('hidden');
+      el.hudPlayStatus.textContent = DSI18n.t('pairs.status', { done: 0, total: pairCount });
+      el.playCheerBanner.textContent = DSI18n.t('pairs.peek');
+
+      buildPairsDOM();
+      DSAudio.playCoin();
+
+      const tid = setTimeout(() => {
+        if (game.screen !== 'play') return;
+        game.cards.forEach((c, i) => {
+          c.open = false;
+          if (game.cardEls[i]) game.cardEls[i].classList.remove('is-open');
+        });
+        game.locked = false;
+        el.playCheerBanner.textContent = DSI18n.t('pairs.go');
+        DSAudio.playSnap();
+      }, 1800);
+      game.seqTimers.push(tid);
+    }
+
+    function buildPairsDOM() {
+      const lang = DSI18n.getState().uiLang;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      const charm = activeCharmDef();
+      el.cardsGrid.innerHTML = '';
+      game.cardEls = [];
+
+      game.cards.forEach((card, i) => {
+        const btn = document.createElement('div');
+        btn.setAttribute('role', 'button');
+        btn.tabIndex = 0;
+        btn.className = 'mem-card-wrap' + (card.open ? ' is-open' : '') + (card.matched ? ' is-matched' : '');
+        btn.setAttribute('aria-label', `Kad ${i + 1}`);
+
+        const inner = document.createElement('div');
+        inner.className = 'mem-card-inner';
+
+        const back = document.createElement('div');
+        back.className = 'mem-face mem-face-back';
+        const bImg = document.createElement('img');
+        bImg.src = charm.src;
+        bImg.width = charm.w;
+        bImg.height = charm.h;
+        bImg.decoding = 'async';
+        bImg.alt = '';
+        back.appendChild(bImg);
+
+        const front = document.createElement('div');
+        front.className = 'mem-face mem-face-front';
+        const art = document.createElement('img');
+        art.className = 'mem-art';
+        art.src = card.sym.src;
+        art.width = card.sym.w;
+        art.height = card.sym.h;
+        art.decoding = 'async';
+        art.alt = lang === 'en' ? card.sym.en : card.sym.ms;
+
+        const wd = document.createElement('span');
+        wd.className = 'mem-word';
+        wd.textContent = lang === 'en' ? card.sym.en : card.sym.ms;
+        front.append(art, wd);
+
+        if (jawiOn && card.sym.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'mem-jawi ds-jawi-sub';
+          jw.textContent = card.sym.jawi;
+          front.appendChild(jw);
+        }
+
+        inner.append(back, front);
+        btn.appendChild(inner);
+        btn.addEventListener('click', () => flipCard(i));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipCard(i);
+          }
+        });
+        el.cardsGrid.appendChild(btn);
+        game.cardEls.push(btn);
+      });
+    }
+
+    function flipCard(idx) {
+      if (game.locked) return;
+      const card = game.cards[idx];
+      if (!card || card.open || card.matched) return;
+      DSAudio.unlock();
+      playMarimba(440 + (idx % 4) * 55, 0.12);
+
+      game.cardEls.forEach((ce) => ce.classList.remove('is-hint'));
+
+      card.open = true;
+      game.cardEls[idx].classList.add('is-open');
+      game.flipped.push(idx);
+
+      if (game.flipped.length === 1) {
+        if (game.missStreak >= 3) {
+          const partnerIdx = game.cards.findIndex((c, ci) => ci !== idx && !c.matched && c.sym.id === card.sym.id);
+          if (partnerIdx >= 0 && game.cardEls[partnerIdx]) {
+            game.cardEls[partnerIdx].classList.add('is-hint');
+          }
+        }
+        return;
+      }
+
+      game.moves += 1;
+      const [iA, iB] = game.flipped;
+      const cA = game.cards[iA];
+      const cB = game.cards[iB];
+      const lang = DSI18n.getState().uiLang;
+
+      if (cA.sym.id === cB.sym.id) {
+        cA.matched = true;
+        cB.matched = true;
+        game.cardEls[iA].classList.add('is-matched');
+        game.cardEls[iB].classList.add('is-matched');
+        game.flipped = [];
+        game.matchedCount += 1;
+        game.streak += 1;
+        game.missStreak = 0;
+
+        meta.recordSkillAttempt(game.mode, true);
+        DSAudio.playCombo(Math.min(5, game.streak));
+        cheerOwl();
+
+        const word = lang === 'en' ? cA.sym.en : cA.sym.ms;
+        el.playCheerBanner.textContent = DSI18n.t('pairs.match', { word });
+        DSAudio.speak(word, lang);
+
+        const cx = window.innerWidth * 0.5;
+        const cy = window.innerHeight * 0.45;
+        addStars(4, cx, cy);
+        spawnBurst(cx, cy, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 20);
+
+        el.hudPlayStatus.textContent = DSI18n.t('pairs.status', { done: game.matchedCount, total: game.pairCount });
+        if (game.streak >= 2) {
+          el.hudComboPill.textContent = `KOMBO x${game.streak}`;
+          el.hudComboPill.classList.remove('hidden');
+        }
+
+        if (game.matchedCount === game.pairCount) {
+          const bonus = game.pairCount > 6 ? 8 : 6;
+          const tid = setTimeout(() => finishMission(bonus), 650);
+          game.seqTimers.push(tid);
+        }
+      } else {
+        game.locked = true;
+        game.streak = 0;
+        game.missStreak += 1;
+        el.hudComboPill.classList.add('hidden');
+        meta.recordSkillAttempt(game.mode, false);
+        DSAudio.playBoing();
+        el.playCheerBanner.textContent = DSI18n.t('pairs.miss');
+
+        const tid = setTimeout(() => {
+          cA.open = false;
+          cB.open = false;
+          if (game.cardEls[iA]) game.cardEls[iA].classList.remove('is-open');
+          if (game.cardEls[iB]) game.cardEls[iB].classList.remove('is-open');
+          game.flipped = [];
+          game.locked = false;
+        }, 720);
+        game.seqTimers.push(tid);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Musical Glowing Lantern Simon Mode (5 Rounds, 3..7 Steps)
+    // ------------------------------------------------------------------
+    const TOTAL_SEQ_ROUNDS = 5;
+
+    function startSequence() {
+      clearSeqTimers();
+      game.seqRound = 1;
+      game.seqList = [];
+      game.seqStep = 0;
+      game.seqPlaying = true;
+
+      el.stagePairs.classList.add('hidden');
+      el.stageSeq.classList.remove('hidden');
+      el.hudComboPill.classList.add('hidden');
+      buildSeqPads();
+      nextSeqRound();
+    }
+
+    function buildSeqPads() {
+      const lang = DSI18n.getState().uiLang;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      el.seqGrid.innerHTML = '';
+
+      SEQ_PADS.forEach((pad, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'seq-pad';
+        btn.id = `seq-pad-${pad.id}`;
+        btn.style.background = pad.bg;
+
+        const key = document.createElement('span');
+        key.className = 'sp-key';
+        key.textContent = String(idx + 1);
+
+        const art = document.createElement('img');
+        art.className = 'sp-art';
+        art.src = pad.src;
+        art.width = pad.w;
+        art.height = pad.h;
+        art.decoding = 'async';
+        art.alt = lang === 'en' ? pad.en : pad.ms;
+
+        const lb = document.createElement('span');
+        lb.className = 'sp-lb';
+        lb.textContent = lang === 'en' ? pad.en : pad.ms;
+
+        btn.append(key, art, lb);
+        if (jawiOn && pad.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'ds-jawi-sub';
+          jw.style.fontSize = '0.9rem';
+          jw.textContent = pad.jawi;
+          btn.appendChild(jw);
+        }
+        btn.addEventListener('click', () => handleSeqTap(pad.id));
+        el.seqGrid.appendChild(btn);
+      });
+    }
+
+    function renderSeqBeads() {
+      el.seqBeads.innerHTML = '';
+      for (let i = 0; i < game.seqList.length; i += 1) {
+        const b = document.createElement('span');
+        b.className = 'seq-bead' + (i < game.seqStep ? ' is-done' : '');
+        el.seqBeads.appendChild(b);
+      }
+    }
+
+    function lightPad(padId) {
+      const btn = document.getElementById(`seq-pad-${padId}`);
+      if (btn) {
+        btn.classList.add('is-lit');
+        const tid = setTimeout(() => btn.classList.remove('is-lit'), 380);
+        game.seqTimers.push(tid);
+      }
+      playMarimba(SEQ_PADS[padId].freq, 0.28);
+    }
+
+    function playSeqPattern() {
+      clearSeqTimers();
+      game.seqPlaying = true;
+      el.playCheerBanner.textContent = DSI18n.t('seq.watch');
+      game.seqList.forEach((padId, i) => {
+        const tid = setTimeout(() => {
+          lightPad(padId);
+          if (i === game.seqList.length - 1) {
+            const doneTid = setTimeout(() => {
+              game.seqPlaying = false;
+              el.playCheerBanner.textContent = DSI18n.t('seq.turn');
+            }, 480);
+            game.seqTimers.push(doneTid);
+          }
+        }, 480 + i * 620);
+        game.seqTimers.push(tid);
+      });
+    }
+
+    function nextSeqRound() {
+      if (game.seqRound > TOTAL_SEQ_ROUNDS) {
+        finishMission(10);
+        return;
+      }
+      const steps = game.seqRound + 2;
+      game.seqList = Array.from({ length: steps }, () => Math.floor(Math.random() * 4));
+      game.seqStep = 0;
+      el.hudPlayStatus.textContent = DSI18n.t('seq.status', { r: game.seqRound, total: TOTAL_SEQ_ROUNDS, steps });
+      renderSeqBeads();
+      playSeqPattern();
+    }
+
+    function handleSeqTap(padId) {
+      if (game.seqPlaying || game.screen !== 'play' || game.mode !== 'sequence') return;
+      DSAudio.unlock();
+      lightPad(padId);
+
+      if (padId === game.seqList[game.seqStep]) {
+        game.seqStep += 1;
+        renderSeqBeads();
+        if (game.seqStep === game.seqList.length) {
+          game.seqPlaying = true;
+          meta.recordSkillAttempt('sequence', true);
+          cheerOwl();
+          addStars(6, window.innerWidth * 0.5, window.innerHeight * 0.45);
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 22);
+          el.playCheerBanner.textContent = DSI18n.t('seq.great');
+          DSAudio.playCombo(game.seqRound);
+
+          const tid = setTimeout(() => {
+            game.seqRound += 1;
+            nextSeqRound();
+          }, 850);
+          game.seqTimers.push(tid);
+        }
+      } else {
+        meta.recordSkillAttempt('sequence', false);
+        DSAudio.playBoing();
+        game.seqStep = 0;
+        renderSeqBeads();
+        el.playCheerBanner.textContent = DSI18n.t('seq.retry');
+        const tid = setTimeout(() => playSeqPattern(), 650);
+        game.seqTimers.push(tid);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Mission Start & Grand Win Flow
+    // ------------------------------------------------------------------
+    function startMission() {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      clearSeqTimers();
+      game.mode = saved.mode || 'pairs-easy';
+      game.earnedThisGame = 0;
+      el.winOverlay.classList.add('hidden');
+      showScreen('play');
+      if (game.mode === 'sequence') startSequence();
+      else startPairs(game.mode === 'pairs-hard' ? 8 : 6);
+    }
+
+    function finishMission(bonusStars) {
+      clearSeqTimers();
+      addStars(bonusStars, window.innerWidth * 0.5, window.innerHeight * 0.42);
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.42, ['#fde047', '#4ade80', '#f472b6', '#38bdf8'], 36);
+
+      saved.missionsCleared = (saved.missionsCleared || 0) + 1;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Star' : 'Juara');
+      const charm = activeCharmDef();
+
+      el.winCharmImg.src = charm.src;
+      el.winCharmImg.width = charm.w;
+      el.winCharmImg.height = charm.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisGame });
+
+      if (hasAffordableCharm()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+
+      el.btnPlayAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Starlight Fireflies & Celebration FX Canvas
+    // ------------------------------------------------------------------
+    function resizeFxCanvas() {
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      el.fxCanvas.width = Math.max(320, Math.floor(w * dpr));
+      el.fxCanvas.height = Math.max(320, Math.floor(h * dpr));
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (game.fireflies.length === 0) {
+        game.fireflies = Array.from({ length: 14 }, (_, i) => ({
+          x: Math.random() * w,
+          y: 70 + Math.random() * (h - 140),
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.5) * 12,
+          phase: i * 0.7,
+          gold: i < 3,
+        }));
+      }
+    }
+
+    function drawStar(c, cx, cy, r, fill) {
+      c.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) c.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else c.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+
+    function tickFx(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      fxCtx.clearRect(0, 0, w, h);
+
+      for (const ff of game.fireflies) {
+        ff.x += ff.vx * dt;
+        ff.y += ff.vy * dt + Math.sin(now * 0.002 + ff.phase) * 0.25;
+        if (ff.x < 20 || ff.x > w - 20) ff.vx *= -1;
+        if (ff.y < 60 || ff.y > h - 60) ff.vy *= -1;
+        const glow = 0.45 + 0.55 * Math.sin(now * 0.004 + ff.phase);
+        fxCtx.save();
+        fxCtx.globalAlpha = glow;
+        if (ff.gold && starSprite.complete && starSprite.naturalWidth > 0) {
+          fxCtx.fillStyle = 'rgba(253, 224, 71, 0.30)';
+          fxCtx.beginPath();
+          fxCtx.arc(ff.x, ff.y, 17, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.drawImage(starSprite, ff.x - 13, ff.y - 13, 26, 26);
+        } else {
+          fxCtx.fillStyle = '#fef08a';
+          fxCtx.beginPath();
+          fxCtx.arc(ff.x, ff.y, 3.2, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 180 * dt;
+        p.life -= dt * 1.15;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(fxCtx, p.x, p.y, p.size, p.color);
+        fxCtx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.7;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (108 - fs.x) * ease;
+        const fy = fs.y + (36 - fs.y) * ease - Math.sin(ease * Math.PI) * 44;
+        if (starSprite.complete && starSprite.naturalWidth > 0) {
+          const sz = 32 - ease * 8;
+          fxCtx.drawImage(starSprite, fx - sz / 2, fy - sz / 2, sz, sz);
+        } else {
+          drawStar(fxCtx, fx, fy, 15 - ease * 4, '#ffd166');
+        }
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      if (!document.hidden) game.rafId = requestAnimationFrame(tickFx);
+      else game.rafId = null;
+    }
+
+    function startFxLoop() {
+      game.lastTime = 0;
+      if (!game.rafId) game.rafId = requestAnimationFrame(tickFx);
+    }
+
+    function stopFxLoop() {
+      if (game.rafId) {
+        cancelAnimationFrame(game.rafId);
+        game.rafId = null;
+      }
+    }
+
+    el.fxCanvas.addEventListener('pointerdown', (e) => {
+      for (const ff of game.fireflies) {
+        if (ff.gold && Math.hypot(e.clientX - ff.x, e.clientY - ff.y) < 34) {
+          DSAudio.unlock();
+          DSAudio.playCoin();
+          addStars(1, ff.x, ff.y);
+          spawnBurst(ff.x, ff.y, ['#fde047', '#ffffff', '#38bdf8'], 10);
+          ff.x = 60 + Math.random() * (window.innerWidth - 120);
+          ff.y = 80 + Math.random() * (window.innerHeight - 160);
+          return;
+        }
+      }
+    });
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'hub') {
+        clearSeqTimers();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Wire Hub, Play, Gated Ruang Ibu Bapa & R&D Stack
+    // ------------------------------------------------------------------
+    el.btnOwlHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnOwlHero.classList.remove('is-hop');
+      void el.btnOwlHero.offsetWidth;
+      el.btnOwlHero.classList.add('is-hop');
+    });
+
+    el.btnCharmPreview.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnCharmPreview.classList.remove('is-spin');
+      void el.btnCharmPreview.offsetWidth;
+      el.btnCharmPreview.classList.add('is-spin');
+    });
+
+    el.btnStartPlay.addEventListener('click', startMission);
+    el.btnPlayAgain.addEventListener('click', startMission);
+    el.btnOpenHub.addEventListener('click', () => { DSAudio.playSnap(); showScreen('hub'); });
+    el.btnReplaySeq.addEventListener('click', () => {
+      if (!game.seqPlaying && game.mode === 'sequence') playSeqPattern();
+    });
+
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => {
+          syncParentDrawer();
+          el.parentDialog.showModal();
+        },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('hub');
+        syncHubUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && game.mode === 'sequence' && idx >= 0 && idx <= 3) {
+          handleSeqTap(idx);
+        }
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopFxLoop, startFxLoop);
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncHubUI();
+      if (game.screen === 'play') {
+        if (game.mode === 'sequence') buildSeqPads();
+        else buildPairsDOM();
+      }
+    });
+    window.addEventListener('resize', resizeFxCanvas);
+
+    // Boot
+    DSI18n.applyDOM();
+    resizeFxCanvas();
+    syncHubUI();
+    startFxLoop();
+  })();
+  </script>
+</body>
+</html>

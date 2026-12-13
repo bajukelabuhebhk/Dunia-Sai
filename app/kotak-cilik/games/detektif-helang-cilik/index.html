@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detektif Helang Cilik — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Detektif Helang Cilik — Menara Helang Cilik (Dual-Mode Discovery Game)
+       Mode 1: Cari Perbezaan (4 Worlds x 4 Differences = 16 Spots)
+       Mode 2: Barang Tersembunyi (5 Malaysian Scenes x 5 Items = 25 Items)
+       100% Bespoke Nano Banana 3 Illustrated 2D WebP Art — ZERO Emojis!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d4b3a;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .mh-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: linear-gradient(180deg, #1b6b53 0%, #0d4534 100%);
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .mh-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .mh-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .mh-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.48rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .mh-sq-btn:active { transform: translateY(4px); }
+
+    .mh-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .mh-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .mh-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .mh-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .mh-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .mh-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: MENARA HELANG CILIK ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #14532d url("./assets/bg-taman.webp") center center / cover no-repeat;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #0e6b4f 0%, #074432 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 22px 8px;
+      box-shadow: 0 6px 0 #052c20, 0 12px 22px rgba(0, 0, 0, 0.28);
+      color: #ffe89e;
+      font-size: clamp(1.04rem, 2.3vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(1010px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(230px, 0.82fr) minmax(320px, 1.28fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+      padding: 10px;
+    }
+
+    .hub-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .eagle-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 16px rgba(10, 44, 26, 0.34));
+      animation: eagleIdle 2.8s ease-in-out infinite;
+    }
+    .eagle-btn.is-hop { animation: eagleHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .eagle-btn img { display: block; width: clamp(140px, 19vw, 204px); height: auto; }
+
+    .gear-preview-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      margin-bottom: 34px;
+      filter: drop-shadow(0 10px 14px rgba(10, 44, 26, 0.28));
+      animation: gearHover 2.3s ease-in-out infinite;
+    }
+    .gear-preview-btn.is-spin { animation: gearSpin 0.55s ease; }
+    .gear-preview-btn img { display: block; width: clamp(78px, 10vw, 112px); height: auto; }
+
+    .hub-tap-hint {
+      margin-top: 8px;
+      background: rgba(255, 251, 238, 0.95);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes eagleIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes eagleHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-28px) scale(1.08, 0.96); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes gearHover {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(6deg); }
+    }
+    @keyframes gearSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(360deg) translateY(-16px); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .hub-panel {
+      background: rgba(255, 251, 238, 0.96);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 9px 0 #163a2e, 0 18px 34px rgba(0, 0, 0, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 2-Mode Switcher Tabs */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .mode-tab {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .mode-tab:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .mode-tab[aria-pressed="true"] {
+      background: linear-gradient(180deg, #0e7c5a 0%, #09563e 100%);
+      color: #ffffff;
+      border-color: #163a2e;
+      box-shadow: 0 4px 0 #073828, 0 0 0 3px #f2b134;
+    }
+    .mode-tab .mt-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      line-height: 1.12;
+    }
+    .mode-tab .mt-title { font-size: 0.92rem; font-weight: 900; }
+    .mode-tab .mt-sub { font-size: 0.7rem; font-weight: 800; opacity: 0.85; }
+    .mode-tab[aria-pressed="true"] .mt-sub { color: #fde68a; opacity: 1; }
+    .mode-badge-new {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 2px solid #163a2e;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #14532d;
+      gap: 8px;
+    }
+    .tray-label-left { display: inline-flex; align-items: center; gap: 6px; }
+
+    .gear-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .gear-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 16px;
+      padding: 7px 5px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 88px;
+    }
+    .gear-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .gear-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .gear-card.is-locked img.gear-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .gear-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .gear-card img.gear-thumb { width: 46px; height: 46px; object-fit: contain; display: block; }
+    .gear-name { font-size: 0.7rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.08; }
+    .gear-price {
+      font-size: 0.7rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .gear-card.is-equipped .gear-price { background: #15803d; color: #ffffff; }
+    .gear-card.is-owned:not(.is-equipped) .gear-price { background: #e2e8f0; color: #163a2e; }
+
+    .world-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .world-picker.is-five {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .world-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 15px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+    }
+    .world-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .world-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .world-pill img { width: 46px; height: 30px; object-fit: cover; border-radius: 7px; border: 2px solid #163a2e; display: block; }
+    .world-pill .wp-tt { font-size: 0.7rem; font-weight: 900; text-align: center; line-height: 1.08; }
+    .world-pill .wp-sb { font-size: 0.62rem; font-weight: 800; color: #15803d; }
+
+    .btn-start-spot {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 19px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.12rem, 2.3vw, 1.4rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-spot:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: DISCOVERY ARENA (BOTH MODES) ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(70px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) calc(10px + var(--ds-safe-bottom)) calc(12px + var(--ds-safe-left));
+      gap: 6px;
+      background: radial-gradient(circle at 50% 25%, #1d7a5e 0%, #0b3f2f 100%);
+    }
+
+    .play-top-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: rgba(255, 251, 238, 0.96);
+      border: 3.5px solid #163a2e;
+      border-radius: 20px;
+      padding: 5px 14px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.26);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 170px);
+    }
+
+    .play-world-title {
+      font-size: clamp(0.84rem, 1.9vw, 1.02rem);
+      font-weight: 900;
+      color: #14532d;
+      white-space: nowrap;
+    }
+
+    .diff-pips {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .diff-pip {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2.5px solid #163a2e;
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+      padding: 2px;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .diff-pip.is-found {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+      transform: scale(1.12);
+    }
+    .diff-pip img { width: 17px; height: 17px; object-fit: contain; display: block; }
+
+    .canvas-stage-wrap {
+      position: relative;
+      flex: 1;
+      width: min(1060px, 100%);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #spot-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .play-bottom-strip {
+      width: min(980px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .eagle-cheer-pill {
+      flex: 1;
+      min-width: 190px;
+      background: rgba(255, 253, 245, 0.96);
+      border: 3.5px solid #163a2e;
+      border-radius: 20px;
+      padding: 6px 14px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eagle-cheer-pill img.mini-eagle { width: 40px; height: auto; display: block; flex-shrink: 0; }
+    .eagle-cheer-text { font-size: clamp(0.84rem, 1.9vw, 1.02rem); font-weight: 900; color: #163a2e; line-height: 1.2; }
+
+    /* Hidden Objects 5-Item Illustrated Checklist Tray */
+    .ho-tray {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      background: rgba(255, 251, 238, 0.96);
+      border: 3.5px solid #163a2e;
+      border-radius: 20px;
+      padding: 6px 8px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.26);
+    }
+
+    .ho-slot {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid #163a2e;
+      border-radius: 14px;
+      padding: 4px 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      min-height: 68px;
+      font-family: inherit;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .ho-slot:active { transform: scale(0.95); }
+    .ho-slot.is-hinted {
+      background: #fef9c3;
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+    }
+    .ho-slot.is-found {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #15803d;
+    }
+    .ho-slot img.ho-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ho-slot.is-found img.ho-thumb {
+      opacity: 0.45;
+      transform: scale(0.88);
+    }
+    .ho-slot .ho-name {
+      font-size: clamp(0.62rem, 1.3vw, 0.76rem);
+      font-weight: 900;
+      color: #163a2e;
+      text-align: center;
+      line-height: 1.05;
+    }
+    .ho-slot.is-found .ho-name {
+      color: #15803d;
+      text-decoration: line-through;
+    }
+    .ho-slot .ho-jawi {
+      font-size: 0.68rem;
+      color: #0e6b4f;
+      line-height: 1;
+    }
+    .ho-slot .ho-star-mark {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .btn-hint-lens {
+      min-height: 54px;
+      padding: 8px 16px;
+      border-radius: 18px;
+      border: 3.5px solid #163a2e;
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #163a2e;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #b87900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .btn-hint-lens:active { transform: translateY(3px); box-shadow: 0 1px 0 #b87900; }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 36, 25, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      width: min(460px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-sprites { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+    .win-sprites img.ws-eagle { width: 96px; height: auto; }
+    .win-sprites img.ws-gear { width: 66px; height: auto; margin-bottom: 14px; }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 36, 25, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px; }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 136px; padding: 2px; }
+      .eagle-btn img { width: 108px; }
+      .gear-preview-btn { margin-bottom: 12px; }
+      .gear-preview-btn img { width: 64px; }
+      .hub-sign { font-size: 0.96rem; padding: 5px 14px; }
+      .gear-tray { gap: 6px; }
+      .gear-card { min-height: 78px; padding: 5px 3px; }
+      .gear-card img.gear-thumb { width: 38px; height: 38px; }
+      .world-picker.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+      .world-pill img { width: 36px; height: 24px; }
+      .play-top-bar { top: calc(68px + var(--ds-safe-top)); max-width: calc(100% - 20px); }
+      .play-screen { padding-top: calc(114px + var(--ds-safe-top)); }
+      .play-bottom-strip { flex-wrap: wrap; }
+      .ho-slot { min-height: 58px; padding: 3px 2px; }
+      .ho-slot img.ho-thumb { width: 32px; height: 32px; }
+      .btn-hint-lens { width: 100%; justify-content: center; min-height: 46px; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="mh-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="mh-hud">
+      <div class="mh-hud-group">
+        <button type="button" class="mh-sq-btn mh-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="mh-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="mh-hud-group">
+        <button type="button" class="mh-sq-btn mh-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MENARA HELANG CILIK ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Menara Detektif Helang Cilik">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="">
+        <span id="lbl-hub-sign">DETEKTIF HELANG CILIK</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <div class="hub-pair">
+            <button type="button" class="eagle-btn" id="btn-eagle-hero" aria-label="Sentuh Helang Cilik">
+              <img src="./assets/eagle-mascot.webp" width="253" height="320" decoding="async" alt="Helang Cilik">
+            </button>
+            <button type="button" class="gear-preview-btn" id="btn-gear-preview" aria-label="Sentuh Alat Detektif">
+              <img id="img-gear-preview" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="Alat Detektif">
+            </button>
+          </div>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh Helang Cilik atau Kanta Ajaib!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <!-- 2-Mode Switcher -->
+          <div class="mode-switch" role="group" aria-label="Pilih Mod Permainan">
+            <button type="button" class="mode-tab" id="btn-mode-diff" aria-pressed="true">
+              <img class="ui-ico" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="">
+              <span class="mt-copy">
+                <span class="mt-title" id="lbl-mode-diff">Cari Perbezaan</span>
+                <span class="mt-sub" id="lbl-mode-diff-sub">4 Adegan &middot; 4 Beza</span>
+              </span>
+            </button>
+            <button type="button" class="mode-tab" id="btn-mode-hidden" aria-pressed="false">
+              <span class="mode-badge-new" id="lbl-badge-new">5&times;5</span>
+              <img class="ui-ico" src="./assets/gear-bino.webp" width="220" height="182" decoding="async" alt="">
+              <span class="mt-copy">
+                <span class="mt-title" id="lbl-mode-hidden">Barang Tersembunyi</span>
+                <span class="mt-sub" id="lbl-mode-hidden-sub">5 Gambar &middot; 5 Barang</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-gear-shop">Alat Pengesan Helang</span>
+            </span>
+            <span id="lbl-gear-active">Kanta Emas</span>
+          </div>
+          <div class="gear-tray" id="gear-tray" role="group" aria-label="Pilih Alat Pengesan"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="./assets/gear-compass.webp" width="172" height="220" decoding="async" alt="">
+              <span id="lbl-world-pick">Pilih 4 Adegan Gambar</span>
+            </span>
+            <span id="lbl-world-cleared">0 / 4 Selesai</span>
+          </div>
+          <div class="world-picker" id="world-picker" role="group" aria-label="Pilih Adegan"></div>
+
+          <button type="button" class="btn-start-spot" id="btn-start-spot">
+            <img id="img-start-ico" class="ui-ico ui-ico-lg" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="">
+            <span id="lbl-start-spot">CARI PERBEZAAN!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: DISCOVERY ARENA (BOTH MODES) ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Pentas Detektif Helang Cilik">
+      <div class="play-top-bar">
+        <span class="play-world-title" id="hud-world-title">Tahap 1: Taman Ceria</span>
+        <div class="diff-pips" id="diff-pips"></div>
+      </div>
+
+      <div class="canvas-stage-wrap">
+        <canvas id="spot-canvas"></canvas>
+      </div>
+
+      <div class="play-bottom-strip">
+        <!-- Spot-the-Difference Cheer Pill -->
+        <div class="eagle-cheer-pill" id="diff-cheer-pill">
+          <img class="mini-eagle" src="./assets/eagle-mascot.webp" width="253" height="320" decoding="async" alt="">
+          <span class="eagle-cheer-text" id="lbl-cheer-msg">Sentuh 4 perbezaan pada Gambar A atau Gambar B!</span>
+        </div>
+
+        <!-- Hidden Objects 5-Item Illustrated Checklist Tray -->
+        <div class="ho-tray hidden" id="ho-tray" role="group" aria-label="Senarai 5 Barang Tersembunyi"></div>
+
+        <button type="button" class="btn-hint-lens" id="btn-hint">
+          <img id="img-hint-gear" class="ui-ico" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="">
+          <span id="lbl-hint-btn">Petunjuk</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== LEVEL / GRAND WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <div class="win-sprites">
+        <img class="ws-eagle" src="./assets/eagle-mascot.webp" width="253" height="320" decoding="async" alt="Helang Cilik">
+        <img class="ws-gear" id="win-gear-img" src="./assets/gear-lens.webp" width="213" height="220" decoding="async" alt="Alat Detektif">
+      </div>
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Hebatnya Detektif Helang!</h2>
+      <p class="win-sub" id="win-sub">+30 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-next-world" style="flex:1;min-width:152px;">ADEGAN SETERUSNYA</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">MENARA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':          { ms: 'DETEKTIF HELANG CILIK', en: 'LITTLE EAGLE DETECTIVE', jawi: 'دتيكتيف هلڠ چيليق' },
+      'hub.hint':          { ms: 'Sentuh Helang Cilik atau Kanta Ajaib!', en: 'Tap Little Eagle or your Spy Gear!', jawi: '' },
+      'hub.modeDiff':      { ms: 'Cari Perbezaan', en: 'Spot Differences', jawi: 'چاري ڤربيذاءن' },
+      'hub.modeDiffSub':   { ms: '4 Adegan · 4 Beza', en: '4 Scenes · 4 Diffs', jawi: '' },
+      'hub.modeHidden':    { ms: 'Barang Tersembunyi', en: 'Hidden Objects', jawi: 'بارڠ ترسمبوڽي' },
+      'hub.modeHiddenSub': { ms: '5 Gambar · 5 Barang', en: '5 Scenes · 5 Items', jawi: '' },
+      'hub.gear':          { ms: 'Alat Pengesan Helang', en: 'Eagle Detective Gear', jawi: '' },
+      'hub.worldsDiff':    { ms: 'Pilih 4 Adegan Perbezaan', en: 'Choose 4 Difference Scenes', jawi: '' },
+      'hub.worldsHidden':  { ms: 'Pilih 5 Gambar Barang Tersembunyi', en: 'Choose 5 Hidden Object Scenes', jawi: '' },
+      'hub.cleared':       { ms: '{n} / {total} Selesai', en: '{n} / {total} Cleared', jawi: '' },
+      'hub.playDiff':      { ms: 'CARI PERBEZAAN!', en: 'SPOT DIFFERENCES!', jawi: 'چاري ڤربيذاءن' },
+      'hub.playHidden':    { ms: 'CARI BARANG TERSEMBUNYI!', en: 'FIND HIDDEN OBJECTS!', jawi: 'چاري بارڠ ترسمبوڽي' },
+      'hub.bought':        { ms: 'Alat baharu dibuka: {label}!', en: 'Unlocked new gear: {label}!', jawi: '' },
+      'hub.needMore':      { ms: 'Perlukan {price} bintang untuk buka {label}. Kumpul bintang!', en: 'Need {price} stars for {label}. Collect stars!', jawi: '' },
+      'play.guide':        { ms: 'Sentuh 4 perbezaan pada Gambar A atau Gambar B!', en: 'Tap 4 differences on Picture A or Picture B!', jawi: '' },
+      'play.found':        { ms: 'Jumpa! {item}! Baki {left} lagi!', en: 'Found it! {item}! {left} left!', jawi: '' },
+      'play.allFound':     { ms: 'Hebat! Semua perbezaan ditemui!', en: 'Awesome! All differences found!', jawi: '' },
+      'play.hoAllFound':   { ms: 'Hebat! Semua 5 barang ditemui!', en: 'Awesome! All 5 hidden items found!', jawi: '' },
+      'play.hoFind':       { ms: 'Cari: {item}!', en: 'Find: {item}!', jawi: '' },
+      'play.miss':         { ms: 'Cuba perhati lebih dekat — bandingkan Gambar A dan B!', en: 'Look a little closer — compare Picture A and B!', jawi: '' },
+      'play.hoMiss':       { ms: 'Perhati sudut gambar — cari 5 barang di bawah!', en: 'Scan every corner — find the 5 items below!', jawi: '' },
+      'play.hint':         { ms: 'Petunjuk', en: 'Hint', jawi: '' },
+      'play.hintMsg':      { ms: 'Lihat lingkaran emas yang bercahaya!', en: 'Follow the glowing golden circle!', jawi: '' },
+      'play.picA':         { ms: 'GAMBAR A', en: 'PICTURE A', jawi: '' },
+      'play.picB':         { ms: 'GAMBAR B', en: 'PICTURE B', jawi: '' },
+      'win.world':         { ms: 'Tajamnya Mata, {name}! Adegan {n} Selesai!', en: 'Sharp Eyes, {name}! Scene {n} Cleared!', jawi: 'دتيكتيف هلڠ هيبات' },
+      'win.allTitle':      { ms: 'Tahniah, {name}! Juara Detektif Helang Cilik!', en: 'Hooray, {name}! Little Eagle Detective Champion!', jawi: 'جوارا دتيكتيف هلڠ' },
+      'win.hoAllTitle':    { ms: 'Tahniah, {name}! Juara Pencari Helang!', en: 'Hooray, {name}! Master Finder!', jawi: 'جوارا ڤنچاري' },
+      'win.sub':           { ms: '+{earned} bintang terkumpul daripada pengesanan tajam!', en: '+{earned} stars earned from eagle-eyed spotting!', jawi: '' },
+      'win.canBuy':        { ms: 'Bintang cukup untuk buka Alat Pengesan baharu di Menara!', en: 'Enough stars to unlock new Detective Gear!', jawi: '' },
+      'win.next':          { ms: 'ADEGAN SETERUSNYA', en: 'NEXT SCENE', jawi: '' },
+      'win.again':         { ms: 'MAIN SEMULA', en: 'PLAY AGAIN', jawi: '' },
+      'win.hub':           { ms: 'MENARA', en: 'TOWER', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2A. Mode 1: 4 Original Spot-the-Difference Worlds x 4 Spots = 16
+    // ------------------------------------------------------------------
+    const DIFF_LEVELS = [
+      {
+        id: 'taman',
+        skill: 'spot:taman',
+        shortMs: 'Taman',
+        shortEn: 'Garden',
+        titleMs: 'Tahap 1: Taman Ceria',
+        titleEn: 'Scene 1: Sunny Garden',
+        bg: './assets/bg-taman.webp',
+        diffs: [
+          { nx: 0.17, ny: 0.21, size: 78, imgA: 'sunA',     imgB: 'sunB',     ms: 'Matahari',  en: 'Sun',      jawi: 'ماتهاري' },
+          { nx: 0.80, ny: 0.23, size: 68, imgA: 'bird',     imgB: null,       ms: 'Burung',    en: 'Bird',     jawi: 'بوروڠ' },
+          { nx: 0.20, ny: 0.78, size: 72, imgA: 'flowerA',  imgB: 'flowerB',  ms: 'Bunga',     en: 'Flower',   jawi: 'بوڠا' },
+          { nx: 0.78, ny: 0.79, size: 66, imgA: null,       imgB: 'mushroom', ms: 'Cendawan',  en: 'Mushroom', jawi: 'چنداون' },
+        ],
+      },
+      {
+        id: 'laut',
+        skill: 'spot:laut',
+        shortMs: 'Laut',
+        shortEn: 'Ocean',
+        titleMs: 'Tahap 2: Laut Biru',
+        titleEn: 'Scene 2: Blue Ocean',
+        bg: './assets/bg-laut.webp',
+        diffs: [
+          { nx: 0.30, ny: 0.25, size: 58, imgA: 'flagA',    imgB: 'flagB',    ms: 'Bendera',        en: 'Sail Flag', jawi: 'بنديرا' },
+          { nx: 0.78, ny: 0.20, size: 84, imgA: null,       imgB: 'cloud',    ms: 'Awan',           en: 'Cloud',     jawi: 'اون' },
+          { nx: 0.24, ny: 0.75, size: 76, imgA: 'fishA',    imgB: 'fishB',    ms: 'Ikan',           en: 'Fish',      jawi: 'ايكن' },
+          { nx: 0.77, ny: 0.86, size: 62, imgA: 'starfish', imgB: null,       ms: 'Tapak Sulaiman', en: 'Starfish',  jawi: 'تاڤق سليمان' },
+        ],
+      },
+      {
+        id: 'bilik',
+        skill: 'spot:bilik',
+        shortMs: 'Bilik',
+        shortEn: 'Room',
+        titleMs: 'Tahap 3: Bilik Mainan',
+        titleEn: 'Scene 3: Toy Room',
+        bg: './assets/bg-bilik.webp',
+        diffs: [
+          { nx: 0.17, ny: 0.34, size: 78, imgA: 'frameA',   imgB: 'frameB',   ms: 'Bingkai Gambar', en: 'Wall Picture', jawi: 'بيڠكاي' },
+          { nx: 0.83, ny: 0.34, size: 76, imgA: 'clockA',   imgB: 'clockB',   ms: 'Jam Dinding',    en: 'Wall Clock',   jawi: 'جم' },
+          { nx: 0.16, ny: 0.82, size: 66, imgA: 'ballA',    imgB: 'ballB',    ms: 'Bola Mainan',    en: 'Play Ball',    jawi: 'بولا' },
+          { nx: 0.84, ny: 0.79, size: 74, imgA: 'blockA',   imgB: 'blockB',   ms: 'Blok Mainan',    en: 'Toy Blocks',   jawi: 'بلوق' },
+        ],
+      },
+      {
+        id: 'angkasa',
+        skill: 'spot:angkasa',
+        shortMs: 'Angkasa',
+        shortEn: 'Space',
+        titleMs: 'Tahap 4: Angkasa Lepas',
+        titleEn: 'Scene 4: Outer Space',
+        bg: './assets/bg-angkasa.webp',
+        diffs: [
+          { nx: 0.18, ny: 0.24, size: 74, imgA: 'moonA',    imgB: 'moonB',    ms: 'Bulan',         en: 'Moon',       jawi: 'بولن' },
+          { nx: 0.80, ny: 0.25, size: 92, imgA: 'planetA',  imgB: 'planetB',  ms: 'Planet Gelang', en: 'Planet',     jawi: 'ڤلانيت' },
+          { nx: 0.50, ny: 0.54, size: 96, imgA: 'rocketA',  imgB: 'rocketB',  ms: 'Roket',         en: 'Rocket',     jawi: 'روكيت' },
+          { nx: 0.79, ny: 0.76, size: 70, imgA: null,       imgB: 'bigstar',  ms: 'Bintang Besar', en: 'Giant Star', jawi: 'بينتڠ' },
+        ],
+      },
+    ];
+
+    // ------------------------------------------------------------------
+    // 2B. Mode 2: 5 Panoramic Malaysian Hidden Object Scenes x 5 Items = 25
+    // ------------------------------------------------------------------
+    const HIDDEN_LEVELS = [
+      {
+        id: 'ho-dapur',
+        skill: 'hidden:dapur',
+        shortMs: 'Dapur',
+        shortEn: 'Kitchen',
+        titleMs: 'Misi 1: Dapur Nenek',
+        titleEn: 'Scene 1: Kampung Kitchen',
+        bg: './assets/bg-ho-dapur.webp',
+        items: [
+          { key: 'hoCawan',  src: './assets/ho-cawan.webp',  w: 200, h: 152, nx: 0.245, ny: 0.595, size: 56, rot:  0.00, ms: 'Cawan Teh',    en: 'Teacup',       jawi: 'چاون تيه' },
+          { key: 'hoKuih',   src: './assets/ho-kuih.webp',   w: 170, h: 152, nx: 0.230, ny: 0.805, size: 62, rot: -0.05, ms: 'Kuih Lapis',   en: 'Kuih Lapis',   jawi: 'كوءيه لاڤيس' },
+          { key: 'hoSudu',   src: './assets/ho-sudu.webp',   w: 170, h: 166, nx: 0.445, ny: 0.505, size: 66, rot: -0.35, ms: 'Sudu Kayu',    en: 'Wooden Spoon', jawi: 'سودو كايو' },
+          { key: 'hoCerek',  src: './assets/ho-cerek.webp',  w: 170, h: 131, nx: 0.825, ny: 0.590, size: 72, rot:  0.00, ms: 'Cerek Emas',   en: 'Gold Kettle',  jawi: 'چيريق امس' },
+          { key: 'hoBawang', src: './assets/ho-bawang.webp', w: 125, h: 170, nx: 0.925, ny: 0.780, size: 50, rot:  0.10, ms: 'Bawang Merah', en: 'Red Onion',    jawi: 'باوڠ ميره' },
+        ],
+      },
+      {
+        id: 'ho-pasar',
+        skill: 'hidden:pasar',
+        shortMs: 'Pasar',
+        shortEn: 'Market',
+        titleMs: 'Misi 2: Pasar Pagi',
+        titleEn: 'Scene 2: Morning Market',
+        bg: './assets/bg-ho-pasar.webp',
+        items: [
+          { key: 'hoNanas',   src: './assets/ho-nanas.webp',   w: 90,  h: 170, nx: 0.275, ny: 0.525, size: 60, rot:  0.04, ms: 'Nanas',         en: 'Pineapple',   jawi: 'نانس' },
+          { key: 'hoDurian',  src: './assets/ho-durian.webp',  w: 143, h: 170, nx: 0.295, ny: 0.825, size: 68, rot: -0.08, ms: 'Durian',        en: 'Durian',      jawi: 'دوريان' },
+          { key: 'hoTopi',    src: './assets/ho-topi.webp',    w: 170, h: 105, nx: 0.445, ny: 0.665, size: 62, rot: -0.06, ms: 'Topi Mengkuang',en: 'Straw Hat',   jawi: 'توڤي مڠكواڠ' },
+          { key: 'hoBakul',   src: './assets/ho-bakul.webp',   w: 153, h: 170, nx: 0.630, ny: 0.680, size: 60, rot:  0.00, ms: 'Bakul Rotan',   en: 'Rattan Basket',jawi: 'باكول روتن' },
+          { key: 'hoManggis', src: './assets/ho-manggis.webp', w: 141, h: 170, nx: 0.835, ny: 0.635, size: 52, rot:  0.08, ms: 'Manggis',       en: 'Mangosteen',  jawi: 'مڠڬيس' },
+        ],
+      },
+      {
+        id: 'ho-pantai',
+        skill: 'hidden:pantai',
+        shortMs: 'Pantai',
+        shortEn: 'Beach',
+        titleMs: 'Misi 3: Pantai Langkawi',
+        titleEn: 'Scene 3: Langkawi Beach',
+        bg: './assets/bg-ho-pantai.webp',
+        items: [
+          { key: 'hoKetam',      src: './assets/ho-ketam.webp',       w: 170, h: 146, nx: 0.165, ny: 0.605, size: 62, rot:  0.05, ms: 'Ketam Merah',    en: 'Red Crab',    jawi: 'كتم ميره' },
+          { key: 'hoSiput',      src: './assets/ho-siput.webp',       w: 163, h: 170, nx: 0.245, ny: 0.855, size: 62, rot: -0.14, ms: 'Siput Laut',     en: 'Seashell',    jawi: 'چڠكرڠ سيڤوت' },
+          { key: 'hoBaldi',      src: './assets/ho-baldi.webp',       w: 133, h: 170, nx: 0.430, ny: 0.765, size: 64, rot:  0.04, ms: 'Baldi Pasir',    en: 'Sand Bucket', jawi: 'بلدي ڤاسير' },
+          { key: 'hoBolaPantai', src: './assets/ho-bola-pantai.webp', w: 170, h: 170, nx: 0.585, ny: 0.610, size: 60, rot:  0.08, ms: 'Bola Pantai',    en: 'Beach Ball',  jawi: 'بولا ڤنتاي' },
+          { key: 'hoSpekHitam',  src: './assets/ho-spek-hitam.webp',  w: 170, h: 71,  nx: 0.810, ny: 0.720, size: 58, rot: -0.16, ms: 'Spek Hitam',     en: 'Sunglasses',  jawi: 'چرمين مات هيتم' },
+        ],
+      },
+      {
+        id: 'ho-hutan',
+        skill: 'hidden:hutan',
+        shortMs: 'Hutan',
+        shortEn: 'Forest',
+        titleMs: 'Misi 4: Hutan Tropika',
+        titleEn: 'Scene 4: Rainforest',
+        bg: './assets/bg-ho-hutan.webp',
+        items: [
+          { key: 'hoEnggang',   src: './assets/ho-enggang.webp',   w: 170, h: 167, nx: 0.250, ny: 0.225, size: 72, rot:  0.00, ms: 'Burung Enggang', en: 'Hornbill',   jawi: 'بوروڠ اڠڬڠ' },
+          { key: 'hoRafflesia', src: './assets/ho-rafflesia.webp', w: 170, h: 150, nx: 0.155, ny: 0.740, size: 68, rot: -0.05, ms: 'Rafflesia',      en: 'Rafflesia',  jawi: 'بوڠا رفليسيا' },
+          { key: 'hoKatak',     src: './assets/ho-katak.webp',     w: 170, h: 164, nx: 0.475, ny: 0.805, size: 56, rot:  0.00, ms: 'Katak Hijau',    en: 'Green Frog', jawi: 'كاتق هيجاو' },
+          { key: 'hoKancil',    src: './assets/ho-kancil.webp',    w: 138, h: 170, nx: 0.660, ny: 0.605, size: 70, rot:  0.00, ms: 'Kancil Comel',   en: 'Mousedeer',  jawi: 'كنچيل چوميل' },
+          { key: 'hoLampu',     src: './assets/ho-lampu.webp',     w: 167, h: 170, nx: 0.860, ny: 0.815, size: 64, rot: -0.22, ms: 'Lampu Suluh',    en: 'Flashlight', jawi: 'لمڤو سولوه' },
+        ],
+      },
+      {
+        id: 'ho-pustaka',
+        skill: 'hidden:pustaka',
+        shortMs: 'Pustaka',
+        shortEn: 'Library',
+        titleMs: 'Misi 5: Pustaka Ajaib',
+        titleEn: 'Scene 5: Magic Library',
+        bg: './assets/bg-ho-pustaka.webp',
+        items: [
+          { key: 'hoBeruang', src: './assets/ho-beruang.webp', w: 141, h: 170, nx: 0.195, ny: 0.575, size: 68, rot:  0.04, ms: 'Beruang',     en: 'Teddy Bear',  jawi: 'برواڠ ماءينن' },
+          { key: 'hoSpek',    src: './assets/ho-spek.webp',    w: 170, h: 84,  nx: 0.415, ny: 0.670, size: 54, rot: -0.06, ms: 'Cermin Mata', en: 'Glasses',     jawi: 'چرمين مات' },
+          { key: 'hoKunci',   src: './assets/ho-kunci.webp',   w: 185, h: 202, nx: 0.575, ny: 0.528, size: 54, rot:  0.24, ms: 'Kunci Ajaib', en: 'Magic Key',   jawi: 'كونچي عجاءيب' },
+          { key: 'hoBuku',    src: './assets/ho-buku.webp',    w: 165, h: 170, nx: 0.685, ny: 0.775, size: 64, rot: -0.08, ms: 'Buku Emas',   en: 'Golden Book', jawi: 'بوكو امس' },
+          { key: 'hoGlob',    src: './assets/ho-glob.webp',    w: 141, h: 205, nx: 0.855, ny: 0.580, size: 66, rot:  0.00, ms: 'Glob Dunia',  en: 'World Globe', jawi: 'ڬلوب دنيا' },
+        ],
+      },
+    ];
+
+    const GEAR_SHOP = [
+      { id: 'lens',      price: 0,  ms: 'Kanta Emas',       en: 'Golden Lens',     src: './assets/gear-lens.webp',      w: 213, h: 220, ring: '#22c55e' },
+      { id: 'compass',   price: 25, ms: 'Kompas Langkawi',  en: 'Langkawi Compass',src: './assets/gear-compass.webp',   w: 172, h: 220, ring: '#f59e0b' },
+      { id: 'bino',      price: 40, ms: 'Teropong Helang',  en: 'Eagle Binoculars',src: './assets/gear-bino.webp',      w: 220, h: 182, ring: '#38bdf8' },
+      { id: 'telescope', price: 60, ms: 'Teleskop Bintang', en: 'Star Telescope',  src: './assets/gear-telescope.webp', w: 220, h: 216, ring: '#a855f7' },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload ALL Bespoke Scenes & Sprites (Both Modes)
+    // ------------------------------------------------------------------
+    const SPRITE_FILES = {
+      sunA: './assets/d-sun-a.webp',         sunB: './assets/d-sun-b.webp',
+      bird: './assets/d-bird.webp',          flowerA: './assets/d-flower-a.webp',
+      flowerB: './assets/d-flower-b.webp',   mushroom: './assets/d-mushroom.webp',
+      flagA: './assets/d-flag-a.webp',       flagB: './assets/d-flag-b.webp',
+      cloud: './assets/d-cloud.webp',        fishA: './assets/d-fish-a.webp',
+      fishB: './assets/d-fish-b.webp',       starfish: './assets/d-starfish.webp',
+      frameA: './assets/d-frame-a.webp',     frameB: './assets/d-frame-b.webp',
+      clockA: './assets/d-clock-a.webp',     clockB: './assets/d-clock-b.webp',
+      ballA: './assets/d-ball-a.webp',       ballB: './assets/d-ball-b.webp',
+      blockA: './assets/d-block-a.webp',     blockB: './assets/d-block-b.webp',
+      moonA: './assets/d-moon-a.webp',       moonB: './assets/d-moon-b.webp',
+      planetA: './assets/d-planet-a.webp',   planetB: './assets/d-planet-b.webp',
+      rocketA: './assets/d-rocket-a.webp',   rocketB: './assets/d-rocket-b.webp',
+      bigstar: './assets/d-bigstar.webp',    star: '../../shared/assets/ui-star.webp',
+      hand: '../../shared/assets/ui-hand.webp',
+    };
+    HIDDEN_LEVELS.forEach((lvl) => {
+      lvl.items.forEach((it) => { SPRITE_FILES[it.key] = it.src; });
+    });
+
+    const sprites = {};
+    Object.entries(SPRITE_FILES).forEach(([k, src]) => {
+      const im = new Image(); im.src = src; sprites[k] = im;
+    });
+
+    const bgImgs = {};
+    DIFF_LEVELS.concat(HIDDEN_LEVELS).forEach((lvl) => {
+      const im = new Image(); im.src = lvl.bg; bgImgs[lvl.id] = im;
+    });
+
+    // ------------------------------------------------------------------
+    // 4. Vault & Meta-Progress (Backward-Compatible Schema)
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_detektif_helang', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        mode: 'diff',
+        selectedWorld: 0,
+        selectedHidden: 0,
+        clearedWorlds: [],
+        clearedHidden: [],
+        gear: 'lens',
+        ownedGear: ['lens'],
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.clearedWorlds)) saved.clearedWorlds = [];
+    if (!Array.isArray(saved.clearedHidden)) saved.clearedHidden = [];
+    if (!Array.isArray(saved.ownedGear)) saved.ownedGear = ['lens'];
+    if (saved.mode !== 'diff' && saved.mode !== 'hidden') saved.mode = 'diff';
+
+    const meta = DSMetaProgress.createEngine('mata_helang', {
+      skillLabels: {
+        'spot:taman':     { ms: 'Perbezaan: Taman',     en: 'Diff: Garden' },
+        'spot:laut':      { ms: 'Perbezaan: Laut',      en: 'Diff: Ocean' },
+        'spot:bilik':     { ms: 'Perbezaan: Bilik',     en: 'Diff: Room' },
+        'spot:angkasa':   { ms: 'Perbezaan: Angkasa',   en: 'Diff: Space' },
+        'hidden:dapur':   { ms: 'Tersembunyi: Dapur',   en: 'Hidden: Kitchen' },
+        'hidden:pasar':   { ms: 'Tersembunyi: Pasar',   en: 'Hidden: Market' },
+        'hidden:pantai':  { ms: 'Tersembunyi: Pantai',  en: 'Hidden: Beach' },
+        'hidden:hutan':   { ms: 'Tersembunyi: Hutan',   en: 'Hidden: Forest' },
+        'hidden:pustaka': { ms: 'Tersembunyi: Pustaka', en: 'Hidden: Library' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 5. DOM References & Game State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      btnModeDiff: document.getElementById('btn-mode-diff'),
+      btnModeHidden: document.getElementById('btn-mode-hidden'),
+      lblModeDiff: document.getElementById('lbl-mode-diff'),
+      lblModeDiffSub: document.getElementById('lbl-mode-diff-sub'),
+      lblModeHidden: document.getElementById('lbl-mode-hidden'),
+      lblModeHiddenSub: document.getElementById('lbl-mode-hidden-sub'),
+      lblGearShop: document.getElementById('lbl-gear-shop'),
+      lblGearActive: document.getElementById('lbl-gear-active'),
+      lblWorldPick: document.getElementById('lbl-world-pick'),
+      lblWorldCleared: document.getElementById('lbl-world-cleared'),
+      imgStartIco: document.getElementById('img-start-ico'),
+      lblStartSpot: document.getElementById('lbl-start-spot'),
+      btnEagleHero: document.getElementById('btn-eagle-hero'),
+      btnGearPreview: document.getElementById('btn-gear-preview'),
+      imgGearPreview: document.getElementById('img-gear-preview'),
+      gearTray: document.getElementById('gear-tray'),
+      worldPicker: document.getElementById('world-picker'),
+      btnStartSpot: document.getElementById('btn-start-spot'),
+      canvas: document.getElementById('spot-canvas'),
+      hudWorldTitle: document.getElementById('hud-world-title'),
+      diffPips: document.getElementById('diff-pips'),
+      diffCheerPill: document.getElementById('diff-cheer-pill'),
+      lblCheerMsg: document.getElementById('lbl-cheer-msg'),
+      hoTray: document.getElementById('ho-tray'),
+      btnHint: document.getElementById('btn-hint'),
+      imgHintGear: document.getElementById('img-hint-gear'),
+      lblHintBtn: document.getElementById('lbl-hint-btn'),
+      winOverlay: document.getElementById('win-overlay'),
+      winGearImg: document.getElementById('win-gear-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnNextWorld: document.getElementById('btn-next-world'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+
+    const game = {
+      screen: 'hub',
+      mode: saved.mode,   // 'diff' | 'hidden'
+      levelIdx: 0,
+      found: [],          // indices of found spots/items
+      foundAt: {},        // idx -> timestamp for celebratory bounce
+      earnedThisLevel: 0,
+      hintIdx: -1,
+      hintTimer: 0,
+      idleTimer: 0,
+      wrongRipples: [],
+      particles: [],
+      flyingStars: [],
+      floatPopups: [],
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeGearDef() { return GEAR_SHOP.find((g) => g.id === saved.gear) || GEAR_SHOP[0]; }
+    function activeLevels() { return game.mode === 'hidden' ? HIDDEN_LEVELS : DIFF_LEVELS; }
+    function currentLevel() { return activeLevels()[game.levelIdx] || activeLevels()[0]; }
+    function currentTargets() {
+      const lvl = currentLevel();
+      return game.mode === 'hidden' ? lvl.items : lvl.diffs;
+    }
+    function hasAffordableGear() { return GEAR_SHOP.some((g) => !saved.ownedGear.includes(g.id) && saved.totalStars >= g.price); }
+
+    // ------------------------------------------------------------------
+    // 6. Stars, Particles & Hub Mode + Gear Shop UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisLevel += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 12, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+        const spd = 65 + Math.random() * 145;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 50,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.9 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function handleGearSelect(gear) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? gear.en : gear.ms;
+      const owned = gear.price === 0 || saved.ownedGear.includes(gear.id);
+      if (owned) {
+        saved.gear = gear.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnGearPreview.classList.remove('is-spin');
+        void el.btnGearPreview.offsetWidth;
+        el.btnGearPreview.classList.add('is-spin');
+        return;
+      }
+      if (saved.totalStars >= gear.price) {
+        saved.totalStars -= gear.price;
+        saved.ownedGear.push(gear.id);
+        saved.gear = gear.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnGearPreview.classList.remove('is-spin');
+        void el.btnGearPreview.offsetWidth;
+        el.btnGearPreview.classList.add('is-spin');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: gear.price, label }));
+    }
+
+    function setHubMode(mode) {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.mode = mode === 'hidden' ? 'hidden' : 'diff';
+      saved.mode = game.mode;
+      vault.save(saved);
+      syncHubUI();
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const gear = activeGearDef();
+      const isHidden = game.mode === 'hidden';
+      const list = activeLevels();
+      const clearedArr = isHidden ? saved.clearedHidden : saved.clearedWorlds;
+      const selectedIdx = isHidden ? (saved.selectedHidden || 0) : (saved.selectedWorld || 0);
+
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblModeDiff.textContent = DSI18n.t('hub.modeDiff');
+      el.lblModeDiffSub.textContent = DSI18n.t('hub.modeDiffSub');
+      el.lblModeHidden.textContent = DSI18n.t('hub.modeHidden');
+      el.lblModeHiddenSub.textContent = DSI18n.t('hub.modeHiddenSub');
+      el.btnModeDiff.setAttribute('aria-pressed', String(!isHidden));
+      el.btnModeHidden.setAttribute('aria-pressed', String(isHidden));
+
+      el.lblGearShop.textContent = DSI18n.t('hub.gear');
+      el.lblGearActive.textContent = lang === 'en' ? gear.en : gear.ms;
+      el.lblWorldPick.textContent = DSI18n.t(isHidden ? 'hub.worldsHidden' : 'hub.worldsDiff');
+      el.lblWorldCleared.textContent = DSI18n.t('hub.cleared', { n: clearedArr.length, total: list.length });
+      el.lblStartSpot.textContent = DSI18n.t(isHidden ? 'hub.playHidden' : 'hub.playDiff');
+      el.lblHintBtn.textContent = DSI18n.t('play.hint');
+
+      el.imgStartIco.src = isHidden ? './assets/gear-bino.webp' : './assets/gear-lens.webp';
+      el.imgStartIco.width = isHidden ? 220 : 213;
+      el.imgStartIco.height = isHidden ? 182 : 220;
+
+      el.imgGearPreview.src = gear.src;
+      el.imgGearPreview.width = gear.w;
+      el.imgGearPreview.height = gear.h;
+      el.imgHintGear.src = gear.src;
+      el.imgHintGear.width = gear.w;
+      el.imgHintGear.height = gear.h;
+
+      // Subtle dynamic backdrop preview in hub matching selected mode!
+      const previewLvl = list[selectedIdx] || list[0];
+      el.screenHub.style.backgroundImage = `url("${previewLvl.bg}")`;
+
+      el.gearTray.innerHTML = '';
+      GEAR_SHOP.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedGear.includes(item.id);
+        const equipped = saved.gear === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gear-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'gear-thumb';
+        im.src = item.src;
+        im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'gear-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'gear-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleGearSelect(item));
+        el.gearTray.appendChild(btn);
+      });
+
+      el.worldPicker.classList.toggle('is-five', isHidden);
+      el.worldPicker.innerHTML = '';
+      list.forEach((lvl, idx) => {
+        const cleared = clearedArr.includes(lvl.id);
+        const active = selectedIdx === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'world-pill';
+        btn.setAttribute('aria-pressed', String(active));
+
+        const im = document.createElement('img');
+        im.src = lvl.bg;
+        im.width = isHidden ? 896 : 800;
+        im.height = isHidden ? 504 : 600;
+        im.decoding = 'async';
+        im.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'wp-tt';
+        tt.textContent = lang === 'en' ? lvl.shortEn : lvl.shortMs;
+
+        const sb = document.createElement('span');
+        sb.className = 'wp-sb';
+        sb.textContent = cleared
+          ? (lang === 'en' ? 'Done' : 'Selesai')
+          : String(isHidden ? lvl.items.length : lvl.diffs.length);
+
+        btn.append(im, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          if (isHidden) saved.selectedHidden = idx;
+          else saved.selectedWorld = idx;
+          vault.save(saved);
+          syncHubUI();
+        });
+        el.worldPicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Dual-Picture (4:3) & Panoramic Hidden-Object (16:9) Geometry
+    // ------------------------------------------------------------------
+    function getDualGeo(w, h) {
+      const stacked = w < 640 && h > w;
+      const lblH = 26;
+      const gap = stacked ? 14 : 18;
+      let picW, picH, ax, ay, bx, by;
+
+      if (stacked) {
+        const maxH = (h - lblH * 2 - gap - 8) / 2;
+        const maxW = w - 8;
+        picH = Math.min(maxH, maxW * 0.75);
+        picW = picH * (4 / 3);
+        ax = Math.floor((w - picW) / 2);
+        bx = ax;
+        const totalH = picH * 2 + lblH * 2 + gap;
+        const topStart = Math.max(4, Math.floor((h - totalH) / 2));
+        ay = topStart + lblH;
+        by = ay + picH + gap + lblH;
+      } else {
+        const maxW = (w - gap - 12) / 2;
+        const maxH = h - lblH - 12;
+        picW = Math.min(maxW, maxH * (4 / 3));
+        picH = picW * 0.75;
+        const totalW = picW * 2 + gap;
+        ax = Math.floor((w - totalW) / 2);
+        bx = Math.floor(ax + picW + gap);
+        ay = Math.floor(lblH + (h - lblH - picH) / 2);
+        by = ay;
+      }
+      return { stacked, picW, picH, ax, ay, bx, by, lblH };
+    }
+
+    function getHiddenGeo(w, h) {
+      const maxW = w - 12;
+      const maxH = h - 10;
+      const asp = 16 / 9;
+      let picW = maxW;
+      let picH = picW / asp;
+      if (picH > maxH) {
+        picH = maxH;
+        picW = picH * asp;
+      }
+      const ox = Math.floor((w - picW) / 2);
+      const oy = Math.floor((h - picH) / 2);
+      return { ox, oy, picW, picH };
+    }
+
+    function resizeCanvas() {
+      const rect = el.canvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(200, Math.floor(rect.height));
+      el.canvas.width = Math.floor(w * dpr);
+      el.canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function renderHiddenTray() {
+      if (game.mode !== 'hidden') return;
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      const lvl = currentLevel();
+
+      el.hoTray.innerHTML = '';
+      lvl.items.forEach((it, idx) => {
+        const found = game.found.includes(idx);
+        const hinted = game.hintIdx === idx && game.hintTimer > 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ho-slot' + (found ? ' is-found' : '') + (hinted ? ' is-hinted' : '');
+        btn.setAttribute('aria-pressed', String(found));
+
+        const im = document.createElement('img');
+        im.className = 'ho-thumb';
+        im.src = it.src;
+        im.width = it.w; im.height = it.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? it.en : it.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'ho-name';
+        nm.textContent = lang === 'en' ? it.en : it.ms;
+
+        btn.append(im, nm);
+
+        if (showJawi && it.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'ho-jawi ds-jawi-sub';
+          jw.textContent = it.jawi;
+          btn.appendChild(jw);
+        }
+
+        if (found) {
+          const st = document.createElement('img');
+          st.className = 'ho-star-mark';
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          btn.appendChild(st);
+        }
+
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          const label = lang === 'en' ? it.en : it.ms;
+          if (!found) {
+            DSAudio.playSnap();
+            DSAudio.speak(label, lang, it.jawi);
+            DSAudio.showCaption(DSI18n.t('play.hoFind', { item: label }));
+          } else {
+            DSAudio.playCoin();
+            DSAudio.speak(label, lang, it.jawi);
+          }
+        });
+        el.hoTray.appendChild(btn);
+      });
+    }
+
+    function updatePlayHud() {
+      const lang = DSI18n.getState().uiLang;
+      const lvl = currentLevel();
+      const targets = currentTargets();
+      el.hudWorldTitle.textContent = lang === 'en' ? lvl.titleEn : lvl.titleMs;
+
+      el.diffCheerPill.classList.toggle('hidden', game.mode === 'hidden');
+      el.hoTray.classList.toggle('hidden', game.mode !== 'hidden');
+
+      el.diffPips.innerHTML = '';
+      targets.forEach((_, i) => {
+        const found = game.found.includes(i);
+        const d = document.createElement('div');
+        d.className = 'diff-pip' + (found ? ' is-found' : '');
+        if (found) {
+          const im = document.createElement('img');
+          im.src = '../../shared/assets/ui-star.webp';
+          im.width = 128; im.height = 124; im.decoding = 'async'; im.alt = '';
+          d.appendChild(im);
+        }
+        el.diffPips.appendChild(d);
+      });
+
+      renderHiddenTray();
+    }
+
+    function loadLevel(idx) {
+      game.levelIdx = idx;
+      game.found = [];
+      game.foundAt = {};
+      game.earnedThisLevel = 0;
+      game.hintIdx = -1;
+      game.hintTimer = 0;
+      game.idleTimer = 0;
+      game.wrongRipples = [];
+      game.particles = [];
+      game.flyingStars = [];
+      game.floatPopups = [];
+
+      el.winOverlay.classList.add('hidden');
+      el.lblCheerMsg.textContent = DSI18n.t('play.guide');
+      updatePlayHud();
+      resizeCanvas();
+
+      const lang = DSI18n.getState().uiLang;
+      const lvl = currentLevel();
+      DSAudio.speak(lang === 'en' ? lvl.titleEn : lvl.titleMs, lang);
+    }
+
+    function startWorld(idx) {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      if (game.mode === 'hidden') saved.selectedHidden = idx;
+      else saved.selectedWorld = idx;
+      vault.save(saved);
+      showScreen('play');
+      loadLevel(idx);
+    }
+
+    function triggerHint() {
+      const targets = currentTargets();
+      const rem = targets.map((_, i) => i).filter((i) => !game.found.includes(i));
+      if (rem.length === 0) return;
+      DSAudio.unlock();
+      DSAudio.playHint();
+      game.hintIdx = rem[0];
+      game.hintTimer = 4.5;
+      if (game.mode === 'hidden') {
+        const lang = DSI18n.getState().uiLang;
+        const item = targets[game.hintIdx];
+        const label = lang === 'en' ? item.en : item.ms;
+        renderHiddenTray();
+        DSAudio.speak(label, lang, item.jawi);
+        DSAudio.showCaption(DSI18n.t('play.hoFind', { item: label }));
+      } else {
+        el.lblCheerMsg.textContent = DSI18n.t('play.hintMsg');
+      }
+    }
+
+    function handleFound(idx, clickX, clickY) {
+      const lvl = currentLevel();
+      const targets = currentTargets();
+      const d = targets[idx];
+      const lang = DSI18n.getState().uiLang;
+
+      game.found.push(idx);
+      game.foundAt[idx] = performance.now();
+      game.hintIdx = -1;
+      game.hintTimer = 0;
+      game.idleTimer = 0;
+
+      meta.recordSkillAttempt(lvl.skill, true);
+      DSAudio.playCombo(game.found.length);
+      addStars(5, clickX, clickY);
+      spawnBurst(clickX, clickY, ['#fde047', '#4ade80', '#38bdf8', '#fb7185'], 22);
+      updatePlayHud();
+
+      const left = targets.length - game.found.length;
+      const itemLabel = lang === 'en' ? d.en : d.ms;
+      if (left > 0) {
+        if (game.mode === 'hidden') {
+          DSAudio.showCaption(DSI18n.t('play.found', { item: itemLabel, left }));
+        } else {
+          el.lblCheerMsg.textContent = DSI18n.t('play.found', { item: itemLabel, left });
+        }
+        DSAudio.speak(itemLabel, lang, d.jawi);
+      } else {
+        const doneKey = game.mode === 'hidden' ? 'play.hoAllFound' : 'play.allFound';
+        if (game.mode === 'hidden') DSAudio.showCaption(DSI18n.t(doneKey));
+        else el.lblCheerMsg.textContent = DSI18n.t(doneKey);
+        DSAudio.speak(itemLabel, lang, d.jawi);
+        setTimeout(completeWorld, 750);
+      }
+    }
+
+    function completeWorld() {
+      const list = activeLevels();
+      const lvl = currentLevel();
+      const isHidden = game.mode === 'hidden';
+      const cw = el.canvas.clientWidth || 800;
+      const ch = el.canvas.clientHeight || 420;
+      addStars(10, cw * 0.5, ch * 0.45);
+      spawnBurst(cw * 0.5, ch * 0.45, ['#fde047', '#4ade80', '#38bdf8', '#fb7185'], 34);
+
+      if (isHidden) {
+        if (!saved.clearedHidden.includes(lvl.id)) saved.clearedHidden.push(lvl.id);
+        saved.selectedHidden = (game.levelIdx + 1) % list.length;
+      } else {
+        if (!saved.clearedWorlds.includes(lvl.id)) saved.clearedWorlds.push(lvl.id);
+        saved.selectedWorld = (game.levelIdx + 1) % list.length;
+      }
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Eagle Eye' : 'Helang Cilik');
+      const isFinal = game.levelIdx === list.length - 1;
+      const gear = activeGearDef();
+
+      el.winGearImg.src = gear.src;
+      el.winGearImg.width = gear.w;
+      el.winGearImg.height = gear.h;
+      el.winTitle.textContent = isFinal
+        ? DSI18n.t(isHidden ? 'win.hoAllTitle' : 'win.allTitle', { name: childName })
+        : DSI18n.t('win.world', { name: childName, n: game.levelIdx + 1 });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisLevel });
+
+      if (hasAffordableGear()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+
+      el.btnNextWorld.textContent = isFinal ? DSI18n.t('win.again') : DSI18n.t('win.next');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 8. 60fps Illustrated Renderer (Dual-Picture Diff + Panoramic Hidden)
+    // ------------------------------------------------------------------
+    function drawSpriteFit(im, cx, cy, size, scale = 1, rot = 0, withShadow = false) {
+      if (!im || !im.complete || !im.naturalWidth) return;
+      const asp = im.naturalWidth / im.naturalHeight;
+      let dw = size * scale;
+      let dh = dw / asp;
+      if (dh > size * scale) {
+        dh = size * scale;
+        dw = dh * asp;
+      }
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (rot) ctx.rotate(rot);
+      if (withShadow) {
+        ctx.shadowColor = 'rgba(18, 32, 22, 0.36)';
+        ctx.shadowBlur = 7;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 3;
+      }
+      ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function drawOnePicture(ox, oy, pw, ph, lvl, isB, now) {
+      const scaleF = pw / 400;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, pw, ph, 18);
+      ctx.clip();
+
+      const bg = bgImgs[lvl.id];
+      if (bg && bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, ox, oy, pw, ph);
+      } else {
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(ox, oy, pw, ph);
+      }
+
+      lvl.diffs.forEach((d, idx) => {
+        const key = isB ? d.imgB : d.imgA;
+        if (!key) return;
+        const cx = ox + d.nx * pw;
+        const cy = oy + d.ny * ph;
+        let pop = 1;
+        if (game.foundAt[idx]) {
+          const age = (now - game.foundAt[idx]) / 1000;
+          if (age < 0.6) pop = 1 + Math.sin((age / 0.6) * Math.PI) * 0.28;
+        }
+        drawSpriteFit(sprites[key], cx, cy, d.size * scaleF, pop);
+      });
+
+      ctx.restore();
+
+      ctx.strokeStyle = '#fffdf5';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, pw, ph, 18);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(ox - 2, oy - 2, pw + 4, ph + 4, 20);
+      ctx.stroke();
+    }
+
+    function drawHiddenScene(geo, lvl, gear, now) {
+      const { ox, oy, picW, picH } = geo;
+      const scaleF = picW / 800;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, picW, picH, 20);
+      ctx.clip();
+
+      const bg = bgImgs[lvl.id];
+      if (bg && bg.complete && bg.naturalWidth) {
+        ctx.drawImage(bg, ox, oy, picW, picH);
+      } else {
+        ctx.fillStyle = '#134e4a';
+        ctx.fillRect(ox, oy, picW, picH);
+      }
+
+      // Draw all 5 hidden items tucked naturally into the storybook scene!
+      lvl.items.forEach((it, idx) => {
+        const cx = ox + it.nx * picW;
+        const cy = oy + it.ny * picH;
+        const isFound = game.found.includes(idx);
+        let pop = 1;
+        let alpha = 1;
+        if (isFound && game.foundAt[idx]) {
+          const age = (now - game.foundAt[idx]) / 1000;
+          if (age < 0.65) {
+            pop = 1 + Math.sin((age / 0.65) * Math.PI) * 0.36;
+          } else {
+            alpha = 0.72;
+          }
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        drawSpriteFit(sprites[it.key], cx, cy, it.size * scaleF, pop, it.rot, true);
+        ctx.restore();
+      });
+
+      ctx.restore();
+
+      // Storybook outer frame
+      ctx.strokeStyle = '#fffdf5';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, picW, picH, 20);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(ox - 2, oy - 2, picW + 4, picH + 4, 22);
+      ctx.stroke();
+
+      // Glowing Detective-Gear found rings + golden star stamp
+      const ringR = Math.max(22, scaleF * 34);
+      game.found.forEach((idx) => {
+        const it = lvl.items[idx];
+        const cx = ox + it.nx * picW;
+        const cy = oy + it.ny * picH;
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = gear.ring;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+        drawSpriteFit(sprites.star, cx + ringR * 0.72, cy - ringR * 0.72, Math.max(20, scaleF * 26));
+        ctx.restore();
+      });
+
+      // Pulsing golden Hint spotlight ring + animated pointing hand
+      if (game.hintIdx >= 0 && game.hintTimer > 0) {
+        const it = lvl.items[game.hintIdx];
+        const pulse = ringR + 4 + Math.sin(now * 0.012) * 8;
+        const hx = ox + it.nx * picW;
+        const hy = oy + it.ny * picH;
+        ctx.save();
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(hx, hy, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+        drawSpriteFit(sprites.hand, hx + 22, hy + 26 + Math.sin(now * 0.01) * 5, 44);
+        ctx.restore();
+      }
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = el.canvas.parentElement.clientWidth || 800;
+      const h = el.canvas.parentElement.clientHeight || 420;
+      const lvl = currentLevel();
+      const targets = currentTargets();
+      const gear = activeGearDef();
+
+      if (game.found.length < targets.length) {
+        game.idleTimer += dt;
+        if (game.idleTimer > 14 && game.hintIdx < 0) {
+          const rem = targets.map((_, i) => i).filter((i) => !game.found.includes(i));
+          if (rem.length) {
+            game.hintIdx = rem[0];
+            game.hintTimer = 4.5;
+            if (game.mode === 'hidden') renderHiddenTray();
+          }
+        }
+      }
+      if (game.hintTimer > 0) {
+        game.hintTimer = Math.max(0, game.hintTimer - dt);
+        if (game.hintTimer === 0 && game.hintIdx >= 0) {
+          game.hintIdx = -1;
+          if (game.mode === 'hidden') renderHiddenTray();
+        }
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (game.mode === 'hidden') {
+        const geo = getHiddenGeo(w, h);
+        drawHiddenScene(geo, lvl, gear, now);
+      } else {
+        const geo = getDualGeo(w, h);
+        ctx.fillStyle = '#ffe89e';
+        ctx.font = '900 15px "Baloo 2", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(DSI18n.t('play.picA'), geo.ax + geo.picW / 2, geo.ay - 13);
+        ctx.fillText(DSI18n.t('play.picB'), geo.bx + geo.picW / 2, geo.by - 13);
+
+        drawOnePicture(geo.ax, geo.ay, geo.picW, geo.picH, lvl, false, now);
+        drawOnePicture(geo.bx, geo.by, geo.picW, geo.picH, lvl, true, now);
+
+        const ringR = Math.max(22, (geo.picW / 400) * 34);
+        game.found.forEach((idx) => {
+          const d = lvl.diffs[idx];
+          [[geo.ax, geo.ay], [geo.bx, geo.by]].forEach(([ox, oy]) => {
+            const cx = ox + d.nx * geo.picW;
+            const cy = oy + d.ny * geo.picH;
+            ctx.save();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = gear.ring;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+        });
+
+        if (game.hintIdx >= 0 && game.hintTimer > 0) {
+          const d = lvl.diffs[game.hintIdx];
+          const pulse = ringR + Math.sin(now * 0.012) * 7;
+          const hx = geo.bx + d.nx * geo.picW;
+          const hy = geo.by + d.ny * geo.picH;
+          ctx.save();
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(hx, hy, pulse, 0, Math.PI * 2);
+          ctx.stroke();
+          drawSpriteFit(sprites.hand, hx + 20, hy + 26 + Math.sin(now * 0.01) * 5, 42);
+          ctx.restore();
+        }
+      }
+
+      // Gentle miss ripple
+      game.wrongRipples = game.wrongRipples.filter((r) => r.life > 0.02);
+      for (const r of game.wrongRipples) {
+        r.life -= dt * 2.2;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, r.life);
+        ctx.strokeStyle = '#fca5a5';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 12 + (1 - r.life) * 24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Particles, Flying Stars & Floating +5 Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 170 * dt; p.life -= dt * 1.15;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(p.x, p.y, p.size, p.color);
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.65;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (60 - fs.x) * ease;
+        const fy = fs.y + (0 - fs.y) * ease - Math.sin(ease * Math.PI) * 36;
+        drawSpriteFit(sprites.star, fx, fy, 32 - ease * 8);
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 44 * dt; fp.life -= dt * 1.15;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 22px "Baloo 2", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. Generous Kid-Friendly Hit Detection (Both Modes!)
+    // ------------------------------------------------------------------
+    el.canvas.addEventListener('pointerdown', (e) => {
+      if (game.screen !== 'play') return;
+      const lvl = currentLevel();
+      const targets = currentTargets();
+      if (game.found.length >= targets.length) return;
+      DSAudio.unlock();
+
+      const rect = el.canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      let hit = -1;
+      if (game.mode === 'hidden') {
+        const geo = getHiddenGeo(rect.width, rect.height);
+        if (px < geo.ox || px > geo.ox + geo.picW || py < geo.oy || py > geo.oy + geo.picH) return;
+        game.idleTimer = 0;
+        const hitRadiusPx = Math.max(36, (geo.picW / 800) * 48);
+        let bestDist = Infinity;
+        lvl.items.forEach((it, idx) => {
+          if (game.found.includes(idx)) return;
+          const cx = geo.ox + it.nx * geo.picW;
+          const cy = geo.oy + it.ny * geo.picH;
+          const dist = Math.hypot(px - cx, py - cy);
+          if (dist <= hitRadiusPx && dist < bestDist) {
+            bestDist = dist;
+            hit = idx;
+          }
+        });
+      } else {
+        const geo = getDualGeo(rect.width, rect.height);
+        let nx = -1;
+        let ny = -1;
+        if (px >= geo.ax && px <= geo.ax + geo.picW && py >= geo.ay && py <= geo.ay + geo.picH) {
+          nx = (px - geo.ax) / geo.picW;
+          ny = (py - geo.ay) / geo.picH;
+        } else if (px >= geo.bx && px <= geo.bx + geo.picW && py >= geo.by && py <= geo.by + geo.picH) {
+          nx = (px - geo.bx) / geo.picW;
+          ny = (py - geo.by) / geo.picH;
+        }
+        if (nx < 0 || ny < 0) return;
+        game.idleTimer = 0;
+        lvl.diffs.forEach((d, idx) => {
+          if (game.found.includes(idx)) return;
+          if (Math.hypot(nx - d.nx, ny - d.ny) <= 0.135) hit = idx;
+        });
+      }
+
+      if (hit >= 0) {
+        handleFound(hit, px, py);
+      } else {
+        DSAudio.playBoing();
+        meta.recordSkillAttempt(lvl.skill, false);
+        game.wrongRipples.push({ x: px, y: py, life: 1 });
+        if (game.mode === 'hidden') DSAudio.showCaption(DSI18n.t('play.hoMiss'));
+        else el.lblCheerMsg.textContent = DSI18n.t('play.miss');
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 10. Wire Hub, Mode Switch, Play, Win, Gated Ruang Ibu Bapa & R&D Stack
+    // ------------------------------------------------------------------
+    el.btnModeDiff.addEventListener('click', () => setHubMode('diff'));
+    el.btnModeHidden.addEventListener('click', () => setHubMode('hidden'));
+
+    el.btnEagleHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnEagleHero.classList.remove('is-hop');
+      void el.btnEagleHero.offsetWidth;
+      el.btnEagleHero.classList.add('is-hop');
+    });
+
+    el.btnGearPreview.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnGearPreview.classList.remove('is-spin');
+      void el.btnGearPreview.offsetWidth;
+      el.btnGearPreview.classList.add('is-spin');
+    });
+
+    el.btnStartSpot.addEventListener('click', () => {
+      const idx = game.mode === 'hidden' ? (saved.selectedHidden || 0) : (saved.selectedWorld || 0);
+      startWorld(idx);
+    });
+    el.btnHint.addEventListener('click', triggerHint);
+    el.btnNextWorld.addEventListener('click', () => {
+      const list = activeLevels();
+      startWorld((game.levelIdx + 1) % list.length);
+    });
+    el.btnOpenHub.addEventListener('click', () => { DSAudio.playSnap(); showScreen('hub'); });
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => { syncParentDrawer(); el.parentDialog.showModal(); },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.screen === 'play') updatePlayHud();
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        if (!Array.isArray(saved.clearedWorlds)) saved.clearedWorlds = [];
+        if (!Array.isArray(saved.clearedHidden)) saved.clearedHidden = [];
+        if (!Array.isArray(saved.ownedGear)) saved.ownedGear = ['lens'];
+        game.mode = saved.mode || 'diff';
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('hub');
+        syncHubUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && idx === 0) triggerHint();
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => { if (game.screen === 'play') startLoop(); });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncHubUI();
+      if (game.screen === 'play') updatePlayHud();
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+
+    DSI18n.applyDOM();
+    syncHubUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('detektif-helang-cilik', 'Detektif Helang Cilik', 'Little Eagle Detective');</script>
+</body>
+</html>

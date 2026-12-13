@@ -1,12 +1,12 @@
-# DUNIA S.A.I (Santai Asah Ilmu) — 18 Permainan Pendidikan Kanak-Kanak & Remaja Malaysia (oleh SgieldSai)
+# DUNIA S.A.I (Santai Asah Ilmu) — 19 Permainan & Hab Pendidikan Kanak-Kanak & Remaja Malaysia (oleh SgieldSai)
 
 > Part of the Dunia Sai Malaysian ecosystem (sister family utility portal: https://duniasai.com/).
 > **Brand Meaning**: **DUNIA S.A.I** = **Santai Asah Ilmu** (*"laman cilik membantu mengembangkan dan mengasah kemahiran anak-anak"* · *"Setiap Permainan, Satu Ilmu"*).
-> 18 educational web games for children & teens aged 4–17 aligned to Malaysia's KSSR curriculum, DBP Jawi orthography, and Malay KOMSAS literary proverbs. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
+> 19 educational web games & hubs for children & teens aged 4–17 aligned to Malaysia's KSPK/KSSR curriculum, DBP Jawi orthography, and Malay KOMSAS literary proverbs. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
 
 ## Catalog Summary (Cutoff: 13 Disember 2026)
-- **Total Ecosystem Games:** 18 — **17 Laman Cilik Kids Games** (ages 4–14 at `/`: 12 paid games in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 4 free-forever games) + **1 Standalone Teen Flagship** at dedicated mature sub-portal `/remaja/` (**Ashes of the Veyr**, ages 12–17, bilingual BM & EN, PK2 slot #14, RM14.90 separately).
-- **Pricing:** Unified RM50 one-time family support pack for all 12 Laman Cilik paid games (up to 5 devices, worth RM129 individually), standalone **Ashes of the Veyr** at https://dunia-sai.pages.dev/remaja/ (RM14.90), themed packs from RM19.90–RM29.90, and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
+- **Total Ecosystem Apps:** 19 — **18 Laman Cilik Kids Apps** (ages 4–14 at `/`: 12 paid games in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + **Kotak Cilik S.A.I** 11-in-1 Preschool Hub for ages 4–6 at `/app/kotak-cilik/`, PK2 slot #15, RM29.90 separately + 4 free-forever games) + **1 Standalone Teen Flagship** at dedicated mature sub-portal `/remaja/` (**Ashes of the Veyr**, ages 12–17, bilingual BM & EN, PK2 slot #14, RM14.90 separately).
+- **Pricing:** Unified RM50 one-time family support pack for all 12 Laman Cilik paid games (up to 5 devices, worth RM129 individually), standalone **Kotak Cilik S.A.I** 11-in-1 Preschool Hub (RM29.90, 3 full free demo games included), standalone **Ashes of the Veyr** at https://dunia-sai.pages.dev/remaja/ (RM14.90), themed packs from RM19.90–RM29.90, and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
 - **4 Completely Free Forever Games:** Lembah Embun, AWANARA — The Living Isle, Misi Selamat Ubat, Skuad Penjaga Sungai.
 - **Game Launcher & 1-Paste License Activator:** https://dunia-sai.pages.dev/app/
 - **Teen Sub-Portal (Sgield Studio · 12–17 yrs):** https://dunia-sai.pages.dev/remaja/

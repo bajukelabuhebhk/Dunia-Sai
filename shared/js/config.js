@@ -139,6 +139,18 @@
         lic: { store: 'taman_sekata_lesen', pk2: 13 },
       },
       {
+        // 13 Dis 2026 (Afiq): Kotak Cilik S.A.I — Hab Prasekolah 11-dalam-1 (Umur 4–6 tahun).
+        // PK2 game 15 (1 kod buka kesemua 11 permainan prasekolah), dijual berasingan RM29.90 (di luar Pakej RM50).
+        id: 'kotak-cilik', name: 'Kotak Cilik S.A.I', path: '/app/kotak-cilik/', img: '/img/kotak-cilik.jpg',
+        portal: 'cilik', zones: ['cilik'],
+        subject: 'Prasekolah 11-dalam-1', age: '4 hingga 6 tahun', price: 29.9, pakej: false,
+        hargaLabel: 'RM29.90 (Hab 11 Game · Berasingan)',
+        notice: '🎒 Hab 11 permainan prasekolah (4–6 thn): BM, English, Matematik, Sains, Memori, Logik & Nilai Murni · Dijual berasingan RM29.90 (di luar Pakej RM50).',
+        desc: 'Hab prasekolah 11-dalam-1 berlatar kampung Malaysia: Pecut Kata Kancil, Pulau Huruf Kapten, Boling Kira Kampung, Kebun Sains Si Oren, Tanglung Ingatan, Detektif Helang Cilik, Rali Logik Kancil, Ekspedisi Jip Bijak, Sayap Awan Ilmu, Kampung Budi Kancil & Perisai Wira Cilik. Dwibahasa BM/EN + Jawi DBP.',
+        free: '3 game penuh percuma (Pecut Kata, Tanglung Ingatan, Kampung Budi)',
+        lic: { store: 'kotak_cilik_lesen', pk2: 15 },
+      },
+      {
         // 13 Dis 2026 (Afiq): Ashes of the Veyr — Flagship RPG Taktikal & Sastera Melayu (Remaja 12–17 thn).
         // Dipaparkan di sub-laman khas /remaja/ (Sgield Studio). PK2 game 14, dijual berasingan RM14.90 (di luar Pakej Laman Cilik RM50).
         id: 'ashes-of-the-veyr', name: 'Ashes of the Veyr', path: '/app/ashes-of-the-veyr/', img: '/img/ashes-of-the-veyr.jpg',
@@ -193,8 +205,8 @@
       id: 'semua', name: 'Pakej Semua 12 Game', price: 50,
       games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
       bonusGames: ['street-venture'],
-      excludedGames: ['ashes-of-the-veyr'],
-      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk Ashes of the Veyr (dijual berasingan RM14.90) & game baharu selepas 13 Disember 2026.',
+      excludedGames: ['ashes-of-the-veyr', 'kotak-cilik'],
+      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk Kotak Cilik S.A.I (hab 11 game prasekolah RM29.90), Ashes of the Veyr (RM14.90) & game baharu selepas 13 Disember 2026.',
     },
     PAKEJ_TEMA: [
       { id: 'tadika', name: 'Pakej Tadika', age: '4 hingga 6 tahun', price: 19.9,
@@ -218,14 +230,14 @@
         price: 50,
         games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
         bonusGames: ['street-venture'],
-        excludedGames: ['ashes-of-the-veyr'],
+        excludedGames: ['ashes-of-the-veyr', 'kotak-cilik'],
         startsAt: '2026-10-26T00:00:00+08:00',
         points: [
           '1 kod lesen buka kesemua 12 game berbayar: Kenal Jawi, Kenal ABC, Wira Matematik, Hikayat Sungai Ilmu, Wonder Island, Kembara Malaysia Kita, Boss Gerai, Ember Code, Nakhoda Jawi, Robot Rumble, Robot Rumble 3D & Bengkel Pecahan Taman Sekata',
           'Bonus percuma: Street Venture turut terbuka automatik bersama lesen Boss Gerai (+ 4 game percuma selamanya)',
           'Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D hanyalah percuma untuk sementara waktu sahaja',
           'Kod yang sama boleh dipakai di sehingga 5 peranti sekeluarga — bayar sekali, tiada langganan, tiada iklan, 100% offline',
-          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk Ashes of the Veyr RM14.90 yang dijual berasingan & permainan baharu selepas tarikh ini)',
+          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk Kotak Cilik S.A.I 11-dalam-1 RM29.90, Ashes of the Veyr RM14.90 & permainan baharu selepas tarikh ini)',
         ],
       },
     },

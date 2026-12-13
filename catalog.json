@@ -38,12 +38,13 @@
       "street-venture"
     ],
     "excludedGameIds": [
-      "ashes-of-the-veyr"
+      "ashes-of-the-veyr",
+      "kotak-cilik"
     ],
     "freeForeverCount": 4,
-    "kidsCatalogCount": 17,
+    "kidsCatalogCount": 18,
     "teenCatalogCount": 1,
-    "totalCatalogCount": 18,
+    "totalCatalogCount": 19,
     "teenPortalPath": "/remaja/"
   },
   "ageFilters": [
@@ -502,6 +503,34 @@
         "teroka",
         "wira"
       ]
+    },
+    {
+      "id": "kotak-cilik",
+      "name": "Kotak Cilik S.A.I",
+      "path": "/app/kotak-cilik/",
+      "img": "/img/kotak-cilik.jpg",
+      "portal": "cilik",
+      "zones": [
+        "cilik"
+      ],
+      "subjectMs": "Prasekolah 11-dalam-1",
+      "subjectEn": "11-in-1 Preschool Hub",
+      "focus": "literacy",
+      "ageLabel": "4–6 tahun",
+      "ageBands": [
+        "4-6"
+      ],
+      "priceRM": 29.9,
+      "inFullBundle": false,
+      "freeForever": false,
+      "priceLabelMs": "RM29.90 (Hab 11 Game · Berasingan)",
+      "priceLabelEn": "RM29.90 (11-in-1 Hub · Separate)",
+      "descMs": "Hab prasekolah 11-dalam-1 berlatar kampung Malaysia: literasi BM & English, Matematik, Sains, Memori, Fokus Visual, Logik, Kerjaya & Nilai Murni — dwibahasa BM/EN + Jawi DBP.",
+      "descEn": "11-in-1 Malaysian kampung preschool hub covering Malay & English literacy, Maths, Science, Memory, Visual Focus, Logic, Careers & Kindness — bilingual BM/EN + DBP Jawi.",
+      "freeTrialMs": "3 game penuh percuma (Pecut Kata, Tanglung Ingatan, Kampung Budi)",
+      "freeTrialEn": "3 full free demo games (Kancil Word Dash, Lantern Memory, Kindness Village)",
+      "accent": "#0f7a5c",
+      "sizeMB": 7
     },
     {
       "id": "ashes-of-the-veyr",

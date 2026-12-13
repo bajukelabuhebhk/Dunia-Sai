@@ -126,6 +126,7 @@
         (k.startsWith('ds_save_') && k.endsWith('_primary')) ||
         k.startsWith('ds_meta_') ||
         k === 'ds_lang_prefs_v1' ||
+        k === 'ds_child_profile_v1' ||
         k === 'ds_child_name' ||
         k === 'ds_anak' ||
         k === 'ds_last_game' ||

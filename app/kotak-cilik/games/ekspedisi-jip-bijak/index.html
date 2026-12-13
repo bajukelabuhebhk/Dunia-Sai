@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ekspedisi Jip Bijak — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Ekspedisi Jip Bijak — Kembara Ekspedisi Jip Bijak (Side-Scrolling Road Adventure!)
+       100% Bespoke Nano Banana 3 Illustrated 2D WebP Art — ZERO Emojis!
+       Drive with Gas Pedal, Collect Road Stars, Solve 6 Live Road Encounters!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d4b3a;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .bb-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #14532d;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .bb-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 42;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .bb-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .bb-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.48rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .bb-sq-btn:active { transform: translateY(4px); }
+
+    .bb-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .bb-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .bb-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .bb-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .bb-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .bb-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: GARAJ EKSPEDISI JIP BIJAK (HUB) ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #14532d url("./assets/bg-bukit-hill.webp") center center / cover no-repeat;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      touch-action: manipulation;
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #0e6b4f 0%, #074432 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 22px 8px;
+      box-shadow: 0 6px 0 #052c20, 0 12px 22px rgba(0, 0, 0, 0.28);
+      color: #ffe89e;
+      font-size: clamp(1.04rem, 2.3vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(990px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.92fr) minmax(320px, 1.18fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      padding: 10px;
+    }
+
+    .veh-hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 18px rgba(10, 44, 26, 0.42));
+      animation: vehIdle 1.8s ease-in-out infinite;
+    }
+    .veh-hero-btn.is-rev { animation: vehRev 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .veh-hero-btn img { display: block; width: clamp(200px, 28vw, 290px); height: auto; }
+
+    @keyframes vehIdle {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes vehRev {
+      0% { transform: scale(1) translateX(0); }
+      35% { transform: scale(1.08, 0.92) translateX(-10px) rotate(-4deg); }
+      70% { transform: scale(0.98, 1.06) translateX(14px) rotate(3deg); }
+      100% { transform: scale(1) translateX(0); }
+    }
+
+    .hub-tap-hint {
+      margin-top: 10px;
+      background: rgba(255, 251, 238, 0.95);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hub-panel {
+      background: rgba(255, 251, 238, 0.96);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 15px 18px 17px;
+      box-shadow: 0 9px 0 #163a2e, 0 18px 34px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #14532d;
+      gap: 8px;
+    }
+    .tray-label-left { display: inline-flex; align-items: center; gap: 6px; }
+
+    .veh-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .veh-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 92px;
+    }
+    .veh-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .veh-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .veh-card.is-locked img.vh-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .veh-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .veh-card img.vh-thumb { width: 64px; height: 46px; object-fit: contain; display: block; }
+    .vh-name { font-size: 0.7rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.08; }
+    .vh-price {
+      font-size: 0.7rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .veh-card.is-equipped .vh-price { background: #15803d; color: #ffffff; }
+    .veh-card.is-owned:not(.is-equipped) .vh-price { background: #e2e8f0; color: #163a2e; }
+
+    .trail-preview {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .trail-chip {
+      background: #ffffff;
+      border: 2.5px solid #163a2e;
+      border-radius: 13px;
+      padding: 5px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .trail-chip.is-cleared {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #15803d;
+    }
+    .trail-chip img { width: 34px; height: 34px; object-fit: contain; display: block; }
+    .trail-chip span { font-size: 0.62rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.05; }
+
+    .btn-start-climb {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.16rem, 2.4vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-climb:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: SIDE-SCROLLING ROAD ADVENTURE ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      overflow: hidden;
+      background: #14532d;
+    }
+
+    #hill-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Compact Translucent Top Journey Elevation Bar */
+    .journey-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      background: rgba(6, 48, 34, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(242, 177, 52, 0.88);
+      border-radius: 999px;
+      padding: 4px 14px 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fffbeb;
+      pointer-events: none;
+      max-width: calc(100% - 170px);
+    }
+
+    .journey-gauge { width: 32px; height: 32px; object-fit: contain; display: block; flex-shrink: 0; }
+    .journey-track {
+      position: relative;
+      width: clamp(110px, 24vw, 220px);
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(242, 177, 52, 0.85);
+      overflow: hidden;
+    }
+    .journey-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ade80 0%, #fde047 100%);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+    .journey-meters {
+      font-size: clamp(0.76rem, 1.5vw, 0.92rem);
+      font-weight: 900;
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Illustrated Nano Banana 3 Gas Pedal (Shown ONLY While Driving!) */
+    .gas-pedal-wrap {
+      position: absolute;
+      bottom: calc(16px + var(--ds-safe-bottom));
+      right: calc(18px + var(--ds-safe-right));
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.24s ease, opacity 0.22s ease;
+    }
+    .gas-pedal-wrap.is-away {
+      opacity: 0;
+      transform: translateY(44px) scale(0.85);
+      pointer-events: none;
+    }
+
+    .btn-gas-pedal {
+      background: none;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.42));
+      transition: transform 0.08s ease, filter 0.1s ease;
+      animation: pedalInvite 1.6s ease-in-out infinite;
+    }
+    .btn-gas-pedal.is-pressed {
+      animation: none;
+      transform: scale(0.92) translateY(7px) rotate(-4deg);
+      filter: drop-shadow(0 4px 18px rgba(253, 224, 71, 0.85));
+    }
+    .btn-gas-pedal img {
+      display: block;
+      width: clamp(86px, 12vw, 118px);
+      height: auto;
+      pointer-events: none;
+    }
+    @keyframes pedalInvite {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+
+    .pedal-caption {
+      background: rgba(6, 48, 34, 0.82);
+      border: 2px solid #fde047;
+      border-radius: 999px;
+      padding: 2px 12px;
+      color: #fde047;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Slim Translucent Emerald-Gold Encounter Cue Ribbon (Appears ONLY at Obstacles!) */
+    .cue-ribbon {
+      position: absolute;
+      top: calc(58px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 33;
+      width: min(740px, calc(100% - 148px));
+      background: rgba(6, 46, 33, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.85);
+      border-radius: 18px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.22s ease;
+    }
+    .cue-ribbon.is-active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-speak-cue {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 2px solid #fde047;
+      background: rgba(255, 209, 102, 0.9);
+      box-shadow: 0 2px 0 #9a6700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak-cue:active { transform: translateY(2px); }
+
+    .cue-tag {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #163a2e;
+      border: 2px solid #163a2e;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cue-text {
+      font-size: clamp(0.84rem, 1.8vw, 1.04rem);
+      font-weight: 900;
+      color: #fffbeb;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+      line-height: 1.18;
+      text-align: left;
+    }
+
+    /* Translucent Crystal-Glass Toolbox Dock (Glides Up ONLY at Obstacles!) */
+    .toolbox-dock {
+      position: absolute;
+      top: calc(120px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.95);
+      z-index: 32;
+      width: min(580px, calc(100% - 24px));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+    }
+    .toolbox-dock.is-active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .tool-pad {
+      pointer-events: none;
+      position: relative;
+      background: rgba(240, 253, 255, 0.30);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 8px 6px 7px;
+      min-height: 92px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.44), inset 0 0 14px rgba(255, 255, 255, 0.24);
+      transition: transform 0.14s ease, opacity 0.2s ease, background 0.16s ease;
+    }
+    .toolbox-dock.is-active .tool-pad { pointer-events: auto; }
+    .tool-pad:hover {
+      transform: translateY(-4px) scale(1.04);
+      background: rgba(224, 242, 254, 0.5);
+      border-color: #7dd3fc;
+    }
+    .tool-pad:active { cursor: grabbing; transform: scale(0.96); }
+    .tool-pad.is-dim { opacity: 0.18; pointer-events: none; }
+    .tool-pad.is-solved {
+      background: rgba(34, 197, 94, 0.56);
+      border-color: #fde047;
+      box-shadow: 0 0 26px rgba(253, 224, 71, 0.85);
+      transform: scale(1.06);
+    }
+    .tool-pad.is-silly {
+      background: rgba(251, 146, 60, 0.5);
+      border-color: #fed7aa;
+      animation: padWiggle 0.38s ease;
+    }
+    .tool-pad.is-nudge {
+      background: rgba(254, 249, 195, 0.54);
+      border-color: #fde047;
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.9);
+    }
+    @keyframes padWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    .tool-pad img.tl-art {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.42));
+    }
+    .tool-lbl {
+      background: rgba(7, 48, 34, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: clamp(0.72rem, 1.5vw, 0.86rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .tool-jawi {
+      background: rgba(7, 48, 34, 0.74);
+      border-radius: 999px;
+      padding: 0 7px;
+      font-size: 0.72rem;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      width: 78px;
+      height: 78px;
+      transform: translate(-50%, -50%) scale(1.12);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+    }
+    .drag-ghost img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* Live Celebration / Reaction Banner */
+    .action-toast {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      z-index: 36;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #163a2e;
+      border: 3.5px solid #163a2e;
+      border-radius: 20px;
+      padding: 7px 20px;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 900;
+      box-shadow: 0 7px 0 #163a2e, 0 14px 28px rgba(0, 0, 0, 0.32);
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .action-toast.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .action-toast.is-silly {
+      background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
+      color: #7c2d12;
+    }
+
+    /* ==================== SUMMIT WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 36, 25, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      width: min(460px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-veh { width: 158px; height: auto; display: block; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.22)); }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 36, 25, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px; }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 132px; padding: 2px; }
+      .veh-hero-btn img { width: 175px; }
+      .hub-sign { font-size: 0.96rem; padding: 5px 14px; }
+      .veh-card { min-height: 80px; padding: 5px 3px; }
+      .veh-card img.vh-thumb { width: 48px; height: 34px; }
+      .trail-preview { gap: 4px; }
+      .trail-chip img { width: 26px; height: 26px; }
+      .journey-bar { top: calc(66px + var(--ds-safe-top)); max-width: calc(100% - 20px); }
+      .cue-ribbon { top: calc(114px + var(--ds-safe-top)); width: calc(100% - 16px); padding: 5px 10px; }
+      .toolbox-dock { top: calc(174px + var(--ds-safe-top)); width: calc(100% - 16px); gap: 7px; }
+      .tool-pad { min-height: 78px; padding: 6px 4px; }
+      .tool-pad img.tl-art { width: 42px; height: 42px; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bb-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="bb-hud">
+      <div class="bb-hud-group">
+        <button type="button" class="bb-sq-btn bb-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="bb-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="bb-hud-group">
+        <button type="button" class="bb-sq-btn bb-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: GARAJ EKSPEDISI JIP BIJAK ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Garaj Ekspedisi Jip Bijak">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/prop-gauge.webp" width="160" height="160" decoding="async" alt="">
+        <span id="lbl-hub-sign">EKSPEDISI JIP BIJAK</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <button type="button" class="veh-hero-btn" id="btn-veh-hero" aria-label="Sentuh Kenderaan Kancil">
+            <img id="img-veh-hero" src="./assets/veh-jeep.webp" width="270" height="183" decoding="async" alt="Jip Kancil">
+          </button>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh kenderaan untuk bunyikan enjin!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-veh-shop">Kedai Kenderaan Bukit</span>
+            </span>
+            <span id="lbl-veh-active">Jip Kancil</span>
+          </div>
+          <div class="veh-tray" id="veh-tray" role="group" aria-label="Pilih Kenderaan"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="./assets/prop-summit.webp" width="275" height="245" decoding="async" alt="">
+              <span id="lbl-trail-title">6 Halangan Jalan ke Gerbang Puncak</span>
+            </span>
+            <span id="lbl-summit-count">0 Puncak</span>
+          </div>
+          <div class="trail-preview" id="trail-preview"></div>
+
+          <button type="button" class="btn-start-climb" id="btn-start-climb">
+            <img id="img-start-veh" class="ui-ico ui-ico-lg" src="./assets/veh-jeep.webp" width="270" height="183" decoding="async" alt="">
+            <span id="lbl-start-climb">MULA KEMBARA!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: SIDE-SCROLLING ROAD ADVENTURE ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Pengembaraan Jalan Ekspedisi Jip Bijak">
+      <canvas id="hill-canvas"></canvas>
+
+      <!-- Compact Top Elevation Progress Bar -->
+      <div class="journey-bar" aria-label="Jarak Kembara ke Puncak">
+        <img class="journey-gauge" src="./assets/prop-gauge.webp" width="160" height="160" decoding="async" alt="">
+        <div class="journey-track"><div class="journey-fill" id="journey-fill"></div></div>
+        <span class="journey-meters" id="journey-meters">0m / 600m</span>
+      </div>
+
+      <!-- Translucent Encounter Cue Ribbon (Hidden while cruising freely!) -->
+      <div class="cue-ribbon" id="cue-ribbon">
+        <button type="button" class="btn-speak-cue" id="btn-speak-cue" aria-label="Dengar situasi">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+        <span class="cue-tag" id="cue-tag">Halangan Jalan</span>
+        <div class="cue-text" id="cue-text">Batang kayu besar halang jalan!</div>
+      </div>
+
+      <!-- Translucent Crystal Toolbox (Glides in ONLY at road obstacles!) -->
+      <div class="toolbox-dock" id="toolbox-dock" role="group" aria-label="Kotak Alat Ekspedisi"></div>
+
+      <!-- Tactile Illustrated Gas Pedal (Active while driving!) -->
+      <div class="gas-pedal-wrap" id="gas-pedal-wrap">
+        <button type="button" class="btn-gas-pedal" id="btn-gas-pedal" aria-label="Tekan Pedal Gas">
+          <img src="./assets/prop-pedal.webp" width="177" height="190" decoding="async" alt="Pedal Gas">
+        </button>
+        <span class="pedal-caption" id="lbl-gas-pedal">TEKAN GAS!</span>
+      </div>
+
+      <div class="action-toast" id="action-toast" aria-live="polite">Teruskan Kembara!</div>
+
+      <div class="drag-ghost hidden" id="drag-ghost" aria-hidden="true">
+        <img id="drag-ghost-img" src="./assets/tool-winch.webp" width="176" height="176" decoding="async" alt="">
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SUMMIT WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <img class="win-veh" id="win-veh-img" src="./assets/veh-jeep.webp" width="270" height="183" decoding="async" alt="Kenderaan Juara">
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Sampai ke Gerbang Puncak!</h2>
+      <p class="win-sub" id="win-sub">+66 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-climb-again" style="flex:1;min-width:152px;">KEMBARA SEMULA</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">GARAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':      { ms: 'EKSPEDISI JIP BIJAK', en: 'SMART JEEP EXPEDITION', jawi: 'ايكسڤيديسي جيڤ بيجق' },
+      'hub.hint':      { ms: 'Sentuh kenderaan untuk bunyikan enjin!', en: 'Tap your vehicle to rev the engine!', jawi: '' },
+      'hub.shop':      { ms: 'Kedai Kenderaan Bukit', en: 'Mountain Garage', jawi: '' },
+      'hub.trail':     { ms: '6 Halangan Jalan ke Gerbang Puncak', en: '6 Road Encounters to Summit Arch', jawi: '' },
+      'hub.summits':   { ms: '{n} Puncak', en: '{n} Summits', jawi: '' },
+      'hub.play':      { ms: 'MULA KEMBARA!', en: 'START ADVENTURE!', jawi: 'مولا كمبارا' },
+      'hub.bought':    { ms: 'Kenderaan baharu dibuka: {label}!', en: 'Unlocked new vehicle: {label}!', jawi: '' },
+      'hub.needMore':  { ms: 'Perlukan {price} bintang untuk buka {label}. Teruskan kembara!', en: 'Need {price} stars for {label}. Keep driving!', jawi: '' },
+      'play.gas':      { ms: 'TEKAN GAS!', en: 'PRESS GAS!', jawi: '' },
+      'play.driveOn':  { ms: 'Jalan terbuka! Tekan Pedal Gas untuk terus mengembara!', en: 'Road clear! Press Gas Pedal to drive on!', jawi: '' },
+      'win.title':     { ms: 'Tahniah, {name}! Sampai ke Puncak!', en: 'Hooray, {name}! Summit Reached!', jawi: 'ڤونچق ايكسڤيديسي جيڤ' },
+      'win.sub':       { ms: 'Berjaya merentasi 600m & 6 halangan! +{earned} bintang terkumpul!', en: 'Traveled 600m & cleared all 6 encounters! +{earned} stars!', jawi: '' },
+      'win.canBuy':    { ms: 'Bintang cukup untuk buka Kenderaan baharu di Garas!', en: 'Enough stars to unlock a new Vehicle in Garage!', jawi: '' },
+      'win.again':     { ms: 'KEMBARA SEMULA', en: 'DRIVE AGAIN', jawi: '' },
+      'win.hub':       { ms: 'GARAS', en: 'GARAGE', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. All 6 Live Road Encounters Planted Along the 600m Scrolling Road
+    //    (worldX in px: 0 -> 4800px = 600m; 1m = 8px)
+    // ------------------------------------------------------------------
+    const SUMMIT_X = 4800;
+    const MISSIONS = [
+      {
+        id: 'log',
+        worldX: 760,
+        skill: 'climb:halangan',
+        shortMs: 'Kayu', shortEn: 'Log',
+        tagMs: '100m · Halangan Jalan', tagEn: '100m · Roadblock',
+        cueMs: 'Batang kayu besar halang jalan! Seret atau sentuh alat untuk alihkannya.',
+        cueEn: 'A giant mossy log blocks the road! Drag or tap the tool to move it.',
+        obsImg: 'obs-log', obsYOff: 12, obsScale: 1.05,
+        winMs: 'Bijak! Kayu dialihkan — tekan gas & terus memandu!',
+        winEn: 'Smart! Log cleared — press gas and roll on!',
+        tools: [
+          { id: 'winch',   img: 'tool-winch',   correct: true,  ms: 'Alihkan Kayu', en: 'Move Log',    jawi: 'اليهكن كايو', fx: 'roll' },
+          { id: 'pillow',  img: 'tool-pillow',  correct: false, ms: 'Tidur Dahulu', en: 'Take a Nap',  jawi: 'تيدور',       sillyMs: 'Zzz... nanti lambat sampai puncak! Cuba alat lain.', sillyEn: 'Zzz... we will miss the summit! Try another tool.' },
+          { id: 'balloon', img: 'tool-balloon', correct: false, ms: 'Ikat Belon',   en: 'Tie Balloon', jawi: 'بيلون',       sillyMs: 'Pop! Belon terlalu ringan untuk kayu besar!',       sillyEn: 'Pop! Too light for a heavy log!' },
+        ],
+      },
+      {
+        id: 'bridge',
+        worldX: 1520,
+        skill: 'climb:halangan',
+        shortMs: 'Jambatan', shortEn: 'Bridge',
+        tagMs: '200m · Jambatan Rosak', tagEn: '200m · Broken Bridge',
+        cueMs: 'Jambatan kayu di hadapan berlubang! Seret atau sentuh papan kukuh untuk membaikinya.',
+        cueEn: 'The wooden bridge ahead has a gap! Drag or tap the sturdy plank to fix it.',
+        obsImg: 'obs-bridge', obsYOff: 22, obsScale: 1.35,
+        winMs: 'Kukuh! Jambatan dibaiki — pandu melintasinya!',
+        winEn: 'Sturdy! Bridge fixed — drive right across!',
+        tools: [
+          { id: 'plank',    img: 'tool-plank',    correct: true,  ms: 'Letak Papan',  en: 'Place Plank', jawi: 'لتق ڤاڤن',  fx: 'plank' },
+          { id: 'water',    img: 'tool-water',    correct: false, ms: 'Siram Air',    en: 'Pour Water',  jawi: 'سيرم اءير', sillyMs: 'Splash! Air buat jambatan makin licin!', sillyEn: 'Splash! Water makes it slippery!' },
+          { id: 'icecream', img: 'tool-icecream', correct: false, ms: 'Letak Aiskrim',en: 'Ice Cream',   jawi: 'اءيسكريم',  sillyMs: 'Cair! Aiskrim bukan untuk jambatan!',    sillyEn: 'Melted! Ice cream cannot hold a jeep!' },
+        ],
+      },
+      {
+        id: 'rain',
+        worldX: 2280,
+        skill: 'climb:keselamatan',
+        shortMs: 'Hujan', shortEn: 'Rain',
+        tagMs: '300m · Hujan & Kabus', tagEn: '300m · Rain & Mist',
+        cueMs: 'Hujan lebat & cermin kabur di bukit! Hidupkan alat keselamatan pemandu.',
+        cueEn: 'Heavy rain & misty hills ahead! Turn on the safe driving tool.',
+        obsImg: 'obs-rain', obsYOff: -155, obsScale: 1.18, isRainy: true,
+        winMs: 'Lampu & wiper hidup! Terus pandu dengan selamat dalam hujan!',
+        winEn: 'Lights & wipers on! Drive safely through the rain!',
+        tools: [
+          { id: 'wiper',  img: 'tool-wiper',  correct: true,  ms: 'Wiper & Lampu', en: 'Wiper & Lights', jawi: 'وايڤر دان لمڤو', fx: 'sun' },
+          { id: 'window', img: 'tool-window', correct: false, ms: 'Buka Tingkap',  en: 'Open Window',    jawi: 'بوك تيڠكڤ',      sillyMs: 'Brrr! Hujan masuk kalau buka tingkap!', sillyEn: 'Brrr! Rain splashes inside!' },
+          { id: 'radio',  img: 'tool-radio',  correct: false, ms: 'Kuatkan Radio', en: 'Loud Radio',     jawi: 'راديو',          sillyMs: 'Seronok muzik, tapi cermin masih kabur!', sillyEn: 'Fun music, still foggy!' },
+        ],
+      },
+      {
+        id: 'tire',
+        worldX: 3040,
+        skill: 'climb:keselamatan',
+        shortMs: 'Tayar', shortEn: 'Tire',
+        tagMs: '400m · Tayar Kempis', tagEn: '400m · Flat Tire',
+        cueMs: 'Alamak, tayar kereta kempis di lereng! Pilih alat untuk penuhkan angin.',
+        cueEn: 'Oh no, a flat tire on the hillside! Pick the tool to pump it up.',
+        obsImg: 'obs-flattire', obsYOff: 16, obsScale: 0.92, isTilted: true,
+        winMs: 'Mantap & penuh! Tayar sedia teruskan perjalanan!',
+        winEn: 'Pumped & bouncy! Ready to roll on!',
+        tools: [
+          { id: 'pump',     img: 'tool-pump',     correct: true,  ms: 'Pam Angin',   en: 'Air Pump',    jawi: 'ڤم تاير',    fx: 'pump' },
+          { id: 'scissors', img: 'tool-scissors', correct: false, ms: 'Gunting',     en: 'Scissors',    jawi: 'ڬونتيڠ',     sillyMs: 'Eh jangan gunting tayar nanti bocor!', sillyEn: 'Oops, never cut a tire!' },
+          { id: 'brush',    img: 'tool-brush',    correct: false, ms: 'Cat Tayar',   en: 'Paint Tire',  jawi: 'چت تاير',    sillyMs: 'Cantik warna-warni, tapi tayar masih kempis!', sillyEn: 'Pretty paint, still flat!' },
+        ],
+      },
+      {
+        id: 'fork',
+        worldX: 3800,
+        skill: 'climb:strategi',
+        shortMs: 'Simpang', shortEn: 'Fork',
+        tagMs: '500m · Simpang Bukit', tagEn: '500m · Hill Fork',
+        cueMs: 'Dua laluan di hadapan: batu tajam atau jalan rata? Pilih laluan selamat!',
+        cueEn: 'Two paths ahead: sharp rocks or smooth road? Pick the safe route!',
+        obsImg: 'obs-fork', obsYOff: -34, obsScale: 1.05,
+        winMs: 'Strategi bijak! Laluan rata lancar menuju puncak!',
+        winEn: 'Smart route! Smooth road straight ahead!',
+        tools: [
+          { id: 'road',  img: 'tool-road',  correct: true,  ms: 'Jalan Rata',  en: 'Smooth Road', jawi: 'جالن رات',    fx: 'route' },
+          { id: 'rocks', img: 'tool-rocks', correct: false, ms: 'Batu Tajam',  en: 'Sharp Rocks', jawi: 'باتو تاجم',   sillyMs: 'Aduh bergegar! Batu tajam rosakkan tayar!', sillyEn: 'Bumpy! Sharp rocks hurt tires!' },
+          { id: 'uturn', img: 'tool-uturn', correct: false, ms: 'Pusing Balik',en: 'Turn Back',   jawi: 'ڤوسيڠ باليق', sillyMs: 'Eh, puncak sudah dekat — terus ke depan!', sillyEn: 'Summit is close — keep going forward!' },
+        ],
+      },
+      {
+        id: 'fuel',
+        worldX: 4380,
+        skill: 'climb:strategi',
+        shortMs: 'Minyak', shortEn: 'Fuel',
+        tagMs: '550m · Stesen Bukit', tagEn: '550m · Hill Station',
+        cueMs: 'Tangki minyak hampir kosong di Stesen Bukit! Isi tangki untuk pecut ke Gerbang Puncak!',
+        cueEn: 'Fuel is low at the Hill Station! Refuel to zoom through the Summit Arch!',
+        obsImg: 'obs-station', obsYOff: -38, obsScale: 1.14,
+        winMs: 'Tangki penuh! PECUT KE GERBANG PUNCAK!',
+        winEn: 'Full tank! TURBO TO THE SUMMIT ARCH!',
+        tools: [
+          { id: 'fuel',  img: 'tool-fuel',  correct: true,  ms: 'Isi Minyak',  en: 'Refuel Gas',  jawi: 'ايسي ميڽق', fx: 'turbo' },
+          { id: 'syrup', img: 'tool-syrup', correct: false, ms: 'Air Sirap',   en: 'Rose Syrup',  jawi: 'اءير سيرڤ', sillyMs: 'Sedap minum sirap, tapi kereta perlukan minyak!', sillyEn: 'Yummy syrup, cars need fuel!' },
+          { id: 'horn',  img: 'tool-horn',  correct: false, ms: 'Bunyi Hon',   en: 'Honk Horn',   jawi: 'بونڽي هون', sillyMs: 'Pin-pin! Hon kuat pun tangki masih kosong!', sillyEn: 'Honk-honk! Still needs fuel!' },
+        ],
+      },
+    ];
+
+    const VEHICLES = [
+      { id: 'jeep',  price: 0,  ms: 'Jip Kancil',   en: 'Kancil Jeep',    src: './assets/veh-jeep.webp',  w: 270, h: 183, trail: ['#fde047', '#4ade80', '#ffffff'] },
+      { id: 'truck', price: 25, ms: 'Trak Bintang', en: 'Star Pickup',    src: './assets/veh-truck.webp', w: 270, h: 141, trail: ['#fb923c', '#fde047', '#f59e0b'] },
+      { id: 'van',   price: 40, ms: 'Van Kembara',  en: 'Adventure Van',  src: './assets/veh-van.webp',   w: 270, h: 191, trail: ['#7dd3fc', '#38bdf8', '#fde047'] },
+      { id: 'royal', price: 60, ms: 'Koc Diraja',   en: 'Royal Explorer', src: './assets/veh-royal.webp', w: 270, h: 151, trail: ['#f472b6', '#a855f7', '#fde047', '#38bdf8'] },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload 100% Nano Banana 3 WebP Art (Zero Code-Drawn Props!)
+    // ------------------------------------------------------------------
+    const scrollBg = new Image(); scrollBg.src = './assets/bg-scroll-world.webp';
+    const summitArch = new Image(); summitArch.src = './assets/prop-summit.webp';
+    const roadStarImg = new Image(); roadStarImg.src = './assets/prop-roadstar.webp';
+    const starImg = new Image(); starImg.src = '../../shared/assets/ui-star.webp';
+    const sprites = {};
+    VEHICLES.forEach((v) => { const im = new Image(); im.src = v.src; sprites[v.id] = im; });
+    MISSIONS.forEach((m) => {
+      const oi = new Image(); oi.src = `./assets/${m.obsImg}.webp`; sprites[m.obsImg] = oi;
+      m.tools.forEach((t) => { const ti = new Image(); ti.src = `./assets/${t.img}.webp`; sprites[t.img] = ti; });
+    });
+    ['fx-saw', 'fx-hammer', 'fx-turbo', 'fx-arrow'].forEach((fxId) => {
+      const fi = new Image(); fi.src = `./assets/${fxId}.webp`; sprites[fxId] = fi;
+    });
+
+    // ------------------------------------------------------------------
+    // 3b. Bespoke Web Audio Cause-and-Effect Synthesizer (0 KB Audio!)
+    //     Automatically silenced when Classroom Quiet Mode is active.
+    // ------------------------------------------------------------------
+    const HillSFX = (() => {
+      let ac = null;
+      let noiseBuf = null;
+      function ctxReady() {
+        if (DSAudio.prefs && DSAudio.prefs.classroomMode) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        return ac;
+      }
+      function getNoise(a) {
+        if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
+        const len = Math.floor(a.sampleRate * 1.6);
+        const buf = a.createBuffer(1, len, a.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) data[i] = Math.random() * 2 - 1;
+        noiseBuf = buf;
+        return buf;
+      }
+      function sawStroke(a, t0) {
+        const src = a.createBufferSource();
+        src.buffer = getNoise(a);
+        const bp = a.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.setValueAtTime(2.6, t0);
+        bp.frequency.setValueAtTime(1150, t0);
+        bp.frequency.linearRampToValueAtTime(1950, t0 + 0.09);
+        bp.frequency.linearRampToValueAtTime(1050, t0 + 0.19);
+        const g = a.createGain();
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(0.18, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.21);
+        src.connect(bp).connect(g).connect(a.destination);
+        src.start(t0);
+        src.stop(t0 + 0.22);
+
+        const osc = a.createOscillator();
+        const og = a.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(155, t0);
+        osc.frequency.linearRampToValueAtTime(210, t0 + 0.1);
+        osc.frequency.linearRampToValueAtTime(140, t0 + 0.19);
+        og.gain.setValueAtTime(0.001, t0);
+        og.gain.linearRampToValueAtTime(0.055, t0 + 0.03);
+        og.gain.exponentialRampToValueAtTime(0.001, t0 + 0.2);
+        osc.connect(og).connect(a.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.21);
+      }
+      function hammerStrike(a, t0) {
+        const osc = a.createOscillator();
+        const g = a.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(980, t0);
+        osc.frequency.exponentialRampToValueAtTime(185, t0 + 0.11);
+        g.gain.setValueAtTime(0.24, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+        osc.connect(g).connect(a.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.15);
+
+        const n = a.createBufferSource();
+        n.buffer = getNoise(a);
+        const hp = a.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(1400, t0);
+        const ng = a.createGain();
+        ng.gain.setValueAtTime(0.16, t0);
+        ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.055);
+        n.connect(hp).connect(ng).connect(a.destination);
+        n.start(t0);
+        n.stop(t0 + 0.06);
+      }
+      function pulleyWinch(a, t0) {
+        for (let k = 0; k < 5; k += 1) {
+          const tk = t0 + k * 0.075;
+          const osc = a.createOscillator();
+          const g = a.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(520 + k * 90, tk);
+          osc.frequency.exponentialRampToValueAtTime(240, tk + 0.04);
+          g.gain.setValueAtTime(0.09, tk);
+          g.gain.exponentialRampToValueAtTime(0.001, tk + 0.05);
+          osc.connect(g).connect(a.destination);
+          osc.start(tk);
+          osc.stop(tk + 0.055);
+        }
+        const n = a.createBufferSource();
+        n.buffer = getNoise(a);
+        const bp = a.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(340, t0 + 0.34);
+        bp.frequency.exponentialRampToValueAtTime(1250, t0 + 0.62);
+        const ng = a.createGain();
+        ng.gain.setValueAtTime(0.001, t0 + 0.34);
+        ng.gain.linearRampToValueAtTime(0.16, t0 + 0.44);
+        ng.gain.exponentialRampToValueAtTime(0.001, t0 + 0.68);
+        n.connect(bp).connect(ng).connect(a.destination);
+        n.start(t0 + 0.34);
+        n.stop(t0 + 0.7);
+      }
+      function wiperSwipe(a, t0, vol) {
+        const n = a.createBufferSource();
+        n.buffer = getNoise(a);
+        const bp = a.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.setValueAtTime(2.2, t0);
+        bp.frequency.setValueAtTime(520, t0);
+        bp.frequency.linearRampToValueAtTime(1450, t0 + 0.14);
+        bp.frequency.linearRampToValueAtTime(580, t0 + 0.28);
+        const g = a.createGain();
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(vol, t0 + 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+        n.connect(bp).connect(g).connect(a.destination);
+        n.start(t0);
+        n.stop(t0 + 0.31);
+      }
+      return {
+        sawAndPulley() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          sawStroke(a, t);
+          sawStroke(a, t + 0.24);
+          sawStroke(a, t + 0.48);
+          pulleyWinch(a, t + 0.72);
+        },
+        sawAndHammer() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          sawStroke(a, t);
+          sawStroke(a, t + 0.24);
+          hammerStrike(a, t + 0.56);
+          hammerStrike(a, t + 0.84);
+          hammerStrike(a, t + 1.12);
+        },
+        thunderAndRain() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          // Deep rolling thunder rumble
+          const tn = a.createBufferSource();
+          tn.buffer = getNoise(a);
+          const lp = a.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(260, t);
+          lp.frequency.exponentialRampToValueAtTime(62, t + 1.25);
+          const tg = a.createGain();
+          tg.gain.setValueAtTime(0.01, t);
+          tg.gain.linearRampToValueAtTime(0.32, t + 0.08);
+          tg.gain.exponentialRampToValueAtTime(0.001, t + 1.38);
+          tn.connect(lp).connect(tg).connect(a.destination);
+          tn.start(t);
+          tn.stop(t + 1.42);
+          // Steady rain shower hiss
+          const rn = a.createBufferSource();
+          rn.buffer = getNoise(a);
+          const bp = a.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2600, t);
+          bp.Q.setValueAtTime(0.7, t);
+          const rg = a.createGain();
+          rg.gain.setValueAtTime(0.001, t);
+          rg.gain.linearRampToValueAtTime(0.075, t + 0.18);
+          rg.gain.exponentialRampToValueAtTime(0.001, t + 1.5);
+          rn.connect(bp).connect(rg).connect(a.destination);
+          rn.start(t);
+          rn.stop(t + 1.54);
+        },
+        wiperAndLights() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          // Crisp dashboard switch click
+          [1180, 1680].forEach((freq, i) => {
+            const osc = a.createOscillator();
+            const g = a.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t + i * 0.055);
+            g.gain.setValueAtTime(0.14, t + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.055 + 0.06);
+            osc.connect(g).connect(a.destination);
+            osc.start(t + i * 0.055);
+            osc.stop(t + i * 0.055 + 0.07);
+          });
+          wiperSwipe(a, t + 0.18, 0.14);
+          wiperSwipe(a, t + 0.54, 0.13);
+        },
+        wiperSwish() {
+          const a = ctxReady(); if (!a) return;
+          wiperSwipe(a, a.currentTime, 0.065);
+        },
+        tireHiss() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          const n = a.createBufferSource();
+          n.buffer = getNoise(a);
+          const hp = a.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.setValueAtTime(2400, t);
+          hp.frequency.exponentialRampToValueAtTime(880, t + 0.55);
+          const g = a.createGain();
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.58);
+          n.connect(hp).connect(g).connect(a.destination);
+          n.start(t);
+          n.stop(t + 0.6);
+        },
+        airPump() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          for (let k = 0; k < 3; k += 1) {
+            const tk = t + k * 0.32;
+            const n = a.createBufferSource();
+            n.buffer = getNoise(a);
+            const bp = a.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1300 + k * 240, tk);
+            bp.frequency.linearRampToValueAtTime(2600, tk + 0.16);
+            const g = a.createGain();
+            g.gain.setValueAtTime(0.001, tk);
+            g.gain.linearRampToValueAtTime(0.16, tk + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, tk + 0.21);
+            n.connect(bp).connect(g).connect(a.destination);
+            n.start(tk);
+            n.stop(tk + 0.22);
+          }
+          // Inflated bounce boing
+          const osc = a.createOscillator();
+          const og = a.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, t + 0.98);
+          osc.frequency.exponentialRampToValueAtTime(540, t + 1.18);
+          og.gain.setValueAtTime(0.18, t + 0.98);
+          og.gain.exponentialRampToValueAtTime(0.001, t + 1.24);
+          osc.connect(og).connect(a.destination);
+          osc.start(t + 0.98);
+          osc.stop(t + 1.26);
+        },
+        routeChime() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          // Signpost wood clack + bright ascending emerald fanfare
+          hammerStrike(a, t);
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const tk = t + 0.12 + i * 0.11;
+            const osc = a.createOscillator();
+            const g = a.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, tk);
+            g.gain.setValueAtTime(0.15, tk);
+            g.gain.exponentialRampToValueAtTime(0.001, tk + 0.26);
+            osc.connect(g).connect(a.destination);
+            osc.start(tk);
+            osc.stop(tk + 0.28);
+          });
+        },
+        refuelAndTurbo() {
+          const a = ctxReady(); if (!a) return;
+          const t = a.currentTime;
+          // Bubbly refueling glug-glug-glug + bell ding
+          [320, 410, 510, 620, 740].forEach((freq, i) => {
+            const tk = t + i * 0.11;
+            const osc = a.createOscillator();
+            const g = a.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, tk);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.38, tk + 0.08);
+            g.gain.setValueAtTime(0.13, tk);
+            g.gain.exponentialRampToValueAtTime(0.001, tk + 0.095);
+            osc.connect(g).connect(a.destination);
+            osc.start(tk);
+            osc.stop(tk + 0.1);
+          });
+          // Full tank ding
+          const bell = a.createOscillator();
+          const bg = a.createGain();
+          bell.type = 'sine';
+          bell.frequency.setValueAtTime(1318, t + 0.62);
+          bg.gain.setValueAtTime(0.18, t + 0.62);
+          bg.gain.exponentialRampToValueAtTime(0.001, t + 0.92);
+          bell.connect(bg).connect(a.destination);
+          bell.start(t + 0.62);
+          bell.stop(t + 0.94);
+          // Roaring turbo ignition VROOOOM!
+          const eng = a.createOscillator();
+          const lp = a.createBiquadFilter();
+          const eg = a.createGain();
+          eng.type = 'sawtooth';
+          eng.frequency.setValueAtTime(82, t + 0.74);
+          eng.frequency.exponentialRampToValueAtTime(255, t + 1.48);
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(480, t + 0.74);
+          lp.frequency.exponentialRampToValueAtTime(1500, t + 1.48);
+          eg.gain.setValueAtTime(0.001, t + 0.74);
+          eg.gain.linearRampToValueAtTime(0.14, t + 0.88);
+          eg.gain.exponentialRampToValueAtTime(0.001, t + 1.55);
+          eng.connect(lp).connect(eg).connect(a.destination);
+          eng.start(t + 0.74);
+          eng.stop(t + 1.58);
+        },
+      };
+    })();
+
+    // ------------------------------------------------------------------
+    // 4. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_ekspedisi_jip', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        summitsWon: 0,
+        vehicle: 'jeep',
+        ownedVehicles: ['jeep'],
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.ownedVehicles)) saved.ownedVehicles = ['jeep'];
+
+    const meta = DSMetaProgress.createEngine('bukit_bijak', {
+      skillLabels: {
+        'climb:halangan':    { ms: 'Penyelesaian Halangan', en: 'Obstacle Solving' },
+        'climb:keselamatan': { ms: 'Keselamatan Jalan',     en: 'Road Safety' },
+        'climb:strategi':    { ms: 'Strategi & Perancangan',en: 'Planning & Strategy' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 5. DOM References & Side-Scrolling World Physics State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblVehShop: document.getElementById('lbl-veh-shop'),
+      lblVehActive: document.getElementById('lbl-veh-active'),
+      lblTrailTitle: document.getElementById('lbl-trail-title'),
+      lblSummitCount: document.getElementById('lbl-summit-count'),
+      lblStartClimb: document.getElementById('lbl-start-climb'),
+      imgStartVeh: document.getElementById('img-start-veh'),
+      btnVehHero: document.getElementById('btn-veh-hero'),
+      imgVehHero: document.getElementById('img-veh-hero'),
+      vehTray: document.getElementById('veh-tray'),
+      trailPreview: document.getElementById('trail-preview'),
+      btnStartClimb: document.getElementById('btn-start-climb'),
+      canvas: document.getElementById('hill-canvas'),
+      journeyFill: document.getElementById('journey-fill'),
+      journeyMeters: document.getElementById('journey-meters'),
+      cueRibbon: document.getElementById('cue-ribbon'),
+      btnSpeakCue: document.getElementById('btn-speak-cue'),
+      cueTag: document.getElementById('cue-tag'),
+      cueText: document.getElementById('cue-text'),
+      toolboxDock: document.getElementById('toolbox-dock'),
+      gasPedalWrap: document.getElementById('gas-pedal-wrap'),
+      btnGasPedal: document.getElementById('btn-gas-pedal'),
+      lblGasPedal: document.getElementById('lbl-gas-pedal'),
+      actionToast: document.getElementById('action-toast'),
+      dragGhost: document.getElementById('drag-ghost'),
+      dragGhostImg: document.getElementById('drag-ghost-img'),
+      winOverlay: document.getElementById('win-overlay'),
+      winVehImg: document.getElementById('win-veh-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnClimbAgain: document.getElementById('btn-climb-again'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+
+    const game = {
+      screen: 'hub',
+      phase: 'drive',       // 'drive' | 'encounter' | 'solving' | 'summit'
+      worldX: 0,            // 0 .. SUMMIT_X (4800px = 600m)
+      speed: 0,
+      gasHeld: false,
+      tapBoost: 0,          // brief momentum burst if kid taps pedal instead of holding
+      turboTimer: 0,
+      nextIdx: 0,           // next unsolved encounter index 0..5
+      solvedMap: {},        // id -> { anim: 0..1 }
+      roadCoins: [],        // [{ wx, yOff, taken }]
+      earnedThisTrip: 0,
+      carHop: 0,
+      carSpin: 0,
+      headlightsOn: false,
+      wipersOn: false,
+      wiperPhase: 0,
+      wiperSfxTimer: 0,
+      rainFade: 0,
+      lightningFlash: 0,
+      stormThundered: false,
+      stormFlashTimer: 2.8,
+      flyingTool: null,
+      dragging: null,
+      toastTimer: 0,
+      idleTimer: 0,
+      nudgeShown: false,
+      particles: [],
+      dust: [],
+      flyingStars: [],
+      floatPopups: [],
+      rainDrops: Array.from({ length: 64 }, () => ({ x: Math.random(), y: Math.random(), spd: 0.95 + Math.random() * 0.7 })),
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeVehDef() { return VEHICLES.find((v) => v.id === saved.vehicle) || VEHICLES[0]; }
+    function hasAffordableVeh() { return VEHICLES.some((v) => !saved.ownedVehicles.includes(v.id) && saved.totalStars >= v.price); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildRoadCoins() {
+      const coins = [];
+      const stops = [0, ...MISSIONS.map((m) => m.worldX), SUMMIT_X];
+      for (let s = 0; s < stops.length - 1; s += 1) {
+        const a = stops[s] + 180;
+        const b = stops[s + 1] - 200;
+        const count = s === stops.length - 2 ? 2 : 3;
+        for (let k = 0; k < count; k += 1) {
+          const frac = (k + 0.5) / count;
+          coins.push({ wx: a + (b - a) * frac, yOff: -12 - (k % 2) * 14, taken: false });
+        }
+      }
+      return coins;
+    }
+
+    // ------------------------------------------------------------------
+    // 6. Stars, Particles, Toast & Hub Garage UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisTrip += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 14, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 70 + Math.random() * 170;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 65,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.85 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function showToast(text, isSilly = false, dur = 1.45) {
+      el.actionToast.textContent = text;
+      el.actionToast.className = 'action-toast is-show' + (isSilly ? ' is-silly' : '');
+      game.toastTimer = dur;
+    }
+
+    function handleVehSelect(vh) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? vh.en : vh.ms;
+      const owned = vh.price === 0 || saved.ownedVehicles.includes(vh.id);
+      if (owned) {
+        saved.vehicle = vh.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnVehHero.classList.remove('is-rev');
+        void el.btnVehHero.offsetWidth;
+        el.btnVehHero.classList.add('is-rev');
+        return;
+      }
+      if (saved.totalStars >= vh.price) {
+        saved.totalStars -= vh.price;
+        saved.ownedVehicles.push(vh.id);
+        saved.vehicle = vh.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnVehHero.classList.remove('is-rev');
+        void el.btnVehHero.offsetWidth;
+        el.btnVehHero.classList.add('is-rev');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: vh.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const vh = activeVehDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblVehShop.textContent = DSI18n.t('hub.shop');
+      el.lblVehActive.textContent = lang === 'en' ? vh.en : vh.ms;
+      el.lblTrailTitle.textContent = DSI18n.t('hub.trail');
+      el.lblSummitCount.textContent = DSI18n.t('hub.summits', { n: saved.summitsWon || 0 });
+      el.lblStartClimb.textContent = DSI18n.t('hub.play');
+      el.lblGasPedal.textContent = DSI18n.t('play.gas');
+
+      el.imgVehHero.src = vh.src; el.imgVehHero.width = vh.w; el.imgVehHero.height = vh.h;
+      el.imgStartVeh.src = vh.src; el.imgStartVeh.width = vh.w; el.imgStartVeh.height = vh.h;
+
+      el.vehTray.innerHTML = '';
+      VEHICLES.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedVehicles.includes(item.id);
+        const equipped = saved.vehicle === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'veh-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'vh-thumb';
+        im.src = item.src; im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'vh-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'vh-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleVehSelect(item));
+        el.vehTray.appendChild(btn);
+      });
+
+      el.trailPreview.innerHTML = '';
+      MISSIONS.forEach((m) => {
+        const chip = document.createElement('div');
+        chip.className = 'trail-chip' + ((saved.summitsWon || 0) > 0 ? ' is-cleared' : '');
+        const im = document.createElement('img');
+        im.src = `./assets/${m.obsImg}.webp`;
+        im.width = 200; im.height = 180; im.decoding = 'async'; im.alt = '';
+        const sp = document.createElement('span');
+        sp.textContent = lang === 'en' ? m.shortEn : m.shortMs;
+        chip.append(im, sp);
+        el.trailPreview.appendChild(chip);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Live Road Encounters (Only Appear When Jeep Drives Up to Them!)
+    // ------------------------------------------------------------------
+    function syncPhaseUI() {
+      const inEncounter = game.phase === 'encounter';
+      const canDrive = game.phase === 'drive';
+      el.cueRibbon.classList.toggle('is-active', inEncounter);
+      el.toolboxDock.classList.toggle('is-active', inEncounter);
+      el.gasPedalWrap.classList.toggle('is-away', !canDrive);
+    }
+
+    function speakCurrentCue() {
+      const m = MISSIONS[game.nextIdx];
+      if (!m) return;
+      const lang = DSI18n.getState().uiLang;
+      DSAudio.speak(lang === 'en' ? m.cueEn : m.cueMs, lang);
+    }
+
+    function enterEncounter(idx) {
+      const m = MISSIONS[idx];
+      if (!m) return;
+      game.phase = 'encounter';
+      game.gasHeld = false;
+      game.tapBoost = 0;
+      game.speed = 0;
+      game.idleTimer = 0;
+      game.nudgeShown = false;
+      el.btnGasPedal.classList.remove('is-pressed');
+
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      el.cueTag.textContent = lang === 'en' ? m.tagEn : m.tagMs;
+      el.cueText.textContent = lang === 'en' ? m.cueEn : m.cueMs;
+
+      el.toolboxDock.innerHTML = '';
+      shuffle(m.tools).forEach((tool) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tool-pad';
+        btn.dataset.toolId = tool.id;
+
+        const im = document.createElement('img');
+        im.className = 'tl-art';
+        im.src = `./assets/${tool.img}.webp`;
+        im.width = 176; im.height = 176; im.decoding = 'async';
+        im.alt = lang === 'en' ? tool.en : tool.ms;
+
+        const lb = document.createElement('span');
+        lb.className = 'tool-lbl';
+        lb.textContent = lang === 'en' ? tool.en : tool.ms;
+
+        btn.append(im, lb);
+
+        if (showJawi && tool.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'tool-jawi ds-jawi-sub';
+          jw.textContent = tool.jawi;
+          btn.appendChild(jw);
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (game.phase !== 'encounter') return;
+          DSAudio.unlock();
+          game.dragging = { tool, padBtn: btn, startX: e.clientX, startY: e.clientY, moved: false };
+        });
+
+        btn.addEventListener('click', () => {
+          if (game.phase !== 'encounter' || (game.dragging && game.dragging.moved)) return;
+          const rect = btn.getBoundingClientRect();
+          applyTool(tool, btn, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        el.toolboxDock.appendChild(btn);
+      });
+
+      syncPhaseUI();
+      if (m.id === 'rain') {
+        game.lightningFlash = 0.85;
+        HillSFX.thunderAndRain();
+      } else if (m.id === 'tire') {
+        HillSFX.tireHiss();
+      }
+      speakCurrentCue();
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!game.dragging || game.phase !== 'encounter') return;
+      const d = game.dragging;
+      if (!d.moved && Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 12) {
+        d.moved = true;
+        el.dragGhostImg.src = `./assets/${d.tool.img}.webp`;
+        el.dragGhost.classList.remove('hidden');
+      }
+      if (d.moved) {
+        el.dragGhost.style.left = `${e.clientX}px`;
+        el.dragGhost.style.top = `${e.clientY}px`;
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!game.dragging) return;
+      const d = game.dragging;
+      game.dragging = null;
+      el.dragGhost.classList.add('hidden');
+      if (game.phase === 'encounter' && d.moved && e.clientY > 180) {
+        applyTool(d.tool, d.padBtn, e.clientX, e.clientY);
+      }
+    });
+
+    function applyTool(tool, btn, startX, startY) {
+      if (game.phase !== 'encounter') return;
+      const m = MISSIONS[game.nextIdx];
+      if (!m) return;
+      DSAudio.unlock();
+
+      const lang = DSI18n.getState().uiLang;
+      const w = el.canvas.clientWidth || 960;
+      const h = el.canvas.clientHeight || 540;
+      const jeepScreenX = w * 0.25;
+      const roadY = h * 0.80;
+      const obsScreenX = jeepScreenX + (m.worldX - game.worldX);
+      const obsScreenY = roadY + m.obsYOff;
+
+      game.idleTimer = 0;
+
+      if (tool.correct) {
+        game.phase = 'solving';
+        meta.recordSkillAttempt(m.skill, true);
+        [...el.toolboxDock.children].forEach((b) => b.classList.add(b === btn ? 'is-solved' : 'is-dim'));
+
+        game.flyingTool = {
+          img: tool.img,
+          sx: startX, sy: startY,
+          tx: obsScreenX, ty: Math.max(120, Math.min(h - 90, obsScreenY)),
+          t: 0,
+          onDone: () => {
+            game.solvedMap[m.id] = { anim: 0.01, chipsDone: 0, hitsDone: 0, puffsDone: 0 };
+            game.carHop = 0.95;
+
+            // Trigger authentic bespoke cause-and-effect SFX & world reactions for each encounter!
+            if (m.id === 'log') {
+              HillSFX.sawAndPulley();
+              spawnBurst(obsScreenX, roadY - 12, ['#d97706', '#fde68a', '#92400e'], 18);
+            } else if (m.id === 'bridge') {
+              HillSFX.sawAndHammer();
+              spawnBurst(obsScreenX, roadY - 6, ['#fde047', '#d97706', '#ffffff'], 20);
+            } else if (m.id === 'rain') {
+              game.headlightsOn = true;
+              game.wipersOn = true;
+              game.wiperSfxTimer = 1.3;
+              HillSFX.wiperAndLights();
+              spawnBurst(jeepScreenX + 95, roadY - 40, ['#fef08a', '#38bdf8', '#ffffff'], 22);
+            } else if (m.id === 'tire') {
+              HillSFX.airPump();
+              spawnBurst(obsScreenX, roadY + 2, ['#e0f2fe', '#ffffff', '#fde047'], 20);
+            } else if (m.id === 'fork') {
+              HillSFX.routeChime();
+              spawnBurst(obsScreenX, roadY - 76, ['#4ade80', '#fde047', '#ffffff'], 24);
+            } else if (m.id === 'fuel') {
+              game.turboTimer = 3.4;
+              HillSFX.refuelAndTurbo();
+              spawnBurst(jeepScreenX - 88, roadY - 10, ['#f97316', '#fde047', '#ef4444'], 30);
+            } else {
+              DSAudio.playBoost(Math.min(4, game.nextIdx + 1));
+            }
+
+            addStars(6, obsScreenX, roadY - 56);
+            spawnBurst(obsScreenX, roadY - 40, activeVehDef().trail, 18);
+
+            const winTxt = lang === 'en' ? m.winEn : m.winMs;
+            showToast(winTxt, false, 1.85);
+            DSAudio.speak(winTxt, lang);
+
+            game.nextIdx += 1;
+            const resumeDelay = m.id === 'rain' ? 1150 : 1520;
+            setTimeout(() => {
+              game.phase = 'drive';
+              // Smooth auto-roll surge past the cleared obstacle (or full turbo blast into summit!)
+              game.tapBoost = tool.fx === 'turbo' ? 3.2 : 1.15;
+              syncPhaseUI();
+            }, resumeDelay);
+          },
+        };
+        DSAudio.playSnap();
+      } else {
+        meta.recordSkillAttempt(m.skill, false);
+        btn.classList.add('is-silly');
+        game.carHop = 0.55;
+        if (tool.id === 'uturn') game.carSpin = 1;
+        DSAudio.playBoing();
+        const sillyTxt = lang === 'en' ? tool.sillyEn : tool.sillyMs;
+        showToast(sillyTxt, true, 1.45);
+        DSAudio.speak(sillyTxt, lang);
+        setTimeout(() => btn.classList.remove('is-silly'), 460);
+      }
+    }
+
+    function startAdventure() {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.phase = 'drive';
+      game.worldX = 0;
+      game.speed = 0;
+      game.gasHeld = false;
+      game.tapBoost = 0.45; // tiny friendly welcome roll-in!
+      game.turboTimer = 0;
+      game.nextIdx = 0;
+      game.solvedMap = {};
+      game.roadCoins = buildRoadCoins();
+      game.earnedThisTrip = 0;
+      game.headlightsOn = false;
+      game.wipersOn = false;
+      game.wiperPhase = 0;
+      game.wiperSfxTimer = 0;
+      game.rainFade = 0;
+      game.lightningFlash = 0;
+      game.stormThundered = false;
+      game.stormFlashTimer = 2.6;
+      game.flyingTool = null;
+      game.particles = [];
+      game.dust = [];
+      game.flyingStars = [];
+      game.floatPopups = [];
+      el.winOverlay.classList.add('hidden');
+      el.actionToast.classList.remove('is-show');
+      showScreen('play');
+      syncPhaseUI();
+      showToast(DSI18n.t('play.driveOn'), false, 1.8);
+    }
+
+    function reachSummit() {
+      if (game.phase === 'summit') return;
+      game.phase = 'summit';
+      game.gasHeld = false;
+      game.tapBoost = 0;
+      el.btnGasPedal.classList.remove('is-pressed');
+      syncPhaseUI();
+
+      const w = el.canvas.clientWidth || 960;
+      const h = el.canvas.clientHeight || 540;
+      addStars(12, w * 0.5, h * 0.42);
+      spawnBurst(w * 0.5, h * 0.42, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 46);
+
+      saved.summitsWon = (saved.summitsWon || 0) + 1;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Mountain Hero' : 'Juara Bukit');
+      const vh = activeVehDef();
+
+      el.winVehImg.src = vh.src; el.winVehImg.width = vh.w; el.winVehImg.height = vh.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisTrip });
+
+      if (hasAffordableVeh()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+
+      el.btnClimbAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 8. 60fps Seamless Side-Scrolling Cameron Highlands Renderer
+    // ------------------------------------------------------------------
+    function resizeCanvas() {
+      const rect = el.canvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(320, Math.floor(rect.height));
+      el.canvas.width = Math.floor(w * dpr);
+      el.canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+      const jeepX = w * 0.25;
+      const roadY = h * 0.80;
+
+      // Auto-hide toast
+      if (game.toastTimer > 0) {
+        game.toastTimer = Math.max(0, game.toastTimer - dt);
+        if (game.toastTimer === 0) el.actionToast.classList.remove('is-show');
+      }
+
+      // 12s friendly nudge on encounter
+      if (game.phase === 'encounter' && MISSIONS[game.nextIdx]) {
+        game.idleTimer += dt;
+        if (game.idleTimer > 12 && !game.nudgeShown) {
+          game.nudgeShown = true;
+          const rt = MISSIONS[game.nextIdx].tools.find((t) => t.correct);
+          const rb = [...el.toolboxDock.children].find((b) => b.dataset.toolId === rt.id);
+          if (rb) rb.classList.add('is-nudge');
+        }
+      }
+
+      // Driving physics (smooth acceleration & gentle braking!)
+      if (game.phase === 'drive') {
+        if (game.tapBoost > 0) game.tapBoost = Math.max(0, game.tapBoost - dt);
+        if (game.turboTimer > 0) game.turboTimer = Math.max(0, game.turboTimer - dt);
+        const pressing = game.gasHeld || game.tapBoost > 0 || game.turboTimer > 0;
+        const topSpd = game.turboTimer > 0 ? 460 : 320;
+        if (pressing) {
+          game.speed = Math.min(topSpd, game.speed + dt * 520);
+        } else {
+          game.speed = Math.max(0, game.speed - dt * 540);
+        }
+        game.worldX += game.speed * dt;
+
+        // Check upcoming unsolved road encounter!
+        const nextM = MISSIONS[game.nextIdx];
+        if (nextM) {
+          const stopAt = nextM.worldX - Math.min(230, w * 0.25);
+          if (game.worldX >= stopAt) {
+            game.worldX = stopAt;
+            enterEncounter(game.nextIdx);
+          }
+        } else if (game.worldX >= SUMMIT_X) {
+          game.worldX = SUMMIT_X;
+          reachSummit();
+        }
+      } else {
+        game.speed = Math.max(0, game.speed - dt * 650);
+      }
+
+      // Update journey elevation progress bar
+      const pct = Math.min(100, (game.worldX / SUMMIT_X) * 100);
+      const meters = Math.min(600, Math.round((game.worldX / SUMMIT_X) * 600));
+      el.journeyFill.style.width = `${pct.toFixed(1)}%`;
+      el.journeyMeters.textContent = `${meters}m / 600m`;
+
+      // Advance solved obstacle animations (~1.48s rich mechanical sequence!)
+      Object.values(game.solvedMap).forEach((s) => {
+        if (s.anim < 1) s.anim = Math.min(1, s.anim + dt * 0.68);
+      });
+
+      // Extended Highland Storm & Rainstorm: rises approaching 300m AND STAYS DARK & RAINING
+      // AFTER headlights+wipers turn on — all the way until reaching Encounter 4 (400m · Tayar Kempis)!
+      const inStormZone = game.worldX >= 1860 && game.worldX < 2760;
+      if (inStormZone) {
+        game.rainFade = Math.min(1, game.rainFade + dt * 1.45);
+        if (!game.stormThundered) {
+          game.stormThundered = true;
+          game.lightningFlash = 0.9;
+          HillSFX.thunderAndRain();
+        }
+        game.stormFlashTimer -= dt;
+        if (game.stormFlashTimer <= 0) {
+          game.stormFlashTimer = 2.6 + Math.random() * 2.2;
+          game.lightningFlash = 0.72;
+          HillSFX.thunderAndRain();
+        }
+      } else {
+        game.rainFade = Math.max(0, game.rainFade - dt * 1.35);
+      }
+      if (game.lightningFlash > 0) game.lightningFlash = Math.max(0, game.lightningFlash - dt * 2.6);
+
+      // Animated windshield wiper sweep & soft swish SFX while driving through the dark rain!
+      if (game.wipersOn && game.rainFade > 0.08) {
+        game.wiperPhase += dt * 7.2;
+        game.wiperSfxTimer -= dt;
+        if (game.wiperSfxTimer <= 0 && game.phase === 'drive') {
+          game.wiperSfxTimer = 1.25;
+          HillSFX.wiperSwish();
+        }
+      }
+
+      if (game.carHop > 0) game.carHop = Math.max(0, game.carHop - dt * 2.4);
+      if (game.carSpin > 0) game.carSpin = Math.max(0, game.carSpin - dt * 2.0);
+
+      // Update flying tool arc
+      if (game.flyingTool) {
+        game.flyingTool.t += dt * 3.4;
+        if (game.flyingTool.t >= 1) {
+          const cb = game.flyingTool.onDone;
+          game.flyingTool = null;
+          if (cb) cb();
+        }
+      }
+
+      // ---------------- RENDER SEAMLESS SCROLLING WORLD ----------------
+      ctx.clearRect(0, 0, w, h);
+
+      if (scrollBg.complete && scrollBg.naturalWidth) {
+        const bgH = h;
+        const bgW = Math.max(w, h * (scrollBg.naturalWidth / scrollBg.naturalHeight));
+        const offset = -((game.worldX * 0.92) % bgW);
+        ctx.drawImage(scrollBg, offset, 0, bgW + 1, bgH);
+        ctx.drawImage(scrollBg, offset + bgW, 0, bgW + 1, bgH);
+      } else {
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Render Collectible Golden Road Star-Coins (Nano Banana 3 prop-roadstar.webp!)
+      for (const c of game.roadCoins) {
+        if (c.taken) continue;
+        const sx = jeepX + (c.wx - game.worldX);
+        if (sx < -60 || sx > w + 80) continue;
+        const cy = roadY - 46 + c.yOff + Math.sin(now * 0.006 + c.wx * 0.01) * 7;
+        if (roadStarImg.complete && roadStarImg.naturalWidth) {
+          ctx.drawImage(roadStarImg, sx - 24, cy - 24, 48, 48);
+        }
+        // Scoop up star-coin as Kancil drives right through it!
+        if (Math.abs(sx - jeepX) < 58) {
+          c.taken = true;
+          DSAudio.playCoin();
+          addStars(1, sx, cy);
+          spawnBurst(sx, cy, ['#fde047', '#ffffff', '#4ade80'], 10);
+        }
+      }
+
+      // Render Bamboo & Hibiscus Golden Summit Archway at SUMMIT_X (Back Layer)!
+      const archX = jeepX + (SUMMIT_X - game.worldX) + 55;
+      if (archX > -280 && archX < w + 320 && summitArch.complete && summitArch.naturalWidth) {
+        const archH = Math.min(h * 0.56, 310);
+        const archW = archH * (summitArch.naturalWidth / summitArch.naturalHeight);
+        ctx.drawImage(summitArch, archX - archW / 2, roadY + 24 - archH, archW, archH);
+      }
+
+      // Render All Visible Road Obstacles Grounded Directly on the Scrolling Road!
+      const vehWRef = Math.min(w * 0.26, 236);
+      MISSIONS.forEach((m, idx) => {
+        const sx = jeepX + (m.worldX - game.worldX);
+        if (sx < -260 || sx > w + 260) return;
+        const im = sprites[m.obsImg];
+        if (!im || !im.complete || !im.naturalWidth) return;
+
+        const solved = game.solvedMap[m.id];
+        const baseSz = Math.min(w * 0.19, 175) * m.obsScale;
+        const asp = im.naturalWidth / im.naturalHeight;
+        const dw = baseSz;
+        const dh = dw / asp;
+        const sy = roadY + m.obsYOff - dh * 0.34;
+
+        // Pulsing golden target ring right around the active obstacle!
+        if (!solved && game.phase === 'encounter' && idx === game.nextIdx) {
+          const pulse = 1 + Math.sin(now * 0.009) * 0.12;
+          ctx.save();
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(sx, roadY + 14, dw * 0.54 * pulse, 18 * pulse, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // ---- 1. LOG: Hand Saw Cutting Wood + Golden Pulley Winch Hauling Log Off Road ----
+        if (solved && m.id === 'log') {
+          const a = solved.anim;
+          if (a < 0.52) {
+            // Phase A (0..0.52): Vigorous hand saw sawing back-and-forth across the log!
+            const p = a / 0.52;
+            const vib = Math.sin(p * Math.PI * 10) * 3.5;
+            if (Math.floor(p * 4) > solved.chipsDone) {
+              solved.chipsDone = Math.floor(p * 4);
+              spawnBurst(sx, sy - 6, ['#d97706', '#fde68a', '#78350f'], 7);
+            }
+            ctx.save();
+            ctx.translate(sx + vib * 0.4, sy);
+            ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+            // Cut groove highlight
+            ctx.strokeStyle = '#fef3c7';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -dh * 0.32);
+            ctx.lineTo(0, -dh * 0.32 + dh * 0.52 * p);
+            ctx.stroke();
+            const sawIm = sprites['fx-saw'];
+            if (sawIm && sawIm.complete && sawIm.naturalWidth) {
+              const sw = 104, sh = sw * (sawIm.naturalHeight / sawIm.naturalWidth);
+              ctx.save();
+              ctx.translate(Math.sin(p * Math.PI * 9) * 26 + 10, -dh * 0.42 + p * 16);
+              ctx.rotate(-0.22 + Math.sin(p * Math.PI * 9) * 0.08);
+              ctx.drawImage(sawIm, -sw / 2, -sh / 2, sw, sh);
+              ctx.restore();
+            }
+            ctx.restore();
+          } else {
+            // Phase B (0.52..1.0): Pulley rope hooks cut log & hauls it rolling off the roadside!
+            const p = (a - 0.52) / 0.48;
+            const logX = sx + p * 185;
+            const logY = sy - Math.sin(p * Math.PI) * 76 - p * 38;
+            const alpha = Math.max(0, 1 - p * 1.15);
+            if (alpha > 0.02) {
+              // Taut braided golden pulley rope from Kancil's front bumper winch to the log
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              const anchorX = jeepX + vehWRef * 0.42;
+              const anchorY = roadY - 12;
+              ctx.strokeStyle = '#78350f';
+              ctx.lineWidth = 6;
+              ctx.beginPath();
+              ctx.moveTo(anchorX, anchorY);
+              ctx.lineTo(logX, logY);
+              ctx.stroke();
+              ctx.strokeStyle = '#facc15';
+              ctx.lineWidth = 2.8;
+              ctx.setLineDash([8, 6]);
+              ctx.lineDashOffset = -p * 90;
+              ctx.beginPath();
+              ctx.moveTo(anchorX, anchorY);
+              ctx.lineTo(logX, logY);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              // Pulley wheel badge at hitch point
+              ctx.fillStyle = '#f59e0b';
+              ctx.strokeStyle = '#163a2e';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.arc(anchorX, anchorY, 10, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              // Rolling log hauled aside
+              ctx.translate(logX, logY);
+              ctx.rotate(p * 3.8);
+              ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+              ctx.restore();
+            }
+          }
+          return;
+        }
+
+        // ---- 2. BRIDGE: Saw Trims Timber Plank + Claw Hammer Nails 3 Rhythmic Strikes! ----
+        if (solved && m.id === 'bridge') {
+          const a = solved.anim;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+          const pl = sprites['tool-plank'];
+          if (pl && pl.complete && pl.naturalWidth) {
+            const pw = dw * 0.58, ph = pw * (pl.naturalHeight / pl.naturalWidth);
+            const dropP = Math.min(1, a / 0.36);
+            const plankY = -ph * 0.42 - (1 - dropP) * 58;
+            ctx.drawImage(pl, -pw / 2, plankY, pw, ph);
+
+            // Phase A (0..0.38): Hand saw trims plank cleanly to fit the gap
+            if (a < 0.38) {
+              const p = a / 0.38;
+              const sawIm = sprites['fx-saw'];
+              if (sawIm && sawIm.complete && sawIm.naturalWidth) {
+                const sw = 94, sh = sw * (sawIm.naturalHeight / sawIm.naturalWidth);
+                ctx.save();
+                ctx.translate(pw * 0.32 + Math.sin(p * Math.PI * 7) * 18, plankY - 12);
+                ctx.rotate(-0.18);
+                ctx.drawImage(sawIm, -sw / 2, -sh / 2, sw, sh);
+                ctx.restore();
+              }
+            } else if (a < 0.96) {
+              // Phase B (0.38..0.96): Claw hammer swings 3 crisp nail strikes!
+              const hp = (a - 0.38) / 0.58;
+              const strikeIdx = Math.min(2, Math.floor(hp * 3));
+              const sub = (hp * 3) % 1;
+              if (strikeIdx + 1 > solved.hitsDone && sub > 0.52) {
+                solved.hitsDone = strikeIdx + 1;
+                spawnBurst(sx + (strikeIdx - 1) * 24, sy + plankY + 6, ['#fde047', '#ffffff', '#fb923c'], 10);
+              }
+              const swing = Math.sin(sub * Math.PI);
+              const hamIm = sprites['fx-hammer'];
+              if (hamIm && hamIm.complete && hamIm.naturalWidth) {
+                const hw = 92, hh = hw * (hamIm.naturalHeight / hamIm.naturalWidth);
+                ctx.save();
+                ctx.translate((strikeIdx - 1) * 24 + 28, plankY - 26);
+                ctx.rotate(-0.95 + swing * 1.15);
+                ctx.drawImage(hamIm, -hw * 0.72, -hh * 0.65, hw, hh);
+                ctx.restore();
+              }
+            }
+          }
+          ctx.restore();
+          return;
+        }
+
+        // ---- 3. RAIN: Storm Cloud Stays Overhead Throughout the Dark Rain Stretch! ----
+        if (m.id === 'rain') {
+          if (solved) {
+            // Keep storm cloud drifting overhead while Kancil drives in rain (until rainFade drops!)
+            if (game.rainFade > 0.05) {
+              ctx.save();
+              ctx.globalAlpha = game.rainFade * 0.92;
+              const cloudX = Math.max(w * 0.52, Math.min(w * 0.78, sx));
+              ctx.drawImage(im, cloudX - dw / 2, sy - dw * 0.08, dw * 1.1, dh * 1.1);
+              ctx.restore();
+            }
+            return;
+          }
+        }
+
+        // ---- 4. FLAT TIRE: Air Pump Pumping 3 Strokes + Tire Inflating & Bouncing! ----
+        if (solved && m.id === 'tire') {
+          const a = solved.anim;
+          const p = Math.min(1, a / 0.85);
+          const pumpWave = Math.sin(p * Math.PI * 6); // 3 full pump strokes
+          if (Math.floor(p * 3) + 1 > solved.puffsDone && a < 0.85) {
+            solved.puffsDone = Math.floor(p * 3) + 1;
+            spawnBurst(sx, sy, ['#e0f2fe', '#ffffff', '#7dd3fc'], 8);
+          }
+          const alpha = a < 0.85 ? 1 : Math.max(0, 1 - (a - 0.85) / 0.15);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(sx, sy);
+          // Inflating flat tire grows fuller & bounces with each pump stroke!
+          const scX = 0.92 + p * 0.24 + Math.max(0, pumpWave) * 0.07;
+          const scY = 0.78 + p * 0.36 + Math.max(0, pumpWave) * 0.1;
+          ctx.save();
+          ctx.scale(scX, scY);
+          ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+          // Animated air pump beside the wheel pumping up & down!
+          const pumpIm = sprites['tool-pump'];
+          if (pumpIm && pumpIm.complete && pumpIm.naturalWidth && a < 0.88) {
+            const pmw = 88, pmh = pmw * (pumpIm.naturalHeight / pumpIm.naturalWidth);
+            ctx.save();
+            ctx.translate(-dw * 0.55, 8);
+            ctx.scale(1, 0.86 + Math.abs(pumpWave) * 0.22);
+            ctx.drawImage(pumpIm, -pmw / 2, -pmh, pmw, pmh);
+            ctx.restore();
+            // White air puff ring
+            if (pumpWave > 0.3) {
+              ctx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.arc(-dw * 0.12, 0, 10 + pumpWave * 18, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+          return;
+        }
+
+        // ---- 5. FORK: Signpost + Glowing Emerald-Gold Safe Route Arrow! ----
+        if (solved && m.id === 'fork') {
+          const a = solved.anim;
+          ctx.save();
+          ctx.translate(sx, sy);
+          const pop = 1 + Math.sin(Math.min(1, a * 1.4) * Math.PI) * 0.14;
+          ctx.scale(pop, pop);
+          ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+          const arrIm = sprites['fx-arrow'];
+          if (arrIm && arrIm.complete && arrIm.naturalWidth) {
+            const aw = 114, ah = aw * (arrIm.naturalHeight / arrIm.naturalWidth);
+            const bob = Math.sin(now * 0.012) * 8;
+            ctx.save();
+            ctx.translate(14 + Math.min(1, a * 2) * 18, -dh * 0.62 + bob);
+            ctx.shadowColor = '#4ade80';
+            ctx.shadowBlur = 18;
+            ctx.drawImage(arrIm, -aw / 2, -ah / 2, aw, ah);
+            ctx.restore();
+          }
+          ctx.restore();
+          return;
+        }
+
+        // ---- 6. FUEL STATION: Refuel Hose + Live E->F Fuel Gauge Filling 0..100%! ----
+        if (solved && m.id === 'fuel') {
+          const a = solved.anim;
+          ctx.save();
+          ctx.translate(sx, sy);
+          const pop = 1 + Math.sin(Math.min(1, a * 1.4) * Math.PI) * 0.1;
+          ctx.scale(pop, pop);
+          ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+
+          if (a < 0.72) {
+            const fp = Math.min(1, a / 0.62);
+            // Curved rubber fuel hose connecting hill pump to Kancil's tank!
+            const hoseEndX = jeepX + vehWRef * 0.12;
+            const hoseEndY = roadY - 22;
+            ctx.save();
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(sx - dw * 0.24, sy + 6);
+            ctx.quadraticCurveTo((sx + hoseEndX) * 0.5, roadY + 26, hoseEndX, hoseEndY);
+            ctx.stroke();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([7, 7]);
+            ctx.lineDashOffset = -fp * 80;
+            ctx.beginPath();
+            ctx.moveTo(sx - dw * 0.24, sy + 6);
+            ctx.quadraticCurveTo((sx + hoseEndX) * 0.5, roadY + 26, hoseEndX, hoseEndY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Live Rising E -> F Fuel Gauge Bar right above the pump!
+            const gw = 128, gh = 22;
+            const gx = sx - gw / 2, gy = sy - dh * 0.68;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(gx, gy, gw, gh, 11);
+            else ctx.rect(gx, gy, gw, gh);
+            ctx.fill();
+            ctx.stroke();
+            const fillCol = fp < 0.4 ? '#f97316' : (fp < 0.85 ? '#facc15' : '#22c55e');
+            ctx.fillStyle = fillCol;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(gx + 4, gy + 4, Math.max(8, (gw - 8) * fp), gh - 8, 7);
+            else ctx.rect(gx + 4, gy + 4, Math.max(8, (gw - 8) * fp), gh - 8);
+            ctx.fill();
+            ctx.font = '900 13px "Baloo 2", system-ui, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.fillText('E', gx + 8, gy + 15);
+            ctx.textAlign = 'right';
+            ctx.fillText('F', gx + gw - 8, gy + 15);
+            ctx.restore();
+          }
+          return;
+        }
+
+        // Default unsolved obstacle rendering
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      });
+
+      // Dust & Turbo Exhaust Trails Behind Vehicle
+      if (game.speed > 40 && Math.random() < 0.65) {
+        game.dust.push({
+          x: jeepX - 78,
+          y: roadY + 12 + (Math.random() - 0.5) * 10,
+          r: game.turboTimer > 0 ? 11 : 7,
+          color: game.turboTimer > 0 ? '#fde047' : '#fef3c7',
+          life: 1,
+        });
+      }
+      game.dust = game.dust.filter((d) => d.life > 0.05);
+      for (const d of game.dust) {
+        d.life -= dt * 2.4;
+        d.x -= (game.speed * 0.55 + 40) * dt;
+        d.y -= 18 * dt;
+        ctx.save();
+        ctx.globalAlpha = d.life * 0.58;
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r * (1.8 - d.life * 0.7), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw Kancil's Close-Up 4x4 Expedition Vehicle on the Cobblestone Road!
+      const vehIm = sprites[saved.vehicle] || sprites.jeep;
+      let vehDrawY = roadY;
+      let vehDrawW = vehWRef;
+      let vehDrawH = 150;
+      if (vehIm && vehIm.complete && vehIm.naturalWidth) {
+        vehDrawW = vehWRef;
+        vehDrawH = vehDrawW * (vehIm.naturalHeight / vehIm.naturalWidth);
+        const moving = game.speed > 12;
+        const rumble = moving ? Math.sin(now * 0.032) * 3.8 : Math.sin(now * 0.006) * 1.8;
+        const jump = Math.sin(game.carHop * Math.PI) * 30;
+        const accelTilt = game.speed > 60 ? -0.045 : 0;
+
+        // Smooth flat-tire tilt recovery during Air Pump inflation!
+        const tireSolved = game.solvedMap.tire;
+        let flatTilt = 0;
+        if (game.phase === 'encounter' && MISSIONS[game.nextIdx]?.isTilted) {
+          flatTilt = 0.12;
+        } else if (tireSolved && tireSolved.anim < 0.85) {
+          flatTilt = 0.12 * (1 - tireSolved.anim / 0.85);
+        }
+
+        vehDrawY = roadY + 18 - vehDrawH * 0.48 + rumble - jump;
+
+        // Ground shadow on cobblestone road
+        ctx.fillStyle = 'rgba(15, 36, 22, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(jeepX, roadY + 20, vehDrawW * 0.44, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(jeepX, vehDrawY);
+        ctx.rotate(accelTilt + flatTilt + Math.sin(game.carSpin * Math.PI) * 0.5);
+
+        // Bespoke Roaring Turbo Exhaust Flame Sprite behind Tailpipe!
+        const fuelSolved = game.solvedMap.fuel;
+        const showTurbo = game.turboTimer > 0 && (!fuelSolved || fuelSolved.anim > 0.56);
+        if (showTurbo) {
+          const tbIm = sprites['fx-turbo'];
+          if (tbIm && tbIm.complete && tbIm.naturalWidth) {
+            const pulse = 0.92 + Math.sin(now * 0.045) * 0.18;
+            const tw = vehDrawW * 0.54 * pulse;
+            const th = tw * (tbIm.naturalHeight / tbIm.naturalWidth);
+            ctx.drawImage(tbIm, -vehDrawW * 0.48 - tw * 0.82, vehDrawH * 0.14 - th * 0.5, tw, th);
+          }
+        }
+
+        ctx.drawImage(vehIm, -vehDrawW / 2, -vehDrawH / 2, vehDrawW, vehDrawH);
+        ctx.restore();
+      }
+
+      // Live Extended Dark Highland Rainstorm + Lightning Flash (300m -> 400m!)
+      if (game.rainFade > 0.02) {
+        ctx.save();
+        // Rich stormy twilight sky tint that genuinely darkens the road
+        ctx.fillStyle = `rgba(10, 24, 52, ${0.46 * game.rainFade})`;
+        ctx.fillRect(0, 0, w, h);
+
+        // Dramatic brief lightning flash synchronized with thunder rumble
+        if (game.lightningFlash > 0.02) {
+          ctx.fillStyle = `rgba(224, 242, 254, ${0.38 * game.lightningFlash * game.rainFade})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Twin Golden Headlight Beams Cutting Brightly THROUGH the Dark Storm!
+        if (game.headlightsOn) {
+          const hlX = jeepX + vehDrawW * 0.40;
+          const hlY = vehDrawY + vehDrawH * 0.08;
+          const beamLen = Math.min(w * 0.55, 480);
+          const grad = ctx.createLinearGradient(hlX, hlY, hlX + beamLen, hlY);
+          grad.addColorStop(0, `rgba(254, 249, 195, ${0.78 * game.rainFade})`);
+          grad.addColorStop(0.45, `rgba(253, 224, 71, ${0.44 * game.rainFade})`);
+          grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(hlX, hlY - 10);
+          ctx.lineTo(hlX + beamLen, hlY - vehDrawH * 0.52);
+          ctx.lineTo(hlX + beamLen, hlY + vehDrawH * 0.48);
+          ctx.lineTo(hlX, hlY + 14);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bright glowing headlight lamp bulb dot
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath();
+          ctx.arc(hlX, hlY, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Animated Sweeping Windshield Wiper Blade Swishing Over Kancil's Windshield!
+        if (game.wipersOn) {
+          const wpX = jeepX + vehDrawW * 0.16;
+          const wpY = vehDrawY - vehDrawH * 0.05;
+          const ang = -Math.PI * 0.56 + Math.sin(game.wiperPhase) * 0.62;
+          ctx.save();
+          // Soft cleared cyan windshield wipe fan glow
+          ctx.strokeStyle = `rgba(186, 230, 253, ${0.48 * game.rainFade})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(wpX, wpY, 34, -Math.PI * 0.92, -Math.PI * 0.18);
+          ctx.stroke();
+          // Sweeping wiper blade arm
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(wpX, wpY);
+          ctx.lineTo(wpX + Math.cos(ang) * 36, wpY + Math.sin(ang) * 36);
+          ctx.stroke();
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(wpX + Math.cos(ang) * 14, wpY + Math.sin(ang) * 14);
+          ctx.lineTo(wpX + Math.cos(ang) * 36, wpY + Math.sin(ang) * 36);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Pouring diagonal highland rain streaks
+        ctx.strokeStyle = `rgba(186, 230, 253, ${0.74 * game.rainFade})`;
+        ctx.lineWidth = 2.3;
+        for (const rd of game.rainDrops) {
+          rd.y = (rd.y + dt * rd.spd) % 1;
+          rd.x = (rd.x - dt * 0.28 + 1) % 1;
+          ctx.beginPath();
+          ctx.moveTo(rd.x * w, rd.y * h);
+          ctx.lineTo(rd.x * w - 11, rd.y * h + 24);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Flying Tool Arc Animation
+      if (game.flyingTool) {
+        const ft = game.flyingTool;
+        const ease = 1 - Math.pow(1 - Math.min(1, ft.t), 3);
+        const fx = ft.sx + (ft.tx - ft.sx) * ease;
+        const fy = ft.sy + (ft.ty - ft.sy) * ease - Math.sin(ease * Math.PI) * 84;
+        const fim = sprites[ft.img];
+        if (fim && fim.complete) {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.rotate(ease * 0.35);
+          ctx.drawImage(fim, -38, -38, 76, 76);
+          ctx.restore();
+        }
+      }
+
+      // Particles, Flying Stars & +1/+6 Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(p.x, p.y, p.size, p.color);
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.7;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (54 - fs.x) * ease;
+        const fy = fs.y + (26 - fs.y) * ease - Math.sin(ease * Math.PI) * 34;
+        if (starImg.complete && starImg.naturalWidth) {
+          const sz = 30 - ease * 8;
+          ctx.drawImage(starImg, fx - sz / 2, fy - sz / 2, sz, sz);
+        }
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 44 * dt; fp.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 24px "Baloo 2", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. Gas Pedal Controls (Hold Pedal, Tap Road, or ArrowRight / Space!)
+    // ------------------------------------------------------------------
+    function pressGas() {
+      if (game.screen !== 'play' || game.phase !== 'drive') return;
+      DSAudio.unlock();
+      game.gasHeld = true;
+      game.tapBoost = Math.max(game.tapBoost, 1.1);
+      el.btnGasPedal.classList.add('is-pressed');
+    }
+    function releaseGas() {
+      game.gasHeld = false;
+      el.btnGasPedal.classList.remove('is-pressed');
+    }
+
+    el.btnGasPedal.addEventListener('pointerdown', (e) => { e.preventDefault(); pressGas(); });
+    el.btnGasPedal.addEventListener('click', pressGas);
+    el.canvas.addEventListener('pointerdown', () => { if (game.phase === 'drive') pressGas(); });
+    window.addEventListener('pointerup', releaseGas);
+    window.addEventListener('pointercancel', releaseGas);
+
+    window.addEventListener('keydown', (e) => {
+      if (game.screen === 'play' && game.phase === 'drive' && (e.code === 'ArrowRight' || e.code === 'Space')) {
+        e.preventDefault();
+        pressGas();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowRight' || e.code === 'Space') releaseGas();
+    });
+
+    // ------------------------------------------------------------------
+    // 10. Wire Hub, Play, Win, Gated Ruang Ibu Bapa & R&D Stack
+    // ------------------------------------------------------------------
+    el.btnVehHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playBoost(1);
+      el.btnVehHero.classList.remove('is-rev');
+      void el.btnVehHero.offsetWidth;
+      el.btnVehHero.classList.add('is-rev');
+    });
+
+    el.btnStartClimb.addEventListener('click', startAdventure);
+    el.btnSpeakCue.addEventListener('click', () => { DSAudio.unlock(); DSAudio.playSnap(); speakCurrentCue(); });
+    el.btnClimbAgain.addEventListener('click', startAdventure);
+    el.btnOpenHub.addEventListener('click', () => { DSAudio.playSnap(); showScreen('hub'); });
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => { syncParentDrawer(); el.parentDialog.showModal(); },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.screen === 'play' && game.phase === 'encounter') enterEncounter(game.nextIdx);
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        if (!Array.isArray(saved.ownedVehicles)) saved.ownedVehicles = ['jeep'];
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('hub');
+        syncHubUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && game.phase === 'encounter' && el.toolboxDock.children[idx]) {
+          el.toolboxDock.children[idx].click();
+        }
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => { if (game.screen === 'play') startLoop(); });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncHubUI();
+      if (game.screen === 'play' && game.phase === 'encounter') enterEncounter(game.nextIdx);
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+
+    DSI18n.applyDOM();
+    syncHubUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('ekspedisi-jip-bijak', 'Ekspedisi Jip Bijak', 'Smart Jeep Expedition');</script>
+</body>
+</html>

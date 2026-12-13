@@ -846,7 +846,7 @@
     'kenal-jawi': 'gold', 'kenal-abc': 'pink', 'wira-matematik': 'blue', 'hikayat-sungai': 'teal',
     'wonder-island': 'pink', 'kembara-malaysia': 'orange', 'boss-gerai': 'orange', 'street-venture': 'orange',
     'ember-code': 'purple', 'nakhoda-jawi': 'gold', 'robot-rumble': 'purple', 'robot-rumble-3d': 'blue',
-    'taman-sekata': 'gold', 'ashes-of-the-veyr': 'purple', 'lembah-embun': 'mint', 'awanara': 'mint',
+    'taman-sekata': 'gold', 'kotak-cilik': 'gold', 'ashes-of-the-veyr': 'purple', 'lembah-embun': 'mint', 'awanara': 'mint',
     'misi-selamat-ubat': 'teal', 'skuad-penjaga-sungai': 'blue'
   };
   const PIN_KEY = 'ds_parent_pin_v1';
@@ -1529,7 +1529,7 @@
       `<div class="plan-title-chips">${paidGames.map((g) => `<span class="plan-title-chip${g.id === 'taman-sekata' || g.id === 'robot-rumble-3d' ? ' is-new' : ''}">${esc(g.name)}</span>`).join('')}</div>` +
     `</div>` +
     `<div class="plan-meta-line is-bonus">🎁 Bonus percuma: <b>${bonusGames.map((g) => esc(g.name)).join(', ') || 'Street Venture'}</b> (terbuka automatik bersama lesen Boss Gerai) + 4 game percuma selamanya</div>` +
-    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Judul remaja (<a href="/remaja/"><b>Zon Remaja /remaja/</b></a>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.</div>`;
+    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Hab 11-dalam-1 <b>Kotak Cilik S.A.I</b> (RM29.90), judul remaja (<a href="/remaja/"><b>Zon Remaja /remaja/</b></a>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.</div>`;
   $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture) (${DS.rm(P.price)}).`);
   $('waNo').textContent = DS.whatsappText;
 

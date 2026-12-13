@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pecut Kata Kancil — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Pecut Kata Kancil — Playable 3-Lane Kampung Road + Garaj Kancil Toy Studio
+       Zero-quiz stealth-learning design for Malaysian kids ages 4–6
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0b4f3c;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .game-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+    }
+
+    /* ==================== SHARED FLOATING MINIMAL HUD ==================== */
+    .lk-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 30;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .lk-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .lk-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .lk-sq-btn:active { transform: translateY(4px); }
+
+    .lk-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .lk-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .lk-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .lk-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .lk-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #163a2e;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+
+    .lk-star-badge.is-bump {
+      transform: scale(1.16);
+    }
+
+    /* ==================== SCREEN 1: GARAJ KANCIL ==================== */
+    .garage-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: #c99255 url("./assets/bg-garage.webp") center center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+    }
+
+    /* Rustic Wooden Hanging Signboard ("GARAJ KANCIL") */
+    .garage-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #c68544 0%, #9b5e26 100%);
+      border: 3px solid #4d290c;
+      border-radius: 16px;
+      padding: 8px 24px;
+      color: #fff8e7;
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #4d290c;
+      box-shadow: 0 6px 0 #5b3210, 0 10px 18px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      pointer-events: none;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .garage-sign .ds-jawi-block {
+      font-size: 0.72em;
+      color: #ffe8a3;
+      text-shadow: none;
+      margin-top: 2px;
+    }
+
+    .garage-layout {
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .garage-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 10px;
+      }
+    }
+
+    /* Live Interactive Kart on Wooden Turntable */
+    .garage-stage {
+      position: relative;
+      height: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 5%;
+    }
+
+    .garage-kart-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      width: min(410px, 78vw);
+      max-height: 58dvh;
+      display: grid;
+      place-items: center;
+      animation: kartIdle 2.8s ease-in-out infinite;
+    }
+
+    .garage-kart-btn.is-honk {
+      animation: kartHop 0.42s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    @keyframes kartIdle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.01, 0.99); }
+    }
+
+    @keyframes kartHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(4px) scale(1.08, 0.9); }
+      58% { transform: translateY(-20px) scale(0.95, 1.07); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .garage-kart-shadow {
+      position: absolute;
+      bottom: 6%;
+      left: 12%;
+      right: 12%;
+      height: 15%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(61, 34, 9, 0.42) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .garage-kart-img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      max-height: 52dvh;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(45, 25, 6, 0.25));
+    }
+
+    /* Sticker Decal Badge Physically Placed on the Kart Side Door */
+    .garage-kart-decal {
+      position: absolute;
+      left: 33%;
+      bottom: 26%;
+      width: 14%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2.5px solid #163a2e;
+      border-radius: 50%;
+      padding: 4px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.22);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .garage-kart-decal svg { width: 100%; height: 100%; }
+
+    .garage-tap-hint {
+      position: absolute;
+      bottom: 2%;
+      background: rgba(255, 248, 231, 0.92);
+      border: 2px solid #f2b134;
+      color: #4d290c;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+
+    .garage-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-note {
+      position: absolute;
+      font-size: 1.8rem;
+      font-weight: 900;
+      animation: floatUp 0.95s ease-out forwards;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -88px) scale(1.25) rotate(12deg); }
+    }
+
+    /* Right-Side Cream-and-Gold Toy Tray (Matches Mockup #2) */
+    .toy-tray {
+      background: #fff9eb;
+      border: 5px solid #f2b134;
+      border-radius: 30px;
+      padding: 16px 16px 18px;
+      box-shadow:
+        inset 0 0 0 2px #fff2cc,
+        0 9px 0 #b87900,
+        0 18px 34px rgba(45, 24, 5, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      width: 100%;
+      max-width: 410px;
+      justify-self: center;
+    }
+
+    @media (max-width: 760px) {
+      .toy-tray {
+        padding: 12px;
+        gap: 9px;
+        border-radius: 24px;
+      }
+    }
+
+    .tray-row-paints {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .paint-dot {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3.5px solid #163a2e;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 5px 0 rgba(22, 58, 46, 0.32), inset 0 6px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    @media (max-width: 760px) {
+      .paint-dot { width: 48px; height: 48px; }
+    }
+
+    .paint-dot:active { transform: translateY(3px) scale(0.95); }
+    .paint-dot[aria-pressed="true"] {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px #f2b134, 0 5px 0 rgba(22, 58, 46, 0.32);
+    }
+
+    .paint-gold    { background: linear-gradient(180deg, #ffd166, #f59e0b); }
+    .paint-emerald { background: linear-gradient(180deg, #4ade80, #16a34a); }
+    .paint-red     { background: linear-gradient(180deg, #fb7185, #dc2626); }
+    .paint-sky     { background: linear-gradient(180deg, #7dd3fc, #0284c7); }
+
+    .paint-dot.is-locked,
+    .horn-tile.is-locked {
+      filter: saturate(0.55) brightness(0.92);
+    }
+
+    .item-price-tag {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #163a2e;
+      color: #ffd166;
+      border: 2px solid #f2b134;
+      font-size: 0.7rem;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .is-affordable {
+      animation: affordPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 177, 52, 0.7), 0 5px 0 rgba(22, 58, 46, 0.32); }
+      50% { box-shadow: 0 0 0 6px rgba(242, 177, 52, 0.25), 0 5px 0 rgba(22, 58, 46, 0.32); }
+    }
+
+    .tray-row-horns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .horn-tile {
+      min-height: 70px;
+      border-radius: 20px;
+      border: 3px solid #163a2e;
+      padding: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    @media (max-width: 760px) {
+      .horn-tile { min-height: 56px; padding: 6px; }
+    }
+
+    .horn-tile svg { width: 46px; height: 46px; display: block; }
+    .horn-tile:active { transform: translateY(4px); }
+
+    .horn-duck { background: linear-gradient(180deg, #60c8e8, #2c9cc4); box-shadow: 0 6px 0 #1b6d8c; }
+    .horn-bell { background: linear-gradient(180deg, #ffd447, #f5a623); box-shadow: 0 6px 0 #b87308; }
+    .horn-bus  { background: linear-gradient(180deg, #f87171, #dc2626); box-shadow: 0 6px 0 #991b1b; }
+
+    .horn-tile[aria-pressed="true"] {
+      outline: 4px solid #16a34a;
+      outline-offset: 2px;
+    }
+
+    .tray-row-stickers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .sticker-tile {
+      aspect-ratio: 1;
+      min-height: 56px;
+      border-radius: 16px;
+      border: 2.5px solid #d6c3a3;
+      background: #ffffff;
+      padding: 6px;
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 #d6c3a3;
+      transition: transform 0.1s ease;
+    }
+
+    .sticker-tile svg { width: 84%; height: 84%; }
+    .sticker-tile:active { transform: translateY(3px); }
+    .sticker-tile[aria-pressed="true"] {
+      border-color: #16a34a;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 3px #4ade80, 0 4px 0 #15803d;
+    }
+
+    .sticker-tile.is-locked {
+      opacity: 0.62;
+      filter: grayscale(0.75);
+      cursor: pointer;
+    }
+
+    .sticker-lock-pill {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: #163a2e;
+      color: #ffd166;
+      font-size: 0.66rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 1px 5px;
+    }
+
+    /* Compact 3-Icon Mode Selector inside Tray */
+    .tray-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tray-mode-pill {
+      min-height: 44px;
+      border-radius: 14px;
+      border: 2px solid #d6c3a3;
+      background: #fff3d6;
+      color: #4d290c;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 6px;
+    }
+
+    .tray-mode-pill[aria-pressed="true"] {
+      background: #0f7a5c;
+      border-color: #073a2c;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #073a2c;
+    }
+
+    /* Giant Glossy Green MAIN! Button */
+    .btn-main-play {
+      min-height: 66px;
+      width: 100%;
+      border-radius: 22px;
+      border: 3.5px solid #123b2e;
+      background: linear-gradient(180deg, #57d979 0%, #2ab559 100%);
+      color: #ffffff;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.5rem, 4vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 0 #146933;
+      box-shadow: 0 7px 0 #167a3a, 0 12px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-main-play:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #167a3a;
+    }
+
+    /* ==================== SCREEN 2: 3-LANE PLAYABLE ROAD ==================== */
+    .race-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    #road-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Fluffy Picture Cloud Floating in Top-Center Sky (Exact Mockup #1) */
+    .sky-cloud-wrap {
+      position: absolute;
+      top: calc(8px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .sky-cloud {
+      position: relative;
+      pointer-events: auto;
+      background: #ffffff;
+      border: 4px solid #8ecae6;
+      border-radius: 48px;
+      padding: 8px 28px 10px;
+      min-width: 170px;
+      max-width: min(310px, 60vw);
+      box-shadow:
+        0 8px 0 rgba(125, 189, 224, 0.45),
+        0 14px 24px rgba(15, 76, 58, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .sky-cloud.is-pop {
+      transform: scale(1.1);
+      border-color: #3fbf7f;
+    }
+
+    .cloud-art {
+      width: clamp(54px, 9.5dvh, 78px);
+      height: clamp(54px, 9.5dvh, 78px);
+      display: grid;
+      place-items: center;
+    }
+
+    .cloud-art svg { width: 100%; height: 100%; display: block; }
+
+    .cloud-word {
+      font-size: clamp(1.2rem, 3.2vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #163a4f;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .cloud-word .slot-blank {
+      color: #dc2626;
+      border-bottom: 3.5px dashed #dc2626;
+      padding: 0 3px;
+    }
+
+    .cloud-word .slot-filled {
+      color: #15803d;
+    }
+
+    .cloud-jawi {
+      margin-top: 2px;
+      background: #0b4f3c;
+      color: #ffe8a3;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 1px 12px;
+      font-size: 1.05rem;
+    }
+
+    .cloud-speak-btn {
+      position: absolute;
+      right: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #163a4f;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1e6b8f, 0 8px 14px rgba(0, 0, 0, 0.2);
+      animation: speakPulse 2.4s ease-in-out infinite;
+    }
+
+    .cloud-speak-btn:active {
+      transform: translateY(calc(-50% + 3px));
+      box-shadow: 0 1px 0 #1e6b8f;
+    }
+
+    @keyframes speakPulse {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-50%) scale(1.07); }
+    }
+
+    /* Head-to-Head Mini Race Track Bar (Anda vs Rakan -> Finish Flag) */
+    .race-mini-track {
+      position: absolute;
+      top: calc(70px + var(--ds-safe-top));
+      left: calc(14px + var(--ds-safe-left));
+      z-index: 25;
+      width: min(260px, 46vw);
+      background: rgba(7, 58, 44, 0.86);
+      border: 2.5px solid #f2b134;
+      border-radius: 18px;
+      padding: 7px 12px 9px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+
+    .race-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffe8a3;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .race-mini-rail {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .race-mini-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3fbf7f 0%, #ffd166 100%);
+      transition: width 0.35s ease;
+    }
+
+    .race-mini-pin {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .race-mini-pin.is-rival {
+      background: #9333ea;
+      color: #ffffff;
+      z-index: 2;
+      top: 15%;
+    }
+
+    .race-mini-pin.is-player {
+      background: #ffb703;
+      color: #163a2e;
+      z-index: 3;
+      top: 85%;
+    }
+
+    .race-mini-flag {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      z-index: 4;
+    }
+
+    /* Quick Traffic-Light Race Countdown Banner */
+    .start-lights {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .start-lights-pill {
+      background: rgba(7, 58, 44, 0.92);
+      color: #ffd166;
+      border: 5px solid #f2b134;
+      border-radius: 30px;
+      padding: 14px 36px;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 900;
+      text-shadow: 0 4px 0 #073a2c;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      animation: lightPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes lightPop {
+      0% { transform: scale(0.55); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Smartboard & Projector high-contrast scaling */
+    html.ds-smartboard .sky-cloud {
+      min-width: 280px;
+      padding: 14px 48px 14px 28px;
+      border-width: 5px;
+    }
+    html.ds-smartboard .cloud-word {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    }
+    html.ds-smartboard .race-mini-track {
+      width: min(330px, 42vw);
+    }
+
+    /* Subtle First-Time Lane Tap Nudge Pill (vanishes once child steers) */
+    .lane-guide-toast {
+      position: absolute;
+      bottom: calc(14px + var(--ds-safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(7, 58, 44, 0.88);
+      color: #fff8e7;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .lane-guide-toast.is-hidden { opacity: 0; }
+
+    /* ==================== CELEBRATION OVERLAY ==================== */
+    .win-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(7, 58, 44, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      background: #fff9eb;
+      border: 5px solid #f2b134;
+      border-radius: 32px;
+      padding: 24px 22px;
+      width: min(460px, 94vw);
+      text-align: center;
+      box-shadow: 0 10px 0 #b87900, 0 24px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .win-stars { font-size: 3rem; letter-spacing: 6px; line-height: 1.1; }
+    .win-title { margin: 0; font-size: 1.8rem; color: #0b4f3c; line-height: 1.15; }
+    .win-sub { margin: 0; font-family: var(--ds-font-body); color: #4a6b5e; font-weight: 600; font-size: 0.96rem; }
+    .win-unlock {
+      background: #fef3c7;
+      border: 2px solid #f2b134;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-weight: 800;
+      color: #78350f;
+    }
+    .win-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* ==================== PARENT / TEACHER SETTINGS DRAWER () ==================== */
+    dialog.parent-dlg {
+      border: 4px solid #f2b134;
+      border-radius: 26px;
+      padding: 18px 20px;
+      width: min(470px, calc(100% - 20px));
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff9eb;
+      color: #123b2e;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+
+    dialog.parent-dlg::backdrop {
+      background: rgba(7, 58, 44, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .parent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .parent-head h2 {
+      margin: 0;
+      font-family: var(--ds-font-display);
+      font-size: 1.32rem;
+    }
+
+    .parent-sec-title {
+      margin: 12px 0 6px;
+      font-family: var(--ds-font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0b4f3c;
+    }
+
+    .parent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1.5px solid #ead9bd;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .parent-toggle {
+      min-height: 44px;
+      min-width: 96px;
+      border-radius: 12px;
+      border: 2px solid #123b2e;
+      background: #ffffff;
+      color: #123b2e;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    .parent-toggle.is-on {
+      background: #0f7a5c;
+      color: #ffffff;
+    }
+
+    .parent-name-input {
+      width: 165px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid #0f7a5c;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .parent-select {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid #0f7a5c;
+      background: #ffffff;
+      color: #123b2e;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .parent-pin-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .parent-pin-input {
+      width: 84px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid #0f7a5c;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .parent-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .lk-ui-ico { width: 26px; height: 26px; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .lk-ui-ico-lg { width: 32px; height: 32px; }
+    .race-mini-dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:#a855f7; border:2px solid #ffffff; }
+    .race-mini-check { display:inline-block; font-size:0.74rem; font-weight:900; padding:1px 6px; border-radius:6px; background:#163a2e; color:#fde047; }
+  
+    /* === Kotak Cilik S.A.I Mobile & Overlap Ergonomics Fix === */
+    html, body, .game-root {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .lane-guide-toast {
+      bottom: calc(10px + var(--ds-safe-bottom));
+      max-width: min(94vw, 480px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.28;
+      padding: 6px 14px;
+      font-size: clamp(0.75rem, 2.6vw, 0.9rem);
+    }
+    @media (min-width: 681px) and (max-width: 980px) {
+      .race-mini-track {
+        width: min(205px, 24vw);
+        padding: 6px 10px 8px;
+      }
+      .sky-cloud {
+        max-width: min(280px, 44vw);
+      }
+    }
+    @media (max-width: 680px) {
+      .lk-hud {
+        inset: calc(8px + var(--ds-safe-top)) 10px auto 10px;
+      }
+      .lk-sq-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        font-size: 1.25rem;
+      }
+      .lk-star-badge {
+        min-height: 44px;
+        padding: 4px 11px 4px 9px;
+        font-size: 1rem;
+      }
+      .garage-sign {
+        top: calc(60px + var(--ds-safe-top));
+        font-size: 1rem;
+        padding: 5px 14px;
+        max-width: calc(100vw - 24px);
+        white-space: normal;
+      }
+      .garage-screen {
+        padding: calc(110px + var(--ds-safe-top)) 12px calc(12px + var(--ds-safe-bottom)) 12px;
+      }
+      .garage-kart-btn {
+        width: min(260px, 68vw);
+        max-height: 32dvh;
+      }
+      .race-mini-track {
+        top: calc(58px + var(--ds-safe-top));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(330px, calc(100vw - 20px));
+        padding: 5px 11px 7px;
+      }
+      .race-mini-head {
+        font-size: 0.72rem;
+        margin-bottom: 4px;
+      }
+      .race-mini-rail {
+        height: 11px;
+      }
+      .sky-cloud-wrap {
+        top: calc(108px + var(--ds-safe-top));
+      }
+      .sky-cloud {
+        min-width: 144px;
+        max-width: min(240px, 66vw);
+        padding: 6px 24px 7px;
+        border-radius: 34px;
+      }
+      .cloud-art {
+        width: 44px;
+        height: 44px;
+      }
+      .cloud-word {
+        font-size: 1.2rem;
+      }
+      .cloud-speak-btn {
+        width: 42px;
+        height: 42px;
+        right: -18px;
+        font-size: 1.15rem;
+      }
+    }
+
+  </style>
+</head>
+<body data-age-tier="early">
+  <div class="game-root">
+    <!-- ==================== MINIMAL CHILD-FRIENDLY TOP HUD ==================== -->
+    <div class="lk-hud">
+      <div class="lk-hud-group">
+        <button type="button" class="lk-sq-btn lk-sq-mango" id="btn-home-back" aria-label="Kembali"><img id="ico-home" class="lk-ui-ico lk-ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt=""><span id="lbl-back" class="hidden" aria-hidden="true">&larr;</span></button>
+        <div class="lk-star-badge" id="hud-star-badge" aria-live="polite" title="Bintang">
+          <span aria-hidden="true">⭐</span>
+          <span class="ds-ltr-num" id="hud-stars">0</span>
+        </div>
+      </div>
+
+      <div class="lk-hud-group">
+        <button type="button" class="lk-sq-btn lk-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa dan Guru" title="Ruang Ibu Bapa &amp; Guru"><img class="lk-ui-ico lk-ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt=""></button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 1: GARAJ KANCIL ==================== -->
+    <section class="garage-screen" id="screen-garage" aria-label="Garaj Kancil">
+      <div class="garage-sign" id="garage-sign">
+        GARAJ KANCIL
+        <span class="ds-jawi-block ds-jawi-only">ڬاراج كنچيل</span>
+      </div>
+
+      <div class="garage-layout">
+        <!-- Left: Live Interactive Kancil Kart on Turntable -->
+        <div class="garage-stage">
+          <div class="garage-fx-layer" id="garage-fx"></div>
+          <button type="button" class="garage-kart-btn" id="btn-garage-kart" aria-label="Tekan kereta untuk hon">
+            <span class="garage-kart-shadow" aria-hidden="true"></span>
+            <img src="./assets/kart-garage-gold.webp" width="420" height="395" decoding="async" alt="Kereta Kancil" class="garage-kart-img" id="garage-kart-img">
+            <span class="garage-kart-decal" id="garage-kart-decal" aria-hidden="true"></span>
+          </button>
+          <div class="garage-tap-hint" id="garage-tap-hint">Sentuh kereta untuk bunyikan hon!</div>
+        </div>
+
+        <!-- Right: Cream-and-Gold Tactile Kid Toy Tray -->
+        <div class="toy-tray" aria-label="Hias Kereta Kancil">
+          <!-- Row 1: 4 Paint Buckets (Shoppable with Stars) -->
+          <div class="tray-row-paints" role="group" aria-label="Warna Kereta" id="paint-tray"></div>
+
+          <!-- Row 2: 3 Funny Playable Toy Horns (Shoppable with Stars) -->
+          <div class="tray-row-horns" role="group" aria-label="Hon Kereta" id="horn-tray"></div>
+
+          <!-- Row 3: 4 Collectible Malaysian Kart Stickers -->
+          <div class="tray-row-stickers" role="group" aria-label="Pelekat Malaysia" id="sticker-tray"></div>
+
+          <!-- Compact Icon Mode Strip (Original 3 Modes) -->
+          <div class="tray-modes" role="group" aria-label="Pilih Litar">
+            <button type="button" class="tray-mode-pill" data-mode="huruf" aria-pressed="true"><span data-i18n="mode.short.huruf">Huruf</span></button>
+            <button type="button" class="tray-mode-pill" data-mode="sukukata" aria-pressed="false"><span data-i18n="mode.short.suku">Suku</span></button>
+            <button type="button" class="tray-mode-pill" data-mode="perkataan" aria-pressed="false"><span data-i18n="mode.short.kata">Kata</span></button>
+          </div>
+
+          <!-- Giant Glossy Play Button -->
+          <button type="button" class="btn-main-play" id="btn-start-race">
+            <span aria-hidden="true">▶</span>
+            <span id="lbl-main-play">MAIN!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: 3-LANE HEAD-TO-HEAD KAMPUNG RACE ==================== -->
+    <section class="race-screen hidden" id="screen-race" aria-label="Litar Pecut Kata Kancil">
+      <canvas id="road-canvas"></canvas>
+
+      <!-- Fluffy Picture Cloud Floating in Top-Center Sky -->
+      <div class="sky-cloud-wrap">
+        <div class="sky-cloud" id="sky-cloud" role="button" tabindex="0" aria-label="Dengar perkataan">
+          <div class="cloud-art" id="cloud-art" aria-hidden="true"></div>
+          <div class="cloud-word" id="cloud-word">_ O L A</div>
+          <div class="cloud-jawi ds-jawi-only" id="cloud-jawi"></div>
+          <button type="button" class="cloud-speak-btn" id="btn-cloud-speak" aria-label="Dengar sebutan"><img class="lk-ui-ico" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt=""></button>
+        </div>
+      </div>
+
+      <!-- Head-to-Head Mini Race Track (Anda vs Rakan -> Finish Flag) -->
+      <div class="race-mini-track" id="race-mini-track" aria-label="Kedudukan perlumbaan">
+        <div class="race-mini-head">
+          <span id="race-mini-label">Pusingan 1 / 8</span>
+          <span id="race-mini-lead">Anda vs Rakan</span>
+        </div>
+        <div class="race-mini-rail">
+          <div class="race-mini-fill" id="race-mini-fill"></div>
+          <span class="race-mini-pin is-rival" id="pin-rival" style="left:4%;" title="Rakan"><span class="race-mini-dot"></span></span>
+          <span class="race-mini-pin is-player" id="pin-player" style="left:4%;" title="Anda">⭐</span>
+          <span class="race-mini-flag race-mini-check" aria-hidden="true">TAMAT</span>
+        </div>
+      </div>
+
+      <!-- Quick Traffic-Light Countdown Banner -->
+      <div class="start-lights hidden" id="start-lights" aria-live="polite">
+        <div class="start-lights-pill" id="start-lights-text">3</div>
+      </div>
+
+      <!-- Subtle First-Touch Hint -->
+      <div class="lane-guide-toast" id="lane-guide-toast">Sentuh mana-mana lorong untuk memandu &amp; pintas Rakan!</div>
+
+      <!-- Finish Celebration Overlay -->
+      <div class="win-overlay hidden" id="win-overlay">
+        <div class="win-card">
+          <div class="win-stars" id="win-stars">⭐⭐⭐</div>
+          <h2 class="win-title" id="win-title">Tahniah! Juara Pecut Kata Kancil!</h2>
+          <p class="win-sub" id="win-sub">+40 ⭐ terkumpul! Jom beli aksesori baharu di Garaj Kancil!</p>
+          <div class="win-unlock hidden" id="win-unlock"></div>
+          <div class="win-btns">
+            <button type="button" class="ds-btn ds-btn-leaf" id="btn-race-again" style="flex:1;min-width:150px;">▶ MAIN LAGI!</button>
+            <button type="button" class="ds-btn ds-btn-mango" id="btn-open-garage" style="flex:1;min-width:150px;">GARAJ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">Ruang Ibu Bapa &amp; Guru</h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <!-- Live Weekly Play & Laplace Mastery Report -->
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title" id="sec-display">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span id="lbl-p-lang">Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span id="lbl-p-quiet">Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span id="lbl-p-music">Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title" id="sec-classroom">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span id="lbl-p-smartboard">Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span id="lbl-p-ephemeral">Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break" id="lbl-p-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name" id="lbl-p-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+    <div class="parent-row">
+      <label for="pt-pin" id="lbl-p-pin">PIN 4-Digit Ibu Bapa</label>
+      <div class="parent-pin-row">
+        <input type="password" inputmode="numeric" maxlength="4" id="pt-pin" class="parent-pin-input" placeholder="••••">
+        <button type="button" class="parent-toggle" id="pt-pin-save" style="min-width:74px;">Simpan</button>
+      </div>
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai </button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. Bilingual BM Baku (Malaysia) / EN + Verified DBP Jawi Dictionary
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'mode.short.huruf': { ms: 'Huruf', en: 'ABC', jawi: 'حروف' },
+      'mode.short.suku':  { ms: 'Suku Kata', en: 'Syllable', jawi: 'سوكو' },
+      'mode.short.kata':  { ms: 'Perkataan', en: 'Words', jawi: 'كات' },
+      'garage.play':      { ms: 'MAIN!', en: 'PLAY!', jawi: 'ماين' },
+      'garage.tapKart':   { ms: 'Sentuh kereta untuk bunyikan hon!', en: 'Tap the kart to honk!', jawi: '' },
+      'race.guide':       { ms: 'Sentuh mana-mana lorong untuk memandu & pintas Rakan!', en: 'Tap any lane to steer & overtake Rakan!', jawi: '' },
+      'race.again':       { ms: '▶ MAIN LAGI!', en: '▶ RACE AGAIN!', jawi: '' },
+      'race.garage':      { ms: 'GARAJ', en: 'GARAGE', jawi: '' },
+      'race.round':       { ms: 'Pusingan {n} / {total}', en: 'Lap {n} / {total}', jawi: '' },
+      'race.leadYou':     { ms: '#1 Di Hadapan!', en: '#1 In Front!', jawi: '' },
+      'race.leadTie':     { ms: 'Sengit vs Rakan!', en: 'Neck & Neck!', jawi: '' },
+      'race.leadRival':   { ms: '#2 Kejar Rakan!', en: '#2 Catch Rakan!', jawi: '' },
+      'race.finish':      { ms: 'GARISAN PENAMAT!', en: 'FINISH LINE!', jawi: '' },
+      'win.title':        { ms: 'Tahniah, Juara {name}!', en: 'Champion {name} Wins!', jawi: 'تهنيئه' },
+      'win.sub':          { ms: 'Pintas Rakan di garisan penamat! +{earned} ⭐ terkumpul untuk Garaj Kancil!', en: 'You beat Rakan to the checkered flag! +{earned} ⭐ earned for Garaj Kancil!', jawi: '' },
+      'win.canBuy':       { ms: 'Bintang cukup untuk beli aksesori baharu di Garaj!', en: 'Enough stars to buy a new upgrade in Garaj!', jawi: '' },
+      'shop.bought':      { ms: 'Berjaya dibeli: {label}!', en: 'Purchased: {label}!', jawi: '' },
+      'shop.needMore':    { ms: 'Perlukan {price} ⭐ untuk beli {label}. Kumpul bintang di litar!', en: 'Need {price} ⭐ for {label}. Grab more stars on the road!', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Crisp Vector Icons & Balanced Garaj Kancil Shop Economy
+    //    (1 race ≈ 35–42 ⭐: ~12 road coins + 18 gate stars + 10 finish bonus)
+    // ------------------------------------------------------------------
+    const PAINT_SHOP = [
+      { id: 'gold',    cls: 'paint-gold',    price: 0,  ms: 'Kuning Emas',      en: 'Mango Gold' },
+      { id: 'emerald', cls: 'paint-emerald', price: 25, ms: 'Hijau Zamrud',     en: 'Emerald Green' },
+      { id: 'red',     cls: 'paint-red',     price: 45, ms: 'Merah Bunga Raya', en: 'Hibiscus Red' },
+      { id: 'sky',     cls: 'paint-sky',     price: 60, ms: 'Biru Langit',      en: 'Sky Blue' },
+    ];
+
+    const HORN_SVGS = {
+      duck: `<svg viewBox="0 0 64 64"><ellipse cx="30" cy="40" rx="18" ry="13" fill="#ffd166" stroke="#163a2e" stroke-width="3.2"/><circle cx="40" cy="24" r="11" fill="#ffd166" stroke="#163a2e" stroke-width="3.2"/><path d="M50 22l10 3-10 4z" fill="#ff7b29" stroke="#163a2e" stroke-width="2.8" stroke-linejoin="round"/><circle cx="43" cy="21" r="2.6" fill="#163a2e"/><path d="M18 39q9 7 18 0" stroke="#e59400" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      bell: `<svg viewBox="0 0 64 64"><path d="M14 38a18 18 0 0 1 36 0z" fill="#cbd5e1" stroke="#163a2e" stroke-width="3.2"/><path d="M22 25a12 12 0 0 1 16-4" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="12" y="38" width="40" height="7" rx="3.5" fill="#94a3b8" stroke="#163a2e" stroke-width="3"/><circle cx="32" cy="51" r="7" fill="none" stroke="#15803d" stroke-width="4.5"/><path d="M47 30l9-5" stroke="#163a2e" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="25" r="3.5" fill="#ef4444" stroke="#163a2e" stroke-width="2.2"/></svg>`,
+      bus:  `<svg viewBox="0 0 64 64"><circle cx="17" cy="40" r="10" fill="#ef4444" stroke="#163a2e" stroke-width="3.2"/><path d="M25 36l24-13v26L25 43z" fill="#ffd166" stroke="#163a2e" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="49" cy="36" rx="4.5" ry="13" fill="#f59e0b" stroke="#163a2e" stroke-width="3"/><path d="M27 17l2-7 6-2v7M44 13l5-3v7" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>`,
+    };
+
+    const HORN_SHOP = [
+      { id: 'duck', cls: 'horn-duck', price: 0,  ms: 'Hon Itik',       en: 'Duck Horn' },
+      { id: 'bell', cls: 'horn-bell', price: 30, ms: 'Loceng Basikal', en: 'Bike Bell' },
+      { id: 'bus',  cls: 'horn-bus',  price: 50, ms: 'Hon Bas',        en: 'Bus Horn' },
+    ];
+
+    const STICKERS = [
+      {
+        id: 'bintang', price: 0, ms: 'Bintang Emas', en: 'Gold Star',
+        svg: `<svg viewBox="0 0 64 64"><polygon points="32,6 40,22 58,24 44,37 48,55 32,46 16,55 20,37 6,24 24,22" fill="#ffd166" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="27" cy="29" r="2.5" fill="#163a2e"/><circle cx="37" cy="29" r="2.5" fill="#163a2e"/><path d="M28 36q4 4 8 0" stroke="#163a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'bungaraya', price: 20, ms: 'Bunga Raya', en: 'Hibiscus',
+        svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="17" r="11" fill="#ef4444" stroke="#163a2e" stroke-width="2.8"/><circle cx="47" cy="28" r="11" fill="#ef4444" stroke="#163a2e" stroke-width="2.8"/><circle cx="41" cy="46" r="11" fill="#ef4444" stroke="#163a2e" stroke-width="2.8"/><circle cx="23" cy="46" r="11" fill="#ef4444" stroke="#163a2e" stroke-width="2.8"/><circle cx="17" cy="28" r="11" fill="#ef4444" stroke="#163a2e" stroke-width="2.8"/><circle cx="32" cy="33" r="9" fill="#ffd166" stroke="#163a2e" stroke-width="2.8"/></svg>`
+      },
+      {
+        id: 'wau', price: 40, ms: 'Wau Bulan', en: 'Wau Bulan',
+        svg: `<svg viewBox="0 0 64 64"><path d="M32 6L49 24L32 34L15 24Z" fill="#0ea5e9" stroke="#163a2e" stroke-width="3" stroke-linejoin="round"/><path d="M16 40q16 18 32 0q-16 8-32 0z" fill="#f59e0b" stroke="#163a2e" stroke-width="3" stroke-linejoin="round"/><path d="M32 6v48" stroke="#163a2e" stroke-width="2.5"/><circle cx="32" cy="22" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 'harimau', price: 65, ms: 'Harimau Comel', en: 'Cute Tiger',
+        svg: `<svg viewBox="0 0 64 64"><circle cx="17" cy="18" r="8" fill="#fb923c" stroke="#163a2e" stroke-width="3"/><circle cx="47" cy="18" r="8" fill="#fb923c" stroke="#163a2e" stroke-width="3"/><circle cx="32" cy="34" r="22" fill="#fb923c" stroke="#163a2e" stroke-width="3.2"/><ellipse cx="32" cy="42" rx="11" ry="8" fill="#fff7ed"/><path d="M32 13v7M25 14l2 6M39 14l-2 6M12 34h7M45 34h7" stroke="#163a2e" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="31" r="3" fill="#163a2e"/><circle cx="40" cy="31" r="3" fill="#163a2e"/><polygon points="32,37 28,41 36,41" fill="#163a2e"/></svg>`
+      },
+    ];
+
+    const ART = {
+      bola: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="#fff" stroke="#163a4f" stroke-width="4"/><polygon points="40,21 53,30 48,46 32,46 27,30" fill="#1e293b"/><path d="M40 8v13M69 28l-16 2M60 65l-12-19M20 65l12-19M11 28l16 2" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round"/></svg>`,
+      kucing: `<svg viewBox="0 0 80 80"><path d="M18 32L14 12l18 12M62 32l4-20-18 12" fill="#ff9f43" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="40" cy="46" rx="26" ry="22" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><circle cx="30" cy="43" r="4" fill="#163a2e"/><circle cx="50" cy="43" r="4" fill="#163a2e"/><polygon points="40,48 35,53 45,53" fill="#ef6f6c"/><path d="M34 57q6 5 12 0M10 47h12M10 53h12M58 47h12M58 53h12" stroke="#163a2e" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+      epal: `<svg viewBox="0 0 80 80"><path d="M40 22c-2-9 4-14 10-14" stroke="#7c4a1d" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="52" cy="18" rx="9" ry="5" transform="rotate(-24 52 18)" fill="#3fbf7f" stroke="#163a2e" stroke-width="3"/><path d="M40 26c-12-7-26 3-24 21 2 16 14 25 24 21 10 4 22-5 24-21 2-18-12-28-24-21z" fill="#ef4444" stroke="#163a2e" stroke-width="3.5"/><path d="M27 36c-2 6-1 12 2 16" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/></svg>`,
+      ikan: `<svg viewBox="0 0 80 80"><polygon points="56,40 74,24 72,56" fill="#ff9f43" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="36" cy="40" rx="25" ry="18" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><path d="M35 23q7-10 14 0M36 57q5 8 11 0" fill="#ffb703" stroke="#163a2e" stroke-width="3"/><circle cx="24" cy="36" r="4.5" fill="#fff" stroke="#163a2e" stroke-width="2.5"/><circle cx="23" cy="36" r="2" fill="#163a2e"/></svg>`,
+      kereta: `<svg viewBox="0 0 80 80"><path d="M12 46l6-16c2-5 7-8 13-8h18c6 0 11 3 13 8l6 16v12H12V46z" fill="#ef4444" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 39l4-10h28l4 10H22z" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24" cy="58" r="9" fill="#163a2e"/><circle cx="24" cy="58" r="4" fill="#cbd5e1"/><circle cx="56" cy="58" r="9" fill="#163a2e"/><circle cx="56" cy="58" r="4" fill="#cbd5e1"/><circle cx="64" cy="48" r="3.5" fill="#fde047"/></svg>`,
+      bulan: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="18" fill="#0f2f4a"/><path d="M47 16a24 24 0 1 0 18 40 19 19 0 1 1-18-40z" fill="#ffd166" stroke="#f59e0b" stroke-width="2.5"/><circle cx="57" cy="24" r="3" fill="#fff"/><circle cx="64" cy="37" r="2.2" fill="#fde68a"/></svg>`,
+      matahari: `<svg viewBox="0 0 80 80"><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><line x1="40" y1="7" x2="40" y2="16"/><line x1="40" y1="64" x2="40" y2="73"/><line x1="7" y1="40" x2="16" y2="40"/><line x1="64" y1="40" x2="73" y2="40"/><line x1="17" y1="17" x2="23" y2="23"/><line x1="57" y1="57" x2="63" y2="63"/><line x1="63" y1="17" x2="57" y2="23"/><line x1="23" y1="57" x2="17" y2="63"/></g><circle cx="40" cy="40" r="19" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><circle cx="34" cy="37" r="2.8" fill="#163a2e"/><circle cx="46" cy="37" r="2.8" fill="#163a2e"/><path d="M34 45q6 5 12 0" stroke="#163a2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      pisang: `<svg viewBox="0 0 80 80"><path d="M56 14c4 24-10 46-36 48-6 0-8-6-3-10 18-7 27-20 31-38 2-4 7-4 8 0z" fill="#ffe066" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 13l5-3 3 5-5 4z" fill="#7c4a1d" stroke="#163a2e" stroke-width="2.5"/></svg>`,
+      buku: `<svg viewBox="0 0 80 80"><path d="M12 20q14-6 28 2 14-8 28-2v42q-14-6-28 2-14-8-28-2z" fill="#fff8ec" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 22v42" stroke="#163a2e" stroke-width="3"/><path d="M12 20v42l-4 3V23zM68 20v42l4 3V23z" fill="#3fbf7f" stroke="#163a2e" stroke-width="2.5"/></svg>`,
+      kasut: `<svg viewBox="0 0 80 80"><path d="M14 52V28l18 8 10-8 14 14c8 1 12 5 12 10v8H14z" fill="#ef6f6c" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><rect x="12" y="54" width="58" height="10" rx="5" fill="#fff" stroke="#163a2e" stroke-width="3.5"/></svg>`,
+      rumah: `<svg viewBox="0 0 80 80"><polygon points="40,12 10,38 70,38" fill="#8c1d2c" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><rect x="18" y="38" width="44" height="24" fill="#fde68a" stroke="#163a2e" stroke-width="3.5"/><rect x="33" y="45" width="14" height="17" rx="2" fill="#92400e" stroke="#163a2e" stroke-width="3"/><path d="M22 62v9M58 62v9" stroke="#7c4a1d" stroke-width="5" stroke-linecap="round"/></svg>`,
+      bunga: `<svg viewBox="0 0 80 80"><circle cx="40" cy="21" r="13" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="58" cy="34" r="13" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="51" cy="55" r="13" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="29" cy="55" r="13" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="22" cy="34" r="13" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="40" cy="40" r="11" fill="#ffb703" stroke="#163a2e" stroke-width="3"/></svg>`,
+      susu: `<svg viewBox="0 0 80 80"><path d="M24 16h32l-4 50H28z" fill="#e0f2fe" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 30h28l-3 34H29z" fill="#ffffff"/><path d="M52 10l-8 24" stroke="#ef6f6c" stroke-width="4" stroke-linecap="round"/></svg>`,
+      kerusi: `<svg viewBox="0 0 80 80"><rect x="22" y="14" width="36" height="24" rx="6" fill="#d97706" stroke="#163a2e" stroke-width="3.5"/><rect x="18" y="38" width="44" height="10" rx="4" fill="#f59e0b" stroke="#163a2e" stroke-width="3.5"/><path d="M24 48v20M56 48v20M24 58h32" stroke="#163a2e" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+      itik: `<svg viewBox="0 0 80 80"><ellipse cx="38" cy="50" rx="22" ry="15" fill="#ffd166" stroke="#163a2e" stroke-width="3.5"/><circle cx="50" cy="30" r="13" fill="#ffd166" stroke="#163a2e" stroke-width="3.5"/><polygon points="62,28 74,32 62,36" fill="#ff9f43" stroke="#163a2e" stroke-width="3" stroke-linejoin="round"/><circle cx="53" cy="27" r="3" fill="#163a2e"/></svg>`,
+      kek: `<svg viewBox="0 0 80 80"><path d="M22 44h36l-5 24H27z" fill="#fb923c" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 44c0-11 9-20 22-20s22 9 22 20c-6 4-11-3-16 0-5 3-11-3-16 0-4 2-8 2-12 0z" fill="#ff7eb0" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="40" cy="18" r="7" fill="#ef4444" stroke="#163a2e" stroke-width="3"/><circle cx="30" cy="35" r="2.5" fill="#fde047"/><circle cx="48" cy="34" r="2.5" fill="#38bdf8"/><circle cx="40" cy="38" r="2.5" fill="#ffffff"/></svg>`,
+      hujan: `<svg viewBox="0 0 80 80"><path d="M22 44h38a12 12 0 0 0 2-24 16 16 0 0 0-30-4 12 12 0 0 0-10 28z" fill="#e2e8f0" stroke="#163a2e" stroke-width="3.5"/><g stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"><line x1="26" y1="53" x2="22" y2="65"/><line x1="40" y1="53" x2="36" y2="65"/><line x1="54" y1="53" x2="50" y2="65"/></g></svg>`,
+      bas: `<svg viewBox="0 0 80 80"><rect x="10" y="22" width="60" height="34" rx="8" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><rect x="16" y="28" width="13" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><rect x="33" y="28" width="13" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><rect x="50" y="28" width="14" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><circle cx="24" cy="58" r="8" fill="#163a2e"/><circle cx="56" cy="58" r="8" fill="#163a2e"/></svg>`,
+      tembikai: `<svg viewBox="0 0 80 80"><path d="M12 44a28 28 0 0 0 56 0z" fill="#15803d" stroke="#163a2e" stroke-width="3.5"/><path d="M17 44a23 23 0 0 0 46 0z" fill="#ef4444"/><circle cx="30" cy="52" r="2.4" fill="#163a2e"/><circle cx="40" cy="56" r="2.4" fill="#163a2e"/><circle cx="50" cy="52" r="2.4" fill="#163a2e"/></svg>`,
+      gigi: `<svg viewBox="0 0 80 80"><path d="M24 22c0-8 10-10 16-4 6-6 16-4 16 4 0 14-4 40-10 42-4 1-5-11-6-11s-2 12-6 11c-6-2-10-28-10-42z" fill="#ffffff" stroke="#163a2e" stroke-width="3.5"/><circle cx="33" cy="34" r="2.8" fill="#163a2e"/><circle cx="47" cy="34" r="2.8" fill="#163a2e"/><path d="M35 41q5 4 10 0" stroke="#163a2e" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>`,
+      siang: `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="18" fill="#38bdf8"/><circle cx="32" cy="30" r="14" fill="#fde047" stroke="#d97706" stroke-width="3"/><path d="M36 58h28a9 9 0 0 0 0-18 12 12 0 0 0-22-3 9 9 0 0 0-6 21z" fill="#ffffff" stroke="#163a2e" stroke-width="3"/></svg>`,
+      pensel: `<svg viewBox="0 0 80 80"><g transform="rotate(-35 40 40)"><rect x="16" y="31" width="38" height="18" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><rect x="10" y="31" width="10" height="18" rx="3" fill="#ff7eb0" stroke="#163a2e" stroke-width="3.5"/><polygon points="54,31 70,40 54,49" fill="#fde68a" stroke="#163a2e" stroke-width="3.5"/><polygon points="64,37 70,40 64,43" fill="#163a2e"/></g></svg>`,
+      burung: `<svg viewBox="0 0 80 80"><ellipse cx="38" cy="44" rx="20" ry="15" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><circle cx="52" cy="30" r="11" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><polygon points="62,28 73,32 62,35" fill="#ffb703" stroke="#163a2e" stroke-width="3"/><circle cx="55" cy="28" r="2.8" fill="#163a2e"/></svg>`,
+    };
+
+    // ------------------------------------------------------------------
+    // 3. All 24 Original Pecut Kata Kancil Words (3 Modes × 8 Rounds, DBP Jawi Verified)
+    // ------------------------------------------------------------------
+    const DECKS = {
+      huruf: [
+        { art: 'bola',     word: 'BOLA',     jawi: 'بولا',    before: '',      after: 'OLA',     ans: 'B', opts: ['B', 'D', 'P'], speakMs: 'Bola! Cari huruf awal B!', speakEn: 'Bola! Steer to B!' },
+        { art: 'kucing',   word: 'KUCING',   jawi: 'كوچيڠ',   before: '',      after: 'UCING',   ans: 'K', opts: ['K', 'G', 'C'], speakMs: 'Kucing! Cari huruf awal K!', speakEn: 'Kucing! Steer to K!' },
+        { art: 'epal',     word: 'EPAL',     jawi: 'ايڤل',    before: '',      after: 'PAL',     ans: 'E', opts: ['E', 'A', 'I'], speakMs: 'Epal! Cari huruf awal E!', speakEn: 'Epal! Steer to E!' },
+        { art: 'ikan',     word: 'IKAN',     jawi: 'ايكن',    before: '',      after: 'KAN',     ans: 'I', opts: ['I', 'L', 'T'], speakMs: 'Ikan! Cari huruf awal I!', speakEn: 'Ikan! Steer to I!' },
+        { art: 'kereta',   word: 'KERETA',   jawi: 'كريتا',   before: '',      after: 'ERETA',   ans: 'K', opts: ['K', 'M', 'S'], speakMs: 'Kereta! Cari huruf awal K!', speakEn: 'Kereta! Steer to K!' },
+        { art: 'bulan',    word: 'BULAN',    jawi: 'بولن',    before: '',      after: 'ULAN',    ans: 'B', opts: ['B', 'R', 'M'], speakMs: 'Bulan! Cari huruf awal B!', speakEn: 'Bulan! Steer to B!' },
+        { art: 'matahari', word: 'MATAHARI', jawi: 'ماتهاري', before: '',      after: 'ATAHARI', ans: 'M', opts: ['M', 'N', 'W'], speakMs: 'Matahari! Cari huruf awal M!', speakEn: 'Matahari! Steer to M!' },
+        { art: 'pisang',   word: 'PISANG',   jawi: 'ڤيسڠ',    before: '',      after: 'ISANG',   ans: 'P', opts: ['P', 'B', 'T'], speakMs: 'Pisang! Cari huruf awal P!', speakEn: 'Pisang! Steer to P!' },
+      ],
+      sukukata: [
+        { art: 'buku',   word: 'BUKU',   jawi: 'بوكو',  before: 'BU+',   after: '', ans: 'KU',  opts: ['KU', 'KA', 'KI'],   speakMs: 'Buku! Bu tambah Ku — Buku!', speakEn: 'Buku! Steer to KU!' },
+        { art: 'kasut',  word: 'KASUT',  jawi: 'كاسوت', before: 'KA+',   after: '', ans: 'SUT', opts: ['SUT', 'SAT', 'SIT'], speakMs: 'Kasut! Ka tambah Sut — Kasut!', speakEn: 'Kasut! Steer to SUT!' },
+        { art: 'rumah',  word: 'RUMAH',  jawi: 'رومه',  before: 'RU+',   after: '', ans: 'MAH', opts: ['MAH', 'MEH', 'MIH'], speakMs: 'Rumah! Ru tambah Mah — Rumah!', speakEn: 'Rumah! Steer to MAH!' },
+        { art: 'bunga',  word: 'BUNGA',  jawi: 'بوڠا',  before: 'BU+',   after: '', ans: 'NGA', opts: ['NGA', 'NGI', 'NGU'], speakMs: 'Bunga! Bu tambah Nga — Bunga!', speakEn: 'Bunga! Steer to NGA!' },
+        { art: 'susu',   word: 'SUSU',   jawi: 'سوسو',  before: 'SU+',   after: '', ans: 'SU',  opts: ['SU', 'SA', 'SI'],   speakMs: 'Susu! Su tambah Su — Susu!', speakEn: 'Susu! Steer to SU!' },
+        { art: 'kerusi', word: 'KERUSI', jawi: 'كروسي', before: 'KERU+', after: '', ans: 'SI',  opts: ['SI', 'SA', 'SU'],   speakMs: 'Kerusi! Ke, ru tambah Si — Kerusi!', speakEn: 'Kerusi! Steer to SI!' },
+        { art: 'itik',   word: 'ITIK',   jawi: 'ايتيق', before: 'I+',    after: '', ans: 'TIK', opts: ['TIK', 'TAK', 'TOK'], speakMs: 'Itik! I tambah Tik — Itik!', speakEn: 'Itik! Steer to TIK!' },
+        { art: 'kek',    word: 'KEK',    jawi: 'كيك',   before: 'K+',    after: '', ans: 'EK',  opts: ['EK', 'AK', 'IK'],   speakMs: 'Kek! K tambah Ek — Kek!', speakEn: 'Kek! Steer to EK!' },
+      ],
+      perkataan: [
+        { art: 'kucing',   word: 'KUCING',   jawi: 'كوچيڠ',   before: '', after: '', ans: 'KUCING',   opts: ['KUCING', 'AYAM', 'LEMBU'],  speakMs: 'Haiwan yang berbunyi meow. Cari Kucing!', speakEn: 'Meow! Steer to Kucing!' },
+        { art: 'hujan',    word: 'HUJAN',    jawi: 'هوجن',    before: '', after: '', ans: 'HUJAN',    opts: ['HUJAN', 'API', 'ANGIN'],    speakMs: 'Air yang turun dari langit. Cari Hujan!', speakEn: 'Rain drops! Steer to Hujan!' },
+        { art: 'bas',      word: 'BAS',      jawi: 'بس',      before: '', after: '', ans: 'BAS',      opts: ['BAS', 'BOT', 'KAPAL'],      speakMs: 'Kenderaan besar bawa murid ke sekolah. Cari Bas!', speakEn: 'School bus! Steer to Bas!' },
+        { art: 'tembikai', word: 'TEMBIKAI', jawi: 'تمبيكاي', before: '', after: '', ans: 'TEMBIKAI', opts: ['TEMBIKAI', 'BETIK', 'DURIAN'], speakMs: 'Buah hijau di luar, merah di dalam. Cari Tembikai!', speakEn: 'Sweet red fruit! Steer to Tembikai!' },
+        { art: 'gigi',     word: 'GIGI',     jawi: 'ڬيڬي',    before: '', after: '', ans: 'GIGI',     opts: ['GIGI', 'TELINGA', 'LUTUT'], speakMs: 'Kita gosok setiap pagi. Cari Gigi!', speakEn: 'Brush every morning! Steer to Gigi!' },
+        { art: 'siang',    word: 'SIANG',    jawi: 'سيڠ',     before: '', after: '', ans: 'SIANG',    opts: ['SIANG', 'MALAM', 'SUBUH'],  speakMs: 'Waktu langit cerah dan panas. Cari Siang!', speakEn: 'Bright sunny day! Steer to Siang!' },
+        { art: 'pensel',   word: 'PENSEL',   jawi: 'ڤينسيل',  before: '', after: '', ans: 'PENSEL',   opts: ['PENSEL', 'SUDU', 'CAWAN'],  speakMs: 'Alat untuk menulis di atas kertas. Cari Pensel!', speakEn: 'Writing tool! Steer to Pensel!' },
+        { art: 'burung',   word: 'BURUNG',   jawi: 'بوروڠ',   before: '', after: '', ans: 'BURUNG',   opts: ['BURUNG', 'IKAN', 'KURA'],   speakMs: 'Haiwan bersayap yang boleh terbang. Cari Burung!', speakEn: 'Flies high! Steer to Burung!' },
+      ],
+    };
+
+    // ------------------------------------------------------------------
+    // 4. Persistent Save Vault + Non-Manipulative SDT Meta-Progress
+    // ------------------------------------------------------------------
+    const meta = DSMetaProgress.createEngine('lumba_kata', {
+      skillLabels: {
+        huruf:     { ms: 'Huruf & Bunyi', en: 'Letters & Sounds' },
+        sukukata:  { ms: 'Suku Kata', en: 'Syllables' },
+        perkataan: { ms: 'Perkataan & Makna', en: 'Words & Meaning' },
+      },
+    });
+    const vault = DSSaveVault.create('kc_pecut_kata', {
+      schemaVersion: 3,
+      defaults: {
+        totalStars: 0,
+        paint: 'gold',
+        horn: 'duck',
+        sticker: 'bintang',
+        mode: 'huruf',
+        ownedPaints: ['gold'],
+        ownedHorns: ['duck'],
+        stickers: ['bintang'],
+        modes: {
+          huruf:     { bestStars: 0, plays: 0 },
+          sukukata:  { bestStars: 0, plays: 0 },
+          perkataan: { bestStars: 0, plays: 0 },
+        },
+      },
+      migrations: {
+        1: (old) => {
+          const modeStars = Object.values(old.modes || {}).reduce((s, m) => s + Number(m?.bestStars || 0), 0);
+          return { ...old, totalStars: Math.max(modeStars, Number(old.totalStars || 0)), paint: 'gold', horn: 'duck', sticker: 'bintang', mode: 'huruf', ownedPaints: ['gold'], ownedHorns: ['duck'] };
+        },
+        2: (old) => ({
+          ...old,
+          ownedPaints: Array.isArray(old.ownedPaints) ? old.ownedPaints : ['gold'],
+          ownedHorns: Array.isArray(old.ownedHorns) ? old.ownedHorns : ['duck'],
+          stickers: Array.isArray(old.stickers) && old.stickers.length ? old.stickers : ['bintang'],
+        }),
+      },
+    });
+    let saved = vault.load().data;
+
+    // ------------------------------------------------------------------
+    // 5. Preload Illustrated Assets (Kampung Backdrop + 4 Paint Karts)
+    // ------------------------------------------------------------------
+    const ASSETS = { bgKampung: null, kartSide: {}, kartRival: null };
+    function preloadAssets() {
+      const bg = new Image();
+      bg.src = './assets/bg-kampung.webp';
+      bg.onload = () => { ASSETS.bgKampung = bg; };
+
+      const rival = new Image();
+      rival.src = './assets/kart-rival.webp';
+      rival.onload = () => { ASSETS.kartRival = rival; };
+
+      ['gold', 'emerald', 'red', 'sky'].forEach((p) => {
+        const img = new Image();
+        img.src = `./assets/kart-side-${p}.webp`;
+        img.onload = () => { ASSETS.kartSide[p] = img; };
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 6. DOM References & Game State (8 Original Rounds — Anda vs Rakan)
+    // ------------------------------------------------------------------
+    const ROUNDS_PER_RACE = 8;
+    const GATE_PALETTES = [
+      { main: '#f87171', light: '#fca5a5', dark: '#c93838', outline: '#6b1616' }, // Coral
+      { main: '#34d399', light: '#86efac', dark: '#0f9463', outline: '#094d34' }, // Emerald
+      { main: '#a78bfa', light: '#d8b4fe', dark: '#7c3aed', outline: '#3b1578' }, // Grape
+    ];
+
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      hudStars: document.getElementById('hud-stars'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      btnSettings: document.getElementById('btn-settings'),
+      screenGarage: document.getElementById('screen-garage'),
+      screenRace: document.getElementById('screen-race'),
+      garageSign: document.getElementById('garage-sign'),
+      garageFx: document.getElementById('garage-fx'),
+      btnGarageKart: document.getElementById('btn-garage-kart'),
+      garageKartImg: document.getElementById('garage-kart-img'),
+      garageKartDecal: document.getElementById('garage-kart-decal'),
+      garageTapHint: document.getElementById('garage-tap-hint'),
+      paintTray: document.getElementById('paint-tray'),
+      hornTray: document.getElementById('horn-tray'),
+      stickerTray: document.getElementById('sticker-tray'),
+      btnStartRace: document.getElementById('btn-start-race'),
+      lblMainPlay: document.getElementById('lbl-main-play'),
+      canvas: document.getElementById('road-canvas'),
+      skyCloud: document.getElementById('sky-cloud'),
+      cloudArt: document.getElementById('cloud-art'),
+      cloudWord: document.getElementById('cloud-word'),
+      cloudJawi: document.getElementById('cloud-jawi'),
+      btnCloudSpeak: document.getElementById('btn-cloud-speak'),
+      raceMiniLabel: document.getElementById('race-mini-label'),
+      raceMiniLead: document.getElementById('race-mini-lead'),
+      raceMiniFill: document.getElementById('race-mini-fill'),
+      pinPlayer: document.getElementById('pin-player'),
+      pinRival: document.getElementById('pin-rival'),
+      startLights: document.getElementById('start-lights'),
+      startLightsText: document.getElementById('start-lights-text'),
+      laneGuideToast: document.getElementById('lane-guide-toast'),
+      winOverlay: document.getElementById('win-overlay'),
+      winStars: document.getElementById('win-stars'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnRaceAgain: document.getElementById('btn-race-again'),
+      btnOpenGarage: document.getElementById('btn-open-garage'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+      ptPin: document.getElementById('pt-pin'),
+      ptPinSave: document.getElementById('pt-pin-save'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+    };
+
+    const ctx = el.canvas.getContext('2d'); const handImg = new Image(); handImg.src = '../../shared/assets/ui-hand.webp';
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getOptimalCanvasDpr() {
+      return window.DSStorageGuard ? DSStorageGuard.getOptimalCanvasDpr() : Math.min(window.devicePixelRatio || 1, 2);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const game = {
+      screen: 'garage', // 'garage' | 'race'
+      deck: [],
+      round: 0,
+      mistakes: 0,
+      finished: false,
+      steeredOnce: false,
+      demoTimer: 0,        // 3-second animated visual goal demo on first wave
+      countdownActive: false,
+      lane: 1,             // Target lane: 0 (top), 1 (mid), 2 (bot)
+      laneY: 1,            // Smoothly interpolated player lane (0..2)
+      playerPos: 0,        // Smoothly interpolated player race progress (0..8)
+      targetPlayerPos: 0,
+      rivalPos: 0,         // Smoothly interpolated Rakan rival progress (0..7.55)
+      targetRivalPos: 0.2,
+      rivalLane: 0,        // Rakan smoothly picks an adjacent lane so karts never overlap
+      rivalLaneY: 0,
+      rivalHopTimer: 0,
+      rivalTurboTimer: 0,  // Playful purple boost on comeback waves or boings
+      rivalXScreen: 140,   // Last drawn screen X of Rakan (for tap-to-say-hi!)
+      shakeTimer: 0,       // Subtle camera juice on overtake turbo!
+      finishArchActive: false,
+      finishArchX: 9999,
+      finishTapeSnapped: false,
+      roadScroll: 0,
+      bgScroll: 0,
+      speed: 228,
+      turboTimer: 0,
+      boingTimer: 0,
+      hopTimer: 0,
+      sunSpin: 0,
+      hintGlow: false,
+      waveActive: false,
+      waveSolved: false,
+      waveX: 9999,
+      gates: [],
+      roadCoins: [],
+      earnedThisRace: 0,
+      floatPopups: [],
+      ripples: [],
+      particles: [],
+      coconuts: [],
+      flyingStars: [],
+      lastTime: 0,
+      rafId: null,
+      dragging: false,
+    };
+
+    // ------------------------------------------------------------------
+    // 7. Garage UI & Balanced Star-Shop Customization Logic
+    // ------------------------------------------------------------------
+    function hasAffordableUpgrade() {
+      const paints = PAINT_SHOP.some((p) => !saved.ownedPaints.includes(p.id) && saved.totalStars >= p.price);
+      const horns = HORN_SHOP.some((h) => !saved.ownedHorns.includes(h.id) && saved.totalStars >= h.price);
+      const stickers = STICKERS.some((s) => !saved.stickers.includes(s.id) && saved.totalStars >= s.price);
+      return paints || horns || stickers;
+    }
+
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisRace += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 12, text: `+${amount} ⭐`, life: 1 });
+      }
+    }
+
+    function spawnGarageFloat(symbol, xPct = 52, yPct = 42) {
+      if (prefersReducedMotion()) return;
+      const span = document.createElement('span');
+      span.className = 'float-note';
+      span.textContent = symbol;
+      span.style.left = `${xPct + (Math.random() * 14 - 7)}%`;
+      span.style.top = `${yPct + (Math.random() * 10 - 5)}%`;
+      el.garageFx.appendChild(span);
+      setTimeout(() => span.remove(), 960);
+    }
+
+    function honkGarageKart() {
+      DSAudio.unlock();
+      DSAudio.playHorn(saved.horn);
+      el.btnGarageKart.classList.remove('is-honk');
+      void el.btnGarageKart.offsetWidth;
+      el.btnGarageKart.classList.add('is-honk');
+      const icons = saved.horn === 'duck' ? ['KUEK!', 'HON!'] : saved.horn === 'bell' ? ['KRING!', 'TING!'] : ['PON!', 'BEEP!'];
+      icons.forEach((ic, idx) => setTimeout(() => spawnGarageFloat(ic, 56 + idx * 5, 36 - idx * 4), idx * 90));
+    }
+
+    function handleShopPurchase(item, ownedList, onEquip, emojiFx) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? item.en : item.ms;
+      const isOwned = item.price === 0 || ownedList.includes(item.id);
+
+      if (isOwned) {
+        onEquip(item.id);
+        vault.save(saved);
+        syncGarageUI();
+        return true;
+      }
+
+      if (saved.totalStars >= item.price) {
+        saved.totalStars -= item.price;
+        ownedList.push(item.id);
+        onEquip(item.id);
+        vault.save(saved);
+        DSAudio.playWin();
+        spawnGarageFloat(emojiFx, 46, 48);
+        spawnGarageFloat('⭐', 58, 38);
+        DSAudio.showCaption(DSI18n.t('shop.bought', { label }));
+        syncGarageUI();
+        return true;
+      }
+
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('shop.needMore', { price: item.price, label }));
+      return false;
+    }
+
+    function syncGarageUI() {
+      const lang = DSI18n.getState().uiLang;
+      el.hudStars.textContent = String(saved.totalStars);
+      el.garageKartImg.src = `./assets/kart-garage-${saved.paint}.webp`;
+      const activeSticker = STICKERS.find((s) => s.id === saved.sticker) || STICKERS[0];
+      el.garageKartDecal.innerHTML = activeSticker.svg;
+
+      // Row 1: Paint Shop (4 colors)
+      el.paintTray.innerHTML = '';
+      for (const p of PAINT_SHOP) {
+        const owned = p.price === 0 || saved.ownedPaints.includes(p.id);
+        const canBuy = !owned && saved.totalStars >= p.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `paint-dot ${p.cls}` + (owned ? '' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.setAttribute('aria-label', lang === 'en' ? p.en : p.ms);
+        btn.setAttribute('aria-pressed', String(owned && saved.paint === p.id));
+        if (!owned) btn.innerHTML = `<span class="item-price-tag">⭐${p.price}</span>`;
+        btn.addEventListener('click', () => {
+          const ok = handleShopPurchase(p, saved.ownedPaints, (id) => { saved.paint = id; }, '');
+          if (ok && owned) {
+            DSAudio.playCoin();
+            spawnGarageFloat('', 48, 50);
+          }
+        });
+        el.paintTray.appendChild(btn);
+      }
+
+      // Row 2: Horn Shop (3 funny playable horns)
+      el.hornTray.innerHTML = '';
+      for (const h of HORN_SHOP) {
+        const owned = h.price === 0 || saved.ownedHorns.includes(h.id);
+        const canBuy = !owned && saved.totalStars >= h.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `horn-tile ${h.cls}` + (owned ? '' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.setAttribute('aria-label', lang === 'en' ? h.en : h.ms);
+        btn.setAttribute('aria-pressed', String(owned && saved.horn === h.id));
+        btn.innerHTML = HORN_SVGS[h.id] + (owned ? '' : `<span class="item-price-tag">⭐${h.price}</span>`);
+        btn.addEventListener('click', () => {
+          const ok = handleShopPurchase(h, saved.ownedHorns, (id) => { saved.horn = id; }, '');
+          if (ok) honkGarageKart();
+        });
+        el.hornTray.appendChild(btn);
+      }
+
+      // Row 3: Malaysian Sticker Shop (4 decals)
+      el.stickerTray.innerHTML = '';
+      for (const st of STICKERS) {
+        const owned = st.price === 0 || saved.stickers.includes(st.id);
+        const canBuy = !owned && saved.totalStars >= st.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sticker-tile' + (owned ? '' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.setAttribute('aria-label', lang === 'en' ? st.en : st.ms);
+        btn.setAttribute('aria-pressed', String(owned && saved.sticker === st.id));
+        btn.innerHTML = st.svg + (owned ? '' : `<span class="item-price-tag">⭐${st.price}</span>`);
+        btn.addEventListener('click', () => {
+          const ok = handleShopPurchase(st, saved.stickers, (id) => { saved.sticker = id; }, '');
+          if (ok && owned) {
+            DSAudio.playCoin();
+            spawnGarageFloat('', 42, 60);
+          }
+        });
+        el.stickerTray.appendChild(btn);
+      }
+
+      document.querySelectorAll('.tray-mode-pill').forEach((btn) =>
+        btn.setAttribute('aria-pressed', String(btn.dataset.mode === saved.mode))
+      );
+
+      el.lblMainPlay.textContent = DSI18n.t('garage.play');
+      el.garageTapHint.textContent = DSI18n.t('garage.tapKart');
+      el.laneGuideToast.textContent = DSI18n.t('race.guide');
+      el.btnRaceAgain.textContent = DSI18n.t('race.again');
+      el.btnOpenGarage.textContent = DSI18n.t('race.garage');
+    }
+
+    // ------------------------------------------------------------------
+    // 8. 3-Lane Race Loop & Stealth-Learning Gate Spawner
+    // ------------------------------------------------------------------
+    function showScreen(name) {
+      game.screen = name;
+      el.screenGarage.classList.toggle('hidden', name !== 'garage');
+      el.screenRace.classList.toggle('hidden', name !== 'race');
+      document.getElementById('ico-home').classList.toggle('hidden', name === 'race'); document.getElementById('lbl-back').classList.toggle('hidden', name !== 'race');
+      el.btnHomeBack.setAttribute('aria-label', name === 'race' ? 'Kembali ke Garaj' : 'Kotak Cilik S.A.I');
+      if (name === 'race') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        syncGarageUI();
+      }
+    }
+
+    function updateMiniTrack() {
+      const pPct = Math.max(4, Math.min(96, 4 + (game.playerPos / ROUNDS_PER_RACE) * 90));
+      const rPct = Math.max(4, Math.min(94, 4 + (game.rivalPos / ROUNDS_PER_RACE) * 90));
+      el.pinPlayer.style.left = `${pPct.toFixed(1)}%`;
+      el.pinRival.style.left = `${rPct.toFixed(1)}%`;
+      el.raceMiniFill.style.width = `${Math.min(100, (game.playerPos / ROUNDS_PER_RACE) * 100).toFixed(1)}%`;
+
+      const displayRound = Math.min(ROUNDS_PER_RACE, game.round + 1);
+      el.raceMiniLabel.textContent = game.finishArchActive || game.finished
+        ? DSI18n.t('race.finish')
+        : DSI18n.t('race.round', { n: displayRound, total: ROUNDS_PER_RACE });
+
+      const diff = game.playerPos - game.rivalPos;
+      if (diff > 0.22) {
+        el.raceMiniLead.textContent = DSI18n.t('race.leadYou');
+      } else if (diff < -0.22) {
+        el.raceMiniLead.textContent = DSI18n.t('race.leadRival');
+      } else {
+        el.raceMiniLead.textContent = DSI18n.t('race.leadTie');
+      }
+    }
+
+    function pickRivalLane(avoidLane) {
+      const choices = [0, 1, 2].filter((l) => l !== avoidLane);
+      if (choices.includes(game.rivalLane)) return game.rivalLane;
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    function updatePictureCloud(solved = false) {
+      const item = game.deck[game.round];
+      if (!item) return;
+
+      el.cloudArt.innerHTML = ART[item.art] || ART.bola;
+      if (solved || saved.mode === 'perkataan') {
+        if (saved.mode === 'perkataan' && !solved) {
+          el.cloudWord.innerHTML = '<span class="slot-blank">? ? ?</span>';
+        } else {
+          el.cloudWord.innerHTML = `<span class="slot-filled">${item.word}</span>`;
+        }
+      } else if (saved.mode === 'huruf') {
+        el.cloudWord.innerHTML = `<span class="slot-blank">_</span>${item.after}`;
+      } else {
+        el.cloudWord.innerHTML = `${item.before}<span class="slot-blank">___</span>`;
+      }
+
+      el.cloudJawi.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">${item.jawi}</bdi>`;
+    }
+
+    function speakCurrentWord(enableHint = false) {
+      const item = game.deck[game.round];
+      if (!item) return;
+      const lang = DSI18n.getState().uiLang;
+      DSAudio.speak(lang === 'en' ? item.speakEn : item.speakMs, lang, item.jawi);
+      if (enableHint) {
+        game.hintGlow = true;
+        DSAudio.playHint();
+      }
+    }
+
+    function spawnCoinTrail(startX) {
+      // Spawn a fun 3-coin trail in one open lane ahead of the arches
+      const trailLane = Math.floor(Math.random() * 3);
+      for (let i = 0; i < 3; i += 1) {
+        game.roadCoins.push({
+          lane: trailLane,
+          x: startX + i * 64,
+          phase: i * 0.7,
+          collected: false,
+        });
+      }
+    }
+
+    function spawnGateWave(isRetry = false) {
+      const item = game.deck[game.round];
+      if (!item) return;
+      const w = el.canvas.clientWidth || window.innerWidth;
+      const opts = shuffle(item.opts);
+      const pals = shuffle(GATE_PALETTES);
+
+      game.waveActive = true;
+      game.waveSolved = false;
+      game.hintGlow = isRetry; // Glow right gate gold-emerald on retry so child always wins!
+      game.waveX = w + 260;
+      game.gates = opts.map((text, laneIdx) => ({
+        lane: laneIdx,
+        text,
+        isRight: text === item.ans,
+        palette: pals[laneIdx],
+        xOffset: laneIdx === 0 ? -42 : laneIdx === 1 ? 0 : 42,
+        hit: false,
+        pop: 0,
+      }));
+
+      // Trigger 3-second animated visual goal demo on the very first wave if child hasn't steered yet!
+      if (!game.steeredOnce && game.round === 0 && !isRetry) {
+        game.demoTimer = 3.2;
+      }
+
+      // Playful Mario-Kart rubber-band thrill: on Lap 3 & Lap 6, Rakan triggers a cute mini-boost to edge slightly ahead!
+      if (!isRetry && (game.round === 2 || game.round === 5)) {
+        game.rivalTurboTimer = 1.15;
+        game.targetRivalPos = Math.min(ROUNDS_PER_RACE - 0.65, game.targetPlayerPos + 0.36);
+        const lang = DSI18n.getState().uiLang;
+        const geo = getRoadGeometry(w, window.innerHeight);
+        game.floatPopups.push({
+          x: game.rivalXScreen + 10,
+          y: geo.laneCenterY(game.rivalLaneY) - 44,
+          text: lang === 'en' ? 'Rakan Boost!' : 'Rakan Pecut!',
+          life: 1.15,
+        });
+      }
+
+      // Place an inviting trail of 3 collectible Star Coins ahead of the gate wave!
+      if (!isRetry) {
+        spawnCoinTrail(w + 20);
+      }
+    }
+
+    function runStartCountdown(onGo) {
+      const lang = DSI18n.getState().uiLang;
+      const steps = ['3', '2', '1', lang === 'en' ? 'GO! ' : 'MULA! '];
+      game.countdownActive = true;
+      el.startLights.classList.remove('hidden');
+
+      steps.forEach((label, i) => {
+        setTimeout(() => {
+          if (game.screen !== 'race') return;
+          el.startLightsText.textContent = label;
+          el.startLightsText.style.animation = 'none';
+          void el.startLightsText.offsetWidth;
+          el.startLightsText.style.animation = '';
+          if (i < 3) DSAudio.playSnap();
+          else DSAudio.playBoost(3);
+          if (i === steps.length - 1) {
+            setTimeout(() => {
+              el.startLights.classList.add('hidden');
+              game.countdownActive = false;
+              if (typeof onGo === 'function') onGo();
+            }, 340);
+          }
+        }, i * 280);
+      });
+    }
+
+    function startRace() {
+      DSAudio.unlock();
+      const pool = DECKS[saved.mode] || DECKS.huruf;
+      game.deck = shuffle(pool).slice(0, ROUNDS_PER_RACE);
+      game.round = 0;
+      game.mistakes = 0;
+      game.finished = false;
+      game.earnedThisRace = 0;
+      game.lane = 1;
+      game.laneY = 1;
+      game.playerPos = 0;
+      game.targetPlayerPos = 0;
+      game.rivalPos = 0;
+      game.targetRivalPos = 0.04;
+      game.rivalLane = 0;
+      game.rivalLaneY = 0;
+      game.rivalHopTimer = 0;
+      game.rivalTurboTimer = 0;
+      game.shakeTimer = 0;
+      game.finishArchActive = false;
+      game.finishArchX = 9999;
+      game.finishTapeSnapped = false;
+      game.waveActive = false;
+      game.waveSolved = false;
+      game.turboTimer = 0;
+      game.boingTimer = 0;
+      game.hopTimer = 0;
+      game.demoTimer = 0;
+      game.roadCoins = [];
+      game.floatPopups = [];
+      game.particles = [];
+      game.coconuts = [];
+      game.flyingStars = [];
+      game.ripples = [];
+      el.winOverlay.classList.add('hidden');
+      el.laneGuideToast.classList.toggle('is-hidden', game.steeredOnce);
+
+      showScreen('race');
+      updateMiniTrack();
+      updatePictureCloud(false);
+
+      runStartCountdown(() => {
+        if (game.screen !== 'race') return;
+        spawnGateWave(false);
+        setTimeout(() => speakCurrentWord(false), 220);
+      });
+    }
+
+    function finishRace() {
+      game.finished = true;
+      game.waveActive = false;
+      updateMiniTrack();
+
+      // Finish bonus: +10 ⭐ (combined with road coins + 8x3 gate stars ≈ 42–50 ⭐/race)
+      addStars(10);
+      const starRating = game.mistakes <= 1 ? 3 : game.mistakes <= 3 ? 2 : 1;
+      const m = saved.modes[saved.mode];
+      m.bestStars = Math.max(Number(m.bestStars || 0), starRating);
+      m.plays = (m.plays || 0) + 1;
+      vault.save(saved);
+
+      const roundMeta = meta.recordRoundComplete();
+
+      DSAudio.playWin();
+      spawnConfettiBurst();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Champion' : 'Juara');
+      el.winStars.innerHTML = '<img class="lk-ui-ico lk-ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt=""> ' + '<img class="lk-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""> '.repeat(starRating);
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisRace });
+      if (hasAffordableUpgrade()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+      el.winOverlay.classList.remove('hidden');
+
+      // Non-manipulative Healthy Session Soft Break Nudge (DS-RD-20261212-1500-07)
+      if (roundMeta.shouldSuggestBreak) {
+        setTimeout(() => {
+          if (game.screen !== 'race') return;
+          meta.showBreakModal({
+            lang,
+            onRest: () => showScreen('garage'),
+            onContinue: () => {},
+          });
+        }, 1600);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. Rich 60fps Canvas Renderer (Kampung Scenery + 3-Lane Road + Gates)
+    // ------------------------------------------------------------------
+    function getRoadGeometry(w, h) {
+      const roadTop = Math.round(h * 0.45);
+      const roadBottom = Math.round(h * 0.91);
+      const roadH = roadBottom - roadTop;
+      const laneH = roadH / 3;
+      // Place player baseline slightly more central so Rakan visibly drops BEHIND when you lead AND pulls AHEAD when she boosts!
+      const kartX = Math.max(124, Math.min(280, w * 0.28));
+      const kartW = Math.max(115, Math.min(205, Math.min(w * 0.22, laneH * 1.65)));
+      const laneCenterY = (laneFloat) => roadTop + (laneFloat + 0.5) * laneH;
+      return { roadTop, roadBottom, roadH, laneH, kartX, kartW, laneCenterY };
+    }
+
+    function resizeCanvas() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = getOptimalCanvasDpr();
+      el.canvas.width = Math.max(320, Math.floor(w * dpr));
+      el.canvas.height = Math.max(320, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnBoostParticles(x, y) {
+      if (prefersReducedMotion()) return;
+      const colors = ['#ffd166', '#3fbf7f', '#5ec8e5', '#ff7eb0', '#a78bfa'];
+      for (let i = 0; i < 24; i += 1) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 90 + Math.random() * 210;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 45,
+          life: 1,
+          size: 5 + Math.random() * 7,
+          color: colors[i % colors.length],
+          star: i % 2 === 0,
+        });
+      }
+    }
+
+    function spawnBoingBubbles(x, y) {
+      if (prefersReducedMotion()) return;
+      for (let i = 0; i < 12; i += 1) {
+        const ang = Math.random() * Math.PI * 2;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * (50 + Math.random() * 90),
+          vy: Math.sin(ang) * (50 + Math.random() * 90) - 30,
+          life: 0.9,
+          size: 6 + Math.random() * 8,
+          color: i % 2 === 0 ? '#fde68a' : '#ffffff',
+          star: false,
+        });
+      }
+    }
+
+    function spawnConfettiBurst() {
+      if (prefersReducedMotion()) return;
+      const w = window.innerWidth;
+      const colors = ['#ffd166', '#3fbf7f', '#ef6f6c', '#5ec8e5', '#a78bfa', '#ff7eb0'];
+      for (let i = 0; i < 48; i += 1) {
+        game.particles.push({
+          x: Math.random() * w,
+          y: -10 - Math.random() * 80,
+          vx: (Math.random() - 0.5) * 90,
+          vy: 80 + Math.random() * 140,
+          life: 2.8,
+          size: 7 + Math.random() * 5,
+          color: colors[i % colors.length],
+          star: i % 3 === 0,
+        });
+      }
+    }
+
+    function drawStarShape(cx, cy, r, fill, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = cx + Math.cos(a) * rad;
+        const py = cy + Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    }
+
+    function drawSmilingSun(w, h, now) {
+      const sx = w * 0.77;
+      const sy = Math.max(66, h * 0.14);
+      const r = Math.max(22, Math.min(34, h * 0.055));
+      const spin = (prefersReducedMotion() ? 0 : now * 0.0005) + game.sunSpin;
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      // Warm rays
+      ctx.save();
+      ctx.rotate(spin);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 10; i += 1) {
+        const a = (i * Math.PI * 2) / 10;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (r + 5), Math.sin(a) * (r + 5));
+        ctx.lineTo(Math.cos(a) * (r + 14), Math.sin(a) * (r + 14));
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Sun face
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Happy squinting eyes + rosy cheeks + smile
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(-r * 0.3, -r * 0.08, r * 0.14, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(r * 0.3, -r * 0.08, r * 0.14, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.55)';
+      ctx.beginPath();
+      ctx.arc(-r * 0.45, r * 0.14, r * 0.13, 0, Math.PI * 2);
+      ctx.arc(r * 0.45, r * 0.14, r * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, r * 0.08, r * 0.24, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawInflatableArch(gate, centerX, centerY, laneH, now) {
+      if (gate.pop >= 1) return;
+      const archR = Math.max(32, Math.min(54, laneH * 0.46));
+      const tubeW = Math.max(14, archR * 0.36);
+      const isGlowing = gate.isRight && game.hintGlow;
+      const pal = isGlowing
+        ? { main: '#22c55e', light: '#86efac', dark: '#15803d', outline: '#094d34' }
+        : gate.palette;
+
+      ctx.save();
+      ctx.translate(centerX, centerY + archR * 0.35);
+      const scale = gate.hit ? 1 + gate.pop * 0.45 : 1 + (isGlowing ? Math.sin(now * 0.008) * 0.04 : 0);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = Math.max(0, 1 - gate.pop);
+
+      // Soft ground shadow under arch feet
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(-archR * 0.72, 6, tubeW * 0.85, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(archR * 0.72, 6, tubeW * 0.85, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Golden sparkle halo when Hint Glow is active (exact mockup #1!)
+      if (isGlowing) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 214, 70, 0.72)';
+        ctx.lineWidth = tubeW + 14;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-archR * 0.72, 0);
+        ctx.lineTo(-archR * 0.72, -archR * 0.45);
+        ctx.arc(0, -archR * 0.45, archR * 0.72, Math.PI, 0, false);
+        ctx.lineTo(archR * 0.72, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Main 3D inflatable arch path
+      const drawArchStroke = (strokeStyle, width) => {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-archR * 0.72, 0);
+        ctx.lineTo(-archR * 0.72, -archR * 0.45);
+        ctx.arc(0, -archR * 0.45, archR * 0.72, Math.PI, 0, false);
+        ctx.lineTo(archR * 0.72, 0);
+        ctx.stroke();
+      };
+
+      drawArchStroke(pal.outline, tubeW + 6);
+      drawArchStroke(pal.dark, tubeW);
+      drawArchStroke(pal.main, tubeW - 4);
+      // Glossy inner highlight
+      ctx.save();
+      ctx.translate(-2, -2);
+      drawArchStroke(pal.light, Math.max(3, tubeW * 0.24));
+      ctx.restore();
+
+      // Golden base caps on arch legs
+      [-archR * 0.72, archR * 0.72].forEach((fx) => {
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = pal.outline;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(fx, 2, tubeW * 0.62, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Decorative stars along glowing arch legs
+      if (isGlowing) {
+        drawStarShape(-archR * 0.72, -archR * 0.24, 6.5, '#fde047', '#78350f');
+        drawStarShape(archR * 0.72, -archR * 0.24, 6.5, '#fde047', '#78350f');
+      }
+
+      // Bold Letter / Word Medallion Crest at Top of Archway
+      const badgeW = gate.text.length > 3 ? Math.max(76, gate.text.length * 14 + 22) : Math.max(46, tubeW * 2.2);
+      const badgeH = Math.max(40, tubeW * 1.9);
+      const crestY = -archR * 1.15;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = pal.outline;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(-badgeW / 2, crestY - badgeH / 2, badgeW, badgeH, badgeH / 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Bold crisp text inside crest
+      const fontSize = gate.text.length > 4 ? 17 : gate.text.length > 2 ? 21 : 27;
+      ctx.font = `900 ${fontSize}px "Baloo 2", "Trebuchet MS", system-ui, sans-serif`;
+      ctx.fillStyle = '#123b2e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(gate.text, 0, crestY + 1);
+
+      ctx.restore();
+    }
+
+    function drawRainbowTrail(kartX, kartY, kartW, now) {
+      if (prefersReducedMotion()) return;
+      const stripes = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#a78bfa'];
+      const len = game.turboTimer > 0 ? kartW * 1.25 : kartW * 0.72;
+      const tailX = kartX - kartW * 0.34;
+      const baseY = kartY + kartW * 0.14;
+      const bandH = game.turboTimer > 0 ? 5.5 : 4;
+
+      ctx.save();
+      stripes.forEach((col, idx) => {
+        const yOff = (idx - 2) * bandH;
+        const grad = ctx.createLinearGradient(tailX - len, 0, tailX, 0);
+        grad.addColorStop(0, 'rgba(255,255,255,0)');
+        grad.addColorStop(1, col);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = bandH + 1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let s = 0; s <= 12; s += 1) {
+          const t = s / 12;
+          const px = tailX - len * t;
+          const py = baseY + yOff + Math.sin(now * 0.012 + t * 5 + idx * 0.3) * (3 + t * 5);
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawTurboFlames(kartX, kartY, kartW, now) {
+      if (prefersReducedMotion() || game.turboTimer <= 0) return;
+      const tailX = kartX - kartW * 0.42;
+      const baseY = kartY + kartW * 0.14;
+      const flicker = 0.85 + Math.sin(now * 0.055) * 0.22;
+      const len = kartW * 0.56 * flicker;
+
+      ctx.save();
+      // Outer fiery orange flame
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.moveTo(tailX, baseY - 12);
+      ctx.lineTo(tailX - len, baseY);
+      ctx.lineTo(tailX, baseY + 12);
+      ctx.closePath();
+      ctx.fill();
+      // Inner bright golden core
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.moveTo(tailX, baseY - 6);
+      ctx.lineTo(tailX - len * 0.62, baseY);
+      ctx.lineTo(tailX, baseY + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawKartTag(cx, topY, text, bg, ink) {
+      ctx.save();
+      ctx.font = '900 13px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+      const tw = ctx.measureText(text).width;
+      const pw = Math.max(54, tw + 18);
+      const ph = 22;
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.roundRect(cx - pw / 2, topY - ph, pw, ph, 11);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cx, topY - ph / 2 + 0.5);
+      ctx.restore();
+    }
+
+    function drawCheckeredFinishStrip(finishX, geo) {
+      const stripW = 34;
+      const cols = 2;
+      const rows = 12;
+      const cellW = stripW / cols;
+      const cellH = geo.roadH / rows;
+      ctx.save();
+      for (let r = 0; r < rows; r += 1) {
+        for (let c = 0; c < cols; c += 1) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#ffffff' : '#163a2e';
+          ctx.fillRect(finishX - stripW / 2 + c * cellW, geo.roadTop + r * cellH, cellW, cellH + 0.5);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawCheckeredFinishArch(finishX, geo, now) {
+      const postW = 16;
+      const archTop = Math.max(54, geo.roadTop - 98);
+      const lang = DSI18n.getState().uiLang;
+      const bannerText = lang === 'en' ? 'FINISH LINE! ' : 'GARISAN PENAMAT! ';
+
+      ctx.save();
+      // Left & Right Songket Gold Poles spanning across road shoulders
+      [geo.roadTop - 8, geo.roadBottom + 4].forEach((py, idx) => {
+        const px = idx === 0 ? finishX - 24 : finishX + 24;
+        ctx.fillStyle = '#f2b134';
+        ctx.strokeStyle = '#163a2e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(px - postW / 2, archTop, postW, py - archTop + 10, 8);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Overhead Checkered Finish Banner
+      const bw = 224;
+      const bh = 44;
+      ctx.fillStyle = '#0b4f3c';
+      ctx.strokeStyle = '#f2b134';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(finishX - bw / 2, archTop - 10, bw, bh, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '900 18px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+      ctx.fillStyle = '#ffd166';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(bannerText, finishX, archTop + 12);
+
+      // Fluttering Festive Malaysian Pennants along arch top
+      const flagColors = ['#ef4444', '#ffd166', '#3fbf7f', '#38bdf8', '#a78bfa'];
+      for (let i = 0; i < 7; i += 1) {
+        const fx = finishX - 88 + i * 29;
+        const sway = Math.sin(now * 0.012 + i) * 3;
+        ctx.fillStyle = flagColors[i % flagColors.length];
+        ctx.beginPath();
+        ctx.moveTo(fx - 9, archTop + bh - 10);
+        ctx.lineTo(fx + 9, archTop + bh - 10);
+        ctx.lineTo(fx + sway, archTop + bh + 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawVisualGoalHand(geo, now) {
+      if (game.demoTimer <= 0 || game.steeredOnce || !game.waveActive || game.waveSolved) return;
+      const rightGate = game.gates.find((g) => g.isRight);
+      if (!rightGate) return;
+      const targetY = geo.laneCenterY(rightGate.lane);
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.009);
+
+      ctx.save();
+      // Soft inviting gold highlight strip along the correct lane
+      ctx.fillStyle = `rgba(255, 214, 70, ${0.12 + pulse * 0.14})`;
+      ctx.fillRect(0, geo.roadTop + rightGate.lane * geo.laneH, window.innerWidth, geo.laneH);
+
+      // Friendly animated bouncing hand cue (NN/G ages 3–5 zero-reading goal demo)
+      const handX = geo.kartX + geo.kartW * 0.95;
+      const handY = targetY + Math.sin(now * 0.01) * 8;
+      ctx.fillStyle = 'rgba(7, 58, 44, 0.85)';
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(handX, handY, 26 + pulse * 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (handImg.complete && handImg.naturalWidth) ctx.drawImage(handImg, handX - 18, handY - 18, 38, 38);
+      ctx.restore();
+    }
+
+    function updateAndDraw(now) {
+      const dt = Math.min(0.05, game.lastTime ? (now - game.lastTime) / 1000 : 0.016);
+      game.lastTime = now;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const geo = getRoadGeometry(w, h);
+      const reduced = prefersReducedMotion();
+
+      // 1. Physics, Head-to-Head Rival AI & Smooth Steering
+      const laneSpeed = reduced ? 1 : Math.min(1, dt * 11);
+      game.laneY += (game.lane - game.laneY) * laneSpeed;
+
+      // Rakan picks a polite adjacent lane so player & rival race side-by-side cleanly
+      if (game.rivalLane === game.lane) {
+        game.rivalLane = pickRivalLane(game.lane);
+      }
+      game.rivalLaneY += (game.rivalLane - game.rivalLaneY) * Math.min(1, dt * 5.2);
+
+      // Smoothly interpolate race positions (dynamic back-and-forth rubber-band racing!)
+      game.playerPos += (game.targetPlayerPos - game.playerPos) * Math.min(1, dt * 4.8);
+      // Gentle chase creep: when you lead, Rakan gradually tries to close the gap (never auto-stealing lead on a clean streak except boost waves!)
+      if (game.waveActive && !game.waveSolved && !game.finished && !game.countdownActive) {
+        const chaseCap =
+          game.round === 2 || game.round === 5
+            ? Math.min(ROUNDS_PER_RACE - 0.65, game.targetPlayerPos + 0.36)
+            : Math.min(ROUNDS_PER_RACE - 0.65, Math.max(game.targetRivalPos, game.targetPlayerPos - 0.16));
+        if (game.targetRivalPos < chaseCap) {
+          game.targetRivalPos = Math.min(chaseCap, game.targetRivalPos + dt * 0.055);
+        }
+      }
+      game.rivalPos += (game.targetRivalPos - game.rivalPos) * Math.min(1, dt * 3.6);
+      updateMiniTrack();
+
+      const boostMult = game.turboTimer > 0 ? 1.95 : 1.0;
+      const curSpeed = (game.finished ? 72 : game.countdownActive ? 20 : game.speed) * boostMult;
+      if (!reduced) {
+        game.roadScroll = (game.roadScroll + curSpeed * dt) % 72;
+        game.bgScroll += curSpeed * 0.24 * dt;
+      }
+      if (game.turboTimer > 0) game.turboTimer = Math.max(0, game.turboTimer - dt);
+      if (game.rivalTurboTimer > 0) game.rivalTurboTimer = Math.max(0, game.rivalTurboTimer - dt);
+      if (game.shakeTimer > 0) game.shakeTimer = Math.max(0, game.shakeTimer - dt);
+      if (game.boingTimer > 0) game.boingTimer = Math.max(0, game.boingTimer - dt);
+      if (game.hopTimer > 0) game.hopTimer = Math.max(0, game.hopTimer - dt);
+      if (game.rivalHopTimer > 0) game.rivalHopTimer = Math.max(0, game.rivalHopTimer - dt);
+      if (game.sunSpin > 0) game.sunSpin = Math.max(0, game.sunSpin - dt * 2.2);
+      if (game.demoTimer > 0) game.demoTimer = Math.max(0, game.demoTimer - dt);
+
+      // Clear visible front/back positioning:
+      //  - Leading player sits forward on highway (+leadShift + turboSurge)
+      //  - Rakan visibly falls BEHIND player on left when behind, and pulls AHEAD on right when leading!
+      const raceGap = game.rivalPos - game.playerPos; // < 0 means YOU lead, > 0 means Rakan leads
+      const leadShiftX = Math.max(-34, Math.min(54, -raceGap * 55));
+      const playerSurgeX = game.turboTimer > 0 ? Math.sin(Math.min(1, game.turboTimer) * Math.PI) * Math.min(68, w * 0.08) : 0;
+      const playerX = Math.max(geo.kartW * 0.52, Math.min(w * 0.46, geo.kartX + leadShiftX + playerSurgeX));
+      const rivalBoostX = game.rivalTurboTimer > 0 ? Math.sin(Math.min(1, game.rivalTurboTimer) * Math.PI) * 32 : 0;
+      const rivalTargetX = Math.max(
+        geo.kartW * 0.36,
+        Math.min(w - geo.kartW * 0.56, playerX + raceGap * Math.min(260, w * 0.29) + rivalBoostX)
+      );
+      game.rivalXScreen += (rivalTargetX - game.rivalXScreen) * Math.min(1, dt * 5.2);
+
+      // Update & collect spinning Golden Star Coins along the 3-lane highway!
+      const coinSpeed = Math.max(125, Math.min(190, w * 0.175)) * boostMult;
+      const kartLaneNearestNow = Math.round(game.laneY);
+      game.roadCoins = game.roadCoins.filter((c) => !c.collected && c.x > -40);
+      for (const c of game.roadCoins) {
+        c.x -= coinSpeed * dt;
+        if (
+          !game.finished &&
+          Math.abs(c.x - (playerX + geo.kartW * 0.1)) < 46 &&
+          c.lane === kartLaneNearestNow
+        ) {
+          c.collected = true;
+          const cy = geo.laneCenterY(c.lane);
+          DSAudio.playCoin();
+          addStars(1, c.x, cy);
+          spawnBoostParticles(c.x, cy);
+        }
+      }
+
+      // Checkered Finish Line Arch approach on final stretch!
+      if (game.finishArchActive && !game.finished) {
+        game.finishArchX -= Math.max(240, w * 0.32) * dt;
+        if (!game.finishTapeSnapped && game.finishArchX <= playerX + 18) {
+          game.finishTapeSnapped = true;
+          spawnBoostParticles(playerX + 20, geo.laneCenterY(game.laneY));
+          spawnConfettiBurst();
+          setTimeout(() => {
+            if (game.screen === 'race' && !game.finished) finishRace();
+          }, 520);
+        }
+      }
+
+      // Move active gate wave smoothly toward kart (gentle slowdown near kart for ages 4–6!)
+      if (game.waveActive && !game.finished && !game.countdownActive) {
+        const distToKart = game.waveX - playerX;
+        const approachFactor = distToKart < 240 && distToKart > -40 ? 0.68 : 1.0;
+        const gateSpeed = Math.max(105, Math.min(168, w * 0.155)) * approachFactor * (game.waveSolved ? 1.9 : 1.0);
+        game.waveX -= gateSpeed * dt;
+
+        // Collision check with kart
+        const kartLaneNearest = Math.round(game.laneY);
+        for (const g of game.gates) {
+          if (g.hit) {
+            g.pop = Math.min(1, g.pop + dt * 3.4);
+            continue;
+          }
+          const gx = game.waveX + g.xOffset;
+          if (!game.waveSolved && Math.abs(gx - (playerX + geo.kartW * 0.14)) < 40 && g.lane === kartLaneNearest) {
+            g.hit = true;
+            const gy = geo.laneCenterY(g.lane);
+            if (g.isRight) {
+              // TURBO OVERTAKE SUCCESS! (+3 ⭐ per correct archway + clearly surge AHEAD of Rakan!)
+              const wasBehind = game.rivalPos >= game.playerPos - 0.05;
+              game.waveSolved = true;
+              game.turboTimer = 1.25;
+              game.shakeTimer = wasBehind ? 0.26 : 0.14;
+              game.demoTimer = 0;
+              meta.recordSkillAttempt(saved.mode, true);
+
+              const nextPos = game.round + 1;
+              game.targetPlayerPos = nextPos;
+              // Keep Rakan cleanly BEHIND a player who answers right (0.45–0.65 laps behind!), with lively chase
+              game.targetRivalPos = Math.min(
+                ROUNDS_PER_RACE - 0.72,
+                Math.max(game.targetRivalPos + 0.22, nextPos - 0.56)
+              );
+
+              const item = game.deck[game.round];
+              updatePictureCloud(true);
+              el.skyCloud.classList.add('is-pop');
+              setTimeout(() => el.skyCloud.classList.remove('is-pop'), 360);
+
+              DSAudio.playBoost(game.round + 1);
+              spawnBoostParticles(gx, gy);
+              addStars(3, gx, gy);
+              const lang = DSI18n.getState().uiLang;
+              game.floatPopups.push({
+                x: playerX + 18,
+                y: gy - 46,
+                text: wasBehind
+                  ? lang === 'en' ? 'OVERTAKE! #1!' : 'PINTAS! #1!'
+                  : lang === 'en' ? 'TURBO LEAD!' : 'PECUT #1!',
+                life: 1.2,
+              });
+
+              setTimeout(() => {
+                if (game.screen === 'race') DSAudio.speak(item.word, 'ms', item.jawi);
+              }, 160);
+
+              setTimeout(() => {
+                if (game.screen !== 'race') return;
+                game.round += 1;
+                if (game.round >= ROUNDS_PER_RACE) {
+                  // Launch the Grand Checkered Finish Line Arch across the road!
+                  game.waveActive = false;
+                  game.finishArchActive = true;
+                  game.finishArchX = w + 180;
+                  game.turboTimer = 1.5;
+                } else {
+                  updatePictureCloud(false);
+                  spawnGateWave(false);
+                  setTimeout(() => speakCurrentWord(false), 260);
+                }
+              }, 1150);
+            } else {
+              // GENTLE RUBBERY BOING! Rakan playfully zips slightly ahead so the retry overtake feels awesome!
+              game.mistakes += 1;
+              meta.recordSkillAttempt(saved.mode, false);
+              game.boingTimer = 0.55;
+              game.rivalTurboTimer = 0.95;
+              game.targetRivalPos = Math.min(ROUNDS_PER_RACE - 0.65, Math.max(game.targetRivalPos + 0.25, game.targetPlayerPos + 0.42));
+              game.hintGlow = true;
+              DSAudio.playBoing();
+              spawnBoingBubbles(gx, gy);
+              const item = game.deck[game.round];
+              const lang = DSI18n.getState().uiLang;
+              game.floatPopups.push({
+                x: game.rivalXScreen + 12,
+                y: geo.laneCenterY(game.rivalLaneY) - 44,
+                text: lang === 'en' ? 'Catch me!' : 'Kejar saya!',
+                life: 1.05,
+              });
+              DSAudio.speak(
+                lang === 'en' ? `Oops! Try ${item.ans} for ${item.word}!` : `Cuba lagi! Cari ${item.ans} untuk ${item.word}!`,
+                lang,
+                item.jawi
+              );
+            }
+          }
+        }
+
+        // If wave passed off left edge unsolved, gently send another wave with gold helper glow!
+        if (!game.waveSolved && game.waveX < -120) {
+          spawnGateWave(true);
+          speakCurrentWord(false);
+        }
+      }
+
+      // 2. DRAW LAYER 1: Unstretched 1:1 Aspect-Ratio Scrolling Malaysian Kampung Scenery
+      const shakeAmt = !reduced && game.shakeTimer > 0 ? game.shakeTimer * 18 : 0;
+      ctx.save();
+      if (shakeAmt > 0) {
+        ctx.translate((Math.random() - 0.5) * shakeAmt, (Math.random() - 0.5) * shakeAmt);
+      }
+      const skyH = geo.roadTop + 8;
+      if (ASSETS.bgKampung) {
+        const img = ASSETS.bgKampung;
+        const srcH = Math.round(img.height * 0.94);
+        const drawW = Math.max(240, Math.round((img.width / srcH) * skyH));
+        const tileSpan = drawW * 2;
+        const offset = game.bgScroll % tileSpan;
+        const numTiles = Math.ceil(w / drawW) + 3;
+        for (let k = -1; k <= numTiles; k += 1) {
+          const xPos = Math.floor(k * drawW - offset);
+          if (xPos > w || xPos + drawW < 0) continue;
+          const mirrored = ((k % 2) + 2) % 2 === 1;
+          ctx.save();
+          if (mirrored) {
+            ctx.translate(xPos + drawW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(img, 0, 0, img.width, srcH, 0, 0, drawW + 1, skyH);
+          } else {
+            ctx.drawImage(img, 0, 0, img.width, srcH, xPos, 0, drawW + 1, skyH);
+          }
+          ctx.restore();
+        }
+      } else {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, skyH);
+        skyGrad.addColorStop(0, '#5ec8e5');
+        skyGrad.addColorStop(1, '#fef3c7');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, skyH);
+      }
+
+      // Live Interactive Smiling Sun
+      drawSmilingSun(w, h, now);
+
+      // 3. DRAW LAYER 2: 3-Lane Malaysian Kampung Highway
+      const roadGrad = ctx.createLinearGradient(0, geo.roadTop, 0, geo.roadBottom);
+      roadGrad.addColorStop(0, '#5a6b7c');
+      roadGrad.addColorStop(0.5, '#4b5b6b');
+      roadGrad.addColorStop(1, '#3f4e5c');
+      ctx.fillStyle = roadGrad;
+      ctx.fillRect(0, geo.roadTop, w, geo.roadH);
+
+      // Subtle active-lane highlight band so 4–6 year olds feel crisp lane targeting
+      ctx.fillStyle = 'rgba(255, 248, 220, 0.085)';
+      ctx.fillRect(0, geo.roadTop + game.lane * geo.laneH, w, geo.laneH);
+
+      // 3-Second Animated Visual Goal Demo on Wave 1 (NN/G Ages 3–5 UX)
+      drawVisualGoalHand(geo, now);
+
+      // Dashed cream lane lines (between lane 0/1 and lane 1/2)
+      ctx.fillStyle = 'rgba(255, 250, 235, 0.82)';
+      [1, 2].forEach((divider) => {
+        const ly = geo.roadTop + divider * geo.laneH - 3;
+        for (let rx = -game.roadScroll; rx < w + 72; rx += 72) {
+          ctx.beginPath();
+          ctx.roundRect(rx, ly, 36, 6, 3);
+          ctx.fill();
+        }
+      });
+
+      // Checkered painted finish line on road surface when approaching finish!
+      if (game.finishArchActive) {
+        drawCheckeredFinishStrip(game.finishArchX, geo);
+      }
+
+      // Turbo speedlines streak across road during overtake boost!
+      if (!reduced && game.turboTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 6; i += 1) {
+          const sx = ((w - ((now * 1.1 + i * 197) % (w + 180))) + 80);
+          const sy = geo.roadTop + 18 + (i * 47) % Math.max(30, geo.roadH - 36);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx - 75, sy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Warm Songket Gold Curbs (top & bottom of road)
+      [geo.roadTop - 6, geo.roadBottom - 2].forEach((cy) => {
+        ctx.fillStyle = '#f2b134';
+        ctx.fillRect(0, cy, w, 9);
+        ctx.fillStyle = '#925d08';
+        ctx.fillRect(0, cy + 8, w, 2.5);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(0, cy, w, 2.5);
+      });
+
+      // Lower lush grass shoulder
+      const grassGrad = ctx.createLinearGradient(0, geo.roadBottom + 8, 0, h);
+      grassGrad.addColorStop(0, '#72c24f');
+      grassGrad.addColorStop(1, '#4ca638');
+      ctx.fillStyle = grassGrad;
+      ctx.fillRect(0, geo.roadBottom + 8, w, h - geo.roadBottom);
+
+      // Tap Ripples on Road
+      game.ripples = game.ripples.filter((rp) => rp.t < 1);
+      for (const rp of game.ripples) {
+        rp.t += dt * 2.4;
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - rp.t) * 0.85})`;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, 12 + rp.t * 34, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. DRAW LAYER 3: Depth-Sorted Lanes (Back-to-Front: Lane 0 -> 1 -> 2)
+      const kartY = geo.laneCenterY(game.laneY);
+      const rivalY = geo.laneCenterY(game.rivalLaneY);
+      const kartSprite = ASSETS.kartSide[saved.paint] || ASSETS.kartSide.gold;
+      const rivalSprite = ASSETS.kartRival;
+      const kartDrawLane = Math.round(game.laneY);
+      const rivalDrawLane = Math.round(game.rivalLaneY);
+      const lang = DSI18n.getState().uiLang;
+      const playerLabel = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'You' : 'Anda');
+      const rivalLabel = lang === 'en' ? 'Rakan' : 'Rakan';
+
+      for (let laneIdx = 0; laneIdx < 3; laneIdx += 1) {
+        // Draw spinning collectible Golden Star Coins in this lane!
+        for (const c of game.roadCoins) {
+          if (c.lane !== laneIdx || c.collected) continue;
+          const cy = geo.laneCenterY(laneIdx) + Math.sin(now * 0.008 + c.phase) * 5;
+          const spinW = 0.68 + Math.abs(Math.cos(now * 0.006 + c.phase)) * 0.32;
+          ctx.save();
+          ctx.translate(c.x, cy);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+          ctx.beginPath();
+          ctx.ellipse(0, 20, 14, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.scale(spinW, 1);
+          ctx.fillStyle = '#fbbf24';
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          drawStarShape(0, 0, 9.5, '#f59e0b', '#78350f');
+          ctx.restore();
+        }
+
+        // Draw archway in this lane
+        if (game.waveActive) {
+          const g = game.gates.find((x) => x.lane === laneIdx);
+          if (g) {
+            drawInflatableArch(g, game.waveX + g.xOffset, geo.laneCenterY(laneIdx), geo.laneH, now);
+          }
+        }
+
+        // Draw Rakan Rival Kart in her depth-sorted lane!
+        if (laneIdx === rivalDrawLane) {
+          const rW = geo.kartW * 0.96;
+          const rBob = reduced ? 0 : Math.sin(now * 0.016 + 1.4) * 2.2;
+          const rHop = game.rivalHopTimer > 0 ? -Math.sin((game.rivalHopTimer / 0.4) * Math.PI) * 20 : 0;
+          const rTilt = (game.rivalLane - game.rivalLaneY) * 0.12 + (game.rivalTurboTimer > 0 ? -0.08 : 0);
+
+          // Cute lavender turbo puff when Rakan does her playful rubber-band surge!
+          if (!reduced && game.rivalTurboTimer > 0) {
+            const tailX = game.rivalXScreen - rW * 0.42;
+            const flameLen = rW * 0.42 * (0.85 + Math.sin(now * 0.05) * 0.2);
+            ctx.save();
+            ctx.fillStyle = '#c084fc';
+            ctx.beginPath();
+            ctx.moveTo(tailX, rivalY + 8);
+            ctx.lineTo(tailX - flameLen, rivalY + 14);
+            ctx.lineTo(tailX, rivalY + 20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.translate(game.rivalXScreen, rivalY + rBob + rHop);
+          ctx.rotate(rTilt);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.3)';
+          ctx.beginPath();
+          ctx.ellipse(0, rW * 0.27 - rHop * 0.7, rW * 0.4, rW * 0.075, 0, 0, Math.PI * 2);
+          ctx.fill();
+          if (rivalSprite) {
+            const rh = (rivalSprite.height / rivalSprite.width) * rW;
+            ctx.drawImage(rivalSprite, -rW * 0.5, -rh * 0.62, rW, rh);
+            drawKartTag(0, -rh * 0.64, rivalLabel, '#9333ea', '#ffffff');
+          }
+          ctx.restore();
+        }
+
+        // Draw Player Kancil Kart in its depth-sorted lane!
+        if (laneIdx === kartDrawLane) {
+          drawRainbowTrail(playerX, kartY, geo.kartW, now);
+          drawTurboFlames(playerX, kartY, geo.kartW, now);
+
+          const bob = reduced ? 0 : Math.sin(now * 0.018) * 2.4;
+          const hopY = game.hopTimer > 0 ? -Math.sin((game.hopTimer / 0.42) * Math.PI) * 24 : 0;
+          const boingX = game.boingTimer > 0 ? Math.sin(game.boingTimer * 36) * 8 : 0;
+          const tilt = (game.lane - game.laneY) * 0.14 + (game.turboTimer > 0 ? -0.1 : 0);
+
+          ctx.save();
+          ctx.translate(playerX + boingX, kartY + bob + hopY);
+          ctx.rotate(tilt);
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(0, geo.kartW * 0.31 - hopY * 0.7, geo.kartW * 0.42, geo.kartW * 0.08, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (kartSprite) {
+            const kh = (kartSprite.height / kartSprite.width) * geo.kartW;
+            ctx.drawImage(kartSprite, -geo.kartW * 0.5, -kh * 0.62, geo.kartW, kh);
+            drawKartTag(0, -kh * 0.64, playerLabel, '#ffd166', '#163a2e');
+          }
+          ctx.restore();
+        }
+      }
+
+      // Draw Checkered Finish Line Arch Banner overhead!
+      if (game.finishArchActive) {
+        drawCheckeredFinishArch(game.finishArchX, geo, now);
+      }
+
+      // 5. Interactive Falling Coconuts
+      game.coconuts = game.coconuts.filter((c) => c.life > 0);
+      for (const c of game.coconuts) {
+        c.vy += 520 * dt;
+        c.y += c.vy * dt;
+        c.x += c.vx * dt;
+        c.life -= dt;
+        if (c.y > geo.roadTop - 6) {
+          c.y = geo.roadTop - 6;
+          c.vy = -Math.abs(c.vy) * 0.55;
+        }
+        ctx.fillStyle = '#78350f';
+        ctx.strokeStyle = '#3b1905';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 6. Particles (Stars / Confetti / Boing Bubbles)
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 190 * dt;
+        p.life -= dt * 1.15;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        if (p.star) {
+          drawStarShape(p.x, p.y, p.size, p.color, '#163a2e');
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 7. Golden Stars Flying into Top-Left Star Jar + Floating Popups
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.65;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (108 - fs.x) * ease;
+        const fy = fs.y + (36 - fs.y) * ease - Math.sin(ease * Math.PI) * 55;
+        drawStarShape(fx, fy, 18 - ease * 5, '#ffd166', '#163a2e');
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 54 * dt;
+        fp.life -= dt * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 22px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#163a2e';
+        ctx.fillStyle = '#fde047';
+        ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y);
+        ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (game.screen !== 'race') return;
+      updateAndDraw(now);
+      if (!document.hidden) {
+        game.rafId = requestAnimationFrame(loop);
+      } else {
+        game.rafId = null;
+      }
+    }
+
+    function startLoop() {
+      game.lastTime = 0;
+      if (!game.rafId) game.rafId = requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+      if (game.rafId) {
+        cancelAnimationFrame(game.rafId);
+        game.rafId = null;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Direct-Touch Road, Karts, Sun & Palm Interactions
+    // ------------------------------------------------------------------
+    function handleRoadPointer(clientX, clientY, isInitialTap) {
+      if (game.screen !== 'race' || game.finished) return;
+      DSAudio.unlock();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const geo = getRoadGeometry(w, h);
+
+      // 1. Tap on Smiling Sun -> Giggle & Spin!
+      const sunX = w * 0.77;
+      const sunY = Math.max(66, h * 0.14);
+      if (isInitialTap && Math.hypot(clientX - sunX, clientY - sunY) < 52) {
+        game.sunSpin = Math.PI * 2;
+        DSAudio.playSunGiggle();
+        spawnBoostParticles(sunX, sunY);
+        return;
+      }
+
+      // 2. Tap on Kampung Palms / Sky Grass -> Drop a Bouncy Coconut!
+      if (isInitialTap && clientY < geo.roadTop - 8) {
+        DSAudio.playBoing();
+        game.coconuts.push({ x: clientX, y: clientY, vx: (Math.random() - 0.5) * 60, vy: -80, life: 1.8 });
+        return;
+      }
+
+      // 3. Tap directly on Player Kancil Kart -> HONK & HOP!
+      const kartY = geo.laneCenterY(game.laneY);
+      if (
+        isInitialTap &&
+        Math.abs(clientX - geo.kartX) < geo.kartW * 0.48 &&
+        Math.abs(clientY - kartY) < geo.laneH * 0.48
+      ) {
+        game.hopTimer = 0.42;
+        DSAudio.playHorn(saved.horn);
+        spawnBoostParticles(geo.kartX + geo.kartW * 0.3, kartY - 24);
+        return;
+      }
+
+      // 4. Tap directly on Rakan Rival Kart -> Cheerful Wave & Toot!
+      const rivalY = geo.laneCenterY(game.rivalLaneY);
+      if (
+        isInitialTap &&
+        Math.abs(clientX - game.rivalXScreen) < geo.kartW * 0.45 &&
+        Math.abs(clientY - rivalY) < geo.laneH * 0.45
+      ) {
+        game.rivalHopTimer = 0.4;
+        DSAudio.playSunGiggle();
+        game.floatPopups.push({ x: game.rivalXScreen, y: rivalY - 46, text: 'Hai!', life: 1 });
+        return;
+      }
+
+      // 5. Tap / Drag ANYWHERE on the 3-lane highway -> Steer smoothly to that lane!
+      const clampedY = Math.max(geo.roadTop + 2, Math.min(geo.roadBottom - 2, clientY));
+      const nextLane = Math.max(0, Math.min(2, Math.floor((clampedY - geo.roadTop) / geo.laneH)));
+      if (nextLane !== game.lane) {
+        game.lane = nextLane;
+        DSAudio.playSnap();
+      }
+      if (!game.steeredOnce) {
+        game.steeredOnce = true;
+        game.demoTimer = 0;
+        el.laneGuideToast.classList.add('is-hidden');
+      }
+      if (isInitialTap) {
+        game.ripples.push({ x: clientX, y: clampedY, t: 0 });
+      }
+    }
+
+    el.canvas.addEventListener('pointerdown', (e) => {
+      game.dragging = true;
+      handleRoadPointer(e.clientX, e.clientY, true);
+    });
+    el.canvas.addEventListener('pointermove', (e) => {
+      if (game.dragging) handleRoadPointer(e.clientX, e.clientY, false);
+    });
+    window.addEventListener('pointerup', () => { game.dragging = false; });
+
+    // Guarded Keyboard Support (Chromebooks: Up/Down/W/S + Space; 1/2/3/F/M/L/J via DSClassroom)
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.getElementById('ds-parent-gate-modal')) return;
+      if (game.screen !== 'race' || game.finished) return;
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') {
+        game.lane = Math.max(0, game.lane - 1);
+        game.steeredOnce = true;
+        game.demoTimer = 0;
+        el.laneGuideToast.classList.add('is-hidden');
+        DSAudio.playSnap();
+      } else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') {
+        game.lane = Math.min(2, game.lane + 1);
+        game.steeredOnce = true;
+        game.demoTimer = 0;
+        el.laneGuideToast.classList.add('is-hidden');
+        DSAudio.playSnap();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        game.hopTimer = 0.42;
+        DSAudio.playHorn(saved.horn);
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 11. Wire Up Garage, Cloud, Gated Ruang Ibu Bapa & DELIMa Classroom
+    // ------------------------------------------------------------------
+    el.btnGarageKart.addEventListener('click', honkGarageKart);
+
+    document.querySelectorAll('.tray-mode-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        DSAudio.unlock();
+        DSAudio.playSnap();
+        saved.mode = btn.dataset.mode;
+        vault.save(saved);
+        syncGarageUI();
+      });
+    });
+
+    el.btnStartRace.addEventListener('click', startRace);
+    el.btnRaceAgain.addEventListener('click', startRace);
+    el.btnOpenGarage.addEventListener('click', () => {
+      DSAudio.playSnap();
+      showScreen('garage');
+    });
+
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'race') {
+        showScreen('garage');
+      } else {
+        window.location.href = '../../';
+      }
+    });
+
+    const onTapCloud = () => {
+      DSAudio.unlock();
+      speakCurrentWord(true);
+    };
+    el.skyCloud.addEventListener('click', onTapCloud);
+    el.btnCloudSpeak.addEventListener('click', (e) => {
+      e.stopPropagation();
+      onTapCloud();
+    });
+
+    // Gated Ruang Ibu Bapa & Guru Modal (— Protected by DSParentGate ONSA 2025)
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+      el.ptPin.placeholder = DSParentGate.hasParentPin() ? 'Aktif' : '••••';
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => {
+          syncParentDrawer();
+          el.parentDialog.showModal();
+        },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncGarageUI();
+    });
+
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      const next = !DSClassroom.getState().ephemeralOn;
+      DSClassroom.setEphemeralStudentMode(next);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => {
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+    });
+    el.ptPinSave.addEventListener('click', () => {
+      const val = el.ptPin.value.trim();
+      const res = DSParentGate.setParentPin(val);
+      el.ptPin.value = '';
+      if (res.ok) {
+        DSAudio.playCoin();
+        DSAudio.showCaption(res.cleared ? 'PIN Ibu Bapa dipadam.' : 'PIN 4-digit Ibu Bapa disimpan!');
+      } else {
+        DSAudio.playBoing();
+        DSAudio.showCaption('Sila masukkan tepat 4 angka (atau kosongkan untuk padam).');
+      }
+      syncParentDrawer();
+    });
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+      DSAudio.showCaption('Fail sandaran JSON berjaya dimuat turun!');
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('garage');
+        syncGarageUI();
+        DSAudio.playCoin();
+        DSAudio.showCaption('Mod Murid Baharu aktif — rekod kekal peranti tidak terganggu!');
+      });
+    });
+
+    // Classroom & Chromebook keyboard shortcuts (F, M, L, J, 1-3)
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'race' && !game.finished && idx >= 0 && idx <= 2) {
+          game.lane = idx;
+          game.steeredOnce = true;
+          game.demoTimer = 0;
+          el.laneGuideToast.classList.add('is-hidden');
+          DSAudio.playSnap();
+        }
+      },
+    });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncGarageUI();
+      if (game.screen === 'race') {
+        updatePictureCloud(game.waveSolved);
+        updateMiniTrack();
+      }
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'race') resizeCanvas(); });
+
+    // Storage persistence + Low-RAM visibility pause (DS-RD-20261212-1000-02)
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => {
+      if (game.screen === 'race') startLoop();
+    });
+
+    // Boot
+    preloadAssets();
+    DSI18n.applyDOM();
+    syncGarageUI();
+  })();
+  </script>
+</body>
+</html>

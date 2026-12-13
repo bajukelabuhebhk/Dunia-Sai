@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kampung Budi Kancil — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Kampung Budi Kancil — Kampung Hati Emas (Open-World Interactive Village Map
+       + 8 Hands-On Kindness Mini-Actions!)
+       100% Bespoke Nano Banana 3 WebP Art — ZERO Emojis, ZERO Stickers!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #14532d;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .kh-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #14532d url("./assets/bg-kampung-map.webp") center center / cover no-repeat;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .kh-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 45;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .kh-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .kh-sq-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: 3px solid #163a2e;
+      font-size: 1.44rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .kh-sq-btn:active { transform: translateY(4px); }
+    .kh-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .kh-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+    .kh-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .kh-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .kh-star-badge {
+      min-height: 50px;
+      padding: 6px 15px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.28rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .kh-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: PONDOK HATI (WARDROBE & VILLAGE ENTRY) ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      background: rgba(11, 52, 34, 0.28);
+      backdrop-filter: blur(2px);
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 36;
+      background: linear-gradient(180deg, #0b5c44 0%, #063829 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 20px 8px;
+      box-shadow: 0 6px 0 #042219, 0 12px 22px rgba(0, 0, 0, 0.3);
+      color: #fef08a;
+      font-size: clamp(1rem, 2.2vw, 1.42rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(230px, 0.88fr) minmax(320px, 1.28fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+      padding: 10px;
+    }
+
+    .kancil-hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 18px rgba(10, 42, 22, 0.48));
+      animation: kancilBob 2.6s ease-in-out infinite;
+    }
+    .kancil-hero-btn.is-hop { animation: kancilHop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .kancil-hero-btn img {
+      display: block;
+      width: clamp(150px, 21vw, 215px);
+      height: auto;
+      max-height: 245px;
+      object-fit: contain;
+    }
+    @keyframes kancilBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes kancilHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-30px) scale(1.08, 0.94); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .hub-tap-hint {
+      margin-top: 10px;
+      background: rgba(255, 253, 245, 0.94);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hub-panel {
+      background: rgba(255, 252, 240, 0.95);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 15px 17px 17px;
+      box-shadow: 0 9px 0 #0b3c2d, 0 18px 34px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0e4a38;
+      gap: 8px;
+    }
+    .tray-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .outfit-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .outfit-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 96px;
+      transition: transform 0.12s ease;
+    }
+    .outfit-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .outfit-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .outfit-card.is-locked img.of-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .outfit-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .outfit-card img.of-thumb { width: 50px; height: 54px; object-fit: contain; display: block; }
+    .of-name { font-size: 0.71rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.1; }
+    .of-price {
+      font-size: 0.71rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .outfit-card.is-equipped .of-price { background: #15803d; color: #ffffff; }
+    .outfit-card.is-owned:not(.is-equipped) .of-price { background: #e2e8f0; color: #163a2e; }
+
+    .stories-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .story-chip {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #163a2e;
+      text-align: center;
+    }
+    .story-chip.is-cleared {
+      background: #fef9c3;
+      border-color: #eab308;
+    }
+    .story-chip img { width: 30px; height: 30px; object-fit: contain; display: block; }
+
+    .btn-start-map {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.18rem, 2.4vw, 1.46rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-map:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: OPEN-WORLD LIVING KAMPUNG MAP ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      overflow: hidden;
+    }
+
+    #map-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 12;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Compact Top Golden Heart Tree Bloom Meter */
+    .heart-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(6, 46, 33, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.85);
+      border-radius: 999px;
+      padding: 5px 14px 5px 10px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+    .heart-track {
+      width: clamp(92px, 16vw, 172px);
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .heart-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6 0%, #fde047 100%);
+      transition: width 0.35s ease;
+    }
+    .heart-lbl {
+      color: #fef9c3;
+      font-size: 0.88rem;
+      font-weight: 900;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Soft Floating Map Explore Tip */
+    .map-tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(12px + var(--ds-safe-bottom));
+      transform: translateX(-50%);
+      z-index: 32;
+      background: rgba(6, 46, 33, 0.78);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.82);
+      border-radius: 999px;
+      padding: 6px 16px;
+      color: #fef9c3;
+      font-size: clamp(0.8rem, 1.65vw, 0.95rem);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .map-tip.is-hidden { opacity: 0; }
+
+    /* ==================== POP-UP STORYBOOK KINDNESS THEATER ==================== */
+    .theater-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 52;
+      background: rgba(6, 40, 28, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + var(--ds-safe-top)) 14px calc(14px + var(--ds-safe-bottom));
+    }
+
+    .theater-book {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: 92dvh;
+      border-radius: 28px;
+      border: 4px solid #f2b134;
+      background: linear-gradient(180deg, rgba(11, 79, 60, 0.94) 0%, rgba(7, 46, 34, 0.96) 100%);
+      box-shadow: 0 12px 0 #04251b, 0 28px 54px rgba(0, 0, 0, 0.48);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      animation: bookOpen 0.28s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+    @keyframes bookOpen {
+      0% { transform: scale(0.84) translateY(22px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .theater-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-speak-story {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 2.5px solid #163a2e;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 3px 0 #9a6700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak-story:active { transform: translateY(2px); }
+    .story-tag {
+      background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%);
+      color: #500724;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .story-prompt {
+      flex: 1;
+      color: #ffffff;
+      font-size: clamp(0.95rem, 2.1vw, 1.2rem);
+      font-weight: 800;
+      line-height: 1.24;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    .btn-close-theater {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 2.5px solid #163a2e;
+      background: #ffd166;
+      color: #2a1a00;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Pop-Up Mini-Toy Canvas Stage! */
+    .theater-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(210px, 34dvh, 285px);
+      border-radius: 22px;
+      border: 3.5px solid rgba(253, 224, 71, 0.8);
+      overflow: hidden;
+      background: #15803d url("./assets/bg-kampung-heart.webp") center bottom / cover no-repeat;
+      box-shadow: inset 0 -18px 28px rgba(0, 0, 0, 0.16);
+    }
+    #theater-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .mini-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(6, 46, 33, 0.86);
+      border: 2.5px solid #fde047;
+      border-radius: 999px;
+      padding: 5px 16px;
+      color: #fef08a;
+      font-size: clamp(0.84rem, 1.8vw, 1.02rem);
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .mini-meter {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: min(260px, 76%);
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(6, 46, 33, 0.78);
+      border: 2.5px solid #fde047;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .mini-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #4ade80 55%, #fde047 100%);
+      transition: width 0.12s ease;
+    }
+
+    /* Stage A: 3 Floating Storybook Thought-Clouds */
+    .clouds-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .thought-cloud {
+      position: relative;
+      background: rgba(235, 250, 255, 0.92);
+      border: 3.5px solid #38bdf8;
+      border-radius: 26px;
+      padding: 10px 9px 9px;
+      box-shadow: 0 6px 0 rgba(12, 74, 110, 0.55), 0 10px 20px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #082f49;
+      min-height: 112px;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+    .thought-cloud:hover {
+      background: #fef9c3;
+      border-color: #f59e0b;
+      transform: translateY(-4px);
+    }
+    .thought-cloud:active { transform: translateY(2px) scale(0.97); }
+    .thought-cloud.is-nudge {
+      border-color: #fde047;
+      box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.65), 0 6px 0 rgba(12, 74, 110, 0.55);
+    }
+    .thought-cloud.is-silly {
+      background: #fee2e2;
+      border-color: #f97316;
+      animation: padWobble 0.4s ease;
+    }
+    @keyframes padWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-2deg); }
+      75% { transform: translateX(8px) rotate(2deg); }
+    }
+    .tc-art {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
+    }
+    .tc-lbl {
+      font-size: clamp(0.76rem, 1.45vw, 0.92rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      color: #082f49;
+    }
+    .tc-jawi {
+      font-size: 0.82rem;
+      color: #0e6b4f;
+      line-height: 1.05;
+    }
+
+    /* Stage B: Hands-On Mini-Action Control Strip (Interactive Button + Touch Stage!) */
+    .mini-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 70px;
+    }
+    .mini-action-btn {
+      min-height: 60px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #163a2e;
+      font-family: inherit;
+      font-size: clamp(1rem, 2.2vw, 1.24rem);
+      font-weight: 900;
+      box-shadow: 0 6px 0 #9a6700, 0 10px 20px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .mini-action-btn:active,
+    .mini-action-btn.is-holding {
+      transform: translateY(4px) scale(0.97);
+      box-shadow: 0 2px 0 #9a6700;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+    }
+    .mini-action-btn img { width: 38px; height: 38px; object-fit: contain; display: block; }
+
+    .theater-feedback {
+      min-height: 24px;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #fef08a;
+    }
+    .theater-feedback.is-good { color: #86efac; }
+    .theater-feedback.is-soft { color: #fed7aa; }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 46, 33, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .win-card {
+      width: min(470px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-kancil { width: 124px; height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22)); }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 46, 33, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title {
+      font-size: 0.8rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px;
+    }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 150px; padding: 4px; }
+      .kancil-hero-btn img { width: 126px; }
+      .hub-sign { font-size: 0.94rem; padding: 5px 14px; }
+      .outfit-tray { gap: 6px; }
+      .outfit-card { min-height: 84px; padding: 5px 4px; }
+      .outfit-card img.of-thumb { width: 40px; height: 44px; }
+      .clouds-row { gap: 7px; }
+      .thought-cloud { min-height: 96px; padding: 7px 6px; }
+      .tc-art { width: 44px; height: 44px; }
+      .story-tag { display: none; }
+      .map-tip { max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="kh-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="kh-hud">
+      <div class="kh-hud-group">
+        <button type="button" class="kh-sq-btn kh-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="kh-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="kh-hud-group">
+        <button type="button" class="kh-sq-btn kh-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: PONDOK HATI KANCIL ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Pondok Hati Kancil">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/prop-goldheart.webp" width="260" height="145" decoding="async" alt="">
+        <span id="lbl-hub-sign">KAMPUNG BUDI KANCIL</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <button type="button" class="kancil-hero-btn" id="btn-kancil-hero" aria-label="Sentuh Sang Kancil">
+            <img id="img-kancil-hero" src="./assets/kancil-classic.webp" width="183" height="250" decoding="async" alt="Sang Kancil">
+          </button>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh Kancil untuk melompat ceria!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-outfit-shop">Almari Kostum Kancil</span>
+            </span>
+            <span id="lbl-outfit-active">Kancil Kampung</span>
+          </div>
+          <div class="outfit-tray" id="outfit-tray" role="group" aria-label="Pilih Kostum Kancil"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="./assets/prop-hearttree.webp" width="260" height="231" decoding="async" alt="">
+              <span id="lbl-stories-title">8 Kawan Kampung &amp; Pohon Hati Emas</span>
+            </span>
+            <span id="lbl-walks-won">0 Kampung Penuh</span>
+          </div>
+          <div class="stories-preview" id="stories-preview"></div>
+
+          <button type="button" class="btn-start-map" id="btn-start-map">
+            <img id="img-start-kancil" class="ui-ico ui-ico-lg" src="./assets/kancil-classic.webp" width="183" height="250" decoding="async" alt="">
+            <span id="lbl-start-map">TEROKA KAMPUNG!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: OPEN-WORLD INTERACTIVE KAMPUNG MAP ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Peta Hidup Kampung Hati Emas">
+      <canvas id="map-canvas"></canvas>
+
+      <!-- Compact Top Golden Heart Tree Bloom Bar -->
+      <div class="heart-bar" aria-label="Mekaran Pohon Hati Emas">
+        <img class="ui-ico ui-ico-sm" src="./assets/prop-goldheart.webp" width="260" height="145" decoding="async" alt="">
+        <div class="heart-track"><div class="heart-fill" id="heart-fill"></div></div>
+        <span class="heart-lbl" id="heart-lbl">Pohon Hati: 0 / 8</span>
+      </div>
+
+      <!-- Bottom Map Exploration Prompt -->
+      <div class="map-tip" id="map-tip" aria-live="polite">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+        <span id="map-tip-text">Sentuh mana-mana kawan kampung untuk membantu mereka!</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== POP-UP STORYBOOK KINDNESS THEATER (2-STAGE HANDS-ON!) ==================== -->
+  <div class="theater-backdrop hidden" id="theater-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-prompt">
+    <div class="theater-book">
+      <div class="theater-head">
+        <button type="button" class="btn-speak-story" id="btn-speak-story" aria-label="Dengar kisah">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt="">
+        </button>
+        <span class="story-tag" id="story-tag">EMPATI</span>
+        <div class="story-prompt" id="story-prompt">Kawan Kancil terjatuh dan menangis.</div>
+        <button type="button" class="btn-close-theater" id="btn-close-theater" aria-label="Kembali ke Peta">&times;</button>
+      </div>
+
+      <!-- Live Pop-Up Interactive Storybook Stage Canvas -->
+      <div class="theater-stage-wrap">
+        <canvas id="theater-canvas"></canvas>
+        <div class="mini-banner hidden" id="mini-banner">Tepuk Arnab perlahan 3 kali!</div>
+        <div class="mini-meter hidden" id="mini-meter"><div class="mini-meter-fill" id="mini-meter-fill"></div></div>
+      </div>
+
+      <!-- Stage A: 3 Floating Thought-Clouds -->
+      <div class="clouds-row" id="clouds-row" role="group" aria-label="Awan Fikiran Kancil"></div>
+
+      <!-- Stage B: Direct Hands-On Mini-Action Strip -->
+      <div class="mini-controls hidden" id="mini-controls"></div>
+
+      <div class="theater-feedback" id="theater-feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ==================== KAMPUNG FIESTA WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <img class="win-kancil" id="win-kancil-img" src="./assets/kancil-classic.webp" width="183" height="250" decoding="async" alt="Sang Kancil Juara">
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="./assets/prop-goldheart.webp" width="260" height="145" decoding="async" alt="">
+        <img class="ui-ico" src="./assets/prop-goldheart.webp" width="260" height="145" decoding="async" alt="">
+        <img class="ui-ico" src="./assets/prop-goldheart.webp" width="260" height="145" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Pohon Hati Emas Mekar Penuh!</h2>
+      <p class="win-sub" id="win-sub">Semua 8 kawan kampung gembira! +70 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-play-again" style="flex:1;min-width:152px;">MAIN SEMULA</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">PONDOK HATI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':       { ms: 'KAMPUNG BUDI KANCIL', en: 'KANCIL’S KINDNESS VILLAGE', jawi: 'كمڤوڠ بودي كنچيل' },
+      'hub.hint':       { ms: 'Sentuh Kancil untuk melompat ceria!', en: 'Tap Kancil for a joyful hop!', jawi: '' },
+      'hub.shop':       { ms: 'Almari Kostum Kancil', en: 'Kancil Wardrobe', jawi: '' },
+      'hub.stories':    { ms: '8 Kawan Kampung & Pohon Hati Emas', en: '8 Village Friends & Heart Tree', jawi: '' },
+      'hub.walks':      { ms: '{n} Kampung Penuh', en: '{n} Villages Bloomed', jawi: '' },
+      'hub.play':       { ms: 'TEROKA KAMPUNG!', en: 'EXPLORE VILLAGE!', jawi: 'تروكا كمڤوڠ' },
+      'hub.bought':     { ms: 'Kostum baharu dibuka: {label}!', en: 'Unlocked new outfit: {label}!', jawi: '' },
+      'hub.needMore':   { ms: 'Perlukan {price} bintang untuk buka {label}. Bantu kawan kampung!', en: 'Need {price} stars for {label}. Help village friends!', jawi: '' },
+      'map.hearts':     { ms: 'Pohon Hati: {n} / {total}', en: 'Heart Tree: {n} / {total}', jawi: '' },
+      'map.tip':        { ms: 'Sentuh mana-mana kawan kampung untuk membantu mereka!', en: 'Tap any village friend anywhere on the map to help them!', jawi: '' },
+      'map.helped':     { ms: '{friend} sangat gembira! Buah Hati Emas mekar di Pohon Hati!', en: '{friend} is beaming! A Golden Heart bloomed on the Heart Tree!', jawi: '' },
+      'map.playAgain':  { ms: '{friend} melambai gembira kepada Kancil!', en: '{friend} waves happily to Kancil!', jawi: '' },
+      'map.butterfly':  { ms: 'Rama-rama Hati Emas! +2 bintang bonus!', en: 'Golden Butterfly! +2 bonus stars!', jawi: '' },
+      'act.silly':      { ms: 'Hmm, nanti kawan sedih — cuba pilih awan fikiran yang lebih baik hati!', en: 'Hmm, that might make them sad — pick a kinder thought cloud!', jawi: '' },
+      'act.great':      { ms: 'Pilihan baik hati! Sekarang buat aksinya bersama Kancil!', en: 'Kind choice! Now do the kindness action together!', jawi: '' },
+      'win.title':      { ms: 'Pohon Hati Emas Mekar Penuh, {name}!', en: 'Golden Heart Tree in Full Bloom, {name}!', jawi: 'هاتي امس' },
+      'win.sub':        { ms: 'Semua 8 kawan kampung gembira & bersahabat! +{earned} bintang terkumpul!', en: 'All 8 village friends helped and happy! +{earned} stars earned!', jawi: '' },
+      'win.canBuy':     { ms: 'Bintang cukup untuk buka Kostum baharu di Pondok Hati!', en: 'Enough stars to unlock a new Outfit in Wardrobe!', jawi: '' },
+      'win.again':      { ms: 'MAIN SEMULA', en: 'PLAY AGAIN', jawi: '' },
+      'win.hub':        { ms: 'PONDOK HATI', en: 'HEART HUT', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. All 8 Village Friends Mapped Directly onto bg-kampung-map.webp!
+    //    Each has its exact village landmark (mx, my), 3 Thought-Clouds,
+    //    AND its own unique Hands-On Interactive Kindness Mini-Action!
+    // ------------------------------------------------------------------
+    const STORIES = [
+      {
+        id: 'empati',
+        mx: 0.23, my: 0.72,
+        skill: 'hati:empati',
+        shortMs: 'Empati', shortEn: 'Empathy',
+        friendMs: 'Arnab', friendEn: 'Bunny',
+        tagMs: 'Empati', tagEn: 'Empathy',
+        qMs: 'Kawan Kancil terjatuh dan menangis. Apakah yang Kancil patut lakukan?',
+        qEn: 'Kancil’s bunny friend fell and is crying. What should Kancil do?',
+        tipMs: 'Bagus! Membantu kawan yang susah tanda hati yang baik.',
+        tipEn: 'Wonderful! Helping a friend in need shows a kind heart.',
+        miniType: 'pat',
+        miniPromptMs: 'Sentuh Arnab 3 kali untuk bantu dia bangun!',
+        miniPromptEn: 'Tap Bunny gently 3 times to help them stand up!',
+        miniBtnMs: 'Tolong Angkat', miniBtnEn: 'Help Lift Up',
+        miniIcon: 'act-help',
+        npcImg: 'npc-bunny-sad', solvedImg: 'npc-bunny-happy', mapScale: 0.92,
+        opts: [
+          { id: 'help',  correct: true,  img: 'act-help',    ms: 'Tolong angkat kawan & tanya keadaannya', en: 'Help friend up & ask if okay',   jawi: 'تولوڠ كاون' },
+          { id: 'laugh', correct: false, img: 'act-laugh',   ms: 'Ketawakan kawan itu',                    en: 'Laugh at the friend',            jawi: 'كتاواكن' },
+          { id: 'run',   correct: false, img: 'act-runaway', ms: 'Lari tinggalkan kawan',                  en: 'Run away and leave friend',      jawi: 'لاري' },
+        ],
+      },
+      {
+        id: 'berkongsi',
+        mx: 0.39, my: 0.25,
+        skill: 'hati:empati',
+        shortMs: 'Kongsi', shortEn: 'Share',
+        friendMs: 'Tupai', friendEn: 'Squirrel',
+        tagMs: 'Berkongsi', tagEn: 'Sharing',
+        qMs: 'Kancil ada dua biji bola, manakala Tupai tidak ada bola. Apa pilihan terbaik?',
+        qEn: 'Kancil has two balls, while Tupai has none. What is the best choice?',
+        tipMs: 'Betul! Berkongsi membuatkan semua kawan gembira.',
+        tipEn: 'Right! Sharing makes playtime fun for everyone.',
+        miniType: 'toss',
+        miniPromptMs: 'Leret atau sentuh bola untuk kongsi kepada Tupai!',
+        miniPromptEn: 'Swipe or tap the ball to toss and share with Tupai!',
+        miniBtnMs: 'Baling Bola Kongsi!', miniBtnEn: 'Toss Shared Ball!',
+        miniIcon: 'prop-ball',
+        npcImg: 'npc-squirrel', solvedImg: 'npc-squirrel', mapScale: 0.96,
+        opts: [
+          { id: 'share', correct: true,  img: 'act-shareball', ms: 'Kongsi sebiji bola bermain bersama', en: 'Share one ball to play together', jawi: 'كوڠسي بولا' },
+          { id: 'hide',  correct: false, img: 'act-hide',      ms: 'Sorok kedua-dua bola',               en: 'Hide both balls away',            jawi: 'سوروق' },
+          { id: 'angry', correct: false, img: 'act-angry',     ms: 'Marah Tupai',                        en: 'Get angry at Squirrel',           jawi: 'ماره' },
+        ],
+      },
+      {
+        id: 'sopan',
+        mx: 0.18, my: 0.45,
+        skill: 'hati:adab',
+        shortMs: 'Sopan', shortEn: 'Polite',
+        friendMs: 'Ibu Kancil', friendEn: 'Mother Kancil',
+        tagMs: 'Sopan Santun', tagEn: 'Politeness',
+        qMs: 'Ibu memberi Kancil sebiji epal yang manis. Apakah ucapan yang betul?',
+        qEn: 'Mum gives Kancil a sweet red apple. What is the polite thing to say?',
+        tipMs: 'Tepat! Ucap terima kasih apabila menerima pemberian.',
+        tipEn: 'Spot on! Always say thank you when receiving a gift.',
+        miniType: 'bow',
+        miniPromptMs: 'Sentuh butang Salam untuk tunduk ucap Terima Kasih!',
+        miniPromptEn: 'Tap Salam to bow politely and receive Mum’s apple!',
+        miniBtnMs: '"Terima Kasih, Ibu!"', miniBtnEn: '"Thank You, Mum!"',
+        miniIcon: 'act-thanks',
+        npcImg: 'npc-ibu-apple', solvedImg: 'npc-ibu-apple', mapScale: 1.05,
+        opts: [
+          { id: 'thanks', correct: true,  img: 'act-thanks', ms: '"Terima kasih, Ibu!"',          en: '"Thank you, Mum!"',          jawi: 'تريما كاسيه' },
+          { id: 'refuse', correct: false, img: 'act-angry',  ms: '"Saya tidak mahu!"',            en: '"I don’t want it!"',         jawi: 'تيدق ماهو' },
+          { id: 'silent', correct: false, img: 'act-silent', ms: 'Diam sahaja tanpa kata apa-apa', en: 'Stay quiet and say nothing', jawi: 'ديام سهاج' },
+        ],
+      },
+      {
+        id: 'tenang',
+        mx: 0.65, my: 0.24,
+        skill: 'hati:kawalan',
+        shortMs: 'Tenang', shortEn: 'Calm',
+        friendMs: 'Menara Blok', friendEn: 'Block Tower',
+        tagMs: 'Mengawal Marah', tagEn: 'Staying Calm',
+        qMs: 'Menara blok Kancil runtuh dan dia rasa marah. Apa cara yang tenang?',
+        qEn: 'Kancil’s block tower fell and he feels upset. What is the calm way?',
+        tipMs: 'Hebat! Menarik nafas membantu kita bertenang dan membina semula.',
+        tipEn: 'Awesome! Taking a calm deep breath helps us rebuild happily.',
+        miniType: 'breathe',
+        miniPromptMs: 'TEKAN & TAHAN bulatan Nafas Tenang untuk bina semula blok!',
+        miniPromptEn: 'PRESS & HOLD Calm Breath to relax and rebuild the blocks!',
+        miniBtnMs: 'Tahan: Tarik Nafas...', miniBtnEn: 'Hold: Breathe Deeply...',
+        miniIcon: 'act-breath',
+        npcImg: 'prop-blocks-broken', solvedImg: 'prop-blocks-tall', mapScale: 0.96,
+        opts: [
+          { id: 'breath', correct: true,  img: 'act-breath',         ms: 'Tarik nafas dalam & bina semula', en: 'Take a deep breath & rebuild', jawi: 'تاريق نفس' },
+          { id: 'throw',  correct: false, img: 'prop-blocks-broken', ms: 'Baling blok ke arah kawan',       en: 'Throw blocks at friends',      jawi: 'باليڠ بلوك' },
+          { id: 'shout',  correct: false, img: 'act-shout',          ms: 'Menjerit kuat-kuat',              en: 'Shout very loudly',            jawi: 'منجريت' },
+        ],
+      },
+      {
+        id: 'maaf',
+        mx: 0.80, my: 0.40,
+        skill: 'hati:adab',
+        shortMs: 'Maaf', shortEn: 'Sorry',
+        friendMs: 'Si Oren', friendEn: 'Kitten',
+        tagMs: 'Meminta Maaf', tagEn: 'Saying Sorry',
+        qMs: 'Kancil tidak sengaja menumpahkan air kawan. Apa yang patut dia ucapkan?',
+        qEn: 'Kancil accidentally spilled a friend’s drink. What should he say?',
+        tipMs: 'Syabas! Mengakui kesilapan dan meminta maaf sangat mulia.',
+        tipEn: 'Well done! Saying sorry and helping clean up is very noble.',
+        miniType: 'scrub',
+        miniPromptMs: 'GOSOK skrin berulang kali untuk lap tumpahan susu!',
+        miniPromptEn: 'RUB across the spill back-and-forth to wipe it sparkling clean!',
+        miniBtnMs: 'Lap Tumpahan!', miniBtnEn: 'Wipe Spill!',
+        miniIcon: 'act-wipe',
+        npcImg: 'npc-cat-spill', solvedImg: 'npc-cat-spill', mapScale: 0.96,
+        opts: [
+          { id: 'sorry', correct: true,  img: 'act-sorry', ms: '"Maafkan saya, jom saya tolong lap."', en: '"I’m sorry, let me help wipe it."', jawi: 'معافكن ساي' },
+          { id: 'blame', correct: false, img: 'act-blame', ms: 'Salahkan orang lain',                  en: 'Blame someone else',               jawi: 'سالهكن' },
+          { id: 'hide',  correct: false, img: 'act-hide',  ms: 'Cepat-cepat bersembunyi',              en: 'Quickly run and hide',             jawi: 'برسمبوڽي' },
+        ],
+      },
+      {
+        id: 'kawan',
+        mx: 0.70, my: 0.80,
+        skill: 'hati:empati',
+        shortMs: 'Kawan', shortEn: 'Friend',
+        friendMs: 'Kura-kura', friendEn: 'Tortoise',
+        tagMs: 'Persahabatan', tagEn: 'Friendship',
+        qMs: 'Ada kawan baharu duduk seorang diri di taman. Apa patut Kancil buat?',
+        qEn: 'A new friend is sitting all alone by the pond. What should Kancil do?',
+        tipMs: 'Indah sekali! Semua kawan suka disapa dengan mesra.',
+        tipEn: 'So sweet! Everyone feels happy when greeted warmly.',
+        miniType: 'dance',
+        miniPromptMs: 'Sentuh Kura-kura 3 kali untuk ajak menari bersama!',
+        miniPromptEn: 'Tap shy Tortoise 3 times to wave and dance together!',
+        miniBtnMs: 'Lambai & Ajak Main!', miniBtnEn: 'Wave & Dance!',
+        miniIcon: 'act-wave',
+        npcImg: 'npc-turtle-shy', solvedImg: 'npc-turtle-shy', mapScale: 0.88,
+        opts: [
+          { id: 'wave',   correct: true,  img: 'act-wave',   ms: 'Senyum & ajak bermain bersama-sama', en: 'Smile & invite to play together', jawi: 'سڽوم دان اجق' },
+          { id: 'ignore', correct: false, img: 'act-silent', ms: 'Jeling dan abaikan dia',             en: 'Ignore and walk past',            jawi: 'ابايكن' },
+          { id: 'shoo',   correct: false, img: 'act-push',   ms: 'Halau dia pergi',                    en: 'Chase them away',                 jawi: 'هالاو' },
+        ],
+      },
+      {
+        id: 'selamat',
+        mx: 0.89, my: 0.56,
+        skill: 'hati:kawalan',
+        shortMs: 'Selamat', shortEn: 'Safe',
+        friendMs: 'Pintu Kampung', friendEn: 'Village Gate',
+        tagMs: 'Pilihan Selamat', tagEn: 'Safe Choice',
+        qMs: 'Orang yang tidak dikenali mengajak Kancil ikut ke keretanya. Apa pilihan selamat?',
+        qEn: 'A stranger invites Kancil into their car. What is the safe choice?',
+        tipMs: 'Bijak dan selamat! Jangan ikut orang yang tidak dikenali.',
+        tipEn: 'Smart and safe! Never go with a stranger.',
+        miniType: 'shield',
+        miniPromptMs: 'Sentuh Perisai Keselamatan 2 kali — kata "TIDAK"!',
+        miniPromptEn: 'Tap the Safety Shield twice to say "NO" strongly!',
+        miniBtnMs: 'KATA "TIDAK"!', miniBtnEn: 'SAY "NO"!',
+        miniIcon: 'prop-shield',
+        npcImg: 'npc-stranger-car', solvedImg: 'prop-shield', mapScale: 1.04,
+        opts: [
+          { id: 'shield', correct: true,  img: 'prop-shield',      ms: 'Kata "TIDAK" & lari ke ibu bapa/guru', en: 'Say "NO" & run to parents/teacher', jawi: 'كات تيدق' },
+          { id: 'car',    correct: false, img: 'npc-stranger-car', ms: 'Terus masuk ke dalam kereta',          en: 'Get straight into the car',         jawi: 'ماسوق كريتا' },
+          { id: 'candy',  correct: false, img: 'act-candy',        ms: 'Ambil gula-gula dan ikut dia',         en: 'Take candy and follow them',        jawi: 'ڬولا-ڬولا' },
+        ],
+      },
+      {
+        id: 'giliran',
+        mx: 0.49, my: 0.84,
+        skill: 'hati:adab',
+        shortMs: 'Giliran', shortEn: 'Turns',
+        friendMs: 'Taman Gelongsor', friendEn: 'Slide Park',
+        tagMs: 'Menunggu Giliran', tagEn: 'Taking Turns',
+        qMs: 'Ramai kawan sedang beratur mahu bermain gelongsor. Apa sikap yang betul?',
+        qEn: 'Many friends are queuing for the playground slide. What is the right attitude?',
+        tipMs: 'Terbaik! Beratur menjadikan permainan selamat dan adil.',
+        tipEn: 'Awesome! Waiting your turn keeps playtime safe and fair.',
+        miniType: 'queue',
+        miniPromptMs: 'Sentuh giliran satu persatu: Kawan 1 → Kawan 2 → Kancil!',
+        miniPromptEn: 'Tap each turn in order: Friend 1 → Friend 2 → Kancil!',
+        miniBtnMs: 'Giliran Seterusnya!', miniBtnEn: 'Next Turn!',
+        miniIcon: 'act-queue',
+        npcImg: 'prop-slide', solvedImg: 'prop-slide', mapScale: 1.24,
+        opts: [
+          { id: 'queue', correct: true,  img: 'act-queue',   ms: 'Beratur sabar & tunggu giliran', en: 'Queue patiently & wait your turn', jawi: 'براتور صبر' },
+          { id: 'push',  correct: false, img: 'act-push',    ms: 'Tolak kawan di hadapan',         en: 'Push the friend in front',         jawi: 'تولق كاون' },
+          { id: 'cut',   correct: false, img: 'act-runaway', ms: 'Potong barisan',                 en: 'Cut straight in line',             jawi: 'ڤوتوڠ باريسن' },
+        ],
+      },
+    ];
+
+    const OUTFITS = [
+      { id: 'classic', price: 0,  ms: 'Kancil Kampung',     en: 'Village Kancil', src: './assets/kancil-classic.webp', w: 183, h: 250, trail: ['#f472b6', '#fde047', '#4ade80'] },
+      { id: 'songket', price: 25, ms: 'Kancil Baju Melayu', en: 'Songket Kancil', src: './assets/kancil-songket.webp', w: 179, h: 250, trail: ['#4ade80', '#fde047', '#ffffff'] },
+      { id: 'hero',    price: 40, ms: 'Kancil Adiwira',     en: 'Kindness Hero',  src: './assets/kancil-hero.webp',    w: 217, h: 250, trail: ['#fb7185', '#fde047', '#38bdf8'] },
+      { id: 'royal',   price: 60, ms: 'Kancil Diraja',      en: 'Royal Kancil',   src: './assets/kancil-royal.webp',   w: 174, h: 250, trail: ['#fde047', '#a855f7', '#38bdf8', '#f472b6'] },
+    ];
+
+    // Exact crown offsets for the 8 blooming Golden Heart Fruits on Central Pohon Hati Emas!
+    const TREE_HEART_SPOTS = [
+      [-0.36, -0.34], [-0.18, -0.48], [0.02, -0.52], [0.22, -0.46],
+      [0.37, -0.32],  [-0.28, -0.14], [0.0, -0.22],  [0.28, -0.14],
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload 100% Bespoke Nano Banana 3 WebP Art (40 Assets!)
+    // ------------------------------------------------------------------
+    const bgMapImg = new Image(); bgMapImg.src = './assets/bg-kampung-map.webp';
+    const bgStageImg = new Image(); bgStageImg.src = './assets/bg-kampung-heart.webp';
+    const heartTreeImg = new Image(); heartTreeImg.src = './assets/prop-hearttree.webp';
+    const goldHeartImg = new Image(); goldHeartImg.src = './assets/prop-goldheart.webp';
+    const butterflyImg = new Image(); butterflyImg.src = './assets/prop-butterfly.webp';
+    const uiStarImg = new Image(); uiStarImg.src = '../../shared/assets/ui-star.webp';
+    const sprites = {};
+    OUTFITS.forEach((o) => { const im = new Image(); im.src = o.src; sprites[o.id] = im; });
+    ['prop-ball', 'prop-apple', 'prop-shield', 'act-wipe', 'act-breath'].forEach((k) => {
+      const im = new Image(); im.src = `./assets/${k}.webp`; sprites[k] = im;
+    });
+    STORIES.forEach((s) => {
+      [s.npcImg, s.solvedImg, s.miniIcon].forEach((k) => {
+        if (!sprites[k]) { const im = new Image(); im.src = `./assets/${k}.webp`; sprites[k] = im; }
+      });
+      s.opts.forEach((op) => {
+        if (!sprites[op.img]) { const im = new Image(); im.src = `./assets/${op.img}.webp`; sprites[op.img] = im; }
+      });
+    });
+
+    // ------------------------------------------------------------------
+    // 4. Bespoke Emotional Web Audio Synthesizer (HeartSFX, 0 KB Audio!)
+    // ------------------------------------------------------------------
+    const HeartSFX = (() => {
+      let ac = null;
+      let noiseBuf = null;
+      function ready() {
+        if (DSAudio.prefs && DSAudio.prefs.classroomMode) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        return ac;
+      }
+      function getNoise(a) {
+        if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
+        const len = Math.floor(a.sampleRate * 1.1);
+        const buf = a.createBuffer(1, len, a.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) d[i] = Math.random() * 2 - 1;
+        noiseBuf = buf;
+        return buf;
+      }
+      function note(a, f, t0, dur, type, vol, fEnd) {
+        const osc = a.createOscillator();
+        const g = a.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(f, t0);
+        if (fEnd) osc.frequency.exponentialRampToValueAtTime(fEnd, t0 + dur);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(vol || 0.13, t0 + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(g).connect(a.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+      return {
+        gentleSigh() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          note(a, 330, t, 0.2, 'sine', 0.11, 240);
+          note(a, 240, t + 0.12, 0.22, 'triangle', 0.09, 200);
+        },
+        stepPing(step) {
+          const a = ready(); if (!a) return;
+          const freqs = [523.25, 659.25, 783.99, 1046.5];
+          note(a, freqs[Math.min(freqs.length - 1, step)], a.currentTime, 0.22, 'triangle', 0.14);
+        },
+        warmHug() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(a, f, t + i * 0.08, 0.32, 'sine', 0.13));
+        },
+        bounceBall() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          note(a, 280, t, 0.2, 'sine', 0.15, 620);
+          note(a, 784, t + 0.18, 0.22, 'triangle', 0.13);
+        },
+        salamChime() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          [587.33, 659.25, 880, 1174.66].forEach((f, i) => note(a, f, t + i * 0.1, 0.32, 'triangle', 0.13));
+        },
+        breathPulse() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          const n = a.createBufferSource(); n.buffer = getNoise(a);
+          const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(360, t);
+          bp.frequency.linearRampToValueAtTime(920, t + 0.3);
+          const g = a.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.09, t + 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+          n.connect(bp).connect(g).connect(a.destination);
+          n.start(t); n.stop(t + 0.36);
+        },
+        scrubSwish() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          const n = a.createBufferSource(); n.buffer = getNoise(a);
+          const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1000, t);
+          bp.frequency.linearRampToValueAtTime(2200, t + 0.12);
+          const g = a.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.11, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          n.connect(bp).connect(g).connect(a.destination);
+          n.start(t); n.stop(t + 0.16);
+        },
+        safetyBoom() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          [440, 659.25, 880, 1318.5].forEach((f, i) => note(a, f, t + i * 0.065, 0.26, 'triangle', 0.15));
+          note(a, 240, t + 0.25, 0.45, 'sawtooth', 0.06, 85);
+        },
+        slideWhee() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          note(a, 988, t, 0.52, 'sine', 0.15, 440);
+          note(a, 1046.5, t + 0.52, 0.25, 'triangle', 0.14);
+        },
+        butterflySparkle() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          [987.77, 1318.5, 1567.98].forEach((f, i) => note(a, f, t + i * 0.06, 0.2, 'sine', 0.14));
+        },
+      };
+    })();
+
+    // ------------------------------------------------------------------
+    // 5. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_kampung_budi', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        walksWon: 0,
+        outfit: 'classic',
+        ownedOutfits: ['classic'],
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.ownedOutfits)) saved.ownedOutfits = ['classic'];
+
+    const meta = DSMetaProgress.createEngine('kancil_hati', {
+      skillLabels: {
+        'hati:empati':  { ms: 'Empati & Persahabatan',   en: 'Empathy & Friendship' },
+        'hati:adab':    { ms: 'Adab & Sopan Santun',     en: 'Manners & Politeness' },
+        'hati:kawalan': { ms: 'Kawalan Emosi & Selamat', en: 'Self-Regulation & Safety' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 6. DOM References & Open-World Living Village + Theater State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblOutfitShop: document.getElementById('lbl-outfit-shop'),
+      lblOutfitActive: document.getElementById('lbl-outfit-active'),
+      lblStoriesTitle: document.getElementById('lbl-stories-title'),
+      lblWalksWon: document.getElementById('lbl-walks-won'),
+      lblStartMap: document.getElementById('lbl-start-map'),
+      imgKancilHero: document.getElementById('img-kancil-hero'),
+      imgStartKancil: document.getElementById('img-start-kancil'),
+      btnKancilHero: document.getElementById('btn-kancil-hero'),
+      outfitTray: document.getElementById('outfit-tray'),
+      storiesPreview: document.getElementById('stories-preview'),
+      btnStartMap: document.getElementById('btn-start-map'),
+      mapCanvas: document.getElementById('map-canvas'),
+      heartFill: document.getElementById('heart-fill'),
+      heartLbl: document.getElementById('heart-lbl'),
+      mapTip: document.getElementById('map-tip'),
+      mapTipText: document.getElementById('map-tip-text'),
+      theaterBackdrop: document.getElementById('theater-backdrop'),
+      btnSpeakStory: document.getElementById('btn-speak-story'),
+      storyTag: document.getElementById('story-tag'),
+      storyPrompt: document.getElementById('story-prompt'),
+      btnCloseTheater: document.getElementById('btn-close-theater'),
+      theaterCanvas: document.getElementById('theater-canvas'),
+      miniBanner: document.getElementById('mini-banner'),
+      miniMeter: document.getElementById('mini-meter'),
+      miniMeterFill: document.getElementById('mini-meter-fill'),
+      cloudsRow: document.getElementById('clouds-row'),
+      miniControls: document.getElementById('mini-controls'),
+      theaterFeedback: document.getElementById('theater-feedback'),
+      winOverlay: document.getElementById('win-overlay'),
+      winKancilImg: document.getElementById('win-kancil-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnPlayAgain: document.getElementById('btn-play-again'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const mctx = el.mapCanvas.getContext('2d');
+    const tctx = el.theaterCanvas.getContext('2d');
+
+    const game = {
+      screen: 'hub',
+      // Open-World 2D Village Coordinates (0..1 normalized to viewport)
+      kx: 0.50, ky: 0.62,
+      tx: 0.50, ty: 0.62,
+      facing: 1,           // 1 right, -1 left
+      pendingStoryId: null,
+      solvedIds: {},       // story.id -> true
+      bloomedCount: 0,
+      treeFlyingHearts: [],// hearts flying from helped friend -> central Heart Tree!
+      butterflies: [],
+      butterflyTimer: 3.2,
+      mapParticles: [],
+      mapPopups: [],
+      earnedThisSession: 0,
+      wonSession: false,
+
+      // Pop-Up Storybook Kindness Theater State
+      theater: {
+        open: false,
+        story: null,
+        stage: 'choose',   // 'choose' | 'mini' | 'done'
+        progress: 0,       // 0..1 for hands-on mini-action!
+        holding: false,
+        scrubbing: false,
+        lastScrubX: 0,
+        lastScrubY: 0,
+        scrubSfxCd: 0,
+        breathSfxCd: 0,
+        ballArc: 0,
+        appleArc: 0,
+        shieldPush: 0,
+        slidePhase: 0,
+        kancilHop: 0,
+        kancilShake: 0,
+        idleTimer: 0,
+        nudgeShown: false,
+        particles: [],
+      },
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeOutfitDef() { return OUTFITS.find((o) => o.id === saved.outfit) || OUTFITS[0]; }
+    function hasAffordableOutfit() { return OUTFITS.some((o) => !saved.ownedOutfits.includes(o.id) && saved.totalStars >= o.price); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Stars, Particles & Pondok Hati Hub UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisSession += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      el.hudStarBadge.classList.add('is-bump');
+      setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.mapPopups.push({ x: fxX, y: fxY - 14, text: `+${amount}`, life: 1 });
+      }
+    }
+
+    function spawnParticles(arr, x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 60 + Math.random() * 145;
+        arr.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 55,
+          size: 5 + Math.random() * 4.5,
+          color: colors[i % colors.length],
+          life: 0.8 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function handleOutfitSelect(of) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? of.en : of.ms;
+      const owned = of.price === 0 || saved.ownedOutfits.includes(of.id);
+      if (owned) {
+        saved.outfit = of.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnKancilHero.classList.remove('is-hop');
+        void el.btnKancilHero.offsetWidth;
+        el.btnKancilHero.classList.add('is-hop');
+        return;
+      }
+      if (saved.totalStars >= of.price) {
+        saved.totalStars -= of.price;
+        saved.ownedOutfits.push(of.id);
+        saved.outfit = of.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnKancilHero.classList.remove('is-hop');
+        void el.btnKancilHero.offsetWidth;
+        el.btnKancilHero.classList.add('is-hop');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: of.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const of = activeOutfitDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblOutfitShop.textContent = DSI18n.t('hub.shop');
+      el.lblOutfitActive.textContent = lang === 'en' ? of.en : of.ms;
+      el.lblStoriesTitle.textContent = DSI18n.t('hub.stories');
+      el.lblWalksWon.textContent = DSI18n.t('hub.walks', { n: saved.walksWon || 0 });
+      el.lblStartMap.textContent = DSI18n.t('hub.play');
+
+      el.imgKancilHero.src = of.src; el.imgKancilHero.width = of.w; el.imgKancilHero.height = of.h;
+      el.imgStartKancil.src = of.src; el.imgStartKancil.width = of.w; el.imgStartKancil.height = of.h;
+
+      el.outfitTray.innerHTML = '';
+      OUTFITS.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedOutfits.includes(item.id);
+        const equipped = saved.outfit === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'outfit-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'of-thumb';
+        im.src = item.src; im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'of-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'of-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleOutfitSelect(item));
+        el.outfitTray.appendChild(btn);
+      });
+
+      el.storiesPreview.innerHTML = '';
+      STORIES.forEach((s) => {
+        const chip = document.createElement('div');
+        chip.className = 'story-chip' + (game.solvedIds[s.id] || (saved.walksWon || 0) > 0 ? ' is-cleared' : '');
+        const im = document.createElement('img');
+        im.src = `./assets/${s.solvedImg}.webp`;
+        im.width = 180; im.height = 180; im.decoding = 'async'; im.alt = '';
+        const sp = document.createElement('span');
+        sp.textContent = lang === 'en' ? s.shortEn : s.shortMs;
+        chip.append(im, sp);
+        el.storiesPreview.appendChild(chip);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Pop-Up Storybook Kindness Theater (Stage A: Thought-Clouds ->
+    //    Stage B: Unique Hands-On Kindness Mini-Action!)
+    // ------------------------------------------------------------------
+    function resizeTheaterCanvas() {
+      const rect = el.theaterCanvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(280, Math.floor(rect.width));
+      const h = Math.max(180, Math.floor(rect.height));
+      el.theaterCanvas.width = Math.floor(w * dpr);
+      el.theaterCanvas.height = Math.floor(h * dpr);
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function speakTheaterPrompt() {
+      const th = game.theater;
+      if (!th.story) return;
+      const lang = DSI18n.getState().uiLang;
+      if (th.stage === 'choose') {
+        DSAudio.speak(lang === 'en' ? th.story.qEn : th.story.qMs, lang);
+      } else if (th.stage === 'mini') {
+        DSAudio.speak(lang === 'en' ? th.story.miniPromptEn : th.story.miniPromptMs, lang);
+      }
+    }
+
+    function openStoryTheater(story) {
+      const th = game.theater;
+      th.open = true;
+      th.story = story;
+      th.stage = 'choose';
+      th.progress = 0;
+      th.holding = false;
+      th.scrubbing = false;
+      th.ballArc = 0;
+      th.appleArc = 0;
+      th.shieldPush = 0;
+      th.slidePhase = 0;
+      th.kancilHop = 0;
+      th.kancilShake = 0;
+      th.idleTimer = 0;
+      th.nudgeShown = false;
+      th.particles = [];
+
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      el.storyTag.textContent = lang === 'en' ? story.tagEn : story.tagMs;
+      el.storyPrompt.textContent = lang === 'en' ? story.qEn : story.qMs;
+      el.miniBanner.classList.add('hidden');
+      el.miniMeter.classList.add('hidden');
+      el.miniControls.classList.add('hidden');
+      el.cloudsRow.classList.remove('hidden');
+      el.theaterFeedback.className = 'theater-feedback';
+      el.theaterFeedback.textContent = '';
+
+      el.cloudsRow.innerHTML = '';
+      shuffle(story.opts).forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thought-cloud';
+        btn.dataset.optId = opt.id;
+        btn.dataset.correct = String(Boolean(opt.correct));
+
+        const im = document.createElement('img');
+        im.className = 'tc-art';
+        im.src = `./assets/${opt.img}.webp`;
+        im.width = 176; im.height = 176; im.decoding = 'async';
+        im.alt = lang === 'en' ? opt.en : opt.ms;
+
+        const lb = document.createElement('span');
+        lb.className = 'tc-lbl';
+        lb.textContent = lang === 'en' ? opt.en : opt.ms;
+        btn.append(im, lb);
+
+        if (showJawi && opt.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'tc-jawi ds-jawi-sub';
+          jw.textContent = opt.jawi;
+          btn.appendChild(jw);
+        }
+
+        btn.addEventListener('click', () => handleThoughtPick(opt, btn));
+        el.cloudsRow.appendChild(btn);
+      });
+
+      el.mapTip.classList.add('is-hidden');
+      el.theaterBackdrop.classList.remove('hidden');
+      resizeTheaterCanvas();
+      speakTheaterPrompt();
+    }
+
+    function handleThoughtPick(opt, btn) {
+      const th = game.theater;
+      if (!th.open || th.stage !== 'choose') return;
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+
+      if (opt.correct) {
+        meta.recordSkillAttempt(th.story.skill, true);
+        DSAudio.playCoin();
+        th.kancilHop = 1;
+        enterHandsOnMini(th.story);
+      } else {
+        meta.recordSkillAttempt(th.story.skill, false);
+        btn.classList.add('is-silly');
+        th.kancilShake = 1;
+        HeartSFX.gentleSigh();
+        const soft = DSI18n.t('act.silly');
+        el.theaterFeedback.className = 'theater-feedback is-soft';
+        el.theaterFeedback.textContent = soft;
+        DSAudio.speak(soft, lang);
+        setTimeout(() => btn.classList.remove('is-silly'), 440);
+      }
+    }
+
+    function enterHandsOnMini(story) {
+      const th = game.theater;
+      const lang = DSI18n.getState().uiLang;
+      th.stage = 'mini';
+      th.progress = 0;
+      el.cloudsRow.classList.add('hidden');
+      el.miniBanner.textContent = lang === 'en' ? story.miniPromptEn : story.miniPromptMs;
+      el.miniBanner.classList.remove('hidden');
+      el.miniMeterFill.style.width = '0%';
+      el.miniMeter.classList.remove('hidden');
+      el.theaterFeedback.className = 'theater-feedback is-good';
+      el.theaterFeedback.textContent = DSI18n.t('act.great');
+
+      el.miniControls.innerHTML = '';
+      el.miniControls.classList.remove('hidden');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mini-action-btn';
+      btn.id = 'btn-mini-do';
+      const ico = document.createElement('img');
+      ico.src = `./assets/${story.miniIcon}.webp`;
+      ico.width = 176; ico.height = 176; ico.decoding = 'async'; ico.alt = '';
+      const sp = document.createElement('span');
+      sp.textContent = lang === 'en' ? story.miniBtnEn : story.miniBtnMs;
+      btn.append(ico, sp);
+
+      if (story.miniType === 'breathe') {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          DSAudio.unlock();
+          th.holding = true;
+          btn.classList.add('is-holding');
+          HeartSFX.breathPulse();
+        });
+        const stopHold = () => { th.holding = false; btn.classList.remove('is-holding'); };
+        btn.addEventListener('pointerup', stopHold);
+        btn.addEventListener('pointerleave', stopHold);
+        btn.addEventListener('click', () => {
+          // Also allow repeated taps for accessibility / keyboard users!
+          advanceMiniProgress(0.36);
+        });
+      } else {
+        btn.addEventListener('click', () => triggerMiniStep());
+      }
+      el.miniControls.appendChild(btn);
+      DSAudio.speak(el.miniBanner.textContent, lang);
+    }
+
+    function triggerMiniStep() {
+      const th = game.theater;
+      if (!th.open || th.stage !== 'mini') return;
+      DSAudio.unlock();
+      const s = th.story;
+      const w = el.theaterCanvas.parentElement.clientWidth || 640;
+      const h = el.theaterCanvas.parentElement.clientHeight || 240;
+
+      if (s.miniType === 'pat') {
+        th.kancilHop = 0.85;
+        HeartSFX.stepPing(Math.round(th.progress * 3));
+        spawnParticles(th.particles, w * 0.68, h * 0.56, ['#f472b6', '#fde047', '#ffffff'], 12);
+        advanceMiniProgress(0.35);
+      } else if (s.miniType === 'toss') {
+        th.ballArc = 1;
+        HeartSFX.bounceBall();
+        spawnParticles(th.particles, w * 0.52, h * 0.44, ['#fde047', '#38bdf8', '#4ade80'], 14);
+        advanceMiniProgress(0.52);
+      } else if (s.miniType === 'bow') {
+        th.appleArc = 1;
+        th.kancilHop = 0.7;
+        HeartSFX.salamChime();
+        spawnParticles(th.particles, w * 0.52, h * 0.48, ['#fb7185', '#fde047', '#4ade80'], 18);
+        advanceMiniProgress(1.0);
+      } else if (s.miniType === 'scrub') {
+        HeartSFX.scrubSwish();
+        spawnParticles(th.particles, w * 0.68, h * 0.68, ['#e0f2fe', '#7dd3fc', '#ffffff'], 10);
+        advanceMiniProgress(0.22);
+      } else if (s.miniType === 'dance') {
+        th.kancilHop = 1;
+        HeartSFX.stepPing(Math.round(th.progress * 3));
+        spawnParticles(th.particles, w * 0.68, h * 0.56, ['#4ade80', '#fde047', '#f472b6'], 12);
+        advanceMiniProgress(0.35);
+      } else if (s.miniType === 'shield') {
+        th.shieldPush = Math.min(1, th.shieldPush + 0.55);
+        HeartSFX.safetyBoom();
+        spawnParticles(th.particles, w * 0.54, h * 0.54, ['#4ade80', '#fde047', '#ffffff'], 18);
+        advanceMiniProgress(0.52);
+      } else if (s.miniType === 'queue') {
+        th.slidePhase = Math.min(3, th.slidePhase + 1);
+        HeartSFX.slideWhee();
+        spawnParticles(th.particles, w * 0.64, h * 0.58, ['#fde047', '#38bdf8', '#f472b6'], 14);
+        advanceMiniProgress(0.35);
+      }
+    }
+
+    function advanceMiniProgress(delta) {
+      const th = game.theater;
+      if (th.stage !== 'mini') return;
+      th.progress = Math.min(1, th.progress + delta);
+      el.miniMeterFill.style.width = `${Math.round(th.progress * 100)}%`;
+      if (th.progress >= 0.99) {
+        completeStoryInTheater();
+      }
+    }
+
+    function completeStoryInTheater() {
+      const th = game.theater;
+      if (th.stage === 'done') return;
+      th.stage = 'done';
+      th.holding = false;
+      const s = th.story;
+      const lang = DSI18n.getState().uiLang;
+      const w = el.theaterCanvas.parentElement.clientWidth || 640;
+      const h = el.theaterCanvas.parentElement.clientHeight || 240;
+
+      el.miniControls.classList.add('hidden');
+      el.miniMeter.classList.add('hidden');
+      el.miniBanner.textContent = lang === 'en' ? s.tipEn : s.tipMs;
+      el.theaterFeedback.className = 'theater-feedback is-good';
+      el.theaterFeedback.textContent = lang === 'en' ? s.tipEn : s.tipMs;
+
+      if (s.id === 'empati') HeartSFX.warmHug();
+      else if (s.id === 'tenang') HeartSFX.salamChime();
+      else if (s.id === 'selamat') HeartSFX.safetyBoom();
+      else HeartSFX.warmHug();
+
+      th.kancilHop = 1;
+      spawnParticles(th.particles, w * 0.55, h * 0.52, ['#f472b6', '#fde047', '#4ade80', '#ffffff'], 34);
+      DSAudio.speak(lang === 'en' ? s.tipEn : s.tipMs, lang);
+
+      const firstTime = !game.solvedIds[s.id];
+      if (firstTime) {
+        game.solvedIds[s.id] = true;
+        game.bloomedCount = Object.keys(game.solvedIds).length;
+        addStars(7);
+      }
+
+      setTimeout(() => {
+        closeStoryTheater(firstTime ? s : null);
+      }, 1350);
+    }
+
+    function closeStoryTheater(justSolvedStory = null) {
+      game.theater.open = false;
+      game.theater.holding = false;
+      game.theater.scrubbing = false;
+      el.theaterBackdrop.classList.add('hidden');
+      el.mapTip.classList.remove('is-hidden');
+
+      if (justSolvedStory) {
+        const mw = el.mapCanvas.parentElement.clientWidth || 960;
+        const mh = el.mapCanvas.parentElement.clientHeight || 540;
+        const sx = justSolvedStory.mx * mw;
+        const sy = justSolvedStory.my * mh;
+        const lang = DSI18n.getState().uiLang;
+        const fr = lang === 'en' ? justSolvedStory.friendEn : justSolvedStory.friendMs;
+
+        // Launch a glowing Golden Heart flying from the helped friend into the Central Heart Tree!
+        game.treeFlyingHearts.push({
+          sx, sy,
+          tx: mw * 0.50, ty: mh * 0.46,
+          t: 0,
+        });
+        spawnParticles(game.mapParticles, sx, sy, ['#f472b6', '#fde047', '#4ade80'], 24);
+        el.mapTipText.textContent = DSI18n.t('map.helped', { friend: fr });
+        updateMapHeartHUD();
+
+        if (game.bloomedCount >= STORIES.length && !game.wonSession) {
+          setTimeout(() => celebrateFullVillage(), 1100);
+        }
+      }
+    }
+
+    function updateMapHeartHUD() {
+      el.heartFill.style.width = `${(game.bloomedCount / STORIES.length) * 100}%`;
+      el.heartLbl.textContent = DSI18n.t('map.hearts', { n: game.bloomedCount, total: STORIES.length });
+    }
+
+    function startVillageExplore() {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.kx = 0.50; game.ky = 0.62;
+      game.tx = 0.50; game.ty = 0.62;
+      game.facing = 1;
+      game.pendingStoryId = null;
+      game.solvedIds = {};
+      game.bloomedCount = 0;
+      game.treeFlyingHearts = [];
+      game.butterflies = [];
+      game.butterflyTimer = 3.0;
+      game.mapParticles = [];
+      game.mapPopups = [];
+      game.earnedThisSession = 0;
+      game.wonSession = false;
+      el.winOverlay.classList.add('hidden');
+      el.theaterBackdrop.classList.add('hidden');
+      el.mapTip.classList.remove('is-hidden');
+      el.mapTipText.textContent = DSI18n.t('map.tip');
+      updateMapHeartHUD();
+      showScreen('play');
+    }
+
+    function celebrateFullVillage() {
+      if (game.wonSession) return;
+      game.wonSession = true;
+      const w = el.mapCanvas.parentElement.clientWidth || 960;
+      const h = el.mapCanvas.parentElement.clientHeight || 540;
+      addStars(14, w * 0.5, h * 0.44);
+      spawnParticles(game.mapParticles, w * 0.5, h * 0.44, ['#f472b6', '#fde047', '#4ade80', '#38bdf8'], 54);
+
+      saved.walksWon = (saved.walksWon || 0) + 1;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Kind Hero' : 'Adik Baik Hati');
+      const of = activeOutfitDef();
+      el.winKancilImg.src = of.src; el.winKancilImg.width = of.w; el.winKancilImg.height = of.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisSession });
+
+      if (hasAffordableOutfit()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+      el.btnPlayAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Open-World Kampung Map & Interactive Theater Renderers
+    // ------------------------------------------------------------------
+    function resizeMapCanvas() {
+      const rect = el.mapCanvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(320, Math.floor(rect.height));
+      el.mapCanvas.width = Math.floor(w * dpr);
+      el.mapCanvas.height = Math.floor(h * dpr);
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawStar(c, cx, cy, r, fill) {
+      c.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) c.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else c.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+
+    function renderMap(now, dt) {
+      const w = el.mapCanvas.parentElement.clientWidth || 960;
+      const h = el.mapCanvas.parentElement.clientHeight || 540;
+
+      // Move Kancil smoothly across the 2D Kampung Village Map!
+      const dx = game.tx - game.kx;
+      const dy = game.ty - game.ky;
+      const dist = Math.hypot(dx, dy);
+      const moving = dist > 0.012 && !game.theater.open;
+      if (moving) {
+        const spd = 0.34;
+        const step = Math.min(dist, spd * dt);
+        game.kx += (dx / dist) * step;
+        game.ky += (dy / dist) * step;
+        if (Math.abs(dx) > 0.005) game.facing = dx >= 0 ? 1 : -1;
+      } else if (game.pendingStoryId && !game.theater.open) {
+        const st = STORIES.find((x) => x.id === game.pendingStoryId);
+        game.pendingStoryId = null;
+        if (st) {
+          if (game.solvedIds[st.id]) {
+            // Already helped friend waves happily right on the living village map!
+            const lang = DSI18n.getState().uiLang;
+            HeartSFX.warmHug();
+            spawnParticles(game.mapParticles, st.mx * w, st.my * h, ['#f472b6', '#fde047', '#4ade80'], 16);
+            el.mapTipText.textContent = DSI18n.t('map.playAgain', { friend: lang === 'en' ? st.friendEn : st.friendMs });
+          } else {
+            openStoryTheater(st);
+          }
+        }
+      }
+
+      // Occasional Bonus Fluttering Butterfly on the Kampung Map (+2 Stars!)
+      if (!game.theater.open) {
+        game.butterflyTimer -= dt;
+        if (game.butterflyTimer <= 0 && game.butterflies.length < 1) {
+          game.butterflyTimer = 6.5 + Math.random() * 3.5;
+          game.butterflies.push({ x: -0.05, y: 0.25 + Math.random() * 0.48, age: 0, taken: false, dx: 0, dy: 0 });
+        }
+      }
+
+      // Draw Elevated 3/4 Kampung Village Map Backdrop
+      mctx.clearRect(0, 0, w, h);
+      if (bgMapImg.complete && bgMapImg.naturalWidth) {
+        // Cover fit cleanly
+        const scale = Math.max(w / bgMapImg.naturalWidth, h / bgMapImg.naturalHeight);
+        const bw = bgMapImg.naturalWidth * scale;
+        const bh = bgMapImg.naturalHeight * scale;
+        mctx.drawImage(bgMapImg, (w - bw) / 2, (h - bh) / 2, bw, bh);
+      } else {
+        mctx.fillStyle = '#4ade80';
+        mctx.fillRect(0, 0, w, h);
+      }
+
+      // Draw Central Magical Pohon Hati Emas + Blooming Golden Hearts (0..8)!
+      if (heartTreeImg.complete && heartTreeImg.naturalWidth) {
+        const tcX = w * 0.50;
+        const tcY = h * 0.47;
+        const th = Math.min(h * 0.34, 196);
+        const tw = th * (heartTreeImg.naturalWidth / heartTreeImg.naturalHeight);
+        mctx.fillStyle = 'rgba(10, 46, 22, 0.28)';
+        mctx.beginPath();
+        mctx.ellipse(tcX, tcY + th * 0.38, tw * 0.42, 14, 0, 0, Math.PI * 2);
+        mctx.fill();
+        mctx.drawImage(heartTreeImg, tcX - tw / 2, tcY - th * 0.55, tw, th);
+
+        // Draw each bloomed Golden Heart Fruit glowing in the Heart Tree canopy!
+        if (goldHeartImg.complete && goldHeartImg.naturalWidth) {
+          for (let i = 0; i < game.bloomedCount; i += 1) {
+            const [ox, oy] = TREE_HEART_SPOTS[i % TREE_HEART_SPOTS.length];
+            const hx = tcX + ox * tw;
+            const hy = tcY + oy * th + Math.sin(now * 0.005 + i) * 3;
+            const pulse = 1 + Math.sin(now * 0.006 + i * 0.9) * 0.08;
+            mctx.save();
+            mctx.shadowColor = '#fde047';
+            mctx.shadowBlur = 10;
+            mctx.drawImage(goldHeartImg, hx - 16 * pulse, hy - 9 * pulse, 32 * pulse, 18 * pulse);
+            mctx.restore();
+          }
+        }
+      }
+
+      // Draw All 8 Living Village Friends at their Exact Kampung Landmarks!
+      const lang = DSI18n.getState().uiLang;
+      STORIES.forEach((s, idx) => {
+        const sx = s.mx * w;
+        const sy = s.my * h;
+        const isSolved = Boolean(game.solvedIds[s.id]);
+        const im = sprites[isSolved ? s.solvedImg : s.npcImg];
+        if (!im || !im.complete || !im.naturalWidth) return;
+
+        const base = Math.min(w * 0.086, h * 0.145, 86) * s.mapScale;
+        const asp = im.naturalWidth / im.naturalHeight;
+        const dw = asp >= 1 ? base : base * asp;
+        const dh = asp >= 1 ? base / asp : base;
+
+        // Pulsing inviting golden beacon ring under unhelped friends!
+        if (!isSolved) {
+          const pulse = 1 + Math.sin(now * 0.007 + idx) * 0.12;
+          mctx.save();
+          mctx.strokeStyle = '#fde047';
+          mctx.lineWidth = 3.5;
+          mctx.beginPath();
+          mctx.ellipse(sx, sy + dh * 0.34, dw * 0.54 * pulse, 12 * pulse, 0, 0, Math.PI * 2);
+          mctx.stroke();
+          mctx.restore();
+        } else {
+          // Soft emerald harmony halo for helped happy friends!
+          mctx.save();
+          mctx.fillStyle = 'rgba(74, 222, 128, 0.28)';
+          mctx.beginPath();
+          mctx.ellipse(sx, sy + dh * 0.34, dw * 0.52, 11, 0, 0, Math.PI * 2);
+          mctx.fill();
+          mctx.restore();
+        }
+
+        const bob = isSolved ? Math.abs(Math.sin(now * 0.006 + idx)) * 6 : Math.sin(now * 0.004 + idx) * 2.5;
+        mctx.drawImage(im, sx - dw / 2, sy - dh * 0.56 - bob, dw, dh);
+
+        // Tiny glowing heart badge above helped friend, or friendly label pill below!
+        if (isSolved && goldHeartImg.complete) {
+          mctx.drawImage(goldHeartImg, sx - 15, sy - dh * 0.78 - bob, 30, 17);
+        }
+
+        // Crisp translucent kampung landmark tag pill
+        const lbl = lang === 'en' ? s.shortEn : s.shortMs;
+        mctx.save();
+        mctx.font = '800 12px "Baloo 2", system-ui, sans-serif';
+        const tw = mctx.measureText(lbl).width + 16;
+        mctx.fillStyle = isSolved ? 'rgba(21, 128, 61, 0.88)' : 'rgba(6, 46, 33, 0.82)';
+        mctx.strokeStyle = isSolved ? '#86efac' : '#fde047';
+        mctx.lineWidth = 2;
+        mctx.beginPath();
+        if (mctx.roundRect) mctx.roundRect(sx - tw / 2, sy + dh * 0.34, tw, 20, 10);
+        else mctx.rect(sx - tw / 2, sy + dh * 0.34, tw, 20);
+        mctx.fill();
+        mctx.stroke();
+        mctx.fillStyle = '#ffffff';
+        mctx.textAlign = 'center';
+        mctx.fillText(lbl, sx, sy + dh * 0.34 + 14);
+        mctx.restore();
+      });
+
+      // Draw Free-Roaming Sang Kancil on the Kampung Map!
+      const ofDef = activeOutfitDef();
+      const kIm = sprites[ofDef.id] || sprites.classic;
+      if (kIm && kIm.complete && kIm.naturalWidth) {
+        const kx = game.kx * w;
+        const ky = game.ky * h;
+        const kh = Math.min(h * 0.165, 96);
+        const kw = kh * (kIm.naturalWidth / kIm.naturalHeight);
+        const hop = moving ? Math.abs(Math.sin(now * 0.018)) * 10 : Math.sin(now * 0.005) * 2;
+        mctx.fillStyle = 'rgba(10, 42, 22, 0.35)';
+        mctx.beginPath();
+        mctx.ellipse(kx, ky + 6, kw * 0.42, 8, 0, 0, Math.PI * 2);
+        mctx.fill();
+
+        mctx.save();
+        mctx.translate(kx, ky - kh * 0.42 - hop);
+        mctx.scale(game.facing, 1);
+        mctx.drawImage(kIm, -kw / 2, -kh / 2, kw, kh);
+        mctx.restore();
+      }
+
+      // Bonus Fluttering Golden Butterfly across the village!
+      game.butterflies = game.butterflies.filter((bf) => !bf.taken && bf.x < 1.12);
+      for (const bf of game.butterflies) {
+        bf.age += dt;
+        bf.x += dt * 0.10;
+        const bx = bf.x * w;
+        const by = (bf.y + Math.sin(bf.age * 3.8) * 0.045) * h;
+        bf.dx = bx; bf.dy = by;
+        if (butterflyImg.complete && butterflyImg.naturalWidth) {
+          const flap = 0.78 + Math.abs(Math.sin(bf.age * 11)) * 0.3;
+          mctx.save();
+          mctx.translate(bx, by);
+          mctx.scale(-1, flap);
+          mctx.shadowColor = '#fde047';
+          mctx.shadowBlur = 12;
+          mctx.drawImage(butterflyImg, -28, -19, 56, 38);
+          mctx.restore();
+        }
+      }
+
+      // Flying Golden Hearts arcing from helped friends to the Central Pohon Hati Emas!
+      game.treeFlyingHearts = game.treeFlyingHearts.filter((fh) => fh.t < 1);
+      for (const fh of game.treeFlyingHearts) {
+        fh.t += dt * 1.35;
+        const e = 1 - Math.pow(1 - Math.min(1, fh.t), 3);
+        const x = fh.sx + (fh.tx - fh.sx) * e;
+        const y = fh.sy + (fh.ty - fh.sy) * e - Math.sin(e * Math.PI) * 72;
+        if (goldHeartImg.complete) {
+          mctx.drawImage(goldHeartImg, x - 24, y - 14, 48, 28);
+        }
+        if (fh.t >= 1) {
+          spawnParticles(game.mapParticles, fh.tx, fh.ty, ['#f472b6', '#fde047', '#ffffff'], 22);
+        }
+      }
+
+      // Map Sparkles & Popups
+      game.mapParticles = game.mapParticles.filter((p) => p.life > 0.02);
+      for (const p of game.mapParticles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 150 * dt; p.life -= dt * 1.25;
+        mctx.save();
+        mctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(mctx, p.x, p.y, p.size, p.color);
+        mctx.restore();
+      }
+      game.mapPopups = game.mapPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.mapPopups) {
+        fp.y -= 38 * dt; fp.life -= dt * 1.2;
+        mctx.save();
+        mctx.globalAlpha = Math.max(0, fp.life);
+        mctx.font = '900 24px "Baloo 2", system-ui, sans-serif';
+        mctx.lineWidth = 4; mctx.strokeStyle = '#163a2e'; mctx.fillStyle = '#fde047'; mctx.textAlign = 'center';
+        mctx.strokeText(fp.text, fp.x, fp.y); mctx.fillText(fp.text, fp.x, fp.y);
+        mctx.restore();
+      }
+    }
+
+    function renderTheater(now, dt) {
+      const th = game.theater;
+      if (!th.open || !th.story) return;
+      const s = th.story;
+      const w = el.theaterCanvas.parentElement.clientWidth || 640;
+      const h = el.theaterCanvas.parentElement.clientHeight || 240;
+
+      // 12s gentle glow nudge during thought-cloud selection
+      if (th.stage === 'choose') {
+        th.idleTimer += dt;
+        if (th.idleTimer > 12 && !th.nudgeShown) {
+          th.nudgeShown = true;
+          const rb = [...el.cloudsRow.children].find((b) => b.dataset.correct === 'true');
+          if (rb) rb.classList.add('is-nudge');
+        }
+      }
+
+      // Continuous Hold-to-Breathe Calm Mini-Action!
+      if (th.stage === 'mini' && s.miniType === 'breathe' && th.holding) {
+        th.breathSfxCd -= dt;
+        if (th.breathSfxCd <= 0) {
+          th.breathSfxCd = 0.42;
+          HeartSFX.breathPulse();
+        }
+        advanceMiniProgress(dt * 0.58);
+      }
+
+      if (th.kancilHop > 0) th.kancilHop = Math.max(0, th.kancilHop - dt * 2.4);
+      if (th.kancilShake > 0) th.kancilShake = Math.max(0, th.kancilShake - dt * 2.8);
+      if (th.ballArc > 0) th.ballArc = Math.max(0, th.ballArc - dt * 1.6);
+      if (th.appleArc > 0) th.appleArc = Math.max(0, th.appleArc - dt * 1.2);
+      if (th.scrubSfxCd > 0) th.scrubSfxCd = Math.max(0, th.scrubSfxCd - dt);
+
+      tctx.clearRect(0, 0, w, h);
+      if (bgStageImg.complete && bgStageImg.naturalWidth) {
+        const sc = Math.max(w / bgStageImg.naturalWidth, h / bgStageImg.naturalHeight);
+        const bw = bgStageImg.naturalWidth * sc;
+        const bh = bgStageImg.naturalHeight * sc;
+        tctx.drawImage(bgStageImg, (w - bw) / 2, h - bh, bw, bh);
+      }
+
+      const groundY = h * 0.85;
+      const kx = w * 0.30;
+      const nx = w * 0.69;
+
+      // Draw Sang Kancil (Left Side of Pop-Up Theater!)
+      const ofDef = activeOutfitDef();
+      const kIm = sprites[ofDef.id] || sprites.classic;
+      if (kIm && kIm.complete && kIm.naturalWidth) {
+        const kh = Math.min(h * 0.56, 134);
+        const kw = kh * (kIm.naturalWidth / kIm.naturalHeight);
+        const hopY = Math.sin(th.kancilHop * Math.PI) * 28;
+        const shakeX = Math.sin(th.kancilShake * Math.PI * 4) * 8;
+        const bowRot = (s.miniType === 'bow' && th.progress > 0) ? 0.22 * Math.sin(Math.min(1, th.appleArc) * Math.PI) : 0;
+
+        tctx.fillStyle = 'rgba(10, 42, 22, 0.32)';
+        tctx.beginPath();
+        tctx.ellipse(kx + shakeX, groundY + 4, kw * 0.44, 8, 0, 0, Math.PI * 2);
+        tctx.fill();
+
+        tctx.save();
+        tctx.translate(kx + shakeX, groundY - kh * 0.46 - hopY);
+        tctx.rotate(bowRot);
+        tctx.drawImage(kIm, -kw / 2, -kh / 2, kw, kh);
+        tctx.restore();
+      }
+
+      // Draw Friend / Scene Prop (Right Side — Transforms LIVE with Hands-On Progress!)
+      const showSolvedArt = th.stage === 'done' || (s.id === 'empati' && th.progress >= 0.9) || (s.id === 'tenang' && th.progress >= 0.88);
+      const npcIm = sprites[showSolvedArt ? s.solvedImg : s.npcImg];
+      if (npcIm && npcIm.complete && npcIm.naturalWidth) {
+        const nh = Math.min(h * 0.54, 132);
+        const nw = nh * (npcIm.naturalWidth / npcIm.naturalHeight);
+        let drawX = nx;
+        let drawY = groundY - nh * 0.46;
+        if (s.id === 'selamat' && th.shieldPush > 0) {
+          drawX += th.shieldPush * (w * 0.46);
+        }
+        if ((s.id === 'empati' || s.id === 'kawan') && th.progress > 0) {
+          drawY -= Math.abs(Math.sin(now * 0.012)) * 16 * th.progress;
+        }
+        tctx.fillStyle = 'rgba(10, 42, 22, 0.3)';
+        tctx.beginPath();
+        tctx.ellipse(drawX, groundY + 4, nw * 0.44, 8, 0, 0, Math.PI * 2);
+        tctx.fill();
+        tctx.drawImage(npcIm, drawX - nw / 2, drawY - nh / 2, nw, nh);
+      }
+
+      // -------- HANDS-ON MINI-ACTION INTERACTIVE VISUALS ON STAGE --------
+      if (th.stage === 'mini' || th.stage === 'done') {
+        // 2. Berkongsi: Tossed ball arcing across between Kancil & Tupai!
+        if (s.miniType === 'toss' && sprites['prop-ball']?.complete) {
+          const p = 1 - th.ballArc;
+          const bx = th.ballArc > 0 ? (kx + 38 + (nx - 38 - (kx + 38)) * p) : (kx + 56);
+          const by = th.ballArc > 0 ? (groundY - 46 - Math.sin(p * Math.PI) * 95) : (groundY - 26 + Math.sin(now * 0.01) * 5);
+          tctx.save();
+          tctx.translate(bx, by);
+          tctx.rotate(p * 10);
+          tctx.drawImage(sprites['prop-ball'], -24, -24, 48, 48);
+          tctx.restore();
+        }
+        // 3. Sopan Santun: Shiny red apple gliding from Ibu to Kancil!
+        if (s.miniType === 'bow' && th.appleArc > 0 && sprites['prop-apple']?.complete) {
+          const p = 1 - th.appleArc;
+          const ax = nx - 32 + (kx + 42 - (nx - 32)) * p;
+          const ay = groundY - 62 - Math.sin(p * Math.PI) * 58;
+          tctx.drawImage(sprites['prop-apple'], ax - 24, ay - 26, 48, 52);
+        }
+        // 4. Mengawal Marah: Glowing Expanding Calm Breath Aura around Kancil!
+        if (s.miniType === 'breathe') {
+          const r = 34 + th.progress * 62 + (th.holding ? Math.sin(now * 0.01) * 8 : 0);
+          tctx.save();
+          tctx.strokeStyle = 'rgba(125, 211, 252, 0.9)';
+          tctx.lineWidth = 6;
+          tctx.beginPath();
+          tctx.arc(kx, groundY - 62, r, 0, Math.PI * 2);
+          tctx.stroke();
+          if (sprites['act-breath']?.complete) {
+            tctx.globalAlpha = 0.4 + th.progress * 0.6;
+            tctx.drawImage(sprites['act-breath'], kx + 34, groundY - 110, 78, 62);
+          }
+          tctx.restore();
+        }
+        // 5. Meminta Maaf: Visible shrinking milk puddle + Finger-Scrubbing Soapy Towel!
+        if (s.miniType === 'scrub') {
+          const remain = Math.max(0, 1 - th.progress);
+          if (remain > 0.04) {
+            tctx.save();
+            tctx.fillStyle = `rgba(255, 255, 255, ${0.86 * remain})`;
+            tctx.strokeStyle = `rgba(186, 230, 253, ${0.9 * remain})`;
+            tctx.lineWidth = 3;
+            tctx.beginPath();
+            tctx.ellipse(nx + 10, groundY - 6, 56 * remain + 10, 16 * remain + 4, 0, 0, Math.PI * 2);
+            tctx.fill();
+            tctx.stroke();
+            tctx.restore();
+          }
+          if (sprites['act-wipe']?.complete && th.stage === 'mini') {
+            const wx = th.scrubbing ? th.lastScrubX : (nx + 12 + Math.sin(now * 0.012) * 32);
+            const wy = th.scrubbing ? th.lastScrubY : (groundY - 26);
+            tctx.drawImage(sprites['act-wipe'], wx - 38, wy - 28, 76, 56);
+          }
+        }
+        // 7. Pilihan Selamat: Giant Glowing Songket Safety Shield!
+        if (s.miniType === 'shield' && sprites['prop-shield']?.complete) {
+          const sc = 0.72 + th.progress * 0.45;
+          tctx.save();
+          tctx.translate(w * 0.50, groundY - 68);
+          tctx.scale(sc, sc);
+          tctx.shadowColor = '#4ade80';
+          tctx.shadowBlur = 22;
+          tctx.drawImage(sprites['prop-shield'], -42, -48, 84, 96);
+          tctx.restore();
+        }
+        // 8. Menunggu Giliran: Golden Heart Turn Indicators Sliding Down!
+        if (s.miniType === 'queue' && goldHeartImg.complete) {
+          for (let i = 0; i < th.slidePhase; i += 1) {
+            const hx = w * 0.46 + i * 38;
+            const hy = groundY - 96 + Math.sin(now * 0.01 + i) * 6;
+            tctx.drawImage(goldHeartImg, hx - 20, hy - 12, 40, 24);
+          }
+        }
+      }
+
+      // Theater Sparkle Particles
+      th.particles = th.particles.filter((p) => p.life > 0.02);
+      for (const p of th.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 150 * dt; p.life -= dt * 1.3;
+        tctx.save();
+        tctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(tctx, p.x, p.y, p.size, p.color);
+        tctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+      renderMap(now, dt);
+      if (game.theater.open) renderTheater(now, dt);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeMapCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        el.theaterBackdrop.classList.add('hidden');
+        game.theater.open = false;
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Parent Gate & Settings Dialog
+    // ------------------------------------------------------------------
+    function syncParentDialog() {
+      const st = DSI18n.getState();
+      el.ptLang.textContent = st.uiLang === 'en' ? 'EN' : 'BM';
+      el.ptLang.classList.toggle('is-on', st.uiLang === 'en');
+      el.ptJawi.textContent = st.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', st.jawiOverlay);
+      el.ptQuiet.textContent = DSAudio.prefs.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', DSAudio.prefs.classroomMode);
+      el.ptMusic.textContent = DSAudio.prefs.musicEnabled ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', DSAudio.prefs.musicEnabled);
+      el.ptSmartboard.textContent = DSClassroom.isSmartboard() ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', DSClassroom.isSmartboard());
+      el.ptEphemeral.textContent = DSClassroom.isEphemeral() ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', DSClassroom.isEphemeral());
+      el.ptBreak.value = String(meta.getBreakMinutes());
+      el.ptName.value = DSSaveVault.getChildProfile().name || '';
+      meta.renderParentReport(el.parentReportMount, { lang: st.uiLang });
+    }
+
+    function openParentZone() {
+      DSParentGate.open({
+        lang: DSI18n.getState().uiLang,
+        onUnlock: () => {
+          syncParentDialog();
+          if (typeof el.parentDialog.showModal === 'function') el.parentDialog.showModal();
+        },
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 11. Event Wiring (Free 2D Village Tap + Direct Hands-On Stage Touch!)
+    // ------------------------------------------------------------------
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      if (game.theater.open) closeStoryTheater();
+      else if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    el.btnKancilHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      HeartSFX.warmHug();
+      el.btnKancilHero.classList.remove('is-hop');
+      void el.btnKancilHero.offsetWidth;
+      el.btnKancilHero.classList.add('is-hop');
+    });
+
+    el.btnStartMap.addEventListener('click', startVillageExplore);
+    el.btnSpeakStory.addEventListener('click', () => { DSAudio.unlock(); speakTheaterPrompt(); });
+    el.btnCloseTheater.addEventListener('click', () => closeStoryTheater());
+    el.btnPlayAgain.addEventListener('click', startVillageExplore);
+    el.btnOpenHub.addEventListener('click', () => showScreen('hub'));
+
+    // Open-World Kampung Map Tap: Catch Butterfly OR Walk Kancil Freely to ANY Friend or Spot!
+    el.mapCanvas.addEventListener('pointerdown', (e) => {
+      if (game.theater.open) return;
+      DSAudio.unlock();
+      const rect = el.mapCanvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const w = rect.width || 960;
+      const h = rect.height || 540;
+
+      // 1. Check fluttering bonus butterfly tap!
+      for (const bf of game.butterflies) {
+        if (!bf.taken && Math.hypot(bf.dx - px, bf.dy - py) < 54) {
+          bf.taken = true;
+          HeartSFX.butterflySparkle();
+          addStars(2, bf.dx, bf.dy);
+          spawnParticles(game.mapParticles, bf.dx, bf.dy, ['#fde047', '#4ade80', '#f472b6'], 16);
+          el.mapTipText.textContent = DSI18n.t('map.butterfly');
+          return;
+        }
+      }
+
+      // 2. Check if child tapped ANY of the 8 Village Friends!
+      let picked = null, bestD = 92;
+      for (const s of STORIES) {
+        const d = Math.hypot(s.mx * w - px, s.my * h - py);
+        if (d < bestD) { bestD = d; picked = s; }
+      }
+      if (picked) {
+        DSAudio.playSnap();
+        // Trot Kancil right beside that friend and open their Pop-Up Story Theater!
+        const offsetX = picked.mx > 0.5 ? -0.07 : 0.07;
+        game.tx = Math.max(0.08, Math.min(0.92, picked.mx + offsetX));
+        game.ty = Math.max(0.18, Math.min(0.88, picked.my + 0.02));
+        game.pendingStoryId = picked.id;
+      } else {
+        // Free exploration walk to any grass/path spot tapped!
+        game.tx = Math.max(0.08, Math.min(0.92, px / w));
+        game.ty = Math.max(0.18, Math.min(0.88, py / h));
+        game.pendingStoryId = null;
+      }
+    });
+
+    // Direct Touch / Scrub / Hold Interaction RIGHT ON the Pop-Up Theater Canvas!
+    el.theaterCanvas.addEventListener('pointerdown', (e) => {
+      const th = game.theater;
+      if (!th.open || th.stage !== 'mini') return;
+      DSAudio.unlock();
+      const rect = el.theaterCanvas.getBoundingClientRect();
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      if (th.story.miniType === 'breathe') {
+        th.holding = true;
+        HeartSFX.breathPulse();
+      } else if (th.story.miniType === 'scrub') {
+        th.scrubbing = true;
+        th.lastScrubX = lx; th.lastScrubY = ly;
+        triggerMiniStep();
+      } else {
+        triggerMiniStep();
+      }
+    });
+    el.theaterCanvas.addEventListener('pointermove', (e) => {
+      const th = game.theater;
+      if (!th.open || th.stage !== 'mini' || !th.scrubbing || th.story.miniType !== 'scrub') return;
+      const rect = el.theaterCanvas.getBoundingClientRect();
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      const moved = Math.hypot(lx - th.lastScrubX, ly - th.lastScrubY);
+      if (moved > 18) {
+        th.lastScrubX = lx; th.lastScrubY = ly;
+        if (th.scrubSfxCd <= 0) {
+          th.scrubSfxCd = 0.22;
+          HeartSFX.scrubSwish();
+        }
+        spawnParticles(th.particles, lx, ly, ['#e0f2fe', '#7dd3fc', '#ffffff'], 4);
+        advanceMiniProgress(0.085);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      game.theater.holding = false;
+      game.theater.scrubbing = false;
+    });
+
+    el.btnSettings.addEventListener('click', openParentZone);
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value.trim() });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.theater.open && game.theater.stage === 'choose') openStoryTheater(game.theater.story);
+    });
+    el.ptLang.addEventListener('click', () => {
+      DSI18n.setLanguage(DSI18n.getState().uiLang === 'en' ? 'ms' : 'en');
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptJawi.addEventListener('click', () => {
+      DSI18n.setJawiOverlay(!DSI18n.getState().jawiOverlay);
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptQuiet.addEventListener('click', () => {
+      DSAudio.setClassroomMode(!DSAudio.prefs.classroomMode);
+      syncParentDialog();
+    });
+    el.ptMusic.addEventListener('click', () => {
+      DSAudio.setMusicEnabled(!DSAudio.prefs.musicEnabled);
+      syncParentDialog();
+    });
+    el.ptSmartboard.addEventListener('click', () => {
+      DSClassroom.toggleSmartboard();
+      syncParentDialog();
+    });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSClassroom.setEphemeral(!DSClassroom.isEphemeral());
+      syncParentDialog();
+    });
+    el.btnExportSave.addEventListener('click', () => DSSaveVault.exportAllBackup());
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudentPrompt({ onReset: () => window.location.reload() });
+    });
+
+    window.addEventListener('resize', () => {
+      if (game.screen === 'play') resizeMapCanvas();
+      if (game.theater.open) resizeTheaterCanvas();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && game.screen === 'play') startLoop();
+    });
+
+    // Boot
+    DSClassroom.init();
+    DSI18n.applyDOM();
+    syncHubUI();
+    showScreen('hub');
+  })();
+  </script>
+</body>
+</html>
