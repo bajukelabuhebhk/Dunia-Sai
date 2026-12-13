@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rali Logik Kancil — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Rali Logik Kancil — 3rd-Person Kampung Grass Tennis Rally (Mario Tennis Style!)
+       100% Bespoke Nano Banana 3 Illustrated 2D WebP Art — ZERO Emojis!
+       Tap Court Target Zones OR Swipe to Aim -> RALI! / MATA ACE! / OUT!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d4b3a;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .tl-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #14532d;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .tl-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 40;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .tl-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .tl-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.48rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .tl-sq-btn:active { transform: translateY(4px); }
+
+    .tl-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .tl-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .tl-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .tl-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .tl-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .tl-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: GELANGGANG TENIS KANCIL (HUB) ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #14532d url("./assets/bg-tennis-3p.webp") center center / cover no-repeat;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      touch-action: manipulation;
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #0e6b4f 0%, #074432 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 22px 8px;
+      box-shadow: 0 6px 0 #052c20, 0 12px 22px rgba(0, 0, 0, 0.28);
+      color: #ffe89e;
+      font-size: clamp(1.04rem, 2.3vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.86fr) minmax(320px, 1.24fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+      padding: 10px;
+    }
+
+    .hub-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 16px rgba(10, 44, 26, 0.36));
+      animation: heroIdle 2.5s ease-in-out infinite;
+    }
+    .hero-btn.is-hop { animation: heroHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hero-btn img { display: block; width: clamp(134px, 18vw, 188px); height: auto; }
+
+    .racket-preview-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      margin-bottom: 26px;
+      filter: drop-shadow(0 10px 14px rgba(10, 44, 26, 0.3));
+      animation: racketHover 2.2s ease-in-out infinite;
+    }
+    .racket-preview-btn.is-spin { animation: racketSpin 0.52s ease; }
+    .racket-preview-btn img { display: block; width: clamp(82px, 11vw, 118px); height: auto; }
+
+    .hub-tap-hint {
+      margin-top: 8px;
+      background: rgba(255, 251, 238, 0.95);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes heroIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes heroHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-28px) scale(1.08, 0.95); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes racketHover {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+    @keyframes racketSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(360deg) translateY(-14px); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .hub-panel {
+      background: rgba(255, 251, 238, 0.96);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 15px 18px 17px;
+      box-shadow: 0 9px 0 #163a2e, 0 18px 34px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #14532d;
+      gap: 8px;
+    }
+    .tray-label-left { display: inline-flex; align-items: center; gap: 6px; }
+
+    .racket-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .racket-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 92px;
+    }
+    .racket-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .racket-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .racket-card.is-locked img.rk-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .racket-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .racket-card img.rk-thumb { width: 48px; height: 48px; object-fit: contain; display: block; }
+    .rk-name { font-size: 0.7rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.08; }
+    .rk-price {
+      font-size: 0.7rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .racket-card.is-equipped .rk-price { background: #15803d; color: #ffffff; }
+    .racket-card.is-owned:not(.is-equipped) .rk-price { background: #e2e8f0; color: #163a2e; }
+
+    .mode-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .mode-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+    }
+    .mode-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .mode-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .mode-pill img { width: 40px; height: 40px; object-fit: contain; display: block; }
+    .mode-pill .mp-tt { font-size: 0.8rem; font-weight: 900; text-align: center; line-height: 1.1; }
+    .mode-pill .mp-sb { font-size: 0.66rem; font-weight: 800; color: #15803d; text-align: center; }
+
+    .btn-start-rally {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.16rem, 2.4vw, 1.44rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-rally:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: FULL-SCREEN 3RD-PERSON TENNIS ARENA ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      overflow: hidden;
+      background: #14532d;
+    }
+
+    #court-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Stadium Scoreboard (Compact Translucent Glass at Very Top!) */
+    .stadium-scoreboard {
+      position: absolute;
+      top: calc(8px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      background: rgba(6, 48, 34, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(242, 177, 52, 0.88);
+      border-radius: 999px;
+      padding: 4px 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fffbeb;
+      pointer-events: none;
+      max-width: calc(100% - 170px);
+    }
+
+    .sb-team {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: clamp(0.76rem, 1.5vw, 0.9rem);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .sb-pts {
+      background: rgba(10, 36, 26, 0.82);
+      border: 2px solid #f2b134;
+      border-radius: 9px;
+      min-width: 30px;
+      padding: 0 6px;
+      text-align: center;
+      color: #fde047;
+      font-size: clamp(0.84rem, 1.7vw, 1rem);
+      font-variant-numeric: tabular-nums;
+    }
+    .sb-team.is-rival .sb-pts {
+      border-color: #fb923c;
+      color: #fed7aa;
+    }
+
+    .rally-pips {
+      display: flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .rally-pip {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(242, 177, 52, 0.9);
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      padding: 1px;
+    }
+    .rally-pip.is-done { background: #fde047; }
+    .rally-pip.is-now { background: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.65); }
+    .rally-pip img { width: 11px; height: 11px; object-fit: contain; display: block; }
+
+    /* Slim Translucent Emerald-Gold SOALAN / CORAK Sky Ribbon (Never Blocks Court!) */
+    .sky-clue-banner {
+      position: absolute;
+      top: calc(52px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: min(820px, calc(100% - 148px));
+      background: rgba(6, 46, 33, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.82);
+      border-radius: 18px;
+      padding: 5px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      pointer-events: auto;
+    }
+
+    .clue-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .clue-kind-pill {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #163a2e;
+      border: 2px solid #163a2e;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .btn-speak-cue {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 2px solid #fde047;
+      background: rgba(255, 209, 102, 0.88);
+      box-shadow: 0 2px 0 #9a6700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak-cue:active { transform: translateY(2px); }
+
+    .clue-question {
+      font-size: clamp(0.84rem, 1.75vw, 1.04rem);
+      font-weight: 900;
+      color: #fffbeb;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      line-height: 1.12;
+    }
+
+    .visual-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .vis-tile {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 251, 232, 0.28);
+      border: 2px solid rgba(253, 224, 71, 0.78);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+    .vis-tile img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    .vis-mystery {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.92) 0%, rgba(245, 158, 11, 0.92) 100%);
+      border: 2.5px solid #ffffff;
+      color: #163a2e;
+      font-size: 1.32rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.65);
+      animation: mysteryPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes mysteryPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .vis-arrow { font-size: 1.24rem; font-weight: 900; color: #fde047; text-shadow: 0 2px 3px rgba(0,0,0,0.6); padding: 0 2px; }
+
+    /* Glossy Geometric Toy Tokens (Zero Emojis) */
+    .geo-token { display: inline-grid; place-items: center; flex-shrink: 0; }
+    .geo-circle {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 2.5px solid #163a2e;
+      box-shadow: inset -3px -4px 0 rgba(0,0,0,0.18), inset 3px 3px 0 rgba(255,255,255,0.45), 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .geo-square {
+      width: 28px; height: 28px; border-radius: 7px;
+      border: 2.5px solid #163a2e;
+      box-shadow: inset -3px -4px 0 rgba(0,0,0,0.18), inset 3px 3px 0 rgba(255,255,255,0.42), 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .geo-tri-up {
+      width: 0; height: 0;
+      border-left: 16px solid transparent; border-right: 16px solid transparent;
+      border-bottom: 26px solid #ef4444;
+      filter: drop-shadow(0 0 2px #163a2e) drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+    }
+    .geo-tri-down {
+      width: 0; height: 0;
+      border-left: 16px solid transparent; border-right: 16px solid transparent;
+      border-top: 26px solid #3b82f6;
+      filter: drop-shadow(0 0 2px #163a2e) drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+    }
+    .geo-num {
+      width: 32px; height: 32px; border-radius: 10px;
+      border: 2.5px solid #163a2e;
+      font-size: 1.22rem; font-weight: 900; color: #ffffff;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.28);
+      display: grid; place-items: center;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35);
+    }
+
+    /* 3 Sleek Translucent Crystal-Cyan Answer Target Pads on Far Court!
+       Clearly distinct from the top Emerald-Gold SOALAN ribbon! */
+    .court-targets {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 28;
+      width: min(540px, 76%);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 2.2vw, 24px);
+      pointer-events: none;
+    }
+
+    .target-zone-btn {
+      pointer-events: auto;
+      position: relative;
+      background: rgba(240, 253, 255, 0.26);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      padding: 12px 6px 6px;
+      min-height: 84px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 14px rgba(255, 255, 255, 0.24);
+      transition: transform 0.14s ease, opacity 0.22s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .target-zone-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: rgba(224, 242, 254, 0.44);
+      border-color: #7dd3fc;
+    }
+    .target-zone-btn:active {
+      transform: translateY(2px) scale(0.96);
+    }
+    .target-zone-btn.is-dim {
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .target-zone-btn.is-hit {
+      background: rgba(34, 197, 94, 0.48);
+      border-color: #fde047;
+      box-shadow: 0 0 26px rgba(253, 224, 71, 0.85);
+      transform: scale(1.06);
+    }
+    .target-zone-btn.is-out {
+      background: rgba(244, 63, 94, 0.46);
+      border-color: #fecdd3;
+      animation: shotShake 0.34s ease;
+    }
+    .target-zone-btn.is-nudge {
+      background: rgba(254, 249, 195, 0.46);
+      border-color: #fde047;
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.88);
+    }
+    @keyframes shotShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .tz-lane-tag {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .target-zone-btn img.tz-art {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+    }
+    .tz-label {
+      background: rgba(7, 48, 34, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: clamp(0.72rem, 1.45vw, 0.86rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .tz-jawi {
+      background: rgba(7, 48, 34, 0.72);
+      border-radius: 999px;
+      padding: 0 7px;
+      font-size: 0.72rem;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    /* Big Stadium Umpire Callout Stamp (RALI! / MATA ACE! / OUT! / JARING!) */
+    .umpire-call {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      z-index: 36;
+      pointer-events: none;
+      opacity: 0;
+      padding: 8px 26px;
+      border-radius: 22px;
+      border: 4px solid #163a2e;
+      font-size: clamp(1.5rem, 4.4vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 0 #163a2e, 0 18px 34px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .umpire-call.is-show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .umpire-call.is-rally {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+    }
+    .umpire-call.is-point {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #163a2e;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+    .umpire-call.is-out {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+    }
+
+    /* Subtle Bottom Corner Translucent Swipe / Aim Hint */
+    .swipe-tip {
+      position: absolute;
+      bottom: calc(10px + var(--ds-safe-bottom));
+      right: calc(12px + var(--ds-safe-right));
+      z-index: 29;
+      background: rgba(6, 46, 33, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fffbeb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 36, 25, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      width: min(460px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-sprites { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+    .win-sprites img.ws-hero { width: 92px; height: auto; }
+    .win-sprites img.ws-racket { width: 68px; height: auto; margin-bottom: 12px; }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 36, 25, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px; }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 136px; padding: 2px; }
+      .hero-btn img { width: 104px; }
+      .racket-preview-btn { margin-bottom: 12px; }
+      .racket-preview-btn img { width: 66px; }
+      .hub-sign { font-size: 0.96rem; padding: 5px 14px; }
+      .racket-card { min-height: 80px; padding: 5px 3px; }
+      .racket-card img.rk-thumb { width: 38px; height: 38px; }
+      .stadium-scoreboard { top: calc(64px + var(--ds-safe-top)); max-width: calc(100% - 20px); padding: 3px 10px; gap: 8px; }
+      .rally-pips { display: none; }
+      .sky-clue-banner { top: calc(104px + var(--ds-safe-top)); width: calc(100% - 16px); padding: 4px 8px; gap: 5px; }
+      .vis-tile, .vis-mystery { width: 34px; height: 34px; }
+      .vis-tile img { width: 26px; height: 26px; }
+      .court-targets { top: 48%; gap: 8px; width: 92%; }
+      .target-zone-btn { min-height: 76px; padding: 10px 4px 5px; }
+      .target-zone-btn img.tz-art { width: 38px; height: 38px; }
+      .swipe-tip { display: none; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="tl-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="tl-hud">
+      <div class="tl-hud-group">
+        <button type="button" class="tl-sq-btn tl-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="tl-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="tl-hud-group">
+        <button type="button" class="tl-sq-btn tl-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: GELANGGANG TENIS KANCIL ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Gelanggang Rali Logik Kancil">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/racket-bamboo.webp" width="177" height="220" decoding="async" alt="">
+        <span id="lbl-hub-sign">RALI LOGIK KANCIL</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <div class="hub-pair">
+            <button type="button" class="hero-btn" id="btn-kancil-hero" aria-label="Sentuh Kancil">
+              <img src="./assets/kancil-player.webp" width="212" height="300" decoding="async" alt="Kancil Tenis">
+            </button>
+            <button type="button" class="racket-preview-btn" id="btn-racket-preview" aria-label="Sentuh Raket">
+              <img id="img-racket-preview" src="./assets/racket-bamboo.webp" width="177" height="220" decoding="async" alt="Raket Kancil">
+            </button>
+          </div>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh Kancil atau Raket Juara!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-racket-shop">Kedai Raket Kancil</span>
+            </span>
+            <span id="lbl-racket-active">Raket Buluh</span>
+          </div>
+          <div class="racket-tray" id="racket-tray" role="group" aria-label="Pilih Raket"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+              <span id="lbl-mode-pick">Pilih 3 Cabaran Logik (4 Mata Set)</span>
+            </span>
+            <span id="lbl-modes-cleared">0 / 3 Juara</span>
+          </div>
+          <div class="mode-picker" id="mode-picker" role="group" aria-label="Pilih Mod Logik"></div>
+
+          <button type="button" class="btn-start-rally" id="btn-start-rally">
+            <img id="img-start-racket" class="ui-ico ui-ico-lg" src="./assets/racket-bamboo.webp" width="177" height="220" decoding="async" alt="">
+            <span id="lbl-start-rally">MASUK GELANGGANG!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: FULL-SCREEN 3RD-PERSON TENNIS COURT ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Gelanggang Tenis 3rd-Person">
+      <canvas id="court-canvas"></canvas>
+
+      <!-- Real Tennis Stadium Scoreboard -->
+      <div class="stadium-scoreboard" aria-label="Papan Skor Tenis">
+        <span class="sb-team">
+          <span>Kancil</span>
+          <span class="sb-pts" id="sb-player">0</span>
+        </span>
+        <div class="rally-pips" id="rally-pips"></div>
+        <span class="sb-team is-rival">
+          <span class="sb-pts" id="sb-rival">0</span>
+          <span>Harimau</span>
+        </span>
+      </div>
+
+      <!-- Slim Translucent Emerald-Gold SOALAN / CORAK Sky Ribbon -->
+      <div class="sky-clue-banner" id="sky-clue-banner">
+        <div class="clue-row">
+          <button type="button" class="btn-speak-cue" id="btn-speak-cue" aria-label="Dengar petunjuk">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="128" decoding="async" alt="">
+          </button>
+          <span class="clue-kind-pill" id="clue-kind-pill">SOALAN</span>
+          <div class="clue-question" id="play-question">Pukul ke warna seterusnya!</div>
+        </div>
+        <div class="visual-strip" id="play-visual"></div>
+      </div>
+
+      <!-- 3 Glowing On-Court Target Zones Across the Net (KIRI / TENGAH / KANAN) -->
+      <div class="court-targets" id="court-targets" role="group" aria-label="Zon Sasaran Pukulan Tenis"></div>
+
+      <!-- Big Stadium Umpire Callout (RALI! / MATA! ACE! / OUT! / JARING!) -->
+      <div class="umpire-call" id="umpire-call" aria-live="polite">RALI!</div>
+
+      <!-- Subtle Swipe / Tap Guide -->
+      <div class="swipe-tip" id="swipe-tip">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+        <span id="lbl-swipe-tip">Sentuh zon sasaran atau leret bola ke kiri / tengah / kanan!</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MATCH WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <div class="win-sprites">
+        <img class="ws-hero" src="./assets/kancil-player.webp" width="212" height="300" decoding="async" alt="Kancil Juara">
+        <img class="ws-racket" id="win-racket-img" src="./assets/racket-bamboo.webp" width="177" height="220" decoding="async" alt="Raket Juara">
+      </div>
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Juara Rali Logik Kancil!</h2>
+      <p class="win-sub" id="win-sub">+65 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-next-mode" style="flex:1;min-width:152px;">CABARAN SETERUSNYA</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">GELANGGANG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':      { ms: 'RALI LOGIK KANCIL', en: 'KANCIL LOGIC RALLY', jawi: 'رالي لوڬيك كنچيل' },
+      'hub.hint':      { ms: 'Sentuh Kancil atau Raket Juara!', en: 'Tap Kancil or your Champion Racket!', jawi: '' },
+      'hub.shop':      { ms: 'Kedai Raket Kancil', en: 'Kancil Racket Shop', jawi: '' },
+      'hub.modes':     { ms: 'Pilih 3 Cabaran Logik (4 Mata Set)', en: 'Choose 3 Logic Challenges (4-Point Set)', jawi: '' },
+      'hub.cleared':   { ms: '{n} / 3 Juara', en: '{n} / 3 Won', jawi: '' },
+      'hub.play':      { ms: 'MASUK GELANGGANG!', en: 'STEP ON COURT!', jawi: 'ماسوق ڬلڠڬڠ' },
+      'hub.bought':    { ms: 'Raket baharu dibuka: {label}!', en: 'Unlocked new racket: {label}!', jawi: '' },
+      'hub.needMore':  { ms: 'Perlukan {price} bintang untuk buka {label}. Menang perlawanan!', en: 'Need {price} stars for {label}. Win matches!', jawi: '' },
+      'play.swipeTip': { ms: 'Sentuh zon sasaran atau leret bola ke kiri / tengah / kanan!', en: 'Tap a court zone or swipe left / center / right!', jawi: '' },
+      'clue.tag':      { ms: 'SOALAN', en: 'CLUE', jawi: '' },
+      'lane.0':        { ms: 'KIRI', en: 'LEFT', jawi: '' },
+      'lane.1':        { ms: 'TENGAH', en: 'CENTER', jawi: '' },
+      'lane.2':        { ms: 'KANAN', en: 'RIGHT', jawi: '' },
+      'call.rally':    { ms: 'RALI! TERUSKAN!', en: 'RALLY! KEEP GOING!', jawi: '' },
+      'call.point':    { ms: 'MATA! ACE!', en: 'POINT! ACE!', jawi: '' },
+      'call.matchPt':  { ms: 'MATA JUARA!', en: 'MATCH POINT!', jawi: '' },
+      'call.out':      { ms: 'OUT! MATA HARIMAU', en: 'OUT! TIGER POINT', jawi: '' },
+      'call.net':      { ms: 'JARING! CUBA LAGI', en: 'NET! SWING AGAIN', jawi: '' },
+      'win.title':     { ms: 'Tahniah, {name}! Juara Gelanggang!', en: 'Hooray, {name}! Court Champion!', jawi: 'جوارا رالي لوڬيك' },
+      'win.sub':       { ms: 'Menang Set ({p} – {r})! +{earned} bintang terkumpul!', en: 'Set Won ({p} – {r})! +{earned} stars earned!', jawi: '' },
+      'win.canBuy':    { ms: 'Bintang cukup untuk buka Raket baharu di Gelanggang!', en: 'Enough stars to unlock a new Racket!', jawi: '' },
+      'win.next':      { ms: 'CABARAN SETERUSNYA', en: 'NEXT CHALLENGE', jawi: '' },
+      'win.again':     { ms: 'MAIN LAGI', en: 'PLAY AGAIN', jawi: '' },
+      'win.hub':       { ms: 'GELANGGANG', en: 'COURT HUB', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Illustrated Token Catalog (54 Bespoke WebP + Crisp Geo Tokens)
+    // ------------------------------------------------------------------
+    const TOK = {
+      redBall:    { geo: 'circle', color: '#ef4444', ms: 'Merah',       en: 'Red',       jawi: 'ميره' },
+      blueBall:   { geo: 'circle', color: '#3b82f6', ms: 'Biru',        en: 'Blue',      jawi: 'بيرو' },
+      greenBall:  { geo: 'circle', color: '#22c55e', ms: 'Hijau',       en: 'Green',     jawi: 'هيجاو' },
+      yellowBall: { geo: 'circle', color: '#eab308', ms: 'Kuning',      en: 'Yellow',    jawi: 'كونيڠ' },
+      purpleBall: { geo: 'circle', color: '#9333ea', ms: 'Ungu',        en: 'Purple',    jawi: 'اوڠو' },
+      triUp:      { geo: 'tri-up',                   ms: 'Atas',        en: 'Up',        jawi: 'سڬي تيڬ' },
+      triDown:    { geo: 'tri-down',                 ms: 'Bawah',       en: 'Down',      jawi: 'سڬي تيڬ' },
+      greenSq:    { geo: 'square', color: '#22c55e', ms: 'Hijau',       en: 'Green',     jawi: 'هيجاو' },
+      yellowSq:   { geo: 'square', color: '#facc15', ms: 'Kuning',      en: 'Yellow',    jawi: 'كونيڠ' },
+      blueSq:     { geo: 'square', color: '#3b82f6', ms: 'Biru',        en: 'Blue',      jawi: 'بيرو' },
+      redSq:      { geo: 'square', color: '#ef4444', ms: 'Merah',       en: 'Red',       jawi: 'ميره' },
+      num1:       { geo: 'num', n: '1', color: '#ef4444', ms: 'Satu (1)',  en: 'One (1)',   jawi: 'ساتو' },
+      num2:       { geo: 'num', n: '2', color: '#3b82f6', ms: 'Dua (2)',   en: 'Two (2)',   jawi: 'دوا' },
+      num3:       { geo: 'num', n: '3', color: '#16a34a', ms: 'Tiga (3)',  en: 'Three (3)', jawi: 'تيڬ' },
+      num4:       { geo: 'num', n: '4', color: '#f59e0b', ms: 'Empat (4)', en: 'Four (4)',  jawi: 'امڤت' },
+
+      apple:     { img: 'ic-apple',     ms: 'Epal',          en: 'Apple',      jawi: 'ايڤل' },
+      banana:    { img: 'ic-banana',    ms: 'Pisang',        en: 'Banana',     jawi: 'ڤيسڠ' },
+      grapes:    { img: 'ic-grapes',    ms: 'Anggur',        en: 'Grapes',     jawi: 'اڠڬور' },
+      sun:       { img: 'ic-sun',       ms: 'Matahari',      en: 'Sun',        jawi: 'ماتهاري' },
+      moon:      { img: 'ic-moon',      ms: 'Bulan',         en: 'Moon',       jawi: 'بولن' },
+      star:      { img: 'ic-star',      ms: 'Bintang',       en: 'Star',       jawi: 'بينتڠ' },
+      rain:      { img: 'ic-rain',      ms: 'Hujan',         en: 'Rain',       jawi: 'هوجن' },
+      cloud:     { img: 'ic-cloud',     ms: 'Awan',          en: 'Cloud',      jawi: 'اون' },
+      ice:       { img: 'ic-ice',       ms: 'Ais',           en: 'Ice',        jawi: 'اءيس' },
+      cold:      { img: 'ic-ice',       ms: 'Sejuk',         en: 'Cold',       jawi: 'سجوق' },
+      cat:       { img: 'ic-cat',       ms: 'Kucing',        en: 'Cat',        jawi: 'كوچيڠ' },
+      dog:       { img: 'ic-dog',       ms: 'Anjing',        en: 'Puppy',      jawi: 'انجيڠ' },
+      frog:      { img: 'ic-frog',      ms: 'Katak',         en: 'Frog',       jawi: 'كاتق' },
+      fish:      { img: 'ic-fish',      ms: 'Ikan',          en: 'Fish',       jawi: 'ايكن' },
+      whale:     { img: 'ic-whale',     ms: 'Paus',          en: 'Whale',      jawi: 'ڤاوس' },
+      bird:      { img: 'ic-bird',      ms: 'Burung',        en: 'Bird',       jawi: 'بوروڠ' },
+      elephant:  { img: 'ic-elephant',  ms: 'Gajah',         en: 'Elephant',   jawi: 'ڬاجه' },
+      tree:      { img: 'ic-tree',      ms: 'Pokok',         en: 'Tree',       jawi: 'ڤوكوق' },
+      flower:    { img: 'ic-flower',    ms: 'Bunga',         en: 'Flower',     jawi: 'بوڠا' },
+      car:       { img: 'ic-car',       ms: 'Kereta',        en: 'Car',        jawi: 'كريتا' },
+      bus:       { img: 'ic-bus',       ms: 'Bas',           en: 'Bus',        jawi: 'باس' },
+      bike:      { img: 'ic-bike',      ms: 'Basikal',       en: 'Bicycle',    jawi: 'باسيكل' },
+      plane:     { img: 'ic-plane',     ms: 'Kapal Terbang', en: 'Airplane',   jawi: 'كاڤل تربڠ' },
+      ship:      { img: 'ic-ship',      ms: 'Kapal',         en: 'Ship',       jawi: 'كاڤل' },
+      train:     { img: 'ic-train',     ms: 'Kereta Api',    en: 'Train',      jawi: 'كريتا اڤي' },
+      shoe:      { img: 'ic-shoe',      ms: 'Kasut',         en: 'Shoe',       jawi: 'كاسوت' },
+      shirt:     { img: 'ic-shirt',     ms: 'Baju',          en: 'Shirt',      jawi: 'باجو' },
+      pants:     { img: 'ic-pants',     ms: 'Seluar',        en: 'Shorts',     jawi: 'سلوار' },
+      pencil:    { img: 'ic-pencil',    ms: 'Pensel',        en: 'Pencil',     jawi: 'ڤينسيل' },
+      book:      { img: 'ic-book',      ms: 'Buku',          en: 'Book',       jawi: 'بوكو' },
+      pizza:     { img: 'ic-pizza',     ms: 'Piza',          en: 'Pizza',      jawi: 'ڤيزا' },
+      icecream:  { img: 'ic-icecream',  ms: 'Aiskrim',       en: 'Ice Cream',  jawi: 'اءيسكريم' },
+      fire:      { img: 'ic-fire',      ms: 'Api',           en: 'Fire',       jawi: 'اڤي' },
+      umbrella:  { img: 'ic-umbrella',  ms: 'Payung',        en: 'Umbrella',   jawi: 'ڤايوڠ' },
+      soap:      { img: 'ic-soap',      ms: 'Sabun',         en: 'Soap',       jawi: 'سابون' },
+      rice:      { img: 'ic-rice',      ms: 'Nasi',          en: 'Rice',       jawi: 'ناسي' },
+      lamp:      { img: 'ic-lamp',      ms: 'Lampu',         en: 'Lamp',       jawi: 'لمڤو' },
+      crayon:    { img: 'ic-crayon',    ms: 'Krayon',        en: 'Crayon',     jawi: 'كرايون' },
+      pillow:    { img: 'ic-pillow',    ms: 'Bantal',        en: 'Pillow',     jawi: 'بنتل' },
+      ball:      { img: 'ic-ball',      ms: 'Bola',          en: 'Ball',       jawi: 'بولا' },
+      rainbow:   { img: 'ic-rainbow',   ms: 'Pelangi',       en: 'Rainbow',    jawi: 'ڤلاڠي' },
+      chair:     { img: 'ic-chair',     ms: 'Kerusi',        en: 'Chair',      jawi: 'كروسي' },
+      spoon:     { img: 'ic-spoon',     ms: 'Sudu',          en: 'Spoon',      jawi: 'سودو' },
+      clock:     { img: 'ic-clock',     ms: 'Jam',           en: 'Clock',      jawi: 'جم' },
+      fridge:    { img: 'ic-fridge',    ms: 'Peti Ais',      en: 'Fridge',     jawi: 'ڤتي اءيس' },
+      window:    { img: 'ic-window',    ms: 'Tingkap',       en: 'Window',     jawi: 'تيڠكڤ' },
+      lightning: { img: 'ic-lightning', ms: 'Kilat',         en: 'Lightning',  jawi: 'كيلت' },
+      fin:       { img: 'ic-fin',       ms: 'Sirip',         en: 'Fin',        jawi: 'سيريڤ' },
+      foot:      { img: 'ic-foot',      ms: 'Kaki',          en: 'Foot',       jawi: 'كاكي' },
+      ear:       { img: 'ic-ear',       ms: 'Telinga',       en: 'Ear',        jawi: 'تليڠا' },
+      chili:     { img: 'ic-chili',     ms: 'Pedas',         en: 'Spicy',      jawi: 'ڤدس' },
+      drum:      { img: 'ic-drum',      ms: 'Bising',        en: 'Loud',       jawi: 'بيسيڠ' },
+      hands:     { img: 'ic-hands',     ms: 'Tangan Kotor',  en: 'Dirty Hands',jawi: 'تاڠن كوتور' },
+      plate:     { img: 'ic-plate',     ms: 'Lapar',         en: 'Hungry',     jawi: 'لاڤر' },
+      palette:   { img: 'ic-palette',   ms: 'Melukis',       en: 'Drawing',    jawi: 'ملوكيس' },
+    };
+
+    // ------------------------------------------------------------------
+    // 3. All 3 Original Curriculum Modes x 8 Shots (= 4 Real Tennis Points!)
+    //    Odd Shot (1,3,5,7): RALI! (Harimau returns the ball!)
+    //    Even Shot (2,4,6,8): MATA! ACE! (15 -> 30 -> 40 -> JUARA!)
+    // ------------------------------------------------------------------
+    const MODES = [
+      {
+        id: 'pola',
+        skill: 'logic:pola',
+        icon: './assets/ic-apple.webp',
+        titleMs: 'Pola & Corak',
+        titleEn: 'Patterns',
+        subMs: 'Sambung corak',
+        subEn: 'Next in pattern',
+        rounds: [
+          { qMs: 'Pukul ke warna seterusnya!',  qEn: 'Hit the next color!',        vis: ['redBall', 'blueBall', 'redBall', 'blueBall', '?'],         ans: 'redBall',   opts: ['redBall', 'greenBall', 'yellowBall'] },
+          { qMs: 'Pukul ke corak langit!',      qEn: 'Hit the next sky shape!',    vis: ['star', 'moon', 'star', 'moon', '?'],                       ans: 'star',      opts: ['star', 'sun', 'cloud'] },
+          { qMs: 'Pukul ke buah seterusnya!',   qEn: 'Hit the next fruit!',        vis: ['apple', 'apple', 'banana', 'apple', 'apple', '?'],         ans: 'banana',    opts: ['banana', 'apple', 'grapes'] },
+          { qMs: 'Pukul ke haiwan seterusnya!', qEn: 'Hit the next animal!',       vis: ['cat', 'dog', 'cat', 'dog', '?'],                           ans: 'cat',       opts: ['cat', 'frog', 'fish'] },
+          { qMs: 'Pukul ke bentuk seterusnya!', qEn: 'Hit the next shape!',        vis: ['triUp', 'triDown', 'triUp', 'triDown', '?'],               ans: 'triUp',     opts: ['triUp', 'blueSq', 'purpleBall'] },
+          { qMs: 'Pukul ke nombor seterusnya!', qEn: 'Hit the next number!',       vis: ['num1', 'num2', 'num3', 'num1', 'num2', '?'],               ans: 'num3',      opts: ['num3', 'num1', 'num4'] },
+          { qMs: 'Pukul ke blok seterusnya!',   qEn: 'Hit the next color block!',  vis: ['greenSq', 'yellowSq', 'blueSq', 'greenSq', 'yellowSq', '?'], ans: 'blueSq',  opts: ['blueSq', 'greenSq', 'redSq'] },
+          { qMs: 'Pukul ke cuaca seterusnya!',  qEn: 'Hit the next weather!',      vis: ['sun', 'rain', 'sun', 'rain', '?'],                         ans: 'sun',       opts: ['sun', 'ice', 'lightning'] },
+        ],
+      },
+      {
+        id: 'kelas',
+        skill: 'logic:kelas',
+        icon: './assets/ic-car.webp',
+        titleMs: 'Pengelasan',
+        titleEn: 'Odd One Out',
+        subMs: 'Cari yang berbeza',
+        subEn: 'Spot the odd one',
+        rounds: [
+          { qMs: 'Pukul yang BUKAN buah-buahan!',       qEn: 'Hit what is NOT a fruit!',      vis: [], ans: 'car',      opts: ['car', 'apple', 'banana'] },
+          { qMs: 'Pukul yang BUKAN haiwan!',            qEn: 'Hit what is NOT an animal!',    vis: [], ans: 'shoe',     opts: ['shoe', 'cat', 'fish'] },
+          { qMs: 'Pukul yang BUKAN kenderaan!',         qEn: 'Hit what is NOT a vehicle!',    vis: [], ans: 'tree',     opts: ['tree', 'bus', 'bike'] },
+          { qMs: 'Pukul yang BUKAN alat tulis!',        qEn: 'Hit what is NOT stationery!',   vis: [], ans: 'pizza',    opts: ['pizza', 'pencil', 'book'] },
+          { qMs: 'Pukul yang hidup di dalam air!',      qEn: 'Hit what lives in water!',      vis: [], ans: 'whale',    opts: ['whale', 'bird', 'elephant'] },
+          { qMs: 'Pukul yang BUKAN pakaian!',           qEn: 'Hit what is NOT clothing!',     vis: [], ans: 'icecream', opts: ['icecream', 'shirt', 'pants'] },
+          { qMs: 'Pukul yang boleh terbang di langit!', qEn: 'Hit what flies in the sky!',    vis: [], ans: 'plane',    opts: ['plane', 'ship', 'train'] },
+          { qMs: 'Pukul yang berasa sejuk!',            qEn: 'Hit what feels cold!',          vis: [], ans: 'ice',      opts: ['ice', 'fire', 'sun'] },
+        ],
+      },
+      {
+        id: 'sebab',
+        skill: 'logic:sebab',
+        icon: './assets/ic-umbrella.webp',
+        titleMs: 'Sebab & Analogi',
+        titleEn: 'Cause & Match',
+        subMs: 'Hubungan & akibat',
+        subEn: 'Think & connect',
+        rounds: [
+          { qMs: 'Hujan turun lebat — pukul ke pasangan tepat!',    qEn: 'Heavy rain — hit the right match!',       vis: ['rain', '->', '?'],    ans: 'umbrella', opts: ['umbrella', 'pillow', 'ball'] },
+          { qMs: 'Siang matahari, malam ada apa?',                  qEn: 'Day has sun, night has what?',            vis: ['sun', ':', '?'],      ans: 'moon',     opts: ['moon', 'rainbow', 'flower'] },
+          { qMs: 'Tangan kotor — basuh dengan apa?',                qEn: 'Dirty hands — wash with what?',           vis: ['hands', '->', '?'],   ans: 'soap',     opts: ['soap', 'crayon', 'book'] },
+          { qMs: 'Perut lapar — kita makan apa?',                   qEn: 'Hungry tummy — what do we eat?',          vis: ['plate', '->', '?'],   ans: 'rice',     opts: ['rice', 'shoe', 'chair'] },
+          { qMs: 'Burung guna sayap, ikan berenang guna?',          qEn: 'Birds use wings, fish swim with?',        vis: ['bird', ':', 'fish', '->', '?'], ans: 'fin', opts: ['fin', 'foot', 'ear'] },
+          { qMs: 'Bilik gelap — kita buka apa?',                    qEn: 'Dark room — switch on what?',             vis: ['moon', '->', '?'],    ans: 'lamp',     opts: ['lamp', 'fridge', 'window'] },
+          { qMs: 'Api panas, ais pula berasa apa?',                 qEn: 'Fire is hot, ice feels what?',            vis: ['fire', ':', 'ice', '->', '?'], ans: 'cold', opts: ['cold', 'chili', 'drum'] },
+          { qMs: 'Mahu melukis gambar — guna apa?',                 qEn: 'Want to draw — use what?',                vis: ['palette', '->', '?'], ans: 'crayon',   opts: ['crayon', 'spoon', 'clock'] },
+        ],
+      },
+    ];
+
+    const RACKET_SHOP = [
+      { id: 'bamboo', price: 0,  ms: 'Raket Buluh',          en: 'Bamboo Racket',   src: './assets/racket-bamboo.webp', w: 177, h: 220, trail: ['#bef264', '#22c55e', '#fde047'] },
+      { id: 'durian', price: 25, ms: 'Raket Durian Emas',    en: 'Golden Durian',   src: './assets/racket-durian.webp', w: 179, h: 220, trail: ['#fde047', '#f59e0b', '#fb923c'] },
+      { id: 'ocean',  price: 40, ms: 'Raket Ombak Biru',     en: 'Langkawi Wave',   src: './assets/racket-ocean.webp',  w: 178, h: 220, trail: ['#7dd3fc', '#38bdf8', '#22d3ee'] },
+      { id: 'star',   price: 60, ms: 'Raket Bintang Pelangi',en: 'Starlight Pro',   src: './assets/racket-star.webp',   w: 177, h: 220, trail: ['#f472b6', '#a855f7', '#38bdf8', '#fde047'] },
+    ];
+
+    const TENNIS_SCORES = ['0', '15', '30', '40', 'WIN'];
+
+    // ------------------------------------------------------------------
+    // 4. Preload 3rd-Person Court, Rear Kancil, Far Harimau & Rackets
+    // ------------------------------------------------------------------
+    const courtImg = new Image(); courtImg.src = './assets/bg-tennis-3p.webp';
+    const kancilBackImg = new Image(); kancilBackImg.src = './assets/kancil-back.webp';
+    const harimauImg = new Image(); harimauImg.src = './assets/harimau-rival.webp';
+    const starImg = new Image(); starImg.src = '../../shared/assets/ui-star.webp';
+    const racketImgs = {};
+    RACKET_SHOP.forEach((rk) => { const im = new Image(); im.src = rk.src; racketImgs[rk.id] = im; });
+
+    // ------------------------------------------------------------------
+    // 5. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_rali_logik', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        selectedMode: 0,
+        clearedModes: [],
+        racket: 'bamboo',
+        ownedRackets: ['bamboo'],
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.clearedModes)) saved.clearedModes = [];
+    if (!Array.isArray(saved.ownedRackets)) saved.ownedRackets = ['bamboo'];
+
+    const meta = DSMetaProgress.createEngine('tenis_logik', {
+      skillLabels: {
+        'logic:pola':  { ms: 'Pola & Corak',     en: 'Pattern Logic' },
+        'logic:kelas': { ms: 'Pengelasan Objek', en: 'Classification' },
+        'logic:sebab': { ms: 'Sebab & Analogi',  en: 'Cause & Analogy' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 6. DOM References & 3rd-Person Tennis Rally Physics State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblRacketShop: document.getElementById('lbl-racket-shop'),
+      lblRacketActive: document.getElementById('lbl-racket-active'),
+      lblModePick: document.getElementById('lbl-mode-pick'),
+      lblModesCleared: document.getElementById('lbl-modes-cleared'),
+      lblStartRally: document.getElementById('lbl-start-rally'),
+      imgStartRacket: document.getElementById('img-start-racket'),
+      btnKancilHero: document.getElementById('btn-kancil-hero'),
+      btnRacketPreview: document.getElementById('btn-racket-preview'),
+      imgRacketPreview: document.getElementById('img-racket-preview'),
+      racketTray: document.getElementById('racket-tray'),
+      modePicker: document.getElementById('mode-picker'),
+      btnStartRally: document.getElementById('btn-start-rally'),
+      canvas: document.getElementById('court-canvas'),
+      sbPlayer: document.getElementById('sb-player'),
+      sbRival: document.getElementById('sb-rival'),
+      rallyPips: document.getElementById('rally-pips'),
+      btnSpeakCue: document.getElementById('btn-speak-cue'),
+      clueKindPill: document.getElementById('clue-kind-pill'),
+      playQuestion: document.getElementById('play-question'),
+      playVisual: document.getElementById('play-visual'),
+      courtTargets: document.getElementById('court-targets'),
+      umpireCall: document.getElementById('umpire-call'),
+      lblSwipeTip: document.getElementById('lbl-swipe-tip'),
+      winOverlay: document.getElementById('win-overlay'),
+      winRacketImg: document.getElementById('win-racket-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnNextMode: document.getElementById('btn-next-mode'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+
+    const LANE_NX = [0.24, 0.50, 0.76];
+
+    const game = {
+      screen: 'hub',
+      modeIdx: 0,
+      round: 0,          // 0..7 (8 shots = 4 full points!)
+      playerGamePts: 0,  // 0->15->30->40->WIN
+      rivalGamePts: 0,   // 0->15->30->40 (capped at 40 so kids can always stage a comeback!)
+      missCount: 0,
+      streak: 0,
+      locked: false,
+      earnedThisMatch: 0,
+      idleTimer: 0,
+      nudgeShown: false,
+      currentRoundObj: null,
+      laneOpts: [],      // [tokKey0, tokKey1, tokKey2] mapped to Left/Center/Right!
+      // 3rd-person court coordinates (normalized x: 0..1, depth z: 0 far -> 1 near)
+      kancilX: 0.50,
+      kancilTargetX: 0.50,
+      kancilHop: 0,
+      racketSwing: 0,
+      harimauX: 0.50,
+      harimauTargetX: 0.50,
+      harimauHop: 0,
+      harimauDizzy: 0,
+      // Ball kinematics in 3D court space
+      ballPhase: 'incoming', // 'incoming' | 'ready' | 'rally_hit' | 'ace_smash' | 'out_wide' | 'net_fault'
+      ballT: 0,
+      ballStartX: 0.50,
+      ballEndX: 0.50,
+      ballTrail: [],
+      bounceRings: [],       // [{ nx, z, life, color }]
+      shake: 0,
+      particles: [],
+      flyingStars: [],
+      floatPopups: [],
+      callTimer: 0,
+      swipeStart: null,
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeRacketDef() { return RACKET_SHOP.find((r) => r.id === saved.racket) || RACKET_SHOP[0]; }
+    function currentMode() { return MODES[game.modeIdx] || MODES[0]; }
+    function hasAffordableRacket() { return RACKET_SHOP.some((r) => !saved.ownedRackets.includes(r.id) && saved.totalStars >= r.price); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Map elevated high-angle 3D court depth (z: 0 = far baseline, 0.28 = net, 1 = near baseline)
+    function courtProject(nx, z, w, h) {
+      const farY = h * 0.340;
+      const nearY = h * 0.905;
+      const sy = farY + (nearY - farY) * z;
+      // Perspective horizontal spread widens cleanly from far baseline (~44%) to near baseline (~100%)
+      const spread = 0.44 + 0.56 * Math.max(0, z);
+      const sx = w * 0.5 + (nx - 0.5) * w * spread;
+      const scale = 0.40 + 0.60 * Math.max(0, z);
+      return { x: sx, y: sy, scale };
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Stars, Umpire Callouts & Hub Racket Shop UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisMatch += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 14, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 75 + Math.random() * 180;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 65,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.9 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function showUmpireCall(text, styleClass, dur = 1.05) {
+      el.umpireCall.textContent = text;
+      el.umpireCall.className = `umpire-call is-show ${styleClass}`;
+      game.callTimer = dur;
+    }
+
+    function handleRacketSelect(rk) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? rk.en : rk.ms;
+      const owned = rk.price === 0 || saved.ownedRackets.includes(rk.id);
+      if (owned) {
+        saved.racket = rk.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnRacketPreview.classList.remove('is-spin');
+        void el.btnRacketPreview.offsetWidth;
+        el.btnRacketPreview.classList.add('is-spin');
+        return;
+      }
+      if (saved.totalStars >= rk.price) {
+        saved.totalStars -= rk.price;
+        saved.ownedRackets.push(rk.id);
+        saved.racket = rk.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnRacketPreview.classList.remove('is-spin');
+        void el.btnRacketPreview.offsetWidth;
+        el.btnRacketPreview.classList.add('is-spin');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: rk.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const rk = activeRacketDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblRacketShop.textContent = DSI18n.t('hub.shop');
+      el.lblRacketActive.textContent = lang === 'en' ? rk.en : rk.ms;
+      el.lblModePick.textContent = DSI18n.t('hub.modes');
+      el.lblModesCleared.textContent = DSI18n.t('hub.cleared', { n: saved.clearedModes.length });
+      el.lblStartRally.textContent = DSI18n.t('hub.play');
+      el.lblSwipeTip.textContent = DSI18n.t('play.swipeTip');
+      if (el.clueKindPill) el.clueKindPill.textContent = DSI18n.t('clue.tag');
+
+      el.imgRacketPreview.src = rk.src;
+      el.imgRacketPreview.width = rk.w; el.imgRacketPreview.height = rk.h;
+      el.imgStartRacket.src = rk.src;
+      el.imgStartRacket.width = rk.w; el.imgStartRacket.height = rk.h;
+
+      el.racketTray.innerHTML = '';
+      RACKET_SHOP.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedRackets.includes(item.id);
+        const equipped = saved.racket === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'racket-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'rk-thumb';
+        im.src = item.src;
+        im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'rk-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'rk-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleRacketSelect(item));
+        el.racketTray.appendChild(btn);
+      });
+
+      el.modePicker.innerHTML = '';
+      MODES.forEach((m, idx) => {
+        const cleared = saved.clearedModes.includes(m.id);
+        const active = (saved.selectedMode || 0) === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mode-pill';
+        btn.setAttribute('aria-pressed', String(active));
+
+        const im = document.createElement('img');
+        im.src = m.icon;
+        im.width = 160; im.height = 160; im.decoding = 'async'; im.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'mp-tt';
+        tt.textContent = lang === 'en' ? m.titleEn : m.titleMs;
+
+        const sb = document.createElement('span');
+        sb.className = 'mp-sb';
+        sb.textContent = cleared
+          ? (lang === 'en' ? 'Won!' : 'Juara!')
+          : (lang === 'en' ? m.subEn : m.subMs);
+
+        btn.append(im, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          saved.selectedMode = idx;
+          vault.save(saved);
+          syncHubUI();
+        });
+        el.modePicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Token DOM Renderer (Bespoke WebP or Glossy Geo Shape — 0 Emojis)
+    // ------------------------------------------------------------------
+    function buildTokenVisual(tokKey, sizeClass) {
+      const t = TOK[tokKey];
+      if (!t) return document.createElement('span');
+      if (t.img) {
+        const im = document.createElement('img');
+        im.className = sizeClass || '';
+        im.src = `./assets/${t.img}.webp`;
+        im.width = 160; im.height = 160; im.decoding = 'async';
+        im.alt = DSI18n.getState().uiLang === 'en' ? t.en : t.ms;
+        return im;
+      }
+      const wrap = document.createElement('span');
+      wrap.className = 'geo-token';
+      const inner = document.createElement('span');
+      if (t.geo === 'circle') { inner.className = 'geo-circle'; inner.style.background = t.color; }
+      else if (t.geo === 'square') { inner.className = 'geo-square'; inner.style.background = t.color; }
+      else if (t.geo === 'tri-up') { inner.className = 'geo-tri-up'; }
+      else if (t.geo === 'tri-down') { inner.className = 'geo-tri-down'; }
+      else if (t.geo === 'num') { inner.className = 'geo-num'; inner.style.background = t.color; inner.textContent = t.n; }
+      wrap.appendChild(inner);
+      return wrap;
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 3rd-Person Match Lifecycle: Serve -> Aim/Swipe -> RALI / MATA / OUT!
+    // ------------------------------------------------------------------
+    function updateScoreboard() {
+      const mode = currentMode();
+      el.sbPlayer.textContent = TENNIS_SCORES[Math.min(4, game.playerGamePts)];
+      el.sbRival.textContent = TENNIS_SCORES[Math.min(3, game.rivalGamePts)];
+
+      el.rallyPips.innerHTML = '';
+      for (let i = 0; i < mode.rounds.length; i += 1) {
+        const done = i < game.round;
+        const now = i === game.round;
+        const d = document.createElement('div');
+        d.className = 'rally-pip' + (done ? ' is-done' : '') + (now ? ' is-now' : '');
+        if (done) {
+          const im = document.createElement('img');
+          im.src = '../../shared/assets/ui-star.webp';
+          im.width = 128; im.height = 124; im.decoding = 'async'; im.alt = '';
+          d.appendChild(im);
+        }
+        el.rallyPips.appendChild(d);
+      }
+    }
+
+    function speakCurrentCue() {
+      if (!game.currentRoundObj) return;
+      const lang = DSI18n.getState().uiLang;
+      DSAudio.speak(lang === 'en' ? game.currentRoundObj.qEn : game.currentRoundObj.qMs, lang);
+    }
+
+    function launchIncomingBall(fromX) {
+      game.ballPhase = 'incoming';
+      game.ballT = 0;
+      game.ballStartX = fromX;
+      game.ballEndX = 0.50;
+      game.ballTrail = [];
+      game.harimauHop = 1;
+      game.kancilTargetX = 0.50;
+    }
+
+    function renderRound(fromRallyReturn = false) {
+      const mode = currentMode();
+      if (game.round >= mode.rounds.length) {
+        finishMatch();
+        return;
+      }
+      const r = mode.rounds[game.round];
+      game.currentRoundObj = r;
+      game.locked = false;
+      game.idleTimer = 0;
+      game.nudgeShown = false;
+
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      updateScoreboard();
+
+      el.playQuestion.textContent = lang === 'en' ? r.qEn : r.qMs;
+
+      // Render visual strip inside floating sky banner (compact!)
+      el.playVisual.innerHTML = '';
+      if (r.vis && r.vis.length) {
+        el.playVisual.classList.remove('hidden');
+        r.vis.forEach((sym) => {
+          if (sym === '?') {
+            const m = document.createElement('div');
+            m.className = 'vis-mystery';
+            m.textContent = '?';
+            el.playVisual.appendChild(m);
+          } else if (sym === '->' || sym === ':') {
+            const ar = document.createElement('span');
+            ar.className = 'vis-arrow';
+            ar.textContent = sym === '->' ? '\u2192' : ':';
+            el.playVisual.appendChild(ar);
+          } else {
+            const tile = document.createElement('div');
+            tile.className = 'vis-tile';
+            tile.appendChild(buildTokenVisual(sym));
+            el.playVisual.appendChild(tile);
+          }
+        });
+      } else {
+        el.playVisual.classList.add('hidden');
+      }
+
+      // Render 3 Glowing On-Court Target Zones (KIRI / TENGAH / KANAN)
+      game.laneOpts = shuffle(r.opts);
+      el.courtTargets.innerHTML = '';
+      game.laneOpts.forEach((optKey, laneIdx) => {
+        const tok = TOK[optKey];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'target-zone-btn';
+        btn.dataset.tok = optKey;
+        btn.dataset.lane = String(laneIdx);
+
+        const tag = document.createElement('span');
+        tag.className = 'tz-lane-tag';
+        tag.textContent = DSI18n.t(`lane.${laneIdx}`);
+        btn.appendChild(tag);
+
+        btn.appendChild(buildTokenVisual(optKey, 'tz-art'));
+
+        const lbl = document.createElement('span');
+        lbl.className = 'tz-label';
+        lbl.textContent = lang === 'en' ? tok.en : tok.ms;
+        btn.appendChild(lbl);
+
+        if (showJawi && tok.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'tz-jawi ds-jawi-sub';
+          jw.textContent = tok.jawi;
+          btn.appendChild(jw);
+        }
+
+        btn.addEventListener('click', () => handleLaneSwing(laneIdx));
+        el.courtTargets.appendChild(btn);
+      });
+
+      if (!fromRallyReturn) {
+        game.harimauTargetX = 0.50;
+        launchIncomingBall(0.50);
+      } else {
+        launchIncomingBall(game.harimauX);
+      }
+
+      speakCurrentCue();
+    }
+
+    function handleLaneSwing(laneIdx) {
+      if (game.locked || !game.currentRoundObj) return;
+      const chosenKey = game.laneOpts[laneIdx];
+      if (!chosenKey) return;
+      DSAudio.unlock();
+
+      const r = game.currentRoundObj;
+      const mode = currentMode();
+      const lang = DSI18n.getState().uiLang;
+      const w = el.canvas.clientWidth || 960;
+      const h = el.canvas.clientHeight || 540;
+      const targetNx = LANE_NX[laneIdx];
+      const btns = [...el.courtTargets.children];
+      const pickedBtn = btns[laneIdx];
+
+      // Kancil dashes toward shot lane & swings racket!
+      game.kancilTargetX = 0.50 + (targetNx - 0.50) * 0.52;
+      game.kancilHop = 1;
+      game.racketSwing = 1;
+
+      if (chosenKey === r.ans) {
+        game.locked = true;
+        game.streak += 1;
+        meta.recordSkillAttempt(mode.skill, true);
+        btns.forEach((b, i) => b.classList.add(i === laneIdx ? 'is-hit' : 'is-dim'));
+
+        // Odd shot (0, 2, 4, 6) = LIVE RALLY! Harimau chases & returns!
+        // Even shot (1, 3, 5, 7) = WINNING ACE POINT! (15 -> 30 -> 40 -> JUARA!)
+        const isPointWinner = (game.round % 2 === 1);
+        const isMatchWinner = (game.round === mode.rounds.length - 1);
+
+        game.ballStartX = game.kancilTargetX;
+        game.ballEndX = targetNx;
+        game.ballT = 0;
+        game.ballTrail = [];
+
+        const tok = TOK[chosenKey];
+        DSAudio.speak(lang === 'en' ? tok.en : tok.ms, lang, tok.jawi);
+
+        if (!isPointWinner) {
+          // ---- OUTCOME A: RALI! (Back-and-forth return!) ----
+          game.ballPhase = 'rally_hit';
+          game.harimauTargetX = targetNx;
+          DSAudio.playCombo(game.streak);
+          addStars(5, w * targetNx, h * 0.48);
+          spawnBurst(w * targetNx, h * 0.48, activeRacketDef().trail, 18);
+          showUmpireCall(DSI18n.t('call.rally'), 'is-rally', 0.95);
+
+          setTimeout(() => {
+            game.round += 1;
+            renderRound(true); // Seamless live return rally from Harimau!
+          }, 960);
+        } else {
+          // ---- OUTCOME B: MATA! ACE! (Point Scored!) ----
+          game.ballPhase = 'ace_smash';
+          // Harimau dives the wrong way and misses the scorching Ace!
+          game.harimauTargetX = targetNx < 0.5 ? 0.72 : 0.28;
+          game.shake = 1;
+          game.playerGamePts += 1;
+          updateScoreboard();
+
+          DSAudio.playBoost(Math.min(4, game.streak));
+          addStars(isMatchWinner ? 15 : 8, w * targetNx, h * 0.44);
+          spawnBurst(w * targetNx, h * 0.44, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 30);
+          showUmpireCall(
+            isMatchWinner ? DSI18n.t('call.matchPt') : DSI18n.t('call.point'),
+            'is-point',
+            1.15
+          );
+
+          setTimeout(() => {
+            game.round += 1;
+            renderRound(false);
+          }, 1150);
+        }
+      } else {
+        // ---- OUTCOME C: OUT! (Wide outside chalk line) OR JARING! (Clips net) ----
+        game.locked = true;
+        game.streak = 0;
+        game.missCount += 1;
+        meta.recordSkillAttempt(mode.skill, false);
+        btns.forEach((b, i) => b.classList.add(i === laneIdx ? 'is-out' : 'is-dim'));
+
+        const isOutWide = (game.missCount % 2 === 1);
+        game.ballStartX = game.kancilTargetX;
+        game.ballT = 0;
+        game.ballTrail = [];
+
+        if (isOutWide) {
+          game.ballPhase = 'out_wide';
+          // Sail visibly wide OUTSIDE the left or right white sideline!
+          game.ballEndX = laneIdx === 0 ? 0.04 : (laneIdx === 2 ? 0.96 : 0.94);
+          if (game.rivalGamePts < 3) game.rivalGamePts += 1; // Harimau scores 15 / 30 / 40!
+          updateScoreboard();
+          game.harimauHop = 1;
+          showUmpireCall(DSI18n.t('call.out'), 'is-out', 1.05);
+        } else {
+          game.ballPhase = 'net_fault';
+          game.ballEndX = targetNx;
+          showUmpireCall(DSI18n.t('call.net'), 'is-out', 1.0);
+        }
+
+        DSAudio.playBoing();
+        setTimeout(() => {
+          btns.forEach((b) => { b.classList.remove('is-out'); b.classList.remove('is-dim'); });
+          game.locked = false;
+          launchIncomingBall(game.harimauX);
+        }, 1050);
+      }
+    }
+
+    function startMatch(modeIdx) {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.modeIdx = modeIdx;
+      saved.selectedMode = modeIdx;
+      vault.save(saved);
+      game.round = 0;
+      game.playerGamePts = 0;
+      game.rivalGamePts = 0;
+      game.missCount = 0;
+      game.streak = 0;
+      game.earnedThisMatch = 0;
+      game.kancilX = 0.50;
+      game.kancilTargetX = 0.50;
+      game.harimauX = 0.50;
+      game.harimauTargetX = 0.50;
+      game.particles = [];
+      game.flyingStars = [];
+      game.floatPopups = [];
+      game.bounceRings = [];
+      el.winOverlay.classList.add('hidden');
+      el.umpireCall.classList.remove('is-show');
+      showScreen('play');
+      renderRound(false);
+    }
+
+    function finishMatch() {
+      const mode = currentMode();
+      const cw = el.canvas.clientWidth || 960;
+      const ch = el.canvas.clientHeight || 540;
+      addStars(10, cw * 0.5, ch * 0.42);
+      spawnBurst(cw * 0.5, ch * 0.42, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 40);
+
+      if (!saved.clearedModes.includes(mode.id)) saved.clearedModes.push(mode.id);
+      saved.selectedMode = (game.modeIdx + 1) % MODES.length;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Kancil Star' : 'Juara Kancil');
+      const rk = activeRacketDef();
+      const isFinal = game.modeIdx === MODES.length - 1;
+
+      el.winRacketImg.src = rk.src;
+      el.winRacketImg.width = rk.w; el.winRacketImg.height = rk.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', {
+        earned: game.earnedThisMatch,
+        p: 'WIN',
+        r: TENNIS_SCORES[Math.min(3, game.rivalGamePts)],
+      });
+
+      if (hasAffordableRacket()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+
+      el.btnNextMode.textContent = isFinal ? DSI18n.t('win.again') : DSI18n.t('win.next');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. 60fps Full-Screen 3rd-Person Perspective Court Renderer
+    // ------------------------------------------------------------------
+    function resizeCanvas() {
+      const rect = el.canvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(320, Math.floor(rect.height));
+      el.canvas.width = Math.floor(w * dpr);
+      el.canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawCoverImage(im, w, h) {
+      if (!im || !im.complete || !im.naturalWidth) {
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+      const iw = im.naturalWidth, ih = im.naturalHeight;
+      const sc = Math.max(w / iw, h / ih);
+      const dw = iw * sc, dh = ih * sc;
+      ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function drawTennisBall(x, y, r, spinAngle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(spinAngle);
+      ctx.fillStyle = '#bef264';
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = Math.max(1.8, r * 0.16);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.5, r * 0.13);
+      ctx.beginPath();
+      ctx.arc(-r * 0.72, 0, r * 0.75, -0.85, 0.85);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(r * 0.72, 0, r * 0.75, Math.PI - 0.85, Math.PI + 0.85);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+
+      // Auto-hide umpire callout smoothly
+      if (game.callTimer > 0) {
+        game.callTimer = Math.max(0, game.callTimer - dt);
+        if (game.callTimer === 0) el.umpireCall.classList.remove('is-show');
+      }
+
+      // Friendly 12s idle visual nudge on the right court target zone
+      if (!game.locked && game.currentRoundObj) {
+        game.idleTimer += dt;
+        if (game.idleTimer > 12 && !game.nudgeShown) {
+          game.nudgeShown = true;
+          const rightBtn = [...el.courtTargets.children].find((b) => b.dataset.tok === game.currentRoundObj.ans);
+          if (rightBtn) rightBtn.classList.add('is-nudge');
+        }
+      }
+
+      // Smooth athlete court movement & impulse decay
+      game.kancilX += (game.kancilTargetX - game.kancilX) * Math.min(1, dt * 8);
+      game.harimauX += (game.harimauTargetX - game.harimauX) * Math.min(1, dt * 6);
+      if (game.kancilHop > 0) game.kancilHop = Math.max(0, game.kancilHop - dt * 2.4);
+      if (game.racketSwing > 0) game.racketSwing = Math.max(0, game.racketSwing - dt * 3.0);
+      if (game.harimauHop > 0) game.harimauHop = Math.max(0, game.harimauHop - dt * 2.4);
+      if (game.harimauDizzy > 0) game.harimauDizzy = Math.max(0, game.harimauDizzy - dt * 1.4);
+      if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 4.5);
+
+      ctx.save();
+      if (game.shake > 0) {
+        const mag = game.shake * 6;
+        ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+      }
+
+      ctx.clearRect(0, 0, w, h);
+      drawCoverImage(courtImg, w, h);
+
+      // 1. Subtle glowing translucent grass target rings on the far court!
+      if (!game.locked) {
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+        LANE_NX.forEach((nx) => {
+          const p = courtProject(nx, 0.16, w, h);
+          ctx.save();
+          ctx.strokeStyle = `rgba(125, 211, 252, ${0.42 + pulse * 0.34})`;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, 44 * p.scale, 11 * p.scale, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      // 2. Draw Far Court Opponent — Anak Harimau (Pushed cleanly BEHIND Far Baseline!)
+      const farP = courtProject(game.harimauX, -0.02, w, h);
+      const farH = Math.min(h * 0.145, 92);
+      const farBob = Math.sin(now * 0.006 + 1.2) * 2.5;
+      const farJump = Math.sin(game.harimauHop * Math.PI) * 18;
+
+      ctx.fillStyle = 'rgba(10, 42, 24, 0.32)';
+      ctx.beginPath();
+      ctx.ellipse(farP.x, farP.y + 3, farH * 0.34, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (harimauImg.complete && harimauImg.naturalWidth) {
+        const hw = farH * (harimauImg.naturalWidth / harimauImg.naturalHeight);
+        ctx.save();
+        ctx.translate(farP.x, farP.y - farH * 0.44 + farBob - farJump);
+        if (game.harimauDizzy > 0) ctx.rotate(Math.sin(now * 0.03) * 0.16 * game.harimauDizzy);
+        ctx.drawImage(harimauImg, -hw / 2, -farH / 2, hw, farH);
+        ctx.restore();
+      }
+
+      // 3. Ball Bounce Rings on Grass Turf
+      game.bounceRings = game.bounceRings.filter((b) => b.life > 0.02);
+      for (const b of game.bounceRings) {
+        b.life -= dt * 1.9;
+        const bp = courtProject(b.nx, b.z, w, h);
+        const rad = (14 + (1 - b.life) * 34) * bp.scale;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.life);
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(bp.x, bp.y, rad, rad * 0.36, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Full-Length 3rd-Person Perspective Ball Kinematics (z: 0 far -> 0.94 near!)
+      let ballNx = 0.50;
+      let ballZ = 0.94;
+      let ballArcH = 26;
+      let showBall = true;
+
+      if (game.ballPhase === 'incoming') {
+        game.ballT = Math.min(1, game.ballT + dt * 1.32);
+        ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * game.ballT;
+        ballZ = 0.02 + 0.92 * game.ballT;
+        // Realistic single grass bounce in the near service box at t=0.70!
+        if (game.ballT < 0.70) {
+          const p = game.ballT / 0.70;
+          ballArcH = Math.sin(p * Math.PI) * (h * 0.25) + 12 * (1 - p);
+        } else {
+          if (game.ballT - dt * 1.32 < 0.70) {
+            game.bounceRings.push({ nx: ballNx, z: ballZ, life: 1, color: '#ffffff' });
+          }
+          const p = (game.ballT - 0.70) / 0.30;
+          ballArcH = Math.sin(p * Math.PI * 0.65) * 38;
+        }
+        if (game.ballT >= 1) game.ballPhase = 'ready';
+      } else if (game.ballPhase === 'ready') {
+        // Slow-motion hang-time bounce right in front of Kancil's racket at near baseline!
+        ballNx = game.kancilX + 0.04;
+        ballZ = 0.94;
+        ballArcH = 34 + Math.sin(now * 0.008) * 9;
+      } else if (game.ballPhase === 'rally_hit') {
+        game.ballT = Math.min(1, game.ballT + dt * 1.70);
+        ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * game.ballT;
+        ballZ = 0.94 - 0.92 * game.ballT;
+        ballArcH = Math.sin(game.ballT * Math.PI) * (h * 0.26) + 10;
+        if (game.ballT >= 0.82 && game.ballT - dt * 1.70 < 0.82) {
+          game.harimauHop = 1;
+          game.bounceRings.push({ nx: ballNx, z: 0.12, life: 1, color: '#fde047' });
+        }
+      } else if (game.ballPhase === 'ace_smash') {
+        game.ballT = Math.min(1, game.ballT + dt * 2.1);
+        ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * game.ballT;
+        ballZ = 0.94 - 1.04 * game.ballT;
+        ballArcH = Math.sin(game.ballT * Math.PI * 0.88) * (h * 0.22) + 8;
+        if (game.ballT >= 0.75 && game.ballT - dt * 2.1 < 0.75) {
+          game.harimauDizzy = 1;
+          game.bounceRings.push({ nx: ballNx, z: 0.10, life: 1, color: '#4ade80' });
+        }
+        if (game.ballT >= 1) showBall = false;
+      } else if (game.ballPhase === 'out_wide') {
+        game.ballT = Math.min(1, game.ballT + dt * 1.62);
+        ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * game.ballT;
+        ballZ = 0.94 - 0.84 * game.ballT;
+        ballArcH = Math.sin(game.ballT * Math.PI) * (h * 0.26);
+        if (game.ballT >= 0.92 && game.ballT - dt * 1.62 < 0.92) {
+          game.bounceRings.push({ nx: ballNx, z: ballZ, life: 1, color: '#fb7185' });
+        }
+      } else if (game.ballPhase === 'net_fault') {
+        game.ballT = Math.min(1, game.ballT + dt * 1.72);
+        if (game.ballT < 0.5) {
+          const p = game.ballT * 2;
+          ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * p * 0.6;
+          ballZ = 0.94 - 0.66 * p;
+          ballArcH = 24 + Math.sin(p * Math.PI) * 14;
+        } else {
+          const p = (game.ballT - 0.5) * 2;
+          ballNx = game.ballStartX + (game.ballEndX - game.ballStartX) * 0.6;
+          ballZ = 0.28 + 0.24 * p;
+          ballArcH = (1 - p) * 20;
+        }
+      }
+
+      const bp = courtProject(ballNx, Math.max(0, ballZ), w, h);
+      const bRad = Math.max(6.5, 16 * bp.scale);
+
+      // Glowing golden "Zon Pukulan!" timing ring right under the ball when ready!
+      if (game.ballPhase === 'ready' && !game.locked) {
+        const ringPulse = 1 + Math.sin(now * 0.01) * 0.14;
+        ctx.save();
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(bp.x, bp.y + 5, 30 * ringPulse, 10 * ringPulse, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Ball comet trail on player hits!
+      if (game.ballPhase === 'rally_hit' || game.ballPhase === 'ace_smash' || game.ballPhase === 'out_wide') {
+        const cols = game.ballPhase === 'out_wide'
+          ? ['#fb7185', '#fca5a5']
+          : (game.ballPhase === 'ace_smash' ? ['#ef4444', '#f59e0b', '#22c55e', '#38bdf8', '#a855f7'] : activeRacketDef().trail);
+        game.ballTrail.push({ x: bp.x, y: bp.y - ballArcH, r: bRad, life: 1, color: cols[game.ballTrail.length % cols.length] });
+      }
+      game.ballTrail = game.ballTrail.filter((tr) => tr.life > 0.05);
+      for (const tr of game.ballTrail) {
+        tr.life -= dt * 3.8;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, tr.life * 0.68);
+        ctx.fillStyle = tr.color;
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, tr.r * tr.life * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw ball + ground shadow cleanly in front of Kancil
+      if (showBall && ballZ < 0.98) {
+        ctx.fillStyle = 'rgba(10, 42, 24, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(bp.x, bp.y + 4, bRad * 0.9, bRad * 0.32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        drawTennisBall(bp.x, bp.y - ballArcH, bRad, now * 0.014);
+      }
+
+      // 5. Draw Near Court Hero — Rear-View Kancil (Pushed cleanly BEHIND Near Baseline!)
+      const nearP = courtProject(game.kancilX, 1.10, w, h);
+      const nearH = Math.min(h * 0.235, 154);
+      const nearBob = Math.sin(now * 0.0055) * 3;
+      const nearJump = Math.sin(game.kancilHop * Math.PI) * 28;
+
+      ctx.fillStyle = 'rgba(10, 42, 24, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(nearP.x, nearP.y + 4, nearH * 0.34, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (kancilBackImg.complete && kancilBackImg.naturalWidth) {
+        const kw = nearH * (kancilBackImg.naturalWidth / kancilBackImg.naturalHeight);
+        const kx = nearP.x;
+        const ky = nearP.y - nearH * 0.44 + nearBob - nearJump;
+
+        // Draw dynamic equipped racket gripped in Kancil's right paw!
+        const rkIm = racketImgs[saved.racket] || racketImgs.bamboo;
+        if (rkIm && rkIm.complete && rkIm.naturalWidth) {
+          const rkH = nearH * 0.66;
+          const rkW = rkH * (rkIm.naturalWidth / rkIm.naturalHeight);
+          const swingAng = 0.42 - Math.sin(game.racketSwing * Math.PI) * 1.65;
+          ctx.save();
+          ctx.translate(kx + kw * 0.38, ky + nearH * 0.02);
+          ctx.rotate(swingAng);
+          ctx.drawImage(rkIm, -rkW * 0.32, -rkH * 0.85, rkW, rkH);
+          ctx.restore();
+        }
+
+        ctx.drawImage(kancilBackImg, kx - kw / 2, ky - nearH / 2, kw, nearH);
+      }
+
+      // 6. Celebration Particles, Flying Stars & +5/+8 Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 195 * dt; p.life -= dt * 1.2;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(p.x, p.y, p.size, p.color);
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.65;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (54 - fs.x) * ease;
+        const fy = fs.y + (26 - fs.y) * ease - Math.sin(ease * Math.PI) * 34;
+        if (starImg.complete && starImg.naturalWidth) {
+          const sz = 32 - ease * 8;
+          ctx.drawImage(starImg, fx - sz / 2, fy - sz / 2, sz, sz);
+        }
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 44 * dt; fp.life -= dt * 1.2;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 24px "Baloo 2", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 11. Natural On-Court Swipe-to-Aim + Tap-Lane Controls!
+    // ------------------------------------------------------------------
+    el.canvas.addEventListener('pointerdown', (e) => {
+      if (game.screen !== 'play' || game.locked) return;
+      DSAudio.unlock();
+      game.swipeStart = { x: e.clientX, y: e.clientY };
+    });
+
+    el.canvas.addEventListener('pointerup', (e) => {
+      if (game.screen !== 'play' || game.locked || !game.swipeStart) return;
+      const dx = e.clientX - game.swipeStart.x;
+      const dy = e.clientY - game.swipeStart.y;
+      game.swipeStart = null;
+      // Upward swipe aims Left / Center / Right like Wii Tennis!
+      if (dy < -28) {
+        const lane = dx < -42 ? 0 : (dx > 42 ? 2 : 1);
+        handleLaneSwing(lane);
+      } else {
+        // Direct tap on left / center / right third of the grass court also aims cleanly!
+        const rect = el.canvas.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
+        if (relY > 0.34 && relY < 0.78) {
+          const lane = relX < 0.36 ? 0 : (relX > 0.64 ? 2 : 1);
+          handleLaneSwing(lane);
+        }
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 12. Wire Hub, Play, Win, Gated Ruang Ibu Bapa & R&D Stack
+    // ------------------------------------------------------------------
+    el.btnKancilHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnKancilHero.classList.remove('is-hop');
+      void el.btnKancilHero.offsetWidth;
+      el.btnKancilHero.classList.add('is-hop');
+    });
+
+    el.btnRacketPreview.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnRacketPreview.classList.remove('is-spin');
+      void el.btnRacketPreview.offsetWidth;
+      el.btnRacketPreview.classList.add('is-spin');
+    });
+
+    el.btnStartRally.addEventListener('click', () => startMatch(saved.selectedMode || 0));
+    el.btnSpeakCue.addEventListener('click', () => { DSAudio.unlock(); DSAudio.playSnap(); speakCurrentCue(); });
+    el.btnNextMode.addEventListener('click', () => startMatch((game.modeIdx + 1) % MODES.length));
+    el.btnOpenHub.addEventListener('click', () => { DSAudio.playSnap(); showScreen('hub'); });
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => { syncParentDrawer(); el.parentDialog.showModal(); },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.screen === 'play') renderRound(false);
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        if (!Array.isArray(saved.clearedModes)) saved.clearedModes = [];
+        if (!Array.isArray(saved.ownedRackets)) saved.ownedRackets = ['bamboo'];
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('hub');
+        syncHubUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && idx >= 0 && idx <= 2) handleLaneSwing(idx);
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => { if (game.screen === 'play') startLoop(); });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncHubUI();
+      if (game.screen === 'play') renderRound(false);
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+
+    DSI18n.applyDOM();
+    syncHubUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('rali-logik-kancil', 'Rali Logik Kancil', 'Kancil Logic Rally');</script>
+</body>
+</html>

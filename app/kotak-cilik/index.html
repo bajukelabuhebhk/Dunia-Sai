@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kotak Cilik S.A.I — 11 Permainan Prasekolah DUNIA S.A.I (4–6 Tahun)</title>
+  <link rel="stylesheet" href="./shared/ds-kids-ui.css">
+  <style>
+    html, body {
+      background: var(--ds-krim-soft);
+      color: var(--ds-ink-deep);
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Sticky Songket Emerald Navbar */
+    .kc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 64px;
+      background: var(--ds-hijau-malam);
+      border-bottom: 2px solid rgba(242, 177, 52, 0.45);
+      padding: calc(8px + var(--ds-safe-top)) max(14px, var(--ds-safe-right)) 8px max(14px, var(--ds-safe-left));
+    }
+
+    .kc-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kc-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff8ec;
+      min-width: 0;
+    }
+
+    .kc-crest {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #ffd166, #f2b134);
+      color: #2a1a00;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 var(--ds-emas-lip);
+    }
+
+    .kc-logo-text strong {
+      display: block;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.06rem, 3.4vw, 1.24rem);
+      line-height: 1.15;
+    }
+
+    .kc-logo-text small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ds-muted);
+    }
+
+    .kc-lic-nav-btn {
+      background: linear-gradient(180deg, #ffd166, #f2b134);
+      color: #2a1a00;
+      box-shadow: 0 4px 0 var(--ds-emas-lip);
+    }
+    .kc-lic-nav-btn.is-full {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #052e16;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    /* Songket Emerald Tenun Hero Section */
+    .kc-hero {
+      background-color: var(--ds-hijau-tua);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(242, 177, 52, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(94, 200, 229, 0.14) 0%, transparent 45%),
+        var(--ds-tenun);
+      background-size: auto, auto, 64px 64px;
+      color: #fff8ec;
+      padding: 30px max(14px, var(--ds-safe-right)) 38px max(14px, var(--ds-safe-left));
+      overflow-x: clip;
+    }
+
+    .kc-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .kc-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    }
+
+    .kc-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ds-songket);
+      color: #fff6e3;
+      border: 1.5px solid rgba(242, 177, 52, 0.65);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+
+    .kc-hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.75rem, 5vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .kc-hero h1 em {
+      font-style: normal;
+      color: var(--ds-emas);
+    }
+
+    .kc-hero-lead {
+      margin: 0 0 18px;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #dcf2e9;
+      max-width: 560px;
+    }
+
+    .kc-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kc-trust {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 0.88rem;
+      color: #e6f7f0;
+    }
+
+    @media (max-width: 520px) {
+      .kc-trust { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .kc-trust li::before {
+      content: "✓ ";
+      color: var(--ds-emas);
+      font-weight: 900;
+    }
+
+    /* 3-Card In-Game Art Collage */
+    .kc-collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      transform: rotate(-1.5deg);
+    }
+
+    @media (max-width: 680px) {
+      .kc-collage {
+        transform: none;
+        gap: 8px;
+      }
+    }
+
+    .kc-mini-card {
+      background: #ffffff;
+      color: var(--ds-ink);
+      border: 3px solid var(--ds-emas);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.28);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease;
+      min-width: 0;
+    }
+
+    .kc-mini-card:hover { transform: translateY(-4px); }
+
+    .kc-mini-art {
+      position: relative;
+      aspect-ratio: 126 / 96;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+
+    .kc-mini-art img {
+      max-width: 82%;
+      max-height: 88%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.35));
+    }
+
+    .kc-mini-cap {
+      padding: 7px 6px 9px;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .kc-mini-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.68rem;
+      color: #0f7a5c;
+    }
+
+    /* Warm Cream Main Section */
+    .kc-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px max(14px, var(--ds-safe-right)) calc(42px + var(--ds-safe-bottom)) max(14px, var(--ds-safe-left));
+    }
+
+    .kc-profile-bar {
+      background: #ffffff;
+      border: 2px solid var(--ds-garis);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 rgba(197, 132, 16, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .kc-profile-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .kc-profile-form label {
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ds-ink);
+    }
+
+    .kc-name-input {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--ds-garis);
+      background: var(--ds-krim-soft);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ds-ink);
+      width: min(210px, 100%);
+      min-width: 0;
+    }
+
+    .kc-demo-banner {
+      background: linear-gradient(135deg, #fff8e6, #ecfdf5);
+      border: 2px solid var(--ds-emas);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--ds-ink);
+    }
+
+    .kc-demo-banner.is-full {
+      background: #ecfdf5;
+      border-color: var(--ds-leaf);
+    }
+
+    .kc-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kc-sec-head h2 {
+      margin: 0;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.3rem, 3.8vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ds-hijau-tua);
+    }
+
+    .kc-sec-head h2::before {
+      content: "◆ ";
+      color: var(--ds-emas);
+    }
+
+    /* Filter Pills */
+    .kc-tapis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .kc-filter-pill {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ds-emas);
+      background: #ffffff;
+      color: var(--ds-hijau-tua);
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .kc-filter-pill[aria-pressed="true"] {
+      background: var(--ds-emas);
+      color: var(--ds-mango-ink);
+      box-shadow: 0 4px 0 var(--ds-emas-lip);
+    }
+
+    /* 11 Game Cards Grid */
+    .kc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
+      gap: 18px;
+    }
+
+    .kc-card {
+      background: #ffffff;
+      border: 2.5px solid var(--ds-garis);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 0 rgba(11, 79, 60, 0.14);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      min-width: 0;
+    }
+
+    .kc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ds-emas);
+    }
+
+    .kc-card.is-free-demo {
+      border: 3px solid var(--ds-leaf);
+      box-shadow: 0 7px 0 rgba(36, 134, 90, 0.25);
+    }
+
+    .kc-card.is-locked-card .kc-card-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 36, 27, 0.22);
+      pointer-events: none;
+    }
+
+    .kc-card-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .kc-card-mascot {
+      position: relative;
+      z-index: 2;
+      max-height: 82%;
+      max-width: 72%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.36));
+    }
+
+    .kc-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    .kc-badge-free {
+      background: var(--ds-leaf);
+      color: #062b1a;
+      box-shadow: 0 3px 0 var(--ds-leaf-lip);
+    }
+
+    .kc-badge-full {
+      background: var(--ds-emas);
+      color: var(--ds-mango-ink);
+      box-shadow: 0 3px 0 var(--ds-emas-lip);
+    }
+
+    .kc-badge-lock {
+      background: rgba(7, 36, 27, 0.9);
+      color: #ffe28a;
+      border: 1.5px solid #f2b134;
+    }
+
+    .kc-badge-stars {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 58, 44, 0.9);
+      color: #ffe28a;
+      font-family: var(--ds-font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .kc-card-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .kc-card-title {
+      margin: 0;
+      font-family: var(--ds-font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ds-ink);
+      line-height: 1.22;
+    }
+
+    .kc-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .kc-tag-genre {
+      background: #e3f6ee;
+      color: var(--ds-hijau-tua);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .kc-tag-theme {
+      background: #fff1c7;
+      color: #78350f;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .kc-card-desc {
+      margin: 2px 0 10px;
+      font-size: 0.88rem;
+      color: #4a6176;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .kc-card-foot {
+      margin-top: auto;
+    }
+
+    .kc-play-link {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+    }
+
+    .kc-footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      background: var(--ds-hijau-malam);
+      color: var(--ds-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+  </style>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head>
+<body>
+  <header class="kc-nav">
+    <div class="kc-nav-inner">
+      <a href="./" class="kc-logo">
+        <span class="kc-crest" aria-hidden="true">KC</span>
+        <span class="kc-logo-text">
+          <strong id="nav-brand">Kotak Cilik S.A.I</strong>
+          <small id="nav-tag">DUNIA S.A.I · 11 Permainan · 4–6 tahun</small>
+        </span>
+      </a>
+      <div class="hud-controls">
+        <div class="ds-star-pill" title="Jumlah bintang terkumpul">
+          <span>⭐</span>
+          <span class="ds-ltr-num" id="nav-stars">0</span>
+        </div>
+        <button type="button" class="ds-hud-btn kc-lic-nav-btn" id="btn-licence">🔓 Versi Penuh</button>
+        <button type="button" class="ds-hud-btn" id="btn-lang" aria-label="Tukar bahasa BM atau EN">BM</button>
+        <button type="button" class="ds-hud-btn" id="btn-jawi" aria-pressed="false" aria-label="Paparan Jawi DBP">جاوي</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kc-hero">
+    <div class="kc-hero-inner">
+      <div>
+        <div class="kc-kicker" id="hero-kicker">◆ Hab Prasekolah DUNIA S.A.I · 11 Permainan</div>
+        <h1 id="hero-h1">Satu Kotak Cilik, <em>11 Dunia Ilmu</em> Untuk Anak 4–6 Tahun</h1>
+        <p class="kc-hero-lead" id="hero-lead">
+          Koleksi rasmi prasekolah <strong>DUNIA S.A.I</strong> — literasi BM &amp; English, Matematik, Sains, Memori, Logik &amp; Nilai Murni berlatar kampung Malaysia, lengkap sokongan Jawi DBP &amp; 100% luar talian.
+        </p>
+        <div class="kc-cta-row">
+          <a href="./games/pecut-kata-kancil/" class="ds-btn ds-btn-mango" id="hero-cta-main">▶ Cuba Percuma: Pecut Kata Kancil</a>
+          <a href="#katalog" class="ds-btn ds-btn-cream" id="hero-cta-list">📋 Lihat Semua 11 Permainan</a>
+        </div>
+        <ul class="kc-trust" id="hero-trust">
+          <li id="trust-1">3 permainan penuh percuma untuk dicuba</li>
+          <li id="trust-2">100% bebas iklan, tiada belian dalam game</li>
+          <li id="trust-3">Dwibahasa BM / EN + Paparan Jawi DBP</li>
+          <li id="trust-4">1 kod keluarga buka 11 game (5 peranti)</li>
+        </ul>
+      </div>
+
+      <div class="kc-collage" aria-label="Pratonton 3 tema permainan Kotak Cilik S.A.I">
+        <a href="./games/pecut-kata-kancil/" class="kc-mini-card">
+          <div class="kc-mini-art" style="background-image:url('./games/pecut-kata-kancil/assets/bg-kampung.webp');">
+            <img src="./games/pecut-kata-kancil/assets/kart-garage-gold.webp" alt="Pecut Kata Kancil" loading="eager">
+          </div>
+          <div class="kc-mini-cap"><span id="col-1-title">Pecut Kata Kancil</span><span class="kc-mini-sub" id="col-1-sub">🎁 Demo Percuma</span></div>
+        </a>
+        <a href="./games/tanglung-ingatan/" class="kc-mini-card">
+          <div class="kc-mini-art" style="background-image:url('./games/tanglung-ingatan/assets/bg-starlight-kampung.webp');">
+            <img src="./games/tanglung-ingatan/assets/owl-mascot.webp" alt="Tanglung Ingatan" loading="eager">
+          </div>
+          <div class="kc-mini-cap"><span id="col-2-title">Tanglung Ingatan</span><span class="kc-mini-sub" id="col-2-sub">🎁 Demo Percuma</span></div>
+        </a>
+        <a href="./games/kampung-budi-kancil/" class="kc-mini-card">
+          <div class="kc-mini-art" style="background-image:url('./games/kampung-budi-kancil/assets/bg-kampung-heart.webp');">
+            <img src="./games/kampung-budi-kancil/assets/kancil-songket.webp" alt="Kampung Budi Kancil" loading="eager">
+          </div>
+          <div class="kc-mini-cap"><span id="col-3-title">Kampung Budi Kancil</span><span class="kc-mini-sub" id="col-3-sub">🎁 Demo Percuma</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ds-pita" aria-hidden="true"></div>
+
+  <main class="kc-main" id="katalog">
+    <section class="kc-profile-bar" aria-label="Profil anak tempatan">
+      <form class="kc-profile-form" id="profile-form">
+        <label for="child-name" id="profile-label">👋 Siapa nama adik?</label>
+        <input type="text" id="child-name" class="kc-name-input" maxlength="24" placeholder="Contoh: Aisyah, Adam...">
+        <button type="submit" class="ds-btn ds-btn-leaf" style="min-height: 46px; padding: 8px 16px; font-size: 0.92rem;" id="btn-save-name">Simpan ✓</button>
+      </form>
+      <button type="button" class="ds-btn ds-btn-cream" style="min-height: 46px; padding: 8px 14px; font-size: 0.88rem;" id="btn-export">💾 Sandaran Data</button>
+    </section>
+
+    <section class="kc-demo-banner" id="demo-banner" aria-live="polite">
+      <span id="demo-banner-text">🎁 <strong>3 permainan penuh percuma</strong> sedia dimainkan (1 dari setiap tema). Ada kod lesen <strong>PK2-</strong>? Klik butang di sebelah untuk buka kesemua 11 permainan!</span>
+      <button type="button" class="ds-btn ds-btn-mango" style="min-height: 44px; padding: 7px 14px; font-size: 0.88rem;" id="btn-banner-lic">🔑 Masukkan Kod Lesen</button>
+    </section>
+
+    <div class="kc-sec-head">
+      <h2 id="catalog-heading">Katalog 11 Permainan Kotak Cilik S.A.I</h2>
+      <span style="font-weight: 800; color: var(--ds-hijau);" id="hub-status-summary">3 Percuma · 8 Versi Penuh</span>
+    </div>
+
+    <div class="kc-tapis" role="group" aria-label="Tapis mengikut tema">
+      <button type="button" class="kc-filter-pill" data-filter="all" id="flt-all" aria-pressed="true">Semua (11)</button>
+      <button type="button" class="kc-filter-pill" data-filter="free" id="flt-free" aria-pressed="false">🎁 Demo Percuma (3)</button>
+      <button type="button" class="kc-filter-pill" data-filter="teras" id="flt-teras" aria-pressed="false">Teras Ilmu (4)</button>
+      <button type="button" class="kc-filter-pill" data-filter="minda" id="flt-minda" aria-pressed="false">Minda Cerdas (4)</button>
+      <button type="button" class="kc-filter-pill" data-filter="dunia" id="flt-dunia" aria-pressed="false">Dunia &amp; Sahsiah (3)</button>
+    </div>
+
+    <section class="kc-grid" id="games-grid"></section>
+  </main>
+
+  <footer class="kc-footer" id="kc-footer">
+    Kotak Cilik S.A.I · Sebahagian daripada Ekosistem Rasmi DUNIA S.A.I (SgieldSai) · 100% Luar Talian · Tanpa Iklan · Jawi DBP &amp; Mesra Kanak-Kanak
+  </footer>
+
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="./shared/ds-i18n.js"></script>
+  <script src="./shared/ds-audio-juice.js"></script>
+  <script src="./shared/ds-save-vault.js"></script>
+  <script src="./shared/kc-licence.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    DSI18n.register({
+      'kc.brand':     { ms: 'Kotak Cilik S.A.I', en: 'Kotak Cilik S.A.I', jawi: 'كوتق چيليق س.ا.ي' },
+      'kc.tag':       { ms: 'DUNIA S.A.I · 11 Permainan · 4–6 tahun', en: 'DUNIA S.A.I · 11 Games · Ages 4–6', jawi: '' },
+      'kc.kicker':    { ms: '◆ Hab Prasekolah DUNIA S.A.I · 11 Permainan', en: '◆ DUNIA S.A.I Preschool Hub · 11 Games', jawi: 'حب ڤراسكوله دنيا س.ا.ي' },
+      'kc.ctaMain':   { ms: '▶ Cuba Percuma: Pecut Kata Kancil', en: '▶ Play Free: Kancil Word Dash', jawi: 'ماين ڤچوت كات كنچيل' },
+      'kc.ctaList':   { ms: '📋 Lihat Semua 11 Permainan', en: '📋 Browse All 11 Games', jawi: '' },
+      'kc.profile':   { ms: '👋 Siapa nama adik?', en: '👋 Child’s name?', jawi: '' },
+      'kc.namePh':    { ms: 'Contoh: Aisyah, Adam...', en: 'e.g. Aisyah, Adam...', jawi: '' },
+      'kc.save':      { ms: 'Simpan ✓', en: 'Save ✓', jawi: '' },
+      'kc.heading':   { ms: 'Katalog 11 Permainan Kotak Cilik S.A.I', en: 'Kotak Cilik S.A.I — 11-Game Catalog', jawi: 'كاتالوڬ كوتق چيليق' },
+      'kc.trust1':    { ms: '3 permainan penuh percuma untuk dicuba', en: '3 complete free demo games to try first', jawi: '' },
+      'kc.trust2':    { ms: '100% bebas iklan, tiada belian dalam game', en: '100% ad-free with zero in-game purchases', jawi: '' },
+      'kc.trust3':    { ms: 'Dwibahasa BM / EN + Paparan Jawi DBP', en: 'Bilingual BM / EN + DBP Jawi overlay', jawi: '' },
+      'kc.trust4':    { ms: '1 kod keluarga buka 11 game (5 peranti)', en: '1 family code unlocks all 11 games (5 devices)', jawi: '' },
+      'kc.fltAll':    { ms: 'Semua (11)', en: 'All (11)', jawi: '' },
+      'kc.fltFree':   { ms: '🎁 Demo Percuma (3)', en: '🎁 Free Demo (3)', jawi: '' },
+      'kc.fltTeras':  { ms: 'Teras Ilmu (4)', en: 'Core Learning (4)', jawi: '' },
+      'kc.fltMinda':  { ms: 'Minda Cerdas (4)', en: 'Smart Thinking (4)', jawi: '' },
+      'kc.fltDunia':  { ms: 'Dunia & Sahsiah (3)', en: 'World & Character (3)', jawi: '' },
+      'kc.footer':    { ms: 'Kotak Cilik S.A.I · Ekosistem Rasmi DUNIA S.A.I (SgieldSai) · 100% Luar Talian · Tanpa Iklan · Jawi DBP & Mesra Kanak-Kanak', en: 'Kotak Cilik S.A.I · Official DUNIA S.A.I Preschool Hub (SgieldSai) · 100% Offline · Ad-Free · DBP Jawi & Child-Safe', jawi: '' },
+    });
+
+    const THEME_LABELS = {
+      teras: { ms: 'Teras Ilmu', en: 'Core Learning' },
+      minda: { ms: 'Minda Cerdas', en: 'Smart Thinking' },
+      dunia: { ms: 'Dunia & Sahsiah', en: 'World & Character' },
+    };
+
+    const GAMES = [
+      {
+        id: 'pecut-kata-kancil', vaultId: 'kc_pecut_kata', theme: 'teras',
+        free: true,
+        titleMs: 'Pecut Kata Kancil', titleEn: 'Kancil Word Dash', jawi: 'ڤچوت كات كنچيل',
+        genreMs: 'Literasi BM · Lumba Kart', genreEn: 'Malay Literacy · Kart Dash',
+        descMs: 'Pecut Kereta Kancil Emas merentas kampung sambil kuasai huruf awal, suku kata & perkataan BM dengan paparan Jawi DBP.', descEn: 'Race the Golden Kancil Kart through the village while mastering Malay letters, syllables & vocabulary with DBP Jawi.',
+        bgImg: './games/pecut-kata-kancil/assets/bg-kampung.webp',
+        fgImg: './games/pecut-kata-kancil/assets/kart-garage-gold.webp'
+      },
+      {
+        id: 'pulau-huruf-kapten', vaultId: 'kc_pulau_huruf', theme: 'teras',
+        free: false,
+        titleMs: 'Pulau Huruf Kapten', titleEn: 'Captain Letter Cove', jawi: 'ڤولاو حروف كڤتن',
+        genreMs: 'English · Pulau Harta', genreEn: 'English · Treasure Cove',
+        descMs: 'Seret atau sentuh huruf hidup ke peti harta Kapten Kancil, kumpul syiling emas dan hias Pulau Huruf tropika!', descEn: 'Drag or tap living letter-critters into Captain Kancil’s treasure chests, earn gold coins and decorate your tropical island!',
+        bgImg: './games/pulau-huruf-kapten/assets/bg-island.webp',
+        fgImg: './games/pulau-huruf-kapten/assets/kapten-kancil.webp'
+      },
+      {
+        id: 'boling-kira-kampung', vaultId: 'kc_boling_kira', theme: 'teras',
+        free: false,
+        titleMs: 'Boling Kira Kampung', titleEn: 'Kampung Count Bowling', jawi: 'بوليڠ كيرا كمڤوڠ',
+        genreMs: 'Matematik · Boling Kampung', genreEn: 'Early Maths · Bowling',
+        descMs: 'Leret bola kelapa kampung ke pin nombor yang tepat, sentuh objek untuk mengira dan buka pelbagai bola hiasan!', descEn: 'Swipe tropical coconut bowling balls into numbered pins, tap objects to count aloud and unlock fun balls & pin sets!',
+        bgImg: './games/boling-kira-kampung/assets/bg-bowling-alley.webp',
+        fgImg: './games/boling-kira-kampung/assets/bowler-mascot.webp'
+      },
+      {
+        id: 'kebun-sains-si-oren', vaultId: 'kc_kebun_sains', theme: 'teras',
+        free: false,
+        titleMs: 'Kebun Sains Si Oren', titleEn: 'Oren’s Science Garden', jawi: 'كبون ساينس سي اورين',
+        genreMs: 'Sains Awal · Eksperimen Hidup', genreEn: 'Early Science · Live Lab',
+        descMs: 'Buat 9 eksperimen sains interaktif bersama Si Oren — siram akar, uji magnet tarik besi, cairkan ais & buka Kawan Sains!', descEn: 'Try 9 hands-on science experiments with Oren — water roots, test magnets, melt ice and collect Science Buddies!',
+        bgImg: './games/kebun-sains-si-oren/assets/bg-science-garden.webp',
+        fgImg: './games/kebun-sains-si-oren/assets/oren-hero.webp'
+      },
+      {
+        id: 'tanglung-ingatan', vaultId: 'kc_tanglung_ingatan', theme: 'minda',
+        free: true,
+        titleMs: 'Tanglung Ingatan', titleEn: 'Lantern Memory Glow', jawi: 'تڠلوڠ ايڠتن',
+        genreMs: 'Memori · Kad 3D & Tanglung', genreEn: 'Memory · 3D Cards & Lanterns',
+        descMs: 'Buka kad 3D bersama Burung Hantu Bijak, ikut corak tanglung muzik malam kampung dan kumpul Azimat Kad istimewa!', descEn: 'Flip 3D storybook cards with Wise Owl, repeat musical lantern sequences and collect bespoke starlight charms!',
+        bgImg: './games/tanglung-ingatan/assets/bg-starlight-kampung.webp',
+        fgImg: './games/tanglung-ingatan/assets/owl-mascot.webp'
+      },
+      {
+        id: 'detektif-helang-cilik', vaultId: 'kc_detektif_helang', theme: 'minda',
+        free: false,
+        titleMs: 'Detektif Helang Cilik', titleEn: 'Little Eagle Detective', jawi: 'دتيكتيف هلڠ چيليق',
+        genreMs: 'Fokus Visual · Cari Beza', genreEn: 'Visual Focus · Spot & Find',
+        descMs: '2 mod bersama Helang Cilik: cari 16 perbezaan (4 adegan) & 25 barang tersembunyi merentas 5 ilustrasi kampung Malaysia!', descEn: '2 modes with Little Eagle: spot 16 differences across 4 scenes & find 25 hidden objects in 5 Malaysian storybook worlds!',
+        bgImg: './games/detektif-helang-cilik/assets/bg-taman.webp',
+        fgImg: './games/detektif-helang-cilik/assets/eagle-mascot.webp'
+      },
+      {
+        id: 'rali-logik-kancil', vaultId: 'kc_rali_logik', theme: 'minda',
+        free: false,
+        titleMs: 'Rali Logik Kancil', titleEn: 'Kancil Logic Rally', jawi: 'رالي لوڬيك كنچيل',
+        genreMs: 'Pola & Logik · Tenis Kampung', genreEn: 'Logic & Patterns · Tennis',
+        descMs: 'Berentap rali tenis bersama Kancil & Anak Harimau dalam 24 cabaran pola, pengelasan dan sebab-akibat, serta buka 4 raket!', descEn: 'Rally tennis shots with Kancil & Baby Tiger across 24 pattern, sorting and cause-effect puzzles, unlocking 4 rackets!',
+        bgImg: './games/rali-logik-kancil/assets/bg-tennis-3p.webp',
+        fgImg: './games/rali-logik-kancil/assets/kancil-player.webp'
+      },
+      {
+        id: 'ekspedisi-jip-bijak', vaultId: 'kc_ekspedisi_jip', theme: 'minda',
+        free: false,
+        titleMs: 'Ekspedisi Jip Bijak', titleEn: 'Smart Jeep Expedition', jawi: 'ايكسڤيديسي جيڤ بيجق',
+        genreMs: 'Selesai Masalah · Jip Bukit', genreEn: 'Problem Solving · Hill Jeep',
+        descMs: 'Pandu Jip Kancil mendaki bukit tanah tinggi, pilih alat yang tepat untuk selesaikan 6 halangan jalan dan buka 4 kenderaan!', descEn: 'Drive Kancil’s Jeep up highland trails, pick the right tools to clear 6 road obstacles and unlock 4 mountain vehicles!',
+        bgImg: './games/ekspedisi-jip-bijak/assets/bg-bukit-hill.webp',
+        fgImg: './games/ekspedisi-jip-bijak/assets/veh-royal.webp'
+      },
+      {
+        id: 'sayap-awan-ilmu', vaultId: 'kc_sayap_awan', theme: 'dunia',
+        free: false,
+        titleMs: 'Sayap Awan Ilmu', titleEn: 'Sky Wings of Knowledge', jawi: 'سايڤ اون علمو',
+        genreMs: 'Kerjaya & Budaya · Penerbangan', genreEn: 'Careers & Culture · Flight',
+        descMs: 'Pandu pesawat Kancil merentas langit Malaysia, terbang menembusi 24 gelang awan kerjaya, pengangkutan & budaya dan buka 4 pesawat!', descEn: 'Pilot Kancil across Malaysian skies, soar through 24 career, transport & culture cloud rings and unlock 4 aircraft!',
+        bgImg: './games/sayap-awan-ilmu/assets/bg-sky-world.webp',
+        fgImg: './games/sayap-awan-ilmu/assets/plane-prop.webp'
+      },
+      {
+        id: 'kampung-budi-kancil', vaultId: 'kc_kampung_budi', theme: 'dunia',
+        free: true,
+        titleMs: 'Kampung Budi Kancil', titleEn: 'Kancil’s Kindness Village', jawi: 'كمڤوڠ بودي كنچيل',
+        genreMs: 'Nilai Murni · Peta Kampung', genreEn: 'Kindness · Open Kampung Map',
+        descMs: 'Teroka peta kampung bebas bersama Sang Kancil, pilih awan fikiran baik & lakukan 8 aksi kebaikan untuk mekarkan Pohon Budi Emas!', descEn: 'Explore an open kampung village with Sang Kancil, pick kind thought-clouds & do 8 helpful actions to bloom the Kindness Tree!',
+        bgImg: './games/kampung-budi-kancil/assets/bg-kampung-heart.webp',
+        fgImg: './games/kampung-budi-kancil/assets/kancil-songket.webp'
+      },
+      {
+        id: 'perisai-wira-cilik', vaultId: 'kc_perisai_wira', theme: 'dunia',
+        free: false,
+        titleMs: 'Perisai Wira Cilik', titleEn: 'Junior Safety Shield', jawi: 'ڤريساي ويرا چيليق',
+        genreMs: 'Keselamatan · Markas Wira', genreEn: 'Safety · Junior Hero HQ',
+        descMs: 'Seret atau sentuh alat keselamatan ke Perisai Wira merentas 3 zon (24 misi kebersihan, jalan raya & rumah) dan buka 4 seragam Wira!', descEn: 'Drag or tap safety gear into the Hero Shield across 3 zones (24 hygiene, road & home missions) and unlock 4 hero uniforms!',
+        bgImg: './games/perisai-wira-cilik/assets/bg-zone-home.webp',
+        fgImg: './games/perisai-wira-cilik/assets/hero-golden.webp'
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    const el = {
+      navBrand: document.getElementById('nav-brand'),
+      navTag: document.getElementById('nav-tag'),
+      navStars: document.getElementById('nav-stars'),
+      btnLic: document.getElementById('btn-licence'),
+      btnLang: document.getElementById('btn-lang'),
+      btnJawi: document.getElementById('btn-jawi'),
+      heroKicker: document.getElementById('hero-kicker'),
+      heroH1: document.getElementById('hero-h1'),
+      heroLead: document.getElementById('hero-lead'),
+      heroCtaMain: document.getElementById('hero-cta-main'),
+      heroCtaList: document.getElementById('hero-cta-list'),
+      profileForm: document.getElementById('profile-form'),
+      profileLabel: document.getElementById('profile-label'),
+      childName: document.getElementById('child-name'),
+      btnSaveName: document.getElementById('btn-save-name'),
+      btnExport: document.getElementById('btn-export'),
+      demoBanner: document.getElementById('demo-banner'),
+      demoBannerText: document.getElementById('demo-banner-text'),
+      btnBannerLic: document.getElementById('btn-banner-lic'),
+      catalogHeading: document.getElementById('catalog-heading'),
+      hubStatusSummary: document.getElementById('hub-status-summary'),
+      gamesGrid: document.getElementById('games-grid'),
+      footer: document.getElementById('kc-footer'),
+    };
+
+    function renderGrid() {
+      const lang = DSI18n.getState().uiLang;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      const isFull = window.KCLicence && KCLicence.isFull();
+      let totalAllStars = 0;
+
+      GAMES.forEach((g) => {
+        totalAllStars += DSSaveVault.getGameSummary(g.vaultId).totalStars;
+      });
+      el.navStars.textContent = String(totalAllStars);
+
+      const list = GAMES.filter((g) => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'free') return g.free;
+        return g.theme === activeFilter;
+      });
+
+      el.gamesGrid.innerHTML = '';
+      list.forEach((g) => {
+        const stats = DSSaveVault.getGameSummary(g.vaultId);
+        const locked = !isFull && !g.free;
+        const card = document.createElement('article');
+        card.className = 'kc-card' + (g.free ? ' is-free-demo' : '') + (locked ? ' is-locked-card' : '');
+
+        const title = lang === 'en' ? g.titleEn : g.titleMs;
+        const themeLbl = THEME_LABELS[g.theme][lang === 'en' ? 'en' : 'ms'];
+        const badgeHtml = g.free
+          ? `<span class="kc-badge-top kc-badge-free">🎁 ${lang === 'en' ? 'Free Demo' : 'Demo Percuma'}</span>`
+          : isFull
+            ? `<span class="kc-badge-top kc-badge-full">✅ ${lang === 'en' ? 'Unlocked' : 'Dibuka'}</span>`
+            : `<span class="kc-badge-top kc-badge-lock">🔒 ${lang === 'en' ? 'Full Version' : 'Versi Penuh'}</span>`;
+
+        const starPill = stats.totalStars > 0
+          ? `<span class="kc-badge-stars">⭐ ${stats.totalStars}</span>`
+          : '';
+
+        const jawiHtml = jawiOn
+          ? ` <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub" style="color:var(--ds-hijau);">${g.jawi}</bdi>`
+          : '';
+
+        const actionHtml = locked
+          ? `<button type="button" class="ds-btn kc-play-link ds-btn-mango" data-unlock-game="${title}">🔒 ${lang === 'en' ? 'Unlock with PK2 Code' : 'Buka dengan Kod Lesen'}</button>`
+          : `<a href="./games/${g.id}/" class="ds-btn kc-play-link ds-btn-leaf">▶ ${lang === 'en' ? 'Play Now' : 'Main Sekarang'}</a>`;
+
+        card.innerHTML = `
+          <div class="kc-card-cover" style="background-image:url('${g.bgImg}');">
+            ${badgeHtml}
+            ${starPill}
+            <img class="kc-card-mascot" src="${g.fgImg}" alt="${title}" loading="lazy" decoding="async">
+          </div>
+          <div class="kc-card-body">
+            <h3 class="kc-card-title">${title}${jawiHtml}</h3>
+            <div class="kc-card-meta">
+              <span class="kc-tag-genre">${lang === 'en' ? g.genreEn : g.genreMs}</span>
+              <span class="kc-tag-theme">${themeLbl}</span>
+            </div>
+            <p class="kc-card-desc">${lang === 'en' ? g.descEn : g.descMs}</p>
+            <div class="kc-card-foot">${actionHtml}</div>
+          </div>
+        `;
+
+        const unlockBtn = card.querySelector('[data-unlock-game]');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', () => {
+            DSAudio.playSnap();
+            KCLicence.openModal({
+              gameTitle: title,
+              onUnlocked: () => syncUI(),
+            });
+          });
+        }
+        el.gamesGrid.appendChild(card);
+      });
+    }
+
+    function syncUI() {
+      const st = DSI18n.getState();
+      const isEn = st.uiLang === 'en';
+      const isFull = window.KCLicence && KCLicence.isFull();
+      DSI18n.applyDOM();
+
+      el.navBrand.innerHTML = DSI18n.renderBiDiLabel('kc.brand');
+      el.navTag.textContent = DSI18n.t('kc.tag');
+      el.heroKicker.innerHTML = DSI18n.renderBiDiLabel('kc.kicker');
+      el.heroH1.innerHTML = isEn
+        ? 'One Little Box, <em>11 Learning Worlds</em> for Ages 4–6'
+        : 'Satu Kotak Cilik, <em>11 Dunia Ilmu</em> Untuk Anak 4–6 Tahun';
+      el.heroLead.innerHTML = isEn
+        ? 'Official <strong>DUNIA S.A.I</strong> preschool collection — Malay &amp; English literacy, Maths, Science, Memory, Logic &amp; Kindness set in Malaysian kampung worlds, with DBP Jawi &amp; 100% offline play.'
+        : 'Koleksi rasmi prasekolah <strong>DUNIA S.A.I</strong> — literasi BM &amp; English, Matematik, Sains, Memori, Logik &amp; Nilai Murni berlatar kampung Malaysia, lengkap sokongan Jawi DBP &amp; 100% luar talian.';
+
+      el.heroCtaMain.innerHTML = DSI18n.renderBiDiLabel('kc.ctaMain');
+      el.heroCtaList.textContent = DSI18n.t('kc.ctaList');
+      document.getElementById('trust-1').textContent = DSI18n.t('kc.trust1');
+      document.getElementById('trust-2').textContent = DSI18n.t('kc.trust2');
+      document.getElementById('trust-3').textContent = DSI18n.t('kc.trust3');
+      document.getElementById('trust-4').textContent = DSI18n.t('kc.trust4');
+
+      document.getElementById('col-1-title').textContent = isEn ? 'Kancil Word Dash' : 'Pecut Kata Kancil';
+      document.getElementById('col-2-title').textContent = isEn ? 'Lantern Memory Glow' : 'Tanglung Ingatan';
+      document.getElementById('col-3-title').textContent = isEn ? 'Kancil’s Kindness Village' : 'Kampung Budi Kancil';
+      const freeSub = isEn ? '🎁 Free Demo' : '🎁 Demo Percuma';
+      document.getElementById('col-1-sub').textContent = freeSub;
+      document.getElementById('col-2-sub').textContent = freeSub;
+      document.getElementById('col-3-sub').textContent = freeSub;
+
+      el.profileLabel.textContent = DSI18n.t('kc.profile');
+      el.childName.placeholder = DSI18n.t('kc.namePh');
+      el.btnSaveName.textContent = DSI18n.t('kc.save');
+      el.btnExport.innerHTML = '💾 ' + DSI18n.t('sys.backup');
+      el.catalogHeading.innerHTML = DSI18n.renderBiDiLabel('kc.heading');
+      el.footer.textContent = DSI18n.t('kc.footer');
+
+      document.getElementById('flt-all').textContent = DSI18n.t('kc.fltAll');
+      document.getElementById('flt-free').textContent = DSI18n.t('kc.fltFree');
+      document.getElementById('flt-teras').textContent = DSI18n.t('kc.fltTeras');
+      document.getElementById('flt-minda').textContent = DSI18n.t('kc.fltMinda');
+      document.getElementById('flt-dunia').textContent = DSI18n.t('kc.fltDunia');
+
+      el.btnLic.classList.toggle('is-full', isFull);
+      el.btnLic.textContent = isFull
+        ? (isEn ? '✅ Full Active' : '✅ Versi Penuh')
+        : (isEn ? '🔓 Unlock All' : '🔓 Versi Penuh');
+
+      el.demoBanner.classList.toggle('is-full', isFull);
+      if (isFull) {
+        el.demoBannerText.innerHTML = isEn
+          ? '✅ <strong>Full Version Active!</strong> All 11 games in Kotak Cilik S.A.I are unlocked and ready offline.'
+          : '✅ <strong>Versi Penuh Aktif!</strong> Kesemua 11 permainan Kotak Cilik S.A.I terbuka sepenuhnya dan sedia luar talian.';
+        el.btnBannerLic.textContent = isEn ? '✅ Licence Info' : '✅ Info Lesen';
+        el.hubStatusSummary.textContent = isEn ? '11 / 11 Games Unlocked' : '11 / 11 Permainan Dibuka';
+      } else {
+        el.demoBannerText.innerHTML = isEn
+          ? '🎁 <strong>3 full games are free to play</strong> (1 from each theme). Have a <strong>PK2-</strong> family code? Unlock all 11 games offline!'
+          : '🎁 <strong>3 permainan penuh percuma</strong> sedia dimainkan (1 dari setiap tema). Ada kod lesen <strong>PK2-</strong>? Aktifkan untuk buka kesemua 11 permainan!';
+        el.btnBannerLic.textContent = isEn ? '🔑 Enter Licence Code' : '🔑 Masukkan Kod Lesen';
+        el.hubStatusSummary.textContent = isEn ? '3 Free · 8 Full Version' : '3 Percuma · 8 Versi Penuh';
+      }
+
+      el.btnLang.textContent = st.uiLang.toUpperCase();
+      el.btnLang.classList.toggle('is-active', st.uiLang === 'en');
+      el.btnJawi.classList.toggle('is-active', st.jawiOverlay);
+      el.btnJawi.setAttribute('aria-pressed', String(st.jawiOverlay));
+
+      el.childName.value = DSSaveVault.getChildProfile().name;
+      renderGrid();
+    }
+
+    el.btnLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); });
+    el.btnJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); });
+    el.btnLic.addEventListener('click', () => {
+      DSAudio.playSnap();
+      KCLicence.openModal({ onUnlocked: () => syncUI() });
+    });
+    el.btnBannerLic.addEventListener('click', () => {
+      DSAudio.playSnap();
+      KCLicence.openModal({ onUnlocked: () => syncUI() });
+    });
+
+    el.profileForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      DSAudio.playCoin();
+      DSSaveVault.setChildProfile({ name: el.childName.value });
+      DSAudio.showCaption(
+        DSI18n.getState().uiLang === 'en'
+          ? `Saved! Welcome, ${el.childName.value.trim() || 'Little Explorer'}!`
+          : `Disimpan! Selamat datang, ${el.childName.value.trim() || 'Juara Cilik'}!`
+      );
+    });
+
+    el.btnExport.addEventListener('click', () => {
+      DSAudio.playSnap();
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.querySelectorAll('.kc-filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        DSAudio.playSnap();
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.kc-filter-pill').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        renderGrid();
+      });
+    });
+
+    window.addEventListener('ds:langchange', syncUI);
+    window.addEventListener('kc:licencechange', syncUI);
+    syncUI();
+  })();
+  </script>
+</body>
+</html>

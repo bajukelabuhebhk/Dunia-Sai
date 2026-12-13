@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pulau Huruf Kapten — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Pulau Huruf Kapten — Pulau Harta Kata (Polished v4)
+       Living Letter-Critters + 60fps Island Canvas FX + Padlock Chest Unlock
+       Faithful to all 24 original English words (3 modes x 8 chests)
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #4cc2e0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .wq-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #5ec8e5 url("./assets/bg-island.webp") center bottom / cover no-repeat;
+    }
+
+    /* 60fps Ambient Ocean Sparkles, Seagulls, Sunbeams & Treasure Burst Canvas */
+    canvas#wq-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Interactive Beach Hotspots (Sun, Palms, Waves — Tappable Toy World!) */
+    .beach-hotspot {
+      position: absolute;
+      z-index: 9;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .hotspot-sun { right: 20%; top: 5%; width: 105px; height: 105px; border-radius: 50%; }
+    .hotspot-palm-l { left: 2%; top: 12%; width: 130px; height: 160px; border-radius: 30px; }
+    .hotspot-palm-r { right: 2%; top: 12%; width: 130px; height: 160px; border-radius: 30px; }
+    .hotspot-wave { left: 32%; top: 44%; width: 36%; height: 14%; border-radius: 30px; }
+
+    /* ==================== MINIMAL KID-FRIENDLY TOP HUD ==================== */
+    .wq-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .wq-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .wq-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .wq-sq-btn:active { transform: translateY(4px); }
+
+    .wq-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .wq-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .wq-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .wq-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .wq-coin-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #163a2e;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.2);
+      color: #ffe8a3;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .wq-coin-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== LIVE DECORATED ISLAND TOYS LAYER ==================== */
+    .island-toys-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .island-rainbow {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(620px, 84vw);
+      opacity: 0.92;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(15, 58, 46, 0.16));
+    }
+    .island-rainbow img { display: block; width: 100%; height: auto; }
+
+    .island-toy {
+      position: absolute;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 7px 9px rgba(15, 58, 46, 0.28));
+    }
+    .island-toy img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .island-toy:active,
+    .island-toy.is-boing {
+      animation: toyBoing 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes toyBoing {
+      0% { transform: scale(1, 1) translateY(0); }
+      30% { transform: scale(1.18, 0.84) translateY(4px); }
+      62% { transform: scale(0.92, 1.14) translateY(-18px); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+
+    .toy-crab   { left: 6%; bottom: 5%; width: clamp(68px, 9.5vw, 108px); animation: crabBob 3.2s ease-in-out infinite; }
+    .toy-parrot { left: 10%; top: 22%; width: clamp(66px, 9vw, 102px); }
+    .toy-castle { right: 6%; bottom: 13%; width: clamp(86px, 12vw, 134px); }
+    .toy-turtle { left: 25%; top: 47%; width: clamp(72px, 9.5vw, 106px); animation: waveFloat 3.6s ease-in-out infinite; }
+    .toy-boat   { right: 22%; top: 37%; width: clamp(84px, 11.5vw, 128px); animation: waveFloat 4.2s ease-in-out infinite reverse; }
+    .toy-wau    { left: 22%; top: 10%; width: clamp(76px, 10.5vw, 114px); animation: kiteSway 3.4s ease-in-out infinite; }
+
+    @keyframes crabBob {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(12px); }
+    }
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes kiteSway {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-9px) rotate(6deg); }
+    }
+
+    /* ==================== SCREEN 1: PULAU HARTA COVE & TOY SHOP ==================== */
+    .cove-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      pointer-events: none;
+    }
+
+    .cove-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 36;
+      background: linear-gradient(180deg, #c68544 0%, #9b5e26 100%);
+      border: 3px solid #4d290c;
+      border-radius: 16px;
+      padding: 7px 24px;
+      color: #fff8e7;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #4d290c;
+      box-shadow: 0 6px 0 #5b3210, 0 10px 18px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .cove-sign .ds-jawi-block {
+      font-size: 0.72em;
+      color: #ffe8a3;
+      text-shadow: none;
+      margin-top: 2px;
+    }
+
+    .cove-layout {
+      width: 100%;
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .cove-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 10px;
+      }
+    }
+
+    .cove-characters {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      padding-bottom: 5%;
+    }
+
+    .kancil-btn,
+    .cove-chest-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      filter: drop-shadow(0 10px 10px rgba(45, 34, 12, 0.25));
+      transition: transform 0.15s ease;
+    }
+
+    .kancil-btn {
+      width: clamp(120px, 20vw, 210px);
+      animation: kancilBreathe 2.8s ease-in-out infinite;
+    }
+
+    .kancil-crown {
+      position: absolute;
+      top: -13%;
+      left: 50%;
+      transform: translateX(-52%) rotate(-6deg);
+      width: 40%;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 5px rgba(45, 24, 5, 0.3));
+    }
+    .kancil-crown img { display: block; width: 100%; height: auto; }
+
+    .cove-chest-btn {
+      width: clamp(140px, 22vw, 230px);
+    }
+
+    .kancil-btn img,
+    .cove-chest-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .kancil-btn.is-hop,
+    .cove-chest-btn.is-hop {
+      animation: toyBoing 0.45s cubic-bezier(0.22, 1.3, 0.36, 1);
+    }
+
+    @keyframes kancilBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Cream-and-Gold Island Toy Shop Tray */
+    .cove-tray {
+      pointer-events: auto;
+      background: #fff9eb;
+      border: 5px solid #f2b134;
+      border-radius: 30px;
+      padding: 15px 15px 16px;
+      box-shadow:
+        inset 0 0 0 2px #fff2cc,
+        0 9px 0 #b87900,
+        0 18px 34px rgba(15, 58, 46, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      justify-self: center;
+    }
+
+    .cove-tray-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #0b4f3c;
+    }
+
+    .cove-shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .shop-toy-btn {
+      aspect-ratio: 1;
+      min-height: 58px;
+      border-radius: 16px;
+      border: 2.5px solid #d6c3a3;
+      background: #ffffff;
+      padding: 6px;
+      cursor: pointer;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 #d6c3a3;
+      transition: transform 0.1s ease;
+    }
+    .shop-toy-btn img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .shop-toy-btn:active { transform: translateY(3px); }
+
+    .shop-toy-btn.is-owned {
+      border-color: #16a34a;
+      background: #ecfdf5;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .shop-toy-btn.is-locked { filter: saturate(0.55) brightness(0.94); }
+    .shop-toy-btn.is-affordable { animation: affordRing 1.6s ease-in-out infinite; }
+
+    @keyframes affordRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(242, 177, 52, 0.78), 0 4px 0 #d6c3a3; }
+      50% { box-shadow: 0 0 0 6px rgba(242, 177, 52, 0.22), 0 4px 0 #d6c3a3; }
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #163a2e;
+      color: #ffd166;
+      border: 2px solid #f2b134;
+      font-size: 0.68rem;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 1px 6px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .owned-check {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .wq-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .wq-mode-pill {
+      min-height: 44px;
+      border-radius: 14px;
+      border: 2px solid #d6c3a3;
+      background: #fff3d6;
+      color: #4d290c;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 6px;
+    }
+    .wq-mode-pill[aria-pressed="true"] {
+      background: #0f7a5c;
+      border-color: #073a2c;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #073a2c;
+    }
+
+    .btn-quest-play {
+      min-height: 64px;
+      width: 100%;
+      border-radius: 22px;
+      border: 3.5px solid #123b2e;
+      background: linear-gradient(180deg, #57d979 0%, #2ab559 100%);
+      color: #ffffff;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.4rem, 3.8vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 3px 0 #146933;
+      box-shadow: 0 7px 0 #167a3a, 0 12px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-quest-play:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #167a3a;
+    }
+
+    /* ==================== SCREEN 2: ACTIVE TREASURE WORD PLAY ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + var(--ds-safe-top)) calc(14px + var(--ds-safe-right)) calc(14px + var(--ds-safe-bottom)) calc(14px + var(--ds-safe-left));
+      pointer-events: none;
+    }
+
+    /* Treasure Map Progress Bar (Top-Left below Coin Jar) */
+    .wq-map-bar {
+      position: absolute;
+      top: calc(70px + var(--ds-safe-top));
+      left: calc(14px + var(--ds-safe-left));
+      z-index: 30;
+      background: rgba(7, 58, 44, 0.86);
+      border: 2.5px solid #f2b134;
+      border-radius: 18px;
+      padding: 6px 11px 7px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .wq-map-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffe8a3;
+      margin-bottom: 4px;
+    }
+
+    .wq-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .wq-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .wq-dot.is-done {
+      background: #ffd166;
+      border-color: #ffffff;
+      transform: scale(1.16);
+    }
+
+    @media (max-width: 640px) {
+      .wq-map-bar { top: auto; bottom: calc(8px + var(--ds-safe-bottom)); left: calc(10px + var(--ds-safe-left)); }
+    }
+
+    /* Floating Picture + Clue Cloud in Sky */
+    .wq-cloud {
+      position: relative;
+      pointer-events: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbff 100%);
+      border: 4px solid #38bdf8;
+      border-radius: 36px;
+      padding: 8px 46px 9px 22px;
+      min-width: 210px;
+      max-width: min(460px, 76vw);
+      box-shadow: 0 7px 0 #1e6b8f, 0 14px 24px rgba(15, 76, 58, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .wq-cloud.is-pop {
+      transform: scale(1.08);
+      border-color: #22c55e;
+    }
+
+    .wq-cloud-art {
+      width: clamp(54px, 9.5dvh, 76px);
+      height: clamp(54px, 9.5dvh, 76px);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #fff9eb;
+      border: 2.5px solid #f2b134;
+      border-radius: 20px;
+      padding: 5px;
+    }
+    .wq-cloud-art svg { width: 100%; height: 100%; display: block; }
+
+    .wq-cloud-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .wq-cloud-clue {
+      font-family: var(--ds-font-body);
+      font-size: clamp(0.82rem, 2.2vw, 0.96rem);
+      font-weight: 700;
+      color: #163a4f;
+      line-height: 1.25;
+    }
+
+    .wq-cloud-sub {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0b4f3c;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wq-speak-btn {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #163a4f;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1e6b8f, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .wq-speak-btn:active { transform: translateY(calc(-50% + 3px)); }
+
+    /* Center Stage: Kapten Kancil + Treasure Chest + Carved Keyhole Sockets */
+    .wq-chest-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 720px;
+      pointer-events: none;
+    }
+
+    .wq-duo {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 28px);
+      position: relative;
+    }
+
+    .wq-play-kancil {
+      position: relative;
+      width: clamp(86px, 14vw, 146px);
+      pointer-events: auto;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      filter: drop-shadow(0 8px 8px rgba(45, 34, 12, 0.22));
+      animation: kancilBreathe 2.8s ease-in-out infinite;
+    }
+    .wq-play-kancil img { width: 100%; height: auto; display: block; }
+
+    .wq-kancil-tip {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b4f3c;
+      color: #ffd166;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .wq-chest-wrap {
+      position: relative;
+      width: clamp(138px, 21vw, 212px);
+      filter: drop-shadow(0 10px 10px rgba(45, 34, 12, 0.28));
+      transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    /* Radiant Golden Halo Behind Chest (intensifies as each letter unlocks!) */
+    .wq-chest-halo {
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0.35) 45%, rgba(250, 204, 21, 0) 74%);
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .wq-chest-wrap.is-open .wq-chest-halo {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+    .wq-chest-wrap.is-click {
+      animation: chestShake 0.32s ease;
+    }
+    .wq-chest-wrap.is-open {
+      transform: scale(1.1) translateY(-6px);
+    }
+    .wq-chest-wrap img { width: 100%; height: auto; display: block; }
+
+    @keyframes chestShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-5deg) scale(1.05); }
+      65% { transform: rotate(5deg) scale(1.06); }
+    }
+
+    /* Carved Wooden Treasure Keyhole Bar */
+    .wq-sockets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 14px);
+      padding: 10px 18px;
+      background: linear-gradient(180deg, #fffbf0 0%, #f7e6c4 100%);
+      border: 4px solid #b46927;
+      border-radius: 26px;
+      box-shadow: 0 7px 0 #703e12, 0 14px 24px rgba(45, 24, 5, 0.26);
+      pointer-events: auto;
+    }
+
+    .wq-socket {
+      width: clamp(56px, 11vw, 76px);
+      height: clamp(62px, 12vw, 82px);
+      border-radius: 18px;
+      border: 3.5px dashed #b45309;
+      background: #fef3c7;
+      display: grid;
+      place-items: center;
+      font-size: clamp(1.75rem, 4.8vw, 2.35rem);
+      font-weight: 900;
+      color: rgba(180, 83, 9, 0.34);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .wq-socket.is-mystery {
+      color: rgba(180, 83, 9, 0.45);
+      font-size: clamp(1.45rem, 4vw, 1.9rem);
+    }
+    .wq-socket.is-next {
+      border-color: #0f7a5c;
+      background: #ecfdf5;
+      color: rgba(15, 122, 92, 0.52);
+      animation: socketPulse 1.4s ease-in-out infinite;
+    }
+    .wq-socket.is-hover {
+      transform: scale(1.12);
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .wq-socket.is-filled {
+      border-style: solid;
+      border-color: #163a2e;
+      background: linear-gradient(180deg, #57d979 0%, #2ab559 100%);
+      color: #ffffff;
+      font-size: clamp(1.8rem, 4.8vw, 2.35rem);
+      text-shadow: 0 2px 0 #146933;
+      box-shadow: 0 5px 0 #167a3a;
+      animation: toyBoing 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes socketPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Bottom Sand Dock: Wiggling Living Letter-Critters with Blinking Eyes & Shoes! */
+    .wq-critter-sand {
+      width: 100%;
+      max-width: 720px;
+      min-height: 106px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2.4vw, 18px);
+      padding: 6px 8px 10px;
+      pointer-events: auto;
+    }
+
+    .letter-critter {
+      position: relative;
+      width: clamp(66px, 13.5vw, 84px);
+      height: clamp(72px, 14.5vw, 90px);
+      border-radius: 22px;
+      border: 3.5px solid #163a2e;
+      color: #163a2e;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.9rem, 5vw, 2.45rem);
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+      animation: critterWiggle 2.2s ease-in-out infinite;
+    }
+    .letter-critter:nth-child(odd) { animation-delay: 0.3s; }
+    .letter-critter:nth-child(3n) { animation-delay: 0.65s; }
+
+    /* Cute Blinking Eyes + Rosy Cheeks + Little Bouncing Feet! */
+    .critter-eyes {
+      position: absolute;
+      top: 5px;
+      display: flex;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .critter-eye {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #163a2e;
+      position: relative;
+      animation: critterBlink 4.2s ease-in-out infinite;
+    }
+    .critter-eye::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #163a2e;
+      top: 1.5px;
+      left: 2px;
+    }
+    .critter-cheeks {
+      position: absolute;
+      top: 16px;
+      width: 72%;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .critter-cheeks span {
+      width: 8px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.42);
+    }
+    .critter-feet {
+      position: absolute;
+      bottom: -8px;
+      display: flex;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .critter-feet span {
+      width: 14px;
+      height: 7px;
+      border-radius: 999px;
+      background: #163a2e;
+    }
+
+    @keyframes critterBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+
+    .critter-char {
+      margin-top: 10px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .lc-0 { background: linear-gradient(180deg, #ffd166, #ffb703); box-shadow: 0 7px 0 #b87900; }
+    .lc-1 { background: linear-gradient(180deg, #7dd3fc, #38bdf8); box-shadow: 0 7px 0 #1d7ca6; }
+    .lc-2 { background: linear-gradient(180deg, #f9a8d4, #f472b6); box-shadow: 0 7px 0 #b83b79; }
+    .lc-3 { background: linear-gradient(180deg, #c4b5fd, #a78bfa); box-shadow: 0 7px 0 #6d48cc; }
+    .lc-4 { background: linear-gradient(180deg, #fdba74, #fb923c); box-shadow: 0 7px 0 #c25711; }
+
+    .letter-critter.is-dragging {
+      position: fixed;
+      z-index: 70;
+      cursor: grabbing;
+      animation: none;
+      transform: scale(1.18) rotate(-4deg);
+      box-shadow: 0 18px 28px rgba(0, 0, 0, 0.3);
+    }
+    .letter-critter.is-used {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.3);
+    }
+    .letter-critter.is-hint {
+      box-shadow: 0 0 0 5px #ffffff, 0 0 0 10px #fde047, 0 7px 0 #b87900;
+    }
+    .letter-critter.is-boing { animation: toyBoing 0.42s ease; }
+
+    /* 3-Second Animated Goal Demo Hand on First Letter (NN/G Ages 3–5 UX) */
+    .demo-hand-cue {
+      position: absolute;
+      bottom: -14px;
+      right: -12px;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+      animation: handBob 0.9s ease-in-out infinite;
+    }
+    @keyframes handBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.12); }
+    }
+
+    @keyframes critterWiggle {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    /* Tappable Popping Gold Coins Layer */
+    .pop-coins-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+    }
+    .pop-coin-btn {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3.5px solid #78350f;
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b);
+      color: #78350f;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 0 #92400e, 0 10px 18px rgba(0, 0, 0, 0.25);
+      animation: coinPopIn 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+    @keyframes coinPopIn {
+      0% { opacity: 0; transform: translate(-50%, 40px) scale(0.3); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .float-spark {
+      position: fixed;
+      z-index: 75;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 0 #163a2e;
+      pointer-events: none;
+      animation: floatUpSpark 0.85s ease-out forwards;
+    }
+    @keyframes floatUpSpark {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -76px) scale(1.25); }
+    }
+
+    /* Celebration Overlay */
+    .win-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 58, 44, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .win-card {
+      background: #fff9eb;
+      border: 5px solid #f2b134;
+      border-radius: 32px;
+      padding: 24px 22px;
+      width: min(460px, 94vw);
+      text-align: center;
+      box-shadow: 0 10px 0 #b87900, 0 24px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .win-title { margin: 0; font-size: 1.8rem; color: #0b4f3c; }
+    .win-sub { margin: 0; font-family: var(--ds-font-body); color: #4a6b5e; font-weight: 600; font-size: 0.96rem; }
+    .win-shop-tip {
+      background: #fef3c7;
+      border: 2px solid #f2b134;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-weight: 800;
+      color: #78350f;
+    }
+    .win-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; margin-top: 6px; }
+
+    /* Parent Settings Drawer () */
+    dialog.parent-dlg {
+      border: 4px solid #f2b134;
+      border-radius: 26px;
+      padding: 18px 20px;
+      width: min(470px, calc(100% - 20px));
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff9eb;
+      color: #123b2e;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+    dialog.parent-dlg::backdrop { background: rgba(7, 58, 44, 0.65); backdrop-filter: blur(4px); }
+    .parent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-family: var(--ds-font-display); font-size: 1.32rem; }
+    .parent-sec-title { margin: 12px 0 6px; font-family: var(--ds-font-display); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0b4f3c; }
+    .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1.5px solid #ead9bd; font-weight: 700; font-size: 0.92rem; }
+    .parent-toggle { min-height: 44px; min-width: 96px; border-radius: 12px; border: 2px solid #123b2e; background: #ffffff; color: #123b2e; font-family: var(--ds-font-display); font-weight: 800; cursor: pointer; padding: 6px 12px; }
+    .parent-toggle.is-on { background: #0f7a5c; color: #ffffff; }
+    .parent-name-input { width: 165px; min-height: 44px; border-radius: 12px; border: 2px solid #0f7a5c; padding: 6px 10px; font-weight: 700; font-size: 0.92rem; }
+    .parent-select { min-height: 44px; border-radius: 12px; border: 2px solid #0f7a5c; background: #ffffff; color: #123b2e; padding: 6px 10px; font-weight: 800; font-size: 0.9rem; }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+
+    @media (max-height: 700px) {
+      .wq-play-kancil { width: 88px; }
+      .wq-chest-wrap { width: 136px; }
+      .wq-sockets { padding: 7px 12px; }
+      .wq-socket { width: 54px; height: 58px; }
+      .letter-critter { width: 64px; height: 68px; }
+    }
+    .wq-ui-ico { width: 26px; height: 26px; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .wq-ui-ico-lg { width: 32px; height: 32px; }
+    .wq-coin-pop img { width: 32px; height: 32px; object-fit: contain; display: block; }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body data-age-tier="early">
+  <div class="wq-root">
+    <!-- 60fps Live Ocean Sparkles, Seagulls & Treasure Burst Canvas -->
+    <canvas id="wq-fx-canvas"></canvas>
+
+    <!-- Tappable Interactive Island World Hotspots -->
+    <button type="button" class="beach-hotspot hotspot-sun" id="hs-sun" aria-label="Sentuh matahari"></button>
+    <button type="button" class="beach-hotspot hotspot-palm-l" id="hs-palm-l" aria-label="Sentuh pokok kelapa kiri"></button>
+    <button type="button" class="beach-hotspot hotspot-palm-r" id="hs-palm-r" aria-label="Sentuh pokok kelapa kanan"></button>
+    <button type="button" class="beach-hotspot hotspot-wave" id="hs-wave" aria-label="Sentuh ombak laut"></button>
+
+    <!-- ==================== LIVE DECORATED ISLAND TOYS ==================== -->
+    <div class="island-toys-layer" id="island-toys-layer"></div>
+
+    <!-- ==================== MINIMAL KID-FRIENDLY TOP HUD ==================== -->
+    <div class="wq-hud">
+      <div class="wq-hud-group">
+        <button type="button" class="wq-sq-btn wq-sq-mango" id="btn-home-back" aria-label="Kembali"><img id="ico-home" class="wq-ui-ico wq-ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt=""><span id="lbl-back" class="hidden" aria-hidden="true">&larr;</span></button>
+        <div class="wq-coin-badge" id="hud-coin-badge" aria-live="polite" title="Syiling Emas">
+          <img class="wq-ui-ico" src="../../shared/assets/ui-coin.webp" width="128" height="127" decoding="async" alt="">
+          <span class="ds-ltr-num" id="hud-coins">0</span>
+        </div>
+      </div>
+
+      <div class="wq-hud-group">
+        <button type="button" class="wq-sq-btn wq-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa dan Guru"><img class="wq-ui-ico wq-ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt=""></button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 1: PULAU HARTA COVE & TOY SHOP ==================== -->
+    <section class="cove-screen" id="screen-cove" aria-label="Pulau Harta Pulau Huruf Kapten">
+      <div class="cove-sign" id="cove-sign">
+        PULAU HARTA KATA
+        <span class="ds-jawi-block ds-jawi-only">ڤولاو هرتا كات</span>
+      </div>
+
+      <div class="cove-layout">
+        <div class="cove-characters">
+          <button type="button" class="kancil-btn" id="btn-cove-kancil" aria-label="Sentuh Kapten Kancil">
+            <span class="kancil-crown hidden" id="cove-crown" aria-hidden="true"></span>
+            <img src="./assets/kapten-kancil.webp" width="360" height="503" decoding="async" alt="Kapten Kancil">
+          </button>
+          <button type="button" class="cove-chest-btn" id="btn-cove-chest" aria-label="Sentuh Peti Harta">
+            <img src="./assets/chest-closed.webp" width="360" height="295" decoding="async" alt="Peti Harta">
+          </button>
+        </div>
+
+        <div class="cove-tray" aria-label="Kedai Mainan Pulau">
+          <div class="cove-tray-title">
+            <span id="lbl-shop-title">Hias Pulau Harta</span>
+            <span class="ds-ltr-num" id="lbl-shop-owned">1 / 8</span>
+          </div>
+
+          <div class="cove-shop-grid" id="shop-grid"></div>
+
+          <div class="wq-modes" role="group" aria-label="Tahap Ejaan">
+            <button type="button" class="wq-mode-pill" data-mode="easy" aria-pressed="true"><span id="lbl-m-easy">3 Huruf</span></button>
+            <button type="button" class="wq-mode-pill" data-mode="medium" aria-pressed="false"><span id="lbl-m-med">4 Huruf</span></button>
+            <button type="button" class="wq-mode-pill" data-mode="meaning" aria-pressed="false"><span id="lbl-m-hard">Makna</span></button>
+          </div>
+
+          <button type="button" class="btn-quest-play" id="btn-start-quest">
+            <span aria-hidden="true">▶</span>
+            <span id="lbl-start-quest">BUKA PETI!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: ACTIVE LIVING LETTER-CRITTER PLAY ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Permainan Pulau Huruf Kapten">
+      <!-- Treasure Map 8-Chest Trail -->
+      <div class="wq-map-bar" aria-label="Kemajuan peti harta">
+        <div class="wq-map-head" id="wq-map-label">Peti 1 / 8</div>
+        <div class="wq-dots" id="wq-dots"></div>
+      </div>
+
+      <!-- Top-Center Picture + Clue Cloud -->
+      <div class="wq-cloud" id="wq-cloud" role="button" tabindex="0" aria-label="Dengar perkataan Inggeris">
+        <div class="wq-cloud-art" id="wq-cloud-art" aria-hidden="true"></div>
+        <div class="wq-cloud-info">
+          <div class="wq-cloud-clue" id="wq-cloud-clue"></div>
+          <div class="wq-cloud-sub" id="wq-cloud-sub"></div>
+        </div>
+        <button type="button" class="wq-speak-btn" id="btn-wq-speak" aria-label="Sebut perkataan"><img class="wq-ui-ico" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt=""></button>
+      </div>
+
+      <!-- Center: Kapten Kancil (1-Tap Hint) + Treasure Chest + Carved Keyhole Sockets -->
+      <div class="wq-chest-zone">
+        <div class="wq-duo">
+          <button type="button" class="wq-play-kancil" id="btn-play-kancil" aria-label="Sentuh Kapten Kancil untuk petunjuk">
+            <span class="wq-kancil-tip" id="wq-kancil-tip">Petunjuk</span>
+            <span class="kancil-crown hidden" id="play-crown" aria-hidden="true"></span>
+            <img src="./assets/kapten-kancil.webp" width="360" height="503" decoding="async" alt="Kapten Kancil">
+          </button>
+          <div class="wq-chest-wrap" id="wq-chest-wrap">
+            <div class="wq-chest-halo" id="wq-chest-halo" aria-hidden="true"></div>
+            <img src="./assets/chest-closed.webp" width="360" height="295" decoding="async" alt="Peti Harta" id="wq-chest-img">
+          </div>
+        </div>
+        <div class="wq-sockets" id="wq-sockets" aria-label="Ruang huruf"></div>
+      </div>
+
+      <!-- Bottom Sand: Wiggling Living Letter-Critters (Drag OR Tap OR Type A–Z!) -->
+      <div class="wq-critter-sand" id="wq-critter-sand" aria-label="Huruf hidup"></div>
+
+      <!-- Tappable Gold Coins Shower Layer -->
+      <div class="pop-coins-layer" id="pop-coins-layer"></div>
+
+      <!-- Quest Finish Celebration -->
+      <div class="win-overlay hidden" id="win-overlay">
+        <div class="win-card">
+          <div style="font-size: 3rem; line-height: 1.1;" id="win-stars">⭐⭐⭐</div>
+          <h2 class="win-title" id="win-title">Tahniah, Kapten!</h2>
+          <p class="win-sub" id="win-sub"></p>
+          <div class="win-shop-tip hidden" id="win-shop-tip"></div>
+          <div class="win-btns">
+            <button type="button" class="ds-btn ds-btn-leaf" id="btn-quest-again" style="flex:1;min-width:145px;">▶ MAIN LAGI!</button>
+            <button type="button" class="ds-btn ds-btn-mango" id="btn-back-cove" style="flex:1;min-width:145px;">PULAU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">Ruang Ibu Bapa &amp; Guru</h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa Panduan / Guide Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai </button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. Bilingual BM Baku (ms-MY) / EN + Verified DBP Jawi Dictionary
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'cove.shopTitle': { ms: 'Hias Pulau Harta', en: 'Island Toy Shop', jawi: 'كداي ماينن ڤولاو' },
+      'cove.play':      { ms: 'BUKA PETI!', en: 'OPEN CHESTS!', jawi: 'بوكا ڤتي' },
+      'mode.easy':      { ms: '3 Huruf', en: '3 Letters', jawi: '' },
+      'mode.med':       { ms: '4 Huruf', en: '4 Letters', jawi: '' },
+      'mode.hard':      { ms: 'Makna', en: 'Meanings', jawi: '' },
+      'play.map':       { ms: 'Peti {n} / {total}', en: 'Chest {n} / {total}', jawi: '' },
+      'play.hintBtn':   { ms: 'Petunjuk', en: 'Hint', jawi: '' },
+      'shop.bought':    { ms: 'Berjaya dibeli: {label}! Sentuh di pantai untuk main!', en: 'Bought {label}! Tap it on the beach to play!', jawi: '' },
+      'shop.needMore':  { ms: 'Perlukan {price} untuk beli {label}. Buka peti untuk kumpul syiling!', en: 'Need {price} for {label}. Open treasure chests to earn coins!', jawi: '' },
+      'win.title':      { ms: 'Tahniah, Kapten {name}!', en: 'Hooray, Captain {name}!', jawi: 'تهنيئه كڤتين' },
+      'win.sub':        { ms: '+{earned} terkumpul! Jom beli mainan pantai di Pulau Harta!', en: '+{earned} collected! Spend them in your Island Toy Shop!', jawi: '' },
+      'win.canBuy':     { ms: 'Syiling cukup untuk beli mainan pulau baharu!', en: 'You have enough coins for a new island toy!', jawi: '' },
+      'win.again':      { ms: '▶ MAIN LAGI!', en: '▶ PLAY AGAIN!', jawi: '' },
+      'win.cove':       { ms: 'PULAU', en: 'ISLAND', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Interactive Island Toy Shop (8 Bespoke 2D Illustrated Beach Toys!)
+    //    8 chests × (6 + 4 coins) + 10 finish bonus ≈ 90 per quest!
+    // ------------------------------------------------------------------
+    const ISLAND_TOYS = [
+      { id: 'crab',    price: 0,   cls: 'toy-crab',       ms: 'Ketam Menari',     en: 'Dancing Crab',   sound: 'snap',   img: './assets/toy-crab.webp',    w: 260, h: 224 },
+      { id: 'parrot',  price: 30,  cls: 'toy-parrot',     ms: 'Burung Kakak Tua', en: 'Happy Parrot',   sound: 'duck',   img: './assets/toy-parrot.webp',  w: 260, h: 258 },
+      { id: 'castle',  price: 45,  cls: 'toy-castle',     ms: 'Istana Pasir',     en: 'Sandcastle',     sound: 'coin',   img: './assets/toy-castle.webp',  w: 280, h: 258 },
+      { id: 'turtle',  price: 55,  cls: 'toy-turtle',     ms: 'Penyu Comel',      en: 'Sea Turtle',     sound: 'giggle', img: './assets/toy-turtle.webp',  w: 260, h: 174 },
+      { id: 'boat',    price: 70,  cls: 'toy-boat',       ms: 'Perahu Layar',     en: 'Sailboat',       sound: 'bus',    img: './assets/toy-boat.webp',    w: 280, h: 307 },
+      { id: 'rainbow', price: 85,  cls: 'island-rainbow', ms: 'Pelangi Ajaib',    en: 'Magic Rainbow',  sound: 'giggle', img: './assets/toy-rainbow.webp', w: 420, h: 232 },
+      { id: 'wau',     price: 100, cls: 'toy-wau',        ms: 'Wau Bulan',        en: 'Wau Bulan Kite', sound: 'bell',   img: './assets/toy-wau.webp',     w: 280, h: 279 },
+      { id: 'crown',   price: 120, cls: 'crown-item',     ms: 'Mahkota Kapten',   en: 'Captain Crown',  sound: 'win',    img: './assets/toy-crown.webp',   w: 240, h: 179 },
+    ];
+
+    function toyImgHTML(toy, altText = '') {
+      return `<img src="${toy.img}" width="${toy.w}" height="${toy.h}" decoding="async" loading="lazy" alt="${altText}">`;
+    }
+
+    // ------------------------------------------------------------------
+    // 3. Crisp Picture SVGs + All 24 Original Pulau Huruf Kapten Words (8/Mode!)
+    // ------------------------------------------------------------------
+    const WORD_ART = {
+      CAT:   `<svg viewBox="0 0 80 80"><path d="M18 32L14 12l18 12M62 32l4-20-18 12" fill="#ff9f43" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="40" cy="46" rx="26" ry="22" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><circle cx="30" cy="43" r="4" fill="#163a2e"/><circle cx="50" cy="43" r="4" fill="#163a2e"/><polygon points="40,48 35,53 45,53" fill="#ef6f6c"/><path d="M34 57q6 5 12 0M10 47h12M10 53h12M58 47h12M58 53h12" stroke="#163a2e" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+      SUN:   `<svg viewBox="0 0 80 80"><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><line x1="40" y1="7" x2="40" y2="16"/><line x1="40" y1="64" x2="40" y2="73"/><line x1="7" y1="40" x2="16" y2="40"/><line x1="64" y1="40" x2="73" y2="40"/><line x1="17" y1="17" x2="23" y2="23"/><line x1="57" y1="57" x2="63" y2="63"/><line x1="63" y1="17" x2="57" y2="23"/><line x1="23" y1="57" x2="17" y2="63"/></g><circle cx="40" cy="40" r="19" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><circle cx="34" cy="37" r="2.8" fill="#163a2e"/><circle cx="46" cy="37" r="2.8" fill="#163a2e"/><path d="M34 45q6 5 12 0" stroke="#163a2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      BUS:   `<svg viewBox="0 0 80 80"><rect x="10" y="22" width="60" height="34" rx="8" fill="#ffb703" stroke="#163a2e" stroke-width="3.5"/><rect x="16" y="28" width="13" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><rect x="33" y="28" width="13" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><rect x="50" y="28" width="14" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><circle cx="24" cy="58" r="8" fill="#163a2e"/><circle cx="56" cy="58" r="8" fill="#163a2e"/></svg>`,
+      CUP:   `<svg viewBox="0 0 80 80"><path d="M20 22h34l-4 42H24z" fill="#38bdf8" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 30h8a8 8 0 0 1 0 16h-9" fill="none" stroke="#163a2e" stroke-width="4" stroke-linecap="round"/><path d="M24 34h26" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/></svg>`,
+      HAT:   `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="52" rx="32" ry="10" fill="#fde047" stroke="#163a2e" stroke-width="3.5"/><path d="M22 50c0-18 8-28 18-28s18 10 18 28z" fill="#fbbf24" stroke="#163a2e" stroke-width="3.5"/><path d="M22 44h36" stroke="#ef4444" stroke-width="5"/></svg>`,
+      DOG:   `<svg viewBox="0 0 80 80"><ellipse cx="16" cy="42" rx="9" ry="18" fill="#92400e" stroke="#163a2e" stroke-width="3"/><ellipse cx="64" cy="42" rx="9" ry="18" fill="#92400e" stroke="#163a2e" stroke-width="3"/><circle cx="40" cy="42" r="22" fill="#d97706" stroke="#163a2e" stroke-width="3.5"/><ellipse cx="40" cy="50" rx="12" ry="9" fill="#fde68a"/><circle cx="32" cy="38" r="3.5" fill="#163a2e"/><circle cx="48" cy="38" r="3.5" fill="#163a2e"/><ellipse cx="40" cy="46" rx="5" ry="3.5" fill="#163a2e"/></svg>`,
+      BED:   `<svg viewBox="0 0 80 80"><rect x="10" y="34" width="60" height="24" rx="6" fill="#38bdf8" stroke="#163a2e" stroke-width="3.5"/><rect x="14" y="24" width="18" height="12" rx="5" fill="#ffffff" stroke="#163a2e" stroke-width="3"/><path d="M10 20v46M70 30v36" stroke="#92400e" stroke-width="5.5" stroke-linecap="round"/></svg>`,
+      PEN:   `<svg viewBox="0 0 80 80"><g transform="rotate(-35 40 40)"><rect x="14" y="32" width="42" height="16" rx="5" fill="#3b82f6" stroke="#163a2e" stroke-width="3.5"/><polygon points="56,32 70,40 56,48" fill="#fde68a" stroke="#163a2e" stroke-width="3.5"/><polygon points="64,37 70,40 64,43" fill="#163a2e"/></g></svg>`,
+      STAR:  `<svg viewBox="0 0 80 80"><polygon points="40,8 49,28 71,31 55,46 59,68 40,57 21,68 25,46 9,31 31,28" fill="#ffd166" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="34" cy="37" r="3" fill="#163a2e"/><circle cx="46" cy="37" r="3" fill="#163a2e"/><path d="M35 46q5 4 10 0" stroke="#163a2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      FISH:  `<svg viewBox="0 0 80 80"><polygon points="56,40 74,24 72,56" fill="#ff9f43" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="36" cy="40" rx="25" ry="18" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><circle cx="24" cy="36" r="4.5" fill="#fff" stroke="#163a2e" stroke-width="2.5"/><circle cx="23" cy="36" r="2" fill="#163a2e"/></svg>`,
+      CAKE:  `<svg viewBox="0 0 80 80"><rect x="16" y="36" width="48" height="28" rx="7" fill="#f9a8d4" stroke="#163a2e" stroke-width="3.5"/><path d="M16 44q8 8 16 0t16 0t16 0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><rect x="37" y="20" width="6" height="16" fill="#38bdf8" stroke="#163a2e" stroke-width="2.5"/><path d="M40 10q6 6 0 11q-6-5 0-11z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/></svg>`,
+      FROG:  `<svg viewBox="0 0 80 80"><circle cx="26" cy="24" r="10" fill="#4ade80" stroke="#163a2e" stroke-width="3.2"/><circle cx="54" cy="24" r="10" fill="#4ade80" stroke="#163a2e" stroke-width="3.2"/><ellipse cx="40" cy="46" rx="26" ry="20" fill="#4ade80" stroke="#163a2e" stroke-width="3.5"/><circle cx="26" cy="24" r="4.5" fill="#fff"/><circle cx="54" cy="24" r="4.5" fill="#fff"/><circle cx="26" cy="24" r="2.2" fill="#163a2e"/><circle cx="54" cy="24" r="2.2" fill="#163a2e"/><path d="M28 48q12 9 24 0" stroke="#163a2e" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`,
+      BOOK:  `<svg viewBox="0 0 80 80"><path d="M12 20q14-6 28 2 14-8 28-2v42q-14-6-28 2-14-8-28-2z" fill="#fff8ec" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 22v42" stroke="#163a2e" stroke-width="3"/><path d="M12 20v42l-4 3V23zM68 20v42l4 3V23z" fill="#3fbf7f" stroke="#163a2e" stroke-width="2.5"/></svg>`,
+      BIRD:  `<svg viewBox="0 0 80 80"><ellipse cx="38" cy="44" rx="20" ry="15" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><circle cx="52" cy="30" r="11" fill="#5ec8e5" stroke="#163a2e" stroke-width="3.5"/><polygon points="62,28 73,32 62,35" fill="#ffb703" stroke="#163a2e" stroke-width="3"/><circle cx="55" cy="28" r="2.8" fill="#163a2e"/></svg>`,
+      TREE:  `<svg viewBox="0 0 80 80"><rect x="33" y="44" width="14" height="24" rx="4" fill="#92400e" stroke="#163a2e" stroke-width="3.2"/><circle cx="40" cy="28" r="20" fill="#22c55e" stroke="#163a2e" stroke-width="3.5"/><circle cx="26" cy="38" r="13" fill="#4ade80" stroke="#163a2e" stroke-width="3"/><circle cx="54" cy="38" r="13" fill="#4ade80" stroke="#163a2e" stroke-width="3"/></svg>`,
+      MOON:  `<svg viewBox="0 0 80 80"><rect width="80" height="80" rx="18" fill="#0f2f4a"/><path d="M47 16a24 24 0 1 0 18 40 19 19 0 1 1-18-40z" fill="#ffd166" stroke="#f59e0b" stroke-width="2.5"/><circle cx="58" cy="24" r="3" fill="#fff"/></svg>`,
+      APPLE: `<svg viewBox="0 0 80 80"><path d="M40 22c-2-9 4-14 10-14" stroke="#7c4a1d" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="52" cy="18" rx="9" ry="5" transform="rotate(-24 52 18)" fill="#3fbf7f" stroke="#163a2e" stroke-width="3"/><path d="M40 26c-12-7-26 3-24 21 2 16 14 25 24 21 10 4 22-5 24-21 2-18-12-28-24-21z" fill="#ef4444" stroke="#163a2e" stroke-width="3.5"/></svg>`,
+      TRAIN: `<svg viewBox="0 0 80 80"><rect x="14" y="26" width="52" height="28" rx="7" fill="#ef4444" stroke="#163a2e" stroke-width="3.5"/><rect x="46" y="14" width="12" height="14" rx="3" fill="#3b82f6" stroke="#163a2e" stroke-width="3"/><rect x="20" y="32" width="14" height="12" rx="3" fill="#e0f2fe" stroke="#163a2e" stroke-width="2.5"/><circle cx="24" cy="58" r="8" fill="#163a2e"/><circle cx="54" cy="58" r="8" fill="#163a2e"/></svg>`,
+      HOUSE: `<svg viewBox="0 0 80 80"><polygon points="40,12 10,38 70,38" fill="#8c1d2c" stroke="#163a2e" stroke-width="3.5" stroke-linejoin="round"/><rect x="18" y="38" width="44" height="26" fill="#fde68a" stroke="#163a2e" stroke-width="3.5"/><rect x="33" y="46" width="14" height="18" rx="2" fill="#92400e" stroke="#163a2e" stroke-width="3"/></svg>`,
+      WATER: `<svg viewBox="0 0 80 80"><path d="M40 10C40 10 16 36 16 51a24 24 0 0 0 48 0C64 36 40 10 40 10z" fill="#38bdf8" stroke="#163a2e" stroke-width="3.5"/><path d="M28 50a10 10 0 0 0 10 10" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></svg>`,
+      SMILE: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="#fde047" stroke="#163a2e" stroke-width="3.5"/><circle cx="30" cy="34" r="4" fill="#163a2e"/><circle cx="50" cy="34" r="4" fill="#163a2e"/><path d="M26 46q14 14 28 0" fill="none" stroke="#163a2e" stroke-width="4" stroke-linecap="round"/></svg>`,
+      CLOUD: `<svg viewBox="0 0 80 80"><path d="M22 56h38a14 14 0 0 0 2-28 18 18 0 0 0-34-4 14 14 0 0 0-6 32z" fill="#ffffff" stroke="#38bdf8" stroke-width="4"/></svg>`,
+      CHAIR: `<svg viewBox="0 0 80 80"><rect x="22" y="14" width="36" height="24" rx="6" fill="#d97706" stroke="#163a2e" stroke-width="3.5"/><rect x="18" y="38" width="44" height="10" rx="4" fill="#f59e0b" stroke="#163a2e" stroke-width="3.5"/><path d="M24 48v20M56 48v20M24 58h32" stroke="#163a2e" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+      CLOCK: `<svg viewBox="0 0 80 80"><circle cx="40" cy="42" r="26" fill="#ffffff" stroke="#ef4444" stroke-width="5"/><circle cx="40" cy="42" r="26" fill="none" stroke="#163a2e" stroke-width="2.5"/><path d="M40 42V26M40 42l11 7" stroke="#163a2e" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="18" r="7" fill="#fbbf24" stroke="#163a2e" stroke-width="3"/><circle cx="60" cy="18" r="7" fill="#fbbf24" stroke="#163a2e" stroke-width="3"/></svg>`,
+    };
+
+    const QUESTS = {
+      easy: [
+        { word: 'CAT', ms: 'Kucing',   jawi: 'كوچيڠ',   clueEn: 'A furry pet that says Meow!', clueMs: 'Haiwan comel berbunyi meow!' },
+        { word: 'SUN', ms: 'Matahari', jawi: 'ماتهاري', clueEn: 'It shines bright in the sky.', clueMs: 'Bersinar terang di langit.' },
+        { word: 'BUS', ms: 'Bas',      jawi: 'بس',      clueEn: 'Takes kids to school.', clueMs: 'Membawa murid ke sekolah.' },
+        { word: 'CUP', ms: 'Cawan',    jawi: 'چاون',    clueEn: 'We drink water or milk from it.', clueMs: 'Kita minum air daripadanya.' },
+        { word: 'HAT', ms: 'Topi',     jawi: 'توڤي',    clueEn: 'You wear this on your head.', clueMs: 'Dipakai di atas kepala.' },
+        { word: 'DOG', ms: 'Anjing',   jawi: 'انجيڠ',   clueEn: 'A friendly pet that barks.', clueMs: 'Haiwan peliharaan yang menyalak.' },
+        { word: 'BED', ms: 'Katil',    jawi: 'كاتيل',   clueEn: 'You sleep on this at night.', clueMs: 'Tempat kita tidur pada waktu malam.' },
+        { word: 'PEN', ms: 'Pen',      jawi: 'ڤين',     clueEn: 'You use this to write.', clueMs: 'Alat untuk menulis di kertas.' },
+      ],
+      medium: [
+        { word: 'STAR', ms: 'Bintang', jawi: 'بينتڠ',   clueEn: 'Twinkles in the night sky.', clueMs: 'Berkelip di langit malam.' },
+        { word: 'FISH', ms: 'Ikan',    jawi: 'ايكن',    clueEn: 'Swims underwater with fins.', clueMs: 'Berenang di dalam air.' },
+        { word: 'CAKE', ms: 'Kek',     jawi: 'كيك',     clueEn: 'A sweet birthday treat.', clueMs: 'Manisan hari lahir yang lazat.' },
+        { word: 'FROG', ms: 'Katak',   jawi: 'كاتق',    clueEn: 'Green animal that hops.', clueMs: 'Haiwan hijau yang melompat.' },
+        { word: 'BOOK', ms: 'Buku',    jawi: 'بوكو',    clueEn: 'Full of fun stories.', clueMs: 'Penuh dengan cerita menarik.' },
+        { word: 'BIRD', ms: 'Burung',  jawi: 'بوروڠ',   clueEn: 'Has wings and can fly.', clueMs: 'Ada sayap dan boleh terbang.' },
+        { word: 'TREE', ms: 'Pokok',   jawi: 'ڤوكوق',   clueEn: 'Tall plant with green leaves.', clueMs: 'Tumbuhan tinggi berdaun hijau.' },
+        { word: 'MOON', ms: 'Bulan',   jawi: 'بولن',    clueEn: 'Glows softly at night.', clueMs: 'Bercahaya lembut pada waktu malam.' },
+      ],
+      meaning: [
+        { word: 'APPLE', ms: 'Epal',       jawi: 'ايڤل',   clueEn: 'A crunchy red fruit.', clueMs: 'Buah merah yang rangup.' },
+        { word: 'TRAIN', ms: 'Kereta Api', jawi: 'كريتا اڤي', clueEn: 'Rides on railway tracks.', clueMs: 'Bergerak di atas landasan.' },
+        { word: 'HOUSE', ms: 'Rumah',      jawi: 'رومه',   clueEn: 'Where a family lives.', clueMs: 'Tempat tinggal keluarga.' },
+        { word: 'WATER', ms: 'Air',        jawi: 'اءير',   clueEn: 'Clear drink every day.', clueMs: 'Minuman jernih setiap hari.' },
+        { word: 'SMILE', ms: 'Senyum',     jawi: 'سڽوم',   clueEn: 'Your happy face!', clueMs: 'Wajah ceria apabila gembira!' },
+        { word: 'CLOUD', ms: 'Awan',       jawi: 'اون',    clueEn: 'White and fluffy in the sky.', clueMs: 'Putih dan gebu di langit.' },
+        { word: 'CHAIR', ms: 'Kerusi',     jawi: 'كروسي',  clueEn: 'You sit on it at a table.', clueMs: 'Tempat kita duduk di meja.' },
+        { word: 'CLOCK', ms: 'Jam',        jawi: 'جم',     clueEn: 'Tells us what time it is.', clueMs: 'Menunjukkan waktu kepada kita.' },
+      ],
+    };
+
+    // ------------------------------------------------------------------
+    // 4. Persistent Save Vault & SDT Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_pulau_huruf', {
+      schemaVersion: 2,
+      defaults: {
+        coins: 0,
+        totalStars: 0,
+        mode: 'easy',
+        ownedToys: ['crab'],
+        modes: {
+          easy:    { bestStars: 0, plays: 0 },
+          medium:  { bestStars: 0, plays: 0 },
+          meaning: { bestStars: 0, plays: 0 },
+        },
+      },
+      migrations: {
+        1: (old) => ({ ...old, coins: Number(old.coins || 0), ownedToys: ['crab'] }),
+      },
+    });
+    let saved = vault.load().data;
+
+    const meta = DSMetaProgress.createEngine('word_quest', {
+      skillLabels: {
+        easy:    { ms: 'Ejaan 3 Huruf (BI)', en: '3-Letter Words' },
+        medium:  { ms: 'Ejaan 4 Huruf (BI)', en: '4-Letter Words' },
+        meaning: { ms: 'Makna & Ejaan (BI)', en: 'Word Meanings' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 5. DOM References & Game State (8 Chests per Quest)
+    // ------------------------------------------------------------------
+    const ROUNDS_PER_QUEST = 8;
+    const CRITTER_COLORS = ['lc-0', 'lc-1', 'lc-2', 'lc-3', 'lc-4'];
+
+    const el = {
+      fxCanvas: document.getElementById('wq-fx-canvas'),
+      islandLayer: document.getElementById('island-toys-layer'),
+      btnHomeBack: document.getElementById('btn-home-back'),
+      hudCoins: document.getElementById('hud-coins'),
+      hudCoinBadge: document.getElementById('hud-coin-badge'),
+      btnSettings: document.getElementById('btn-settings'),
+      screenCove: document.getElementById('screen-cove'),
+      screenPlay: document.getElementById('screen-play'),
+      btnCoveKancil: document.getElementById('btn-cove-kancil'),
+      btnCoveChest: document.getElementById('btn-cove-chest'),
+      coveCrown: document.getElementById('cove-crown'),
+      playCrown: document.getElementById('play-crown'),
+      lblShopTitle: document.getElementById('lbl-shop-title'),
+      lblShopOwned: document.getElementById('lbl-shop-owned'),
+      shopGrid: document.getElementById('shop-grid'),
+      lblMEasy: document.getElementById('lbl-m-easy'),
+      lblMMed: document.getElementById('lbl-m-med'),
+      lblMHard: document.getElementById('lbl-m-hard'),
+      btnStartQuest: document.getElementById('btn-start-quest'),
+      lblStartQuest: document.getElementById('lbl-start-quest'),
+      wqMapLabel: document.getElementById('wq-map-label'),
+      wqDots: document.getElementById('wq-dots'),
+      wqCloud: document.getElementById('wq-cloud'),
+      wqCloudArt: document.getElementById('wq-cloud-art'),
+      wqCloudClue: document.getElementById('wq-cloud-clue'),
+      wqCloudSub: document.getElementById('wq-cloud-sub'),
+      btnWqSpeak: document.getElementById('btn-wq-speak'),
+      btnPlayKancil: document.getElementById('btn-play-kancil'),
+      wqKancilTip: document.getElementById('wq-kancil-tip'),
+      wqChestWrap: document.getElementById('wq-chest-wrap'),
+      wqChestHalo: document.getElementById('wq-chest-halo'),
+      wqChestImg: document.getElementById('wq-chest-img'),
+      wqSockets: document.getElementById('wq-sockets'),
+      wqCritterSand: document.getElementById('wq-critter-sand'),
+      popCoinsLayer: document.getElementById('pop-coins-layer'),
+      winOverlay: document.getElementById('win-overlay'),
+      winStars: document.getElementById('win-stars'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winShopTip: document.getElementById('win-shop-tip'),
+      btnQuestAgain: document.getElementById('btn-quest-again'),
+      btnBackCove: document.getElementById('btn-back-cove'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+    };
+
+    const fxCtx = el.fxCanvas.getContext('2d');
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const state = {
+      screen: 'cove',
+      deck: [],
+      round: 0,
+      mistakes: 0,
+      earnedThisQuest: 0,
+      filled: [],
+      tiles: [],
+      chestOpened: false,
+      hintTileId: null,
+      snappedOnce: false,
+      drag: null,
+      // 60fps canvas FX entities
+      particles: [],
+      flyingCoins: [],
+      gulls: [
+        { x: 140, y: 82, vx: 22, flap: 0 },
+        { x: 460, y: 110, vx: 16, flap: 2.1 },
+      ],
+      coconuts: [],
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ------------------------------------------------------------------
+    // 6. 60fps Island Ambient Canvas + Explosive Treasure Particles
+    // ------------------------------------------------------------------
+    function resizeFxCanvas() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = window.DSStorageGuard ? DSStorageGuard.getOptimalCanvasDpr() : Math.min(window.devicePixelRatio || 1, 2);
+      el.fxCanvas.width = Math.max(320, Math.floor(w * dpr));
+      el.fxCanvas.height = Math.max(320, Math.floor(h * dpr));
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      fxCtx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = cx + Math.cos(a) * rad;
+        const py = cy + Math.sin(a) * rad;
+        if (i === 0) fxCtx.moveTo(px, py);
+        else fxCtx.lineTo(px, py);
+      }
+      fxCtx.closePath();
+      fxCtx.fillStyle = fill;
+      fxCtx.fill();
+      fxCtx.strokeStyle = '#163a2e';
+      fxCtx.lineWidth = 1.4;
+      fxCtx.stroke();
+    }
+
+    function spawnCanvasBurst(x, y, count = 26) {
+      if (prefersReducedMotion()) return;
+      const cols = ['#ffd166', '#3fbf7f', '#38bdf8', '#f472b6', '#a78bfa', '#ef4444'];
+      for (let i = 0; i < count; i += 1) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 80 + Math.random() * 240;
+        state.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 90,
+          life: 1.25,
+          size: 5 + Math.random() * 7,
+          color: cols[i % cols.length],
+          star: i % 2 === 0,
+        });
+      }
+    }
+
+    function tickFx(now) {
+      const dt = Math.min(0.05, state.lastTime ? (now - state.lastTime) / 1000 : 0.016);
+      state.lastTime = now;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const reduced = prefersReducedMotion();
+
+      fxCtx.clearRect(0, 0, w, h);
+
+      // 1. Shimmering turquoise ocean water sparkles
+      if (!reduced) {
+        for (let i = 0; i < 8; i += 1) {
+          const sx = ((i * 173 + 60) % Math.max(200, w - 80)) + 40;
+          const sy = h * (0.46 + (i % 3) * 0.045);
+          const alpha = 0.22 + 0.45 * Math.max(0, Math.sin(now * 0.004 + i * 1.3));
+          fxCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          fxCtx.beginPath();
+          fxCtx.ellipse(sx, sy, 10 + (i % 3) * 5, 2.2, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+
+        // 2. Gentle gliding tropical seagulls high in the sky
+        fxCtx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        fxCtx.lineWidth = 2.6;
+        fxCtx.lineCap = 'round';
+        state.gulls.forEach((g) => {
+          g.x = (g.x + g.vx * dt) % (w + 80);
+          g.flap += dt * 4.2;
+          const wing = Math.sin(g.flap) * 5;
+          const gx = g.x - 40;
+          fxCtx.beginPath();
+          fxCtx.moveTo(gx - 12, g.y + wing);
+          fxCtx.quadraticCurveTo(gx - 5, g.y - 6, gx, g.y);
+          fxCtx.quadraticCurveTo(gx + 5, g.y - 6, gx + 12, g.y + wing);
+          fxCtx.stroke();
+        });
+      }
+
+      // 3. Interactive falling beach coconuts
+      state.coconuts = state.coconuts.filter((c) => c.life > 0);
+      for (const c of state.coconuts) {
+        c.vy += 540 * dt;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.life -= dt;
+        const sandY = h * 0.82;
+        if (c.y > sandY) {
+          c.y = sandY;
+          c.vy = -Math.abs(c.vy) * 0.52;
+        }
+        fxCtx.fillStyle = '#78350f';
+        fxCtx.strokeStyle = '#3b1905';
+        fxCtx.lineWidth = 2.5;
+        fxCtx.beginPath();
+        fxCtx.arc(c.x, c.y, 12, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.stroke();
+      }
+
+      // 4. Treasure particles & confetti
+      state.particles = state.particles.filter((p) => p.life > 0.02);
+      for (const p of state.particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 240 * dt;
+        p.life -= dt * 1.05;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        if (p.star) drawStar(p.x, p.y, p.size, p.color);
+        else {
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+
+      // 5. Golden coins arcing into Top-Left Coin Jar!
+      state.flyingCoins = state.flyingCoins.filter((fc) => fc.t < 1);
+      for (const fc of state.flyingCoins) {
+        fc.t += dt * 1.75;
+        const ease = 1 - Math.pow(1 - Math.min(1, fc.t), 3);
+        const fx = fc.x + (112 - fc.x) * ease;
+        const fy = fc.y + (36 - fc.y) * ease - Math.sin(ease * Math.PI) * 58;
+        fxCtx.fillStyle = '#fbbf24';
+        fxCtx.strokeStyle = '#78350f';
+        fxCtx.lineWidth = 2.5;
+        fxCtx.beginPath();
+        fxCtx.arc(fx, fy, 14 - ease * 4, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.stroke();
+      }
+
+      if (!document.hidden) state.rafId = requestAnimationFrame(tickFx);
+      else state.rafId = null;
+    }
+
+    function startFxLoop() {
+      state.lastTime = 0;
+      if (!state.rafId) state.rafId = requestAnimationFrame(tickFx);
+    }
+
+    function stopFxLoop() {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Coins, Floating Sparks & Interactive Live Island Toys
+    // ------------------------------------------------------------------
+    function spawnFloatSpark(text, x, y) {
+      if (prefersReducedMotion()) return;
+      const sp = document.createElement('span');
+      sp.className = 'float-spark';
+      sp.textContent = text;
+      sp.style.left = `${x}px`;
+      sp.style.top = `${y}px`;
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 860);
+    }
+
+    function addCoins(amount, fxX, fxY) {
+      saved.coins += amount;
+      saved.totalStars = saved.coins;
+      state.earnedThisQuest += amount;
+      vault.save(saved);
+      el.hudCoins.textContent = String(saved.coins);
+      el.hudCoinBadge.classList.remove('is-bump');
+      void el.hudCoinBadge.offsetWidth;
+      el.hudCoinBadge.classList.add('is-bump');
+      setTimeout(() => el.hudCoinBadge.classList.remove('is-bump'), 220);
+      if (fxX !== undefined && fxY !== undefined) {
+        spawnFloatSpark(`+${amount} `, fxX, fxY);
+        state.flyingCoins.push({ x: fxX, y: fxY, t: 0 });
+      }
+    }
+
+    function playToySound(kind) {
+      if (kind === 'duck') DSAudio.playDuckHorn();
+      else if (kind === 'bell') DSAudio.playBikeBell();
+      else if (kind === 'bus') DSAudio.playBusHorn();
+      else if (kind === 'giggle') DSAudio.playSunGiggle();
+      else if (kind === 'win') DSAudio.playWin();
+      else if (kind === 'coin') DSAudio.playCoin();
+      else DSAudio.playSnap();
+    }
+
+    function renderLiveIslandToys() {
+      const lang = DSI18n.getState().uiLang;
+      el.islandLayer.innerHTML = '';
+
+      const hasCrown = saved.ownedToys.includes('crown');
+      const crownDef = ISLAND_TOYS.find((t) => t.id === 'crown');
+      el.coveCrown.innerHTML = toyImgHTML(crownDef);
+      el.playCrown.innerHTML = toyImgHTML(crownDef);
+      el.coveCrown.classList.toggle('hidden', !hasCrown);
+      el.playCrown.classList.toggle('hidden', !hasCrown);
+
+      for (const toy of ISLAND_TOYS) {
+        if (toy.id === 'crown' || !saved.ownedToys.includes(toy.id)) continue;
+        if (toy.id === 'rainbow') {
+          const rb = document.createElement('div');
+          rb.className = 'island-rainbow';
+          rb.setAttribute('aria-hidden', 'true');
+          rb.innerHTML = toyImgHTML(toy);
+          el.islandLayer.appendChild(rb);
+          continue;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `island-toy ${toy.cls}`;
+        btn.title = lang === 'en' ? toy.en : toy.ms;
+        btn.setAttribute('aria-label', lang === 'en' ? toy.en : toy.ms);
+        btn.innerHTML = toyImgHTML(toy, lang === 'en' ? toy.en : toy.ms);
+        btn.addEventListener('click', (e) => {
+          DSAudio.unlock();
+          playToySound(toy.sound);
+          btn.classList.remove('is-boing');
+          void btn.offsetWidth;
+          btn.classList.add('is-boing');
+          spawnFloatSpark('+1', e.clientX, e.clientY - 14);
+          spawnCanvasBurst(e.clientX, e.clientY, 10);
+        });
+        el.islandLayer.appendChild(btn);
+      }
+    }
+
+    function syncCoveUI() {
+      const lang = DSI18n.getState().uiLang;
+      el.hudCoins.textContent = String(saved.coins);
+      el.lblShopTitle.textContent = DSI18n.t('cove.shopTitle');
+      el.lblShopOwned.textContent = `${saved.ownedToys.length} / ${ISLAND_TOYS.length}`;
+      el.lblStartQuest.textContent = DSI18n.t('cove.play');
+      el.lblMEasy.textContent = DSI18n.t('mode.easy');
+      el.lblMMed.textContent = DSI18n.t('mode.med');
+      el.lblMHard.textContent = DSI18n.t('mode.hard');
+      el.wqKancilTip.textContent = DSI18n.t('play.hintBtn');
+      el.btnQuestAgain.textContent = DSI18n.t('win.again');
+      el.btnBackCove.textContent = DSI18n.t('win.cove');
+
+      el.shopGrid.innerHTML = '';
+      for (const toy of ISLAND_TOYS) {
+        const owned = toy.price === 0 || saved.ownedToys.includes(toy.id);
+        const canBuy = !owned && saved.coins >= toy.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shop-toy-btn' + (owned ? ' is-owned' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.title = lang === 'en' ? toy.en : toy.ms;
+        btn.setAttribute('aria-label', lang === 'en' ? toy.en : toy.ms);
+        btn.innerHTML =
+          toyImgHTML(toy, lang === 'en' ? toy.en : toy.ms) +
+          (owned ? '<span class="owned-check">Aktif</span>' : `<span class="price-pill">${toy.price}</span>`);
+        btn.addEventListener('click', (e) => {
+          DSAudio.unlock();
+          const label = lang === 'en' ? toy.en : toy.ms;
+          if (owned) {
+            playToySound(toy.sound);
+            spawnFloatSpark('+1', e.clientX, e.clientY - 12);
+            return;
+          }
+          if (saved.coins >= toy.price) {
+            saved.coins -= toy.price;
+            saved.totalStars = saved.coins;
+            saved.ownedToys.push(toy.id);
+            vault.save(saved);
+            DSAudio.playWin();
+            spawnFloatSpark('+1', e.clientX, e.clientY - 16);
+            spawnCanvasBurst(e.clientX, e.clientY, 22);
+            DSAudio.showCaption(DSI18n.t('shop.bought', { label }));
+            syncCoveUI();
+          } else {
+            DSAudio.playBoing();
+            DSAudio.showCaption(DSI18n.t('shop.needMore', { price: toy.price, label }));
+          }
+        });
+        el.shopGrid.appendChild(btn);
+      }
+
+      document.querySelectorAll('.wq-mode-pill').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.mode === saved.mode))
+      );
+
+      renderLiveIslandToys();
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Living Letter-Critter Gameplay (Drag + Tap + Keyboard A-Z!)
+    // ------------------------------------------------------------------
+    function showScreen(name) {
+      state.screen = name;
+      el.screenCove.classList.toggle('hidden', name !== 'cove');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      document.getElementById('ico-home').classList.toggle('hidden', name === 'play'); document.getElementById('lbl-back').classList.toggle('hidden', name !== 'play');
+      el.btnHomeBack.setAttribute('aria-label', name === 'play' ? 'Kembali ke Pulau' : 'Kotak Cilik S.A.I');
+      if (name === 'cove') syncCoveUI();
+    }
+
+    function renderDots() {
+      el.wqMapLabel.textContent = DSI18n.t('play.map', {
+        n: Math.min(ROUNDS_PER_QUEST, state.round + 1),
+        total: ROUNDS_PER_QUEST,
+      });
+      el.wqDots.innerHTML = '';
+      for (let i = 0; i < ROUNDS_PER_QUEST; i += 1) {
+        const d = document.createElement('span');
+        d.className = 'wq-dot' + (i < state.round ? ' is-done' : '');
+        el.wqDots.appendChild(d);
+      }
+    }
+
+    function nextNeededIndex() {
+      return state.filled.findIndex((x) => !x);
+    }
+
+    function speakTargetWord() {
+      const item = state.deck[state.round];
+      if (!item) return;
+      DSAudio.speak(item.word, 'en', item.jawi);
+    }
+
+    function updateCloudSub() {
+      const item = state.deck[state.round];
+      if (!item) return;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      const lang = DSI18n.getState().uiLang;
+      el.wqCloudClue.textContent = lang === 'en' ? item.clueEn : item.clueMs;
+      if (lang === 'ms') {
+        el.wqCloudSub.innerHTML =
+          `<span>${item.ms}</span>` +
+          (jawiOn ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub" style="color:#0b4f3c;">${item.jawi}</bdi>` : '');
+      } else {
+        el.wqCloudSub.innerHTML = jawiOn
+          ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub" style="color:#0b4f3c;">${item.jawi}</bdi>`
+          : '';
+      }
+    }
+
+    function renderPlayRound() {
+      const item = state.deck[state.round];
+      if (!item) return;
+      state.chestOpened = false;
+      state.hintTileId = null;
+      state.filled = Array(item.word.length).fill(null);
+
+      let letters = shuffle(item.word.split(''));
+      if (letters.join('') === item.word) letters.reverse();
+      state.tiles = letters.map((ch, idx) => ({
+        id: idx,
+        ch,
+        used: false,
+        colorCls: CRITTER_COLORS[idx % CRITTER_COLORS.length],
+      }));
+
+      el.wqChestImg.src = './assets/chest-closed.webp';
+      el.wqChestWrap.classList.remove('is-open');
+      el.wqChestHalo.style.opacity = '0';
+      el.popCoinsLayer.innerHTML = '';
+      el.wqCloudArt.innerHTML = WORD_ART[item.word] || WORD_ART.STAR;
+      updateCloudSub();
+
+      renderDots();
+      renderSockets();
+      renderCritters();
+      setTimeout(speakTargetWord, 280);
+    }
+
+    function renderSockets() {
+      const item = state.deck[state.round];
+      if (!item) return;
+      const nextIdx = nextNeededIndex();
+      el.wqSockets.innerHTML = '';
+      item.word.split('').forEach((expectedCh, idx) => {
+        const slot = document.createElement('div');
+        const filledCh = state.filled[idx];
+        // Progressive scaffold:
+        //  - Easy (3 Letters): ghost letter shadow shown in every slot
+        //  - Medium (4 Letters): ghost letter on 1st slot, mystery keyhole "?" on rest
+        //  - Meaning (Word Meanings): mystery keyhole "?" unless hint/filled
+        const showGhost =
+          saved.mode === 'easy' ||
+          (saved.mode === 'medium' && idx === 0);
+        slot.className =
+          'wq-socket' +
+          (filledCh ? ' is-filled' : idx === nextIdx ? ' is-next' : '') +
+          (!filledCh && !showGhost ? ' is-mystery' : '');
+        slot.dataset.slotIndex = String(idx);
+        slot.textContent = filledCh || (showGhost ? expectedCh : '?');
+        el.wqSockets.appendChild(slot);
+      });
+    }
+
+    function renderCritters() {
+      const item = state.deck[state.round];
+      const nextIdx = nextNeededIndex();
+      const firstDemoNeeded = !state.snappedOnce && state.round === 0 && nextIdx === 0 ? item?.word[0] : null;
+      let demoPlaced = false;
+
+      el.wqCritterSand.innerHTML = '';
+      state.tiles.forEach((tile) => {
+        const btn = document.createElement('div');
+        const isDemoTarget = !demoPlaced && !tile.used && firstDemoNeeded && tile.ch === firstDemoNeeded;
+        if (isDemoTarget) demoPlaced = true;
+
+        btn.className =
+          `letter-critter ${tile.colorCls}` +
+          (tile.used ? ' is-used' : '') +
+          (state.hintTileId === tile.id || isDemoTarget ? ' is-hint' : '');
+        btn.setAttribute('role', 'button');
+        btn.setAttribute('tabindex', tile.used ? '-1' : '0');
+        btn.setAttribute('aria-label', tile.ch);
+        btn.dataset.tileId = String(tile.id);
+        btn.innerHTML = `
+          <span class="critter-eyes" aria-hidden="true"><span class="critter-eye"></span><span class="critter-eye"></span></span>
+          <span class="critter-cheeks" aria-hidden="true"><span></span><span></span></span>
+          <span class="critter-char">${tile.ch}</span>
+          <span class="critter-feet" aria-hidden="true"><span></span><span></span></span>
+          ${isDemoTarget ? '<span class="demo-hand-cue" aria-hidden="true"><img class="wq-ui-ico wq-ui-ico-lg" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt=""></span>' : ''}
+        `;
+        attachCritterInteraction(btn, tile);
+        el.wqCritterSand.appendChild(btn);
+      });
+    }
+
+    function snapLetterIntoSlot(tile, slotIdx, fxX, fxY) {
+      tile.used = true;
+      state.snappedOnce = true;
+      state.filled[slotIdx] = tile.ch;
+      state.hintTileId = null;
+
+      const filledCount = state.filled.filter(Boolean).length;
+      const ratio = filledCount / state.filled.length;
+
+      // Padlock unlock juice: chest shakes & glows brighter with EVERY letter snapped!
+      el.wqChestWrap.classList.remove('is-click');
+      void el.wqChestWrap.offsetWidth;
+      el.wqChestWrap.classList.add('is-click');
+      el.wqChestHalo.style.opacity = String((ratio * 0.72).toFixed(2));
+
+      DSAudio.playCombo(filledCount);
+      DSAudio.speak(tile.ch.toLowerCase(), 'en');
+      spawnFloatSpark('+1', fxX, fxY);
+      spawnCanvasBurst(fxX, fxY, 10);
+      renderSockets();
+      renderCritters();
+
+      if (state.filled.every(Boolean)) {
+        openCurrentChest();
+      }
+    }
+
+    function attachCritterInteraction(node, tile) {
+      let startX = 0;
+      let startY = 0;
+      let moved = false;
+
+      node.addEventListener('pointerdown', (e) => {
+        if (tile.used || state.chestOpened) return;
+        DSAudio.unlock();
+        DSAudio.playSnap();
+        e.preventDefault();
+        node.setPointerCapture(e.pointerId);
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
+        const rect = node.getBoundingClientRect();
+        state.drag = { tile, node, offX: e.clientX - rect.left, offY: e.clientY - rect.top, pointerId: e.pointerId };
+      });
+
+      node.addEventListener('pointermove', (e) => {
+        if (!state.drag || state.drag.node !== node) return;
+        if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 9) {
+          moved = true;
+          node.classList.add('is-dragging');
+        }
+        if (moved) {
+          node.style.left = `${e.clientX - state.drag.offX}px`;
+          node.style.top = `${e.clientY - state.drag.offY}px`;
+          el.wqSockets.querySelectorAll('.wq-socket').forEach((s) => s.classList.remove('is-hover'));
+          const hitSlot = findMatchingSocketAt(e.clientX, e.clientY, tile.ch);
+          if (hitSlot) hitSlot.classList.add('is-hover');
+        }
+      });
+
+      const endPointer = (e) => {
+        if (!state.drag || state.drag.node !== node) return;
+        const item = state.deck[state.round];
+        el.wqSockets.querySelectorAll('.wq-socket').forEach((s) => s.classList.remove('is-hover'));
+        node.classList.remove('is-dragging');
+        node.style.left = '';
+        node.style.top = '';
+        state.drag = null;
+
+        if (moved) {
+          const hitSlot = findMatchingSocketAt(e.clientX, e.clientY, tile.ch);
+          if (hitSlot) {
+            snapLetterIntoSlot(tile, Number(hitSlot.dataset.slotIndex), e.clientX, e.clientY);
+            return;
+          }
+          const socketsRect = el.wqSockets.getBoundingClientRect();
+          if (e.clientY <= socketsRect.bottom + 46) {
+            const anyIdx = item.word.split('').findIndex((ch, idx) => ch === tile.ch && !state.filled[idx]);
+            if (anyIdx !== -1) {
+              snapLetterIntoSlot(tile, anyIdx, e.clientX, e.clientY);
+              return;
+            }
+          }
+          state.mistakes += 1;
+          meta.recordSkillAttempt(saved.mode, false);
+          DSAudio.playBoing();
+          node.classList.add('is-boing');
+          highlightNextCritter();
+          setTimeout(() => node.classList.remove('is-boing'), 420);
+        } else {
+          // 1-Tap mode: snaps cleanly into the NEXT needed socket if matching
+          const nextIdx = nextNeededIndex();
+          if (nextIdx !== -1 && item.word[nextIdx] === tile.ch) {
+            const rect = el.wqSockets.children[nextIdx].getBoundingClientRect();
+            snapLetterIntoSlot(tile, nextIdx, rect.left + rect.width / 2, rect.top);
+          } else {
+            state.mistakes += 1;
+            meta.recordSkillAttempt(saved.mode, false);
+            DSAudio.playBoing();
+            node.classList.add('is-boing');
+            highlightNextCritter();
+            setTimeout(() => node.classList.remove('is-boing'), 420);
+          }
+        }
+      };
+
+      node.addEventListener('pointerup', endPointer);
+      node.addEventListener('pointercancel', endPointer);
+    }
+
+    function findMatchingSocketAt(x, y, ch) {
+      const item = state.deck[state.round];
+      for (const slot of el.wqSockets.querySelectorAll('.wq-socket')) {
+        const idx = Number(slot.dataset.slotIndex);
+        if (state.filled[idx] || item.word[idx] !== ch) continue;
+        const r = slot.getBoundingClientRect();
+        if (x >= r.left - 24 && x <= r.right + 24 && y >= r.top - 24 && y <= r.bottom + 24) {
+          return slot;
+        }
+      }
+      return null;
+    }
+
+    function highlightNextCritter() {
+      const item = state.deck[state.round];
+      const nextIdx = nextNeededIndex();
+      if (!item || nextIdx === -1) return;
+      const neededCh = item.word[nextIdx];
+      const targetTile = state.tiles.find((t) => !t.used && t.ch === neededCh);
+      if (targetTile) {
+        state.hintTileId = targetTile.id;
+        renderCritters();
+      }
+    }
+
+    function openCurrentChest() {
+      state.chestOpened = true;
+      meta.recordSkillAttempt(saved.mode, true);
+      const item = state.deck[state.round];
+      el.wqChestImg.src = './assets/chest-open.webp';
+      el.wqChestWrap.classList.add('is-open');
+      el.wqChestHalo.style.opacity = '1';
+      el.wqCloud.classList.add('is-pop');
+      setTimeout(() => el.wqCloud.classList.remove('is-pop'), 420);
+
+      const chestRect = el.wqChestWrap.getBoundingClientRect();
+      const cx = chestRect.left + chestRect.width / 2;
+      const cy = chestRect.top + chestRect.height * 0.35;
+      DSAudio.playWin();
+      spawnCanvasBurst(cx, cy, 36);
+      addCoins(6, cx, cy);
+      setTimeout(() => DSAudio.speak(item.word, 'en', item.jawi), 200);
+
+      // Burst 4 Tappable Bonus Gold Coins out of the Open Chest!
+      el.popCoinsLayer.innerHTML = '';
+      const coinNodes = [];
+      for (let i = 0; i < 4; i += 1) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pop-coin-btn';
+        btn.setAttribute('aria-label', 'Kumpul syiling emas');
+        btn.innerHTML = '<img src="../../shared/assets/ui-coin.webp" width="128" height="127" decoding="async" alt="" style="width:30px;height:30px;object-fit:contain;display:block;">';
+        const spreadX = chestRect.left + chestRect.width * (0.08 + i * 0.28) + (Math.random() * 22 - 11);
+        const spreadY = Math.max(125, chestRect.top - 34 + (i % 2 === 0 ? -18 : 14));
+        btn.style.left = `${Math.min(window.innerWidth - 44, Math.max(44, spreadX))}px`;
+        btn.style.top = `${spreadY}px`;
+        btn.dataset.collected = '0';
+        btn.addEventListener('click', (e) => {
+          if (btn.dataset.collected === '1') return;
+          btn.dataset.collected = '1';
+          DSAudio.playCoin();
+          spawnCanvasBurst(e.clientX, e.clientY, 10);
+          addCoins(1, e.clientX, e.clientY);
+          btn.remove();
+        });
+        el.popCoinsLayer.appendChild(btn);
+        coinNodes.push(btn);
+      }
+
+      setTimeout(() => {
+        if (state.screen !== 'play') return;
+        let remaining = 0;
+        coinNodes.forEach((n) => {
+          if (n.dataset.collected === '0') {
+            n.dataset.collected = '1';
+            remaining += 1;
+            n.remove();
+          }
+        });
+        if (remaining > 0) {
+          DSAudio.playCoin();
+          addCoins(remaining, cx, cy);
+        }
+
+        state.round += 1;
+        renderDots();
+        if (state.round >= ROUNDS_PER_QUEST) {
+          finishQuest();
+        } else {
+          renderPlayRound();
+        }
+      }, 2100);
+    }
+
+    function startQuest() {
+      DSAudio.unlock();
+      DSAudio.playBoost(2);
+      const pool = QUESTS[saved.mode] || QUESTS.easy;
+      state.deck = shuffle(pool).slice(0, ROUNDS_PER_QUEST);
+      state.round = 0;
+      state.mistakes = 0;
+      state.earnedThisQuest = 0;
+      el.winOverlay.classList.add('hidden');
+      showScreen('play');
+      renderPlayRound();
+    }
+
+    function finishQuest() {
+      addCoins(10);
+      const starRating = state.mistakes <= 2 ? 3 : state.mistakes <= 5 ? 2 : 1;
+      const m = saved.modes[saved.mode];
+      m.bestStars = Math.max(Number(m.bestStars || 0), starRating);
+      m.plays = (m.plays || 0) + 1;
+      vault.save(saved);
+
+      const roundMeta = meta.recordRoundComplete();
+      DSAudio.playWin();
+      spawnCanvasBurst(window.innerWidth * 0.5, window.innerHeight * 0.38, 46);
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Explorer' : 'Kancil');
+      el.winStars.innerHTML = '<img class="wq-ui-ico wq-ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt=""> ' + '<img class="wq-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""> '.repeat(starRating);
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: state.earnedThisQuest });
+
+      const canAffordToy = ISLAND_TOYS.some((t) => !saved.ownedToys.includes(t.id) && saved.coins >= t.price);
+      if (canAffordToy) {
+        el.winShopTip.textContent = DSI18n.t('win.canBuy');
+        el.winShopTip.classList.remove('hidden');
+      } else {
+        el.winShopTip.classList.add('hidden');
+      }
+      el.winOverlay.classList.remove('hidden');
+
+      if (roundMeta.shouldSuggestBreak) {
+        setTimeout(() => {
+          if (state.screen !== 'play') return;
+          meta.showBreakModal({
+            lang,
+            onRest: () => showScreen('cove'),
+            onContinue: () => {},
+          });
+        }, 1600);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. Interactive Beach Hotspots, Keyboard Spelling & Gated Parent Modal
+    // ------------------------------------------------------------------
+    document.getElementById('hs-sun').addEventListener('click', (e) => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      spawnFloatSpark('+1', e.clientX, e.clientY);
+      spawnCanvasBurst(e.clientX, e.clientY, 16);
+    });
+    ['hs-palm-l', 'hs-palm-r'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        DSAudio.unlock();
+        DSAudio.playBoing();
+        state.coconuts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 60, vy: -90, life: 1.9 });
+      });
+    });
+    document.getElementById('hs-wave').addEventListener('click', (e) => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      spawnFloatSpark('+1', e.clientX, e.clientY);
+      spawnCanvasBurst(e.clientX, e.clientY, 12);
+    });
+
+    // Guarded Chromebook A-Z typing support!
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.getElementById('ds-parent-gate-modal')) return;
+      if (state.screen !== 'play' || state.chestOpened) return;
+      const ch = e.key.toUpperCase();
+      if (/^[A-Z]$/.test(ch)) {
+        const item = state.deck[state.round];
+        const nextIdx = nextNeededIndex();
+        if (!item || nextIdx === -1) return;
+        const matchTile = state.tiles.find((t) => !t.used && t.ch === ch);
+        if (!matchTile) return;
+        if (item.word[nextIdx] === ch) {
+          const rect = el.wqSockets.children[nextIdx].getBoundingClientRect();
+          snapLetterIntoSlot(matchTile, nextIdx, rect.left + rect.width / 2, rect.top);
+        } else {
+          DSAudio.playBoing();
+          highlightNextCritter();
+        }
+      }
+    });
+
+    el.btnCoveKancil.addEventListener('click', (e) => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnCoveKancil.classList.remove('is-hop');
+      void el.btnCoveKancil.offsetWidth;
+      el.btnCoveKancil.classList.add('is-hop');
+      spawnFloatSpark('+1', e.clientX, e.clientY - 24);
+    });
+    el.btnCoveChest.addEventListener('click', (e) => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnCoveChest.classList.remove('is-hop');
+      void el.btnCoveChest.offsetWidth;
+      el.btnCoveChest.classList.add('is-hop');
+      spawnFloatSpark('+1', e.clientX, e.clientY - 20);
+    });
+    el.btnPlayKancil.addEventListener('click', (e) => {
+      DSAudio.unlock();
+      DSAudio.playHint();
+      highlightNextCritter();
+      speakTargetWord();
+      spawnFloatSpark('+1', e.clientX, e.clientY - 24);
+    });
+
+    el.wqCloud.addEventListener('click', () => { DSAudio.unlock(); speakTargetWord(); });
+    el.btnWqSpeak.addEventListener('click', (e) => { e.stopPropagation(); DSAudio.unlock(); speakTargetWord(); });
+
+    document.querySelectorAll('.wq-mode-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        DSAudio.unlock();
+        DSAudio.playSnap();
+        saved.mode = btn.dataset.mode;
+        vault.save(saved);
+        syncCoveUI();
+      });
+    });
+
+    el.btnStartQuest.addEventListener('click', startQuest);
+    el.btnQuestAgain.addEventListener('click', startQuest);
+    el.btnBackCove.addEventListener('click', () => { DSAudio.playSnap(); showScreen('cove'); });
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (state.screen === 'play') showScreen('cove');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => {
+          syncParentDrawer();
+          el.parentDialog.showModal();
+        },
+      });
+    });
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncCoveUI();
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('cove');
+        syncCoveUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+    });
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopFxLoop, startFxLoop);
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncCoveUI();
+      if (state.screen === 'play') {
+        renderDots();
+        updateCloudSub();
+      }
+    });
+    window.addEventListener('resize', resizeFxCanvas);
+
+    // Boot
+    resizeFxCanvas();
+    startFxLoop();
+    DSI18n.applyDOM();
+    syncCoveUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('pulau-huruf-kapten', 'Pulau Huruf Kapten', 'Captain Letter Cove');</script>
+</body>
+</html>

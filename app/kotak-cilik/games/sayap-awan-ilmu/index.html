@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sayap Awan Ilmu — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Sayap Awan Ilmu — Kembara Langit Kancil (Side-Scrolling Sky Adventure)
+       100% Bespoke Nano Banana 3 WebP Art — ZERO Emojis, ZERO Stickers!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #1d86c7;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .ti-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #1d86c7 url("./assets/bg-sky-world.webp") center center / cover no-repeat;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .ti-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 40;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .ti-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .ti-sq-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: 3px solid #163a2e;
+      font-size: 1.44rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .ti-sq-btn:active { transform: translateY(4px); }
+    .ti-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .ti-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+    .ti-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .ti-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .ti-star-badge {
+      min-height: 50px;
+      padding: 6px 15px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.28rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .ti-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: GARAJ LANGIT KANCIL ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      background: linear-gradient(180deg, #0b5c44 0%, #063829 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 20px 8px;
+      box-shadow: 0 6px 0 #042219, 0 12px 22px rgba(0, 0, 0, 0.3);
+      color: #fef08a;
+      font-size: clamp(1rem, 2.2vw, 1.42rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.9fr) minmax(320px, 1.25fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+      padding: 10px;
+    }
+
+    .plane-hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 16px 20px rgba(7, 45, 78, 0.42));
+      animation: planeHover 2.8s ease-in-out infinite;
+    }
+    .plane-hero-btn.is-swoop { animation: planeSwoop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .plane-hero-btn img {
+      display: block;
+      width: clamp(195px, 26vw, 275px);
+      height: auto;
+      max-height: 235px;
+      object-fit: contain;
+    }
+
+    @keyframes planeHover {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes planeSwoop {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(18px, -22px) rotate(-10deg) scale(1.08); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    .hub-tap-hint {
+      margin-top: 12px;
+      background: rgba(255, 253, 245, 0.94);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hub-panel {
+      background: rgba(255, 252, 240, 0.95);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 15px 17px 17px;
+      box-shadow: 0 9px 0 #0b3c2d, 0 18px 34px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0e4a38;
+      gap: 8px;
+    }
+    .tray-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .plane-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .plane-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 94px;
+      transition: transform 0.12s ease;
+    }
+    .plane-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .plane-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .plane-card.is-locked img.pl-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .plane-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .plane-card img.pl-thumb { width: 58px; height: 44px; object-fit: contain; display: block; }
+    .pl-name { font-size: 0.72rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.1; }
+    .pl-price {
+      font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .plane-card.is-equipped .pl-price { background: #15803d; color: #ffffff; }
+    .plane-card.is-owned:not(.is-equipped) .pl-price { background: #e2e8f0; color: #163a2e; }
+
+    .topic-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .topic-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 16px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+      transition: transform 0.12s ease;
+    }
+    .topic-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .topic-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .topic-pill img { width: 38px; height: 38px; object-fit: contain; display: block; }
+    .topic-pill .tp-tt { font-size: 0.79rem; font-weight: 900; text-align: center; line-height: 1.12; }
+    .topic-pill .tp-sb { font-size: 0.67rem; font-weight: 700; color: #0e6b4f; }
+
+    .btn-start-fly {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.18rem, 2.4vw, 1.46rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-fly:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: LIVE SIDE-SCROLLING SKY FLIGHT ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      overflow: hidden;
+    }
+
+    #sky-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 10;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Compact Top Flight Route Bar */
+    .flight-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(6, 46, 33, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.78);
+      border-radius: 999px;
+      padding: 5px 14px 5px 10px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.26);
+      pointer-events: none;
+    }
+    .flight-track {
+      width: clamp(90px, 16vw, 165px);
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .flight-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4ade80 0%, #fde047 100%);
+      transition: width 0.3s ease;
+    }
+    .flight-lbl {
+      color: #fef9c3;
+      font-size: 0.88rem;
+      font-weight: 900;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .streak-pill {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 2px solid #163a2e;
+      border-radius: 999px;
+      padding: 1px 9px;
+      color: #163a2e;
+      font-size: 0.8rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Celebratory Easter-Egg Aerobatic Stunt Banner (Top-Center, Never Covers Plane!) */
+    .stunt-banner {
+      position: absolute;
+      top: calc(66px + var(--ds-safe-top));
+      left: 50%;
+      transform: translate(-50%, -14px) scale(0.88);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 36;
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(180, 83, 9, 0.9) 50%, rgba(6, 78, 59, 0.88) 100%);
+      border: 3px solid #fde047;
+      border-radius: 999px;
+      padding: 7px 20px;
+      color: #fef9c3;
+      font-size: clamp(0.95rem, 2.2vw, 1.24rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .stunt-banner.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Translucent Emerald-Gold Sky Radio Question Ribbon (Never Blocks Flight Lanes!) */
+    .radio-ribbon {
+      position: absolute;
+      top: calc(64px + var(--ds-safe-top));
+      left: 50%;
+      transform: translate(-50%, -18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 35;
+      max-width: min(740px, calc(100vw - 24px));
+      background: rgba(6, 46, 33, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid rgba(253, 224, 71, 0.88);
+      border-radius: 22px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: 0 8px 22px rgba(4, 30, 22, 0.34);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .radio-ribbon.is-active {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .btn-speak-radio {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2.5px solid #163a2e;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 3px 0 #9a6700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak-radio:active { transform: translateY(2px); }
+    .radio-tag {
+      background: #fde047;
+      color: #163a2e;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .radio-text {
+      color: #ffffff;
+      font-size: clamp(0.94rem, 2.05vw, 1.18rem);
+      font-weight: 800;
+      line-height: 1.24;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Translucent Crystal-Cyan Sky Gate Labels Overlaid Over the 3 Altitude Rings (Zero Quiz Box!) */
+    .gates-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      pointer-events: none;
+    }
+
+    .sky-gate-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 10px;
+      min-width: clamp(176px, 24vw, 248px);
+      min-height: 68px;
+      border-radius: 999px;
+      background: rgba(224, 247, 255, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3.5px solid rgba(56, 189, 248, 0.92);
+      box-shadow: 0 6px 0 rgba(12, 74, 110, 0.55), 0 10px 22px rgba(7, 45, 78, 0.26);
+      cursor: pointer;
+      font-family: inherit;
+      color: #082f49;
+      transition: transform 0.14s ease, opacity 0.25s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .sky-gate-btn:hover {
+      background: rgba(254, 249, 195, 0.88);
+      border-color: #f59e0b;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+    .sky-gate-btn:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+    .sky-gate-btn.is-nudge {
+      border-color: #fde047;
+      box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.6), 0 6px 0 rgba(12, 74, 110, 0.55);
+    }
+    .sky-gate-btn.is-correct {
+      background: rgba(187, 247, 208, 0.94);
+      border-color: #16a34a;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.28);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .sky-gate-btn.is-wrong {
+      opacity: 0.24;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.86);
+    }
+    .sky-gate-btn.is-hidden-gate {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.82);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .gate-ring-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .gate-ring-bg {
+      position: absolute;
+      inset: -6px;
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .gate-ico {
+      position: relative;
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+    }
+    .gate-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 1px;
+    }
+    .gate-lbl {
+      font-size: clamp(0.88rem, 1.7vw, 1.06rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #082f49;
+    }
+    .gate-jawi {
+      font-size: 0.88rem;
+      color: #0e6b4f;
+      line-height: 1.05;
+    }
+
+    /* Soft Bottom Sky Tip Pill */
+    .sky-tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(14px + var(--ds-safe-bottom));
+      transform: translateX(-50%);
+      z-index: 33;
+      background: rgba(6, 46, 33, 0.72);
+      backdrop-filter: blur(6px);
+      border: 2.5px solid rgba(253, 224, 71, 0.75);
+      border-radius: 999px;
+      padding: 6px 16px;
+      color: #fef9c3;
+      font-size: clamp(0.8rem, 1.6vw, 0.94rem);
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.25s ease;
+    }
+    .sky-tip.is-toast-good {
+      background: rgba(21, 128, 61, 0.92);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+    .sky-tip.is-toast-soft {
+      background: rgba(180, 83, 9, 0.92);
+      border-color: #fde68a;
+      color: #ffffff;
+    }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(7, 36, 66, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .win-card {
+      width: min(470px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-plane { width: 158px; height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22)); }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(7, 36, 66, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title {
+      font-size: 0.8rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px;
+    }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 150px; padding: 4px; }
+      .plane-hero-btn img { width: 162px; }
+      .hub-sign { font-size: 0.95rem; padding: 5px 14px; }
+      .plane-tray { gap: 6px; }
+      .plane-card { min-height: 84px; padding: 5px 4px; }
+      .plane-card img.pl-thumb { width: 46px; height: 36px; }
+      .radio-ribbon { top: calc(66px + var(--ds-safe-top)); padding: 6px 12px 6px 8px; }
+      .radio-tag { display: none; }
+      .sky-gate-btn { min-width: 156px; min-height: 58px; padding: 6px 12px 6px 7px; gap: 7px; }
+      .gate-ring-wrap { width: 48px; height: 48px; }
+      .gate-ring-bg { width: 58px; height: 58px; inset: -5px; }
+      .gate-ico { width: 38px; height: 38px; }
+      .sky-tip { max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ti-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="ti-hud">
+      <div class="ti-hud-group">
+        <button type="button" class="ti-sq-btn ti-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="ti-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="ti-hud-group">
+        <button type="button" class="ti-sq-btn ti-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: GARAJ LANGIT KANCIL ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Garaj Langit Sayap Awan Ilmu">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/ic-globe.webp" width="121" height="176" decoding="async" alt="">
+        <span id="lbl-hub-sign">SAYAP AWAN ILMU · KEMBARA LANGIT</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <button type="button" class="plane-hero-btn" id="btn-plane-hero" aria-label="Sentuh Pesawat Kancil">
+            <img id="img-plane-hero" src="./assets/plane-prop.webp" width="260" height="186" decoding="async" alt="Pesawat Kancil">
+          </button>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh pesawat untuk pecutan udara!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-plane-shop">Garaj Pesawat Langit</span>
+            </span>
+            <span id="lbl-plane-active">Pesawat Kancil</span>
+          </div>
+          <div class="plane-tray" id="plane-tray" role="group" aria-label="Pilih Pesawat"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="./assets/prop-skystar.webp" width="250" height="171" decoding="async" alt="">
+              <span id="lbl-topic-title">Pilih Laluan Ilmu (8 Destinasi)</span>
+            </span>
+            <span id="lbl-flights-won">0 Penerbangan</span>
+          </div>
+          <div class="topic-picker" id="topic-picker" role="group" aria-label="Pilih Topik Penerbangan"></div>
+
+          <button type="button" class="btn-start-fly" id="btn-start-fly">
+            <img id="img-start-plane" class="ui-ico ui-ico-lg" src="./assets/plane-prop.webp" width="260" height="186" decoding="async" alt="">
+            <span id="lbl-start-fly">MULA TERBANG!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LIVE SIDE-SCROLLING SKY FLIGHT ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Pengembaraan Sayap Awan Ilmu">
+      <canvas id="sky-canvas"></canvas>
+
+      <!-- Compact Top Route Progress Bar -->
+      <div class="flight-bar" aria-label="Kemajuan Penerbangan">
+        <img class="ui-ico ui-ico-sm" src="./assets/prop-skystar.webp" width="250" height="171" decoding="async" alt="">
+        <div class="flight-track"><div class="flight-fill" id="flight-fill"></div></div>
+        <span class="flight-lbl" id="flight-lbl">Destinasi 1 / 8</span>
+        <span class="streak-pill hidden" id="streak-pill">x2</span>
+      </div>
+
+      <!-- Secret Streak Aerobatic Banner -->
+      <div class="stunt-banner" id="stunt-banner" aria-live="polite">AKSI RAHSIA! GELUNG BESAR!</div>
+
+      <!-- Translucent Emerald-Gold Sky Radio Cue Ribbon -->
+      <div class="radio-ribbon" id="radio-ribbon">
+        <button type="button" class="btn-speak-radio" id="btn-speak-radio" aria-label="Dengar soalan">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt="">
+        </button>
+        <span class="radio-tag" id="radio-tag">RADIO LANGIT</span>
+        <div class="radio-text" id="radio-text">Siapakah yang merawat orang sakit di hospital?</div>
+      </div>
+
+      <!-- 3 Floating Crystal-Cyan Sky-Ring Gates (Positioned dynamically in 3 Altitude Lanes) -->
+      <div class="gates-layer" id="gates-layer" role="group" aria-label="Gelang Awan Destinasi"></div>
+
+      <!-- Bottom Interactive Flight Tip / Toast -->
+      <div class="sky-tip" id="sky-tip" aria-live="polite">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+        <span id="sky-tip-text">Sentuh gelang awan atau seret pesawat ke atas &amp; bawah!</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== FLIGHT LANDING WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <img class="win-plane" id="win-plane-img" src="./assets/plane-prop.webp" width="260" height="186" decoding="async" alt="Pesawat Juara">
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Penerbangan Selamat Tiba!</h2>
+      <p class="win-sub" id="win-sub">+60 bintang langit terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-fly-again" style="flex:1;min-width:152px;">TERBANG LAGI</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">GARAJ LANGIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':      { ms: 'SAYAP AWAN ILMU · KEMBARA LANGIT', en: 'SKY WINGS · CLOUD ADVENTURE', jawi: 'سايڤ اون علمو' },
+      'hub.hint':      { ms: 'Sentuh pesawat untuk pecutan udara!', en: 'Tap your aircraft for a sky zoom!', jawi: '' },
+      'hub.shop':      { ms: 'Garaj Pesawat Langit', en: 'Sky Hangar Garage', jawi: '' },
+      'hub.topics':    { ms: 'Pilih Laluan Ilmu (8 Destinasi)', en: 'Choose Flight Route (8 Stops)', jawi: '' },
+      'hub.flights':   { ms: '{n} Penerbangan', en: '{n} Flights', jawi: '' },
+      'hub.play':      { ms: 'MULA TERBANG!', en: 'TAKE OFF!', jawi: 'مولا تربڠ' },
+      'hub.bought':    { ms: 'Pesawat baharu dibuka: {label}!', en: 'Unlocked new aircraft: {label}!', jawi: '' },
+      'hub.needMore':  { ms: 'Perlukan {price} bintang untuk buka {label}. Teruskan terbang!', en: 'Need {price} stars for {label}. Keep flying!', jawi: '' },
+      'play.dest':     { ms: 'Destinasi {n} / {total}', en: 'Stop {n} / {total}', jawi: '' },
+      'play.radio':    { ms: 'RADIO LANGIT', en: 'SKY RADIO', jawi: '' },
+      'play.tip':      { ms: 'Sentuh gelang awan atau seret pesawat untuk kutip bintang!', en: 'Tap a sky ring or steer your plane to collect stars!', jawi: '' },
+      'play.good':      { ms: 'Tepat sekali! {ans} — pesawat terus meluncur!', en: 'Spot on! {ans} — turbo boost ahead!', jawi: '' },
+      'play.bounce':    { ms: 'Awan lembut melantun! Cuba terbang ke gelang jawapan lain!', en: 'Bouncy cloud! Try flying into another sky ring!', jawi: '' },
+      'play.landing':   { ms: 'Gerbang Pulau Langit di hadapan! Bersedia mendarat!', en: 'Sky Island Archway ahead! Ready for landing!', jawi: '' },
+      'play.stuntLoop': { ms: 'AKSI RAHSIA · GELUNG BESAR! (x{n})', en: 'SECRET STUNT · GRAND SKY LOOP! (x{n})', jawi: '' },
+      'play.stuntWave': { ms: 'AKSI RAHSIA · TARIAN PELANGI! (x{n})', en: 'SECRET STUNT · RAINBOW WAVE! (x{n})', jawi: '' },
+      'play.parachute': { ms: 'Payung Terjun Bonus! +{n} bintang hadiah!', en: 'Bonus Mini Parachute! +{n} gift stars!', jawi: '' },
+      'win.title':     { ms: 'Tahniah, {name}! Selamat Tiba!', en: 'Hooray, {name}! Safe Landing!', jawi: 'سلامت تيبا' },
+      'win.sub':       { ms: 'Berjaya merentasi 8 destinasi ilmu! +{earned} bintang terkumpul!', en: 'Completed all 8 discovery stops! +{earned} stars earned!', jawi: '' },
+      'win.canBuy':    { ms: 'Bintang cukup untuk buka Pesawat baharu di Garaj Langit!', en: 'Enough stars to unlock a new Aircraft in the Hangar!', jawi: '' },
+      'win.again':     { ms: 'TERBANG LAGI', en: 'FLY AGAIN', jawi: '' },
+      'win.hub':       { ms: 'GARAJ LANGIT', en: 'SKY HANGAR', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Full Original 3-Topic × 8-Question Curriculum (24 Questions!)
+    //    Every single option has its own bespoke Nano Banana 3 WebP icon,
+    //    DBP-compliant Jawi, bilingual EN copy, and matched SkySFX!
+    // ------------------------------------------------------------------
+    const TOPIC_META = [
+      { id: 'pekerjaan',    ms: 'Pekerjaan & Tempat', en: 'Jobs & Places',     subMs: '8 Destinasi', subEn: '8 Stops', img: 'ic-doctor' },
+      { id: 'pengangkutan', ms: 'Pengangkutan',       en: 'Transport',         subMs: '8 Destinasi', subEn: '8 Stops', img: 'ic-train' },
+      { id: 'budaya',       ms: 'Keluarga & Budaya',  en: 'Family & Culture',  subMs: '8 Destinasi', subEn: '8 Stops', img: 'ic-flagmy' },
+    ];
+
+    const TOPICS = {
+      pekerjaan: [
+        {
+          qMs: 'Siapakah yang merawat orang sakit di hospital?',
+          qEn: 'Who treats sick people at the hospital?',
+          sfx: 'siren',
+          opts: [
+            { id: 'doc',  correct: true,  img: 'ic-doctor',      ms: 'Doktor',        en: 'Doctor',      jawi: 'دوكتر' },
+            { id: 'chef', correct: false, img: 'ic-chef',        ms: 'Tukang Masak',  en: 'Chef',        jawi: 'توكڠ ماسق' },
+            { id: 'pol',  correct: false, img: 'ic-police',      ms: 'Polis',         en: 'Police',      jawi: 'ڤوليس' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang memadamkan api kebakaran?',
+          qEn: 'Who puts out fires safely?',
+          sfx: 'siren',
+          opts: [
+            { id: 'fire', correct: true,  img: 'ic-firefighter', ms: 'Ahli Bomba',    en: 'Firefighter', jawi: 'اهلي بومبا' },
+            { id: 'tch',  correct: false, img: 'ic-teacher',     ms: 'Guru',          en: 'Teacher',     jawi: 'ڬورو' },
+            { id: 'post', correct: false, img: 'ic-postman',     ms: 'Posmen',        en: 'Postman',     jawi: 'ڤوسمين' },
+          ],
+        },
+        {
+          qMs: 'Di manakah murid-murid belajar bersama cikgu?',
+          qEn: 'Where do children learn together with their teacher?',
+          sfx: 'bell',
+          opts: [
+            { id: 'sch',  correct: true,  img: 'ic-school',      ms: 'Sekolah',       en: 'School',      jawi: 'سكوله' },
+            { id: 'hosp', correct: false, img: 'ic-hospital',    ms: 'Hospital',      en: 'Hospital',    jawi: 'هوسڤيتل' },
+            { id: 'bank', correct: false, img: 'ic-bank',        ms: 'Bank',          en: 'Bank',        jawi: 'بڠك' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang memasak hidangan sedap di restoran?',
+          qEn: 'Who cooks delicious meals at a restaurant?',
+          sfx: 'kompang',
+          opts: [
+            { id: 'chef', correct: true,  img: 'ic-chef',        ms: 'Chef',          en: 'Chef',        jawi: 'چيف' },
+            { id: 'pil',  correct: false, img: 'ic-pilot',       ms: 'Juruterbang',   en: 'Pilot',       jawi: 'جوروتربڠ' },
+            { id: 'dent', correct: false, img: 'ic-dentist',     ms: 'Doktor Gigi',   en: 'Dentist',     jawi: 'دوكتر ڬيڬي' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang menghantar surat ke rumah kita?',
+          qEn: 'Who delivers letters to our house?',
+          sfx: 'bell',
+          opts: [
+            { id: 'post', correct: true,  img: 'ic-postman',     ms: 'Posmen',        en: 'Postman',     jawi: 'ڤوسمين' },
+            { id: 'farm', correct: false, img: 'ic-farmer',      ms: 'Petani',        en: 'Farmer',      jawi: 'ڤتاني' },
+            { id: 'mech', correct: false, img: 'ic-mechanic',    ms: 'Mekanik',       en: 'Mechanic',    jawi: 'ميكانيك' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang memandu kapal terbang di langit?',
+          qEn: 'Who flies an airplane high in the sky?',
+          sfx: 'rotor',
+          opts: [
+            { id: 'pil',  correct: true,  img: 'ic-pilot',       ms: 'Juruterbang',   en: 'Pilot',       jawi: 'جوروتربڠ' },
+            { id: 'sail', correct: false, img: 'ic-sailor',      ms: 'Kelasi',        en: 'Sailor',      jawi: 'كلاسي' },
+            { id: 'fire', correct: false, img: 'ic-firefighter', ms: 'Bomba',         en: 'Firefighter', jawi: 'بومبا' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang menjaga keselamatan dan lalu lintas?',
+          qEn: 'Who keeps our neighbourhood and traffic safe?',
+          sfx: 'siren',
+          opts: [
+            { id: 'pol',  correct: true,  img: 'ic-police',      ms: 'Polis',         en: 'Police',      jawi: 'ڤوليس' },
+            { id: 'pnt',  correct: false, img: 'ic-painter',     ms: 'Pelukis',       en: 'Painter',     jawi: 'ڤلوكيس' },
+            { id: 'bak',  correct: false, img: 'ic-baker',       ms: 'Pembuat Roti',  en: 'Baker',       jawi: 'ڤمبوات روتي' },
+          ],
+        },
+        {
+          qMs: 'Siapakah yang menanam padi dan sayur-sayuran?',
+          qEn: 'Who grows paddy rice and fresh vegetables?',
+          sfx: 'tractor',
+          opts: [
+            { id: 'farm', correct: true,  img: 'ic-farmer',      ms: 'Petani',        en: 'Farmer',      jawi: 'ڤتاني' },
+            { id: 'sng',  correct: false, img: 'ic-singer',      ms: 'Penyanyi',      en: 'Singer',      jawi: 'ڤڽاڽي' },
+            { id: 'cod',  correct: false, img: 'ic-coder',       ms: 'Pengaturcara',  en: 'Programmer',  jawi: 'ڤڠاتورچارا' },
+          ],
+        },
+      ],
+      pengangkutan: [
+        {
+          qMs: 'Kenderaan manakah yang bergerak di atas landasan besi?',
+          qEn: 'Which vehicle runs along steel railway tracks?',
+          sfx: 'train',
+          opts: [
+            { id: 'trn',  correct: true,  img: 'ic-train',       ms: 'Kereta Api',    en: 'Train',       jawi: 'كريتا اڤي' },
+            { id: 'bot',  correct: false, img: 'ic-speedboat',   ms: 'Bot Laju',      en: 'Speedboat',   jawi: 'بوت لاجو' },
+            { id: 'bik',  correct: false, img: 'ic-bicycle',     ms: 'Basikal',       en: 'Bicycle',     jawi: 'باسيكل' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan manakah yang belayar di atas lautan?',
+          qEn: 'Which big vessel sails across the ocean?',
+          sfx: 'ship',
+          opts: [
+            { id: 'shp',  correct: true,  img: 'ic-ship',        ms: 'Kapal Laut',    en: 'Ocean Ship',  jawi: 'كاڤل لاوت' },
+            { id: 'bus',  correct: false, img: 'ic-bus',         ms: 'Bas',           en: 'Bus',         jawi: 'بس' },
+            { id: 'hel',  correct: false, img: 'ic-heli',        ms: 'Helikopter',    en: 'Helicopter',  jawi: 'هيليكوڤتر' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan manakah yang boleh terbang di udara?',
+          qEn: 'Which vehicle can fly high in the air?',
+          sfx: 'rotor',
+          opts: [
+            { id: 'hel',  correct: true,  img: 'ic-heli',        ms: 'Helikopter',    en: 'Helicopter',  jawi: 'هيليكوڤتر' },
+            { id: 'car',  correct: false, img: 'ic-car',         ms: 'Kereta',        en: 'Car',         jawi: 'كريتا' },
+            { id: 'mot',  correct: false, img: 'ic-moto',        ms: 'Motosikal',     en: 'Motorcycle',  jawi: 'موتوسيكل' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan beroda dua yang dikayuh dengan kaki ialah ___',
+          qEn: 'A two-wheeled ride powered by pedalling with your feet is a ___',
+          sfx: 'bell',
+          opts: [
+            { id: 'bik',  correct: true,  img: 'ic-bicycle',     ms: 'Basikal',       en: 'Bicycle',     jawi: 'باسيكل' },
+            { id: 'lor',  correct: false, img: 'ic-truck',       ms: 'Lori',          en: 'Lorry',       jawi: 'لوري' },
+            { id: 'trn',  correct: false, img: 'ic-train',       ms: 'Tren',          en: 'Train',       jawi: 'ترين' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan yang membawa pesakit ke hospital dengan siren:',
+          qEn: 'The emergency vehicle with a siren taking patients to hospital:',
+          sfx: 'siren',
+          opts: [
+            { id: 'amb',  correct: true,  img: 'ic-ambulance',   ms: 'Ambulans',      en: 'Ambulance',   jawi: 'امبولنس' },
+            { id: 'tax',  correct: false, img: 'ic-taxi',        ms: 'Teksi',         en: 'Taxi',        jawi: 'تيكسي' },
+            { id: 'trc',  correct: false, img: 'ic-tractor',     ms: 'Traktor',       en: 'Tractor',     jawi: 'تركتر' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan yang membawa angkasawan ke bulan:',
+          qEn: 'The spacecraft that blasts astronauts up to the moon:',
+          sfx: 'rocket',
+          opts: [
+            { id: 'rkt',  correct: true,  img: 'ic-rocket',      ms: 'Roket',         en: 'Rocket',      jawi: 'روكيت' },
+            { id: 'sbl',  correct: false, img: 'ic-sailboat',    ms: 'Kapal Layar',   en: 'Sailboat',    jawi: 'كاڤل لاير' },
+            { id: 'sbs',  correct: false, img: 'ic-schoolbus',   ms: 'Bas Sekolah',   en: 'School Bus',  jawi: 'بس سكوله' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan besar yang membawa ramai murid ke sekolah:',
+          qEn: 'The big yellow vehicle carrying many students to school:',
+          sfx: 'bell',
+          opts: [
+            { id: 'sbs',  correct: true,  img: 'ic-schoolbus',   ms: 'Bas Sekolah',   en: 'School Bus',  jawi: 'بس سكوله' },
+            { id: 'smp',  correct: false, img: 'ic-sampan',      ms: 'Sampan',        en: 'Rowboat',     jawi: 'سمڤن' },
+            { id: 'sct',  correct: false, img: 'ic-scooter',     ms: 'Skuter',        en: 'Scooter',     jawi: 'سكوتر' },
+          ],
+        },
+        {
+          qMs: 'Kenderaan berat yang digunakan di ladang dan kebun:',
+          qEn: 'The sturdy heavy vehicle used on farms and orchards:',
+          sfx: 'tractor',
+          opts: [
+            { id: 'trc',  correct: true,  img: 'ic-tractor',     ms: 'Traktor',       en: 'Tractor',     jawi: 'تركتر' },
+            { id: 'pln',  correct: false, img: 'plane-prop',     ms: 'Kapal Terbang', en: 'Airplane',    jawi: 'كاڤل تربڠ' },
+            { id: 'fry',  correct: false, img: 'ic-ferry',       ms: 'Feri',          en: 'Ferry',       jawi: 'فيري' },
+          ],
+        },
+      ],
+      budaya: [
+        {
+          qMs: 'Makanan terkenal Malaysia daripada nasi santan dan sambal:',
+          qEn: 'Famous Malaysian dish made with coconut rice and sambal:',
+          sfx: 'kompang',
+          opts: [
+            { id: 'nlk',  correct: true,  img: 'ic-nasilemak',   ms: 'Nasi Lemak',    en: 'Nasi Lemak',  jawi: 'ناسي لمق' },
+            { id: 'brg',  correct: false, img: 'ic-burger',      ms: 'Burger',        en: 'Burger',      jawi: 'برڬر' },
+            { id: 'piz',  correct: false, img: 'ic-pizza',       ms: 'Piza',          en: 'Pizza',       jawi: 'ڤيزا' },
+          ],
+        },
+        {
+          qMs: 'Apakah nama bendera rasmi negara Malaysia?',
+          qEn: 'What is the official name of the Malaysian flag?',
+          sfx: 'kompang',
+          opts: [
+            { id: 'flg',  correct: true,  img: 'ic-flagmy',      ms: 'Jalur Gemilang', en: 'Jalur Gemilang', jawi: 'جالور ڬميلڠ' },
+            { id: 'hib',  correct: false, img: 'ic-hibiscus',    ms: 'Bunga Raya',     en: 'Hibiscus',       jawi: 'بوڠا راي' },
+            { id: 'egl',  correct: false, img: 'ic-eagle',       ms: 'Helang',         en: 'Eagle',          jawi: 'هلڠ' },
+          ],
+        },
+        {
+          qMs: 'Apakah bunga kebangsaan Malaysia?',
+          qEn: 'Which flower is the national flower of Malaysia?',
+          sfx: 'kompang',
+          opts: [
+            { id: 'hib',  correct: true,  img: 'ic-hibiscus',    ms: 'Bunga Raya',     en: 'Hibiscus',    jawi: 'بوڠا راي' },
+            { id: 'sun',  correct: false, img: 'ic-sunflower',   ms: 'Bunga Matahari', en: 'Sunflower',   jawi: 'بوڠا ماتاهاري' },
+            { id: 'ros',  correct: false, img: 'ic-rose',        ms: 'Bunga Mawar',    en: 'Rose',        jawi: 'بوڠا ماور' },
+          ],
+        },
+        {
+          qMs: 'Ibu kepada ibu atau ayah kita dipanggil ___',
+          qEn: 'The mother of our mum or dad is called ___',
+          sfx: 'kompang',
+          opts: [
+            { id: 'nnk',  correct: true,  img: 'ic-grandma',     ms: 'Nenek',          en: 'Grandma',     jawi: 'نينيق' },
+            { id: 'adk',  correct: false, img: 'ic-baby',        ms: 'Adik',           en: 'Baby Sibling',jawi: 'اديك' },
+            { id: 'kkk',  correct: false, img: 'ic-sister',      ms: 'Kakak',          en: 'Big Sister',  jawi: 'كاكق' },
+          ],
+        },
+        {
+          qMs: 'Kuih tradisional berbentuk bulan sabit berinti kari:',
+          qEn: 'Traditional Malaysian crescent-shaped pastry filled with curry:',
+          sfx: 'kompang',
+          opts: [
+            { id: 'krp',  correct: true,  img: 'ic-karipap',     ms: 'Karipap',        en: 'Curry Puff',  jawi: 'كاريڤڤ' },
+            { id: 'dnt',  correct: false, img: 'ic-donut',       ms: 'Donat',          en: 'Donut',       jawi: 'دونت' },
+            { id: 'crs',  correct: false, img: 'ic-croissant',   ms: 'Kroisan',        en: 'Croissant',   jawi: 'كرويسن' },
+          ],
+        },
+        {
+          qMs: 'Perayaan utama rakyat Malaysia selain Aidilfitri & Deepavali:',
+          qEn: 'A major Malaysian festival alongside Aidilfitri & Deepavali:',
+          sfx: 'kompang',
+          opts: [
+            { id: 'cny',  correct: true,  img: 'ic-cny',         ms: 'Tahun Baru Cina',en: 'Chinese New Year', jawi: 'تاهون بارو چينا' },
+            { id: 'hal',  correct: false, img: 'ic-pumpkin',     ms: 'Halloween',      en: 'Halloween',        jawi: 'هالوين' },
+            { id: 'snw',  correct: false, img: 'ic-snowman',     ms: 'Musim Salji',    en: 'Snow Season',      jawi: 'موسيم سلجي' },
+          ],
+        },
+        {
+          qMs: 'Apabila berjumpa guru pada waktu pagi, kita ucap ___',
+          qEn: 'When we greet our teacher in the morning, we say ___',
+          sfx: 'bell',
+          opts: [
+            { id: 'mrg',  correct: true,  img: 'ic-morning',     ms: 'Selamat Pagi',    en: 'Good Morning', jawi: 'سلامت ڤاڬي' },
+            { id: 'ngt',  correct: false, img: 'ic-night',       ms: 'Selamat Malam',   en: 'Good Night',   jawi: 'سلامت مالم' },
+            { id: 'bye',  correct: false, img: 'ic-goodbye',     ms: 'Selamat Tinggal', en: 'Goodbye',      jawi: 'سلامت تيڠڬل' },
+          ],
+        },
+        {
+          qMs: 'Di Malaysia, kita hidup aman bersama pelbagai ___',
+          qEn: 'In Malaysia, we live peacefully together across many ___',
+          sfx: 'kompang',
+          opts: [
+            { id: 'hrm',  correct: true,  img: 'ic-harmony',     ms: 'Kaum & Budaya',  en: 'Cultures & Harmony', jawi: 'كاوم دان بودايا' },
+            { id: 'lio',  correct: false, img: 'ic-lion',        ms: 'Haiwan Liar',    en: 'Wild Animals',       jawi: 'حيوان ليار' },
+            { id: 'vol',  correct: false, img: 'ic-volcano',     ms: 'Gunung Berapi',  en: 'Volcanoes',          jawi: 'ڬونوڠ براڤي' },
+          ],
+        },
+      ],
+    };
+
+    const PLANES = [
+      { id: 'prop',    price: 0,  ms: 'Pesawat Kancil',   en: 'Kancil Biplane',  src: './assets/plane-prop.webp',    w: 260, h: 186, trail: ['#fde047', '#f97316', '#ffffff'] },
+      { id: 'heli',    price: 30, ms: 'Helikopter Hijau', en: 'Emerald Chopper', src: './assets/plane-heli.webp',    w: 260, h: 206, trail: ['#4ade80', '#fde047', '#ffffff'] },
+      { id: 'balloon', price: 45, ms: 'Belon Wau',        en: 'Wau Skyship',     src: './assets/plane-balloon.webp', w: 177, h: 260, trail: ['#f472b6', '#fde047', '#38bdf8'] },
+      { id: 'jet',     price: 65, ms: 'Jet Bintang',      en: 'Star Jet',        src: './assets/plane-jet.webp',     w: 260, h: 145, trail: ['#38bdf8', '#fde047', '#a855f7', '#4ade80'] },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload 100% Nano Banana 3 WebP Art (70 Bespoke Assets!)
+    // ------------------------------------------------------------------
+    const bgSky = new Image(); bgSky.src = './assets/bg-sky-world.webp';
+    const skyStarImg = new Image(); skyStarImg.src = './assets/prop-skystar.webp';
+    const parachuteImg = new Image(); parachuteImg.src = './assets/prop-parachute.webp';
+    const runwayArchImg = new Image(); runwayArchImg.src = './assets/prop-runway.webp';
+    const jetBoostImg = new Image(); jetBoostImg.src = './assets/fx-jetboost.webp';
+    const uiStarImg = new Image(); uiStarImg.src = '../../shared/assets/ui-star.webp';
+    const sprites = {};
+    PLANES.forEach((p) => { const im = new Image(); im.src = p.src; sprites[p.id] = im; });
+
+    // ------------------------------------------------------------------
+    // 4. Authentic Per-Topic Web Audio Synthesizer (SkySFX, 0 KB Audio!)
+    // ------------------------------------------------------------------
+    const SkySFX = (() => {
+      let ac = null;
+      let noiseBuf = null;
+      function ready() {
+        if (DSAudio.prefs && DSAudio.prefs.classroomMode) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        return ac;
+      }
+      function getNoise(a) {
+        if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
+        const len = Math.floor(a.sampleRate * 1.1);
+        const buf = a.createBuffer(1, len, a.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) d[i] = Math.random() * 2 - 1;
+        noiseBuf = buf;
+        return buf;
+      }
+      function tone(a, freq, t0, dur, type, vol, freqEnd) {
+        const osc = a.createOscillator();
+        const g = a.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, t0);
+        if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + dur);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(vol || 0.14, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(g).connect(a.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+      return {
+        whoosh() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          const n = a.createBufferSource(); n.buffer = getNoise(a);
+          const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(420, t);
+          bp.frequency.exponentialRampToValueAtTime(1450, t + 0.16);
+          const g = a.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.11, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          n.connect(bp).connect(g).connect(a.destination);
+          n.start(t); n.stop(t + 0.22);
+        },
+        cloudBounce() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          tone(a, 290, t, 0.18, 'sine', 0.15, 190);
+          tone(a, 210, t + 0.09, 0.18, 'triangle', 0.12, 320);
+        },
+        stuntLoop() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          // Rising aerobatic whistle curving up and back down + triumphant chord!
+          tone(a, 440, t, 0.55, 'sine', 0.13, 1180);
+          tone(a, 1180, t + 0.52, 0.45, 'sine', 0.12, 660);
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(a, f, t + 0.72 + i * 0.06, 0.28, 'triangle', 0.13));
+        },
+        stuntRainbow() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          // Shimmering supersonic rainbow harp arpeggio + joyful sonic pop!
+          [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.5, 1567.98].forEach((f, i) => {
+            tone(a, f, t + i * 0.07, 0.25, 'sine', 0.13);
+          });
+          const n = a.createBufferSource(); n.buffer = getNoise(a);
+          const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(600, t + 0.12);
+          bp.frequency.exponentialRampToValueAtTime(2800, t + 0.72);
+          const g = a.createGain();
+          g.gain.setValueAtTime(0.001, t + 0.12);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.26);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.78);
+          n.connect(bp).connect(g).connect(a.destination);
+          n.start(t + 0.12); n.stop(t + 0.8);
+        },
+        parachuteCatch() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          // Sparkly gift-crate chime (+3 stars!)
+          [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(a, f, t + i * 0.065, 0.2, 'sine', 0.15));
+        },
+        playTopicFx(kind) {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          if (kind === 'siren') {
+            // Playful friendly rescue nee-naw + bright victory chime
+            tone(a, 660, t, 0.16, 'triangle', 0.14);
+            tone(a, 880, t + 0.16, 0.16, 'triangle', 0.14);
+            tone(a, 660, t + 0.32, 0.14, 'triangle', 0.12);
+            tone(a, 1046, t + 0.46, 0.24, 'sine', 0.16);
+          } else if (kind === 'train') {
+            // Cheerful steam whistle choo-choo!
+            tone(a, 587, t, 0.2, 'triangle', 0.14);
+            tone(a, 740, t, 0.2, 'sine', 0.11);
+            tone(a, 587, t + 0.26, 0.28, 'triangle', 0.15);
+            tone(a, 740, t + 0.26, 0.28, 'sine', 0.12);
+          } else if (kind === 'ship') {
+            // Warm ocean cruise ship horn toot + sparkle
+            tone(a, 196, t, 0.42, 'sawtooth', 0.08, 185);
+            tone(a, 293, t, 0.42, 'triangle', 0.11);
+            tone(a, 784, t + 0.36, 0.22, 'sine', 0.14);
+          } else if (kind === 'rotor') {
+            // Helicopter rotor whup-whup-whup + sky chime
+            for (let k = 0; k < 4; k += 1) {
+              tone(a, 140 + k * 22, t + k * 0.09, 0.075, 'sawtooth', 0.08);
+            }
+            tone(a, 659, t + 0.36, 0.14, 'triangle', 0.14);
+            tone(a, 987, t + 0.48, 0.22, 'triangle', 0.15);
+          } else if (kind === 'bell') {
+            // Bright bicycle / school bell kring-kring!
+            [1174, 1568, 1174, 1568].forEach((f, i) => tone(a, f, t + i * 0.085, 0.14, 'sine', 0.14));
+          } else if (kind === 'rocket') {
+            // Space countdown blip + upward whoosh!
+            tone(a, 523, t, 0.09, 'sine', 0.12);
+            tone(a, 784, t + 0.1, 0.09, 'sine', 0.13);
+            tone(a, 1046, t + 0.2, 0.16, 'sine', 0.15);
+            const n = a.createBufferSource(); n.buffer = getNoise(a);
+            const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(320, t + 0.24);
+            bp.frequency.exponentialRampToValueAtTime(2200, t + 0.72);
+            const g = a.createGain();
+            g.gain.setValueAtTime(0.001, t + 0.24);
+            g.gain.linearRampToValueAtTime(0.16, t + 0.34);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.76);
+            n.connect(bp).connect(g).connect(a.destination);
+            n.start(t + 0.24); n.stop(t + 0.78);
+          } else if (kind === 'tractor') {
+            // Friendly chunky tractor putt-putt-vroom!
+            for (let k = 0; k < 4; k += 1) tone(a, 115 + k * 14, t + k * 0.09, 0.07, 'sawtooth', 0.09);
+            tone(a, 523, t + 0.36, 0.14, 'triangle', 0.14);
+            tone(a, 784, t + 0.48, 0.22, 'triangle', 0.14);
+          } else {
+            // Malaysian festive kompang / gamelan pentatonic chime!
+            [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((f, i) => {
+              tone(a, f, t + i * 0.075, 0.22, 'triangle', 0.13);
+            });
+          }
+        },
+      };
+    })();
+
+    // ------------------------------------------------------------------
+    // 5. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_sayap_awan', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        flightsWon: 0,
+        plane: 'prop',
+        ownedPlanes: ['prop'],
+        topic: 'pekerjaan',
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.ownedPlanes)) saved.ownedPlanes = ['prop'];
+
+    const meta = DSMetaProgress.createEngine('terbang_ilmu', {
+      skillLabels: {
+        pekerjaan:    { ms: 'Pekerjaan & Tempat', en: 'Jobs & Places' },
+        pengangkutan: { ms: 'Pengangkutan',       en: 'Transport' },
+        budaya:       { ms: 'Keluarga & Budaya',  en: 'Family & Culture' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 6. DOM References & Live Side-Scrolling Flight State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblPlaneShop: document.getElementById('lbl-plane-shop'),
+      lblPlaneActive: document.getElementById('lbl-plane-active'),
+      lblTopicTitle: document.getElementById('lbl-topic-title'),
+      lblFlightsWon: document.getElementById('lbl-flights-won'),
+      lblStartFly: document.getElementById('lbl-start-fly'),
+      imgPlaneHero: document.getElementById('img-plane-hero'),
+      imgStartPlane: document.getElementById('img-start-plane'),
+      btnPlaneHero: document.getElementById('btn-plane-hero'),
+      planeTray: document.getElementById('plane-tray'),
+      topicPicker: document.getElementById('topic-picker'),
+      btnStartFly: document.getElementById('btn-start-fly'),
+      canvas: document.getElementById('sky-canvas'),
+      flightFill: document.getElementById('flight-fill'),
+      flightLbl: document.getElementById('flight-lbl'),
+      streakPill: document.getElementById('streak-pill'),
+      stuntBanner: document.getElementById('stunt-banner'),
+      radioRibbon: document.getElementById('radio-ribbon'),
+      btnSpeakRadio: document.getElementById('btn-speak-radio'),
+      radioTag: document.getElementById('radio-tag'),
+      radioText: document.getElementById('radio-text'),
+      gatesLayer: document.getElementById('gates-layer'),
+      skyTip: document.getElementById('sky-tip'),
+      skyTipText: document.getElementById('sky-tip-text'),
+      winOverlay: document.getElementById('win-overlay'),
+      winPlaneImg: document.getElementById('win-plane-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnFlyAgain: document.getElementById('btn-fly-again'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+
+    const LANE_Y_FRACS = [0.33, 0.54, 0.75];
+    const TOTAL_ROUNDS = 8;
+
+    const game = {
+      screen: 'hub',
+      topic: saved.topic || 'pekerjaan',
+      phase: 'cruise',       // 'cruise' | 'gates' | 'flythrough' | 'stunt' | 'landing' | 'win'
+      round: 0,              // 0..7
+      streak: 0,             // consecutive correct gates without cloud bounce -> unlocks Easter-Egg stunts!
+      scrollX: 0,
+      speed: 220,
+      planeXFrac: 0.21,
+      planeYFrac: 0.54,
+      targetYFrac: 0.54,
+      targetXFrac: 0.21,
+      tilt: 0,
+      stuntType: 'none',     // 'none' | 'roll' | 'loop' | 'wave'
+      stuntT: 0,             // 0..1 progress of unobstructed center-sky stunt
+      stuntDur: 1.25,
+      stuntRingsFired: 0,
+      stuntBannerTimer: 0,
+      loopTrail: [],         // glowing skywriting trail points during Grand Sky Loop / Rainbow Wave
+      sonicRings: [],        // expanding rainbow sonic-boom rings during Supersonic Rainbow Wave
+      turboTimer: 0,
+      bounceX: 0,
+      cruiseTimer: 0,
+      idleTimer: 0,
+      nudgeShown: false,
+      gates: [],             // [{ opt, laneIdx, yFrac, xFrac, btn, hit, wrong }]
+      activeTargetGate: null,
+      skyStars: [],          // collectible winged star coins between gates!
+      parachutes: [],        // occasional floating mini star parachutes (+3 stars!)
+      parachuteCooldown: 3.0,
+      archXFrac: 1.4,
+      earnedThisFlight: 0,
+      tipTimer: 0,
+      dragging: false,
+      keys: { up: false, down: false },
+      particles: [],
+      contrails: [],
+      flyingStars: [],
+      floatPopups: [],
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activePlaneDef() { return PLANES.find((p) => p.id === saved.plane) || PLANES[0]; }
+    function hasAffordablePlane() { return PLANES.some((p) => !saved.ownedPlanes.includes(p.id) && saved.totalStars >= p.price); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Stars, Particles, Tips & Hangar Hub UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisFlight += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 16, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 75 + Math.random() * 170;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 45,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.85 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function setSkyTip(text, tone = '', dur = 0) {
+      el.skyTipText.textContent = text;
+      el.skyTip.className = 'sky-tip' + (tone === 'good' ? ' is-toast-good' : tone === 'soft' ? ' is-toast-soft' : '');
+      game.tipTimer = dur;
+    }
+
+    function handlePlaneSelect(pl) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? pl.en : pl.ms;
+      const owned = pl.price === 0 || saved.ownedPlanes.includes(pl.id);
+      if (owned) {
+        saved.plane = pl.id;
+        vault.save(saved);
+        SkySFX.whoosh();
+        DSAudio.playCoin();
+        syncHubUI();
+        el.btnPlaneHero.classList.remove('is-swoop');
+        void el.btnPlaneHero.offsetWidth;
+        el.btnPlaneHero.classList.add('is-swoop');
+        return;
+      }
+      if (saved.totalStars >= pl.price) {
+        saved.totalStars -= pl.price;
+        saved.ownedPlanes.push(pl.id);
+        saved.plane = pl.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnPlaneHero.classList.remove('is-swoop');
+        void el.btnPlaneHero.offsetWidth;
+        el.btnPlaneHero.classList.add('is-swoop');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: pl.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const pl = activePlaneDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblPlaneShop.textContent = DSI18n.t('hub.shop');
+      el.lblPlaneActive.textContent = lang === 'en' ? pl.en : pl.ms;
+      el.lblTopicTitle.textContent = DSI18n.t('hub.topics');
+      el.lblFlightsWon.textContent = DSI18n.t('hub.flights', { n: saved.flightsWon || 0 });
+      el.lblStartFly.textContent = DSI18n.t('hub.play');
+      el.radioTag.textContent = DSI18n.t('play.radio');
+
+      el.imgPlaneHero.src = pl.src; el.imgPlaneHero.width = pl.w; el.imgPlaneHero.height = pl.h;
+      el.imgStartPlane.src = pl.src; el.imgStartPlane.width = pl.w; el.imgStartPlane.height = pl.h;
+
+      el.planeTray.innerHTML = '';
+      PLANES.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedPlanes.includes(item.id);
+        const equipped = saved.plane === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plane-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'pl-thumb';
+        im.src = item.src; im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'pl-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'pl-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handlePlaneSelect(item));
+        el.planeTray.appendChild(btn);
+      });
+
+      el.topicPicker.innerHTML = '';
+      TOPIC_META.forEach((tm) => {
+        const active = (saved.topic || 'pekerjaan') === tm.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'topic-pill';
+        btn.dataset.topicId = tm.id;
+        btn.setAttribute('aria-pressed', String(active));
+
+        const im = document.createElement('img');
+        im.src = `./assets/${tm.img}.webp`;
+        im.width = 176; im.height = 176; im.decoding = 'async'; im.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'tp-tt';
+        tt.textContent = lang === 'en' ? tm.en : tm.ms;
+
+        const sb = document.createElement('span');
+        sb.className = 'tp-sb';
+        sb.textContent = lang === 'en' ? tm.subEn : tm.subMs;
+
+        btn.append(im, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          saved.topic = tm.id;
+          game.topic = tm.id;
+          vault.save(saved);
+          syncHubUI();
+        });
+        el.topicPicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Live Sky Wave Spawning, Star Coins & Direct Fly-Through Gates
+    // ------------------------------------------------------------------
+    function currentQuestion() {
+      const list = TOPICS[game.topic] || TOPICS.pekerjaan;
+      return list[game.round] || null;
+    }
+
+    function speakCurrentQuestion() {
+      const q = currentQuestion();
+      if (!q) return;
+      const lang = DSI18n.getState().uiLang;
+      DSAudio.speak(lang === 'en' ? q.qEn : q.qMs, lang);
+    }
+
+    function spawnCruiseStars() {
+      game.skyStars = [];
+      const baseLane = 0.34 + Math.random() * 0.36;
+      for (let i = 0; i < 3; i += 1) {
+        game.skyStars.push({
+          xFrac: 1.08 + i * 0.14,
+          yFrac: Math.max(0.28, Math.min(0.76, baseLane + Math.sin(i * 1.4) * 0.14)),
+          taken: false,
+        });
+      }
+    }
+
+    function updateFlightHUD() {
+      const shown = Math.min(TOTAL_ROUNDS, game.round + 1);
+      el.flightFill.style.width = `${(game.round / TOTAL_ROUNDS) * 100}%`;
+      el.flightLbl.textContent = DSI18n.t('play.dest', { n: shown, total: TOTAL_ROUNDS });
+    }
+
+    function beginCruiseStretch(dur = 1.45) {
+      game.phase = 'cruise';
+      game.cruiseTimer = dur;
+      game.targetXFrac = 0.21;
+      game.activeTargetGate = null;
+      game.gates = [];
+      el.gatesLayer.innerHTML = '';
+      el.radioRibbon.classList.remove('is-active');
+      updateFlightHUD();
+      spawnCruiseStars();
+      setSkyTip(DSI18n.t('play.tip'));
+    }
+
+    function spawnDestinationGates() {
+      const q = currentQuestion();
+      if (!q) {
+        beginLanding();
+        return;
+      }
+      game.phase = 'gates';
+      game.idleTimer = 0;
+      game.nudgeShown = false;
+      game.targetXFrac = 0.21;
+      game.activeTargetGate = null;
+
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      el.radioText.textContent = lang === 'en' ? q.qEn : q.qMs;
+      el.radioRibbon.classList.add('is-active');
+      updateFlightHUD();
+
+      el.gatesLayer.innerHTML = '';
+      const shuffled = shuffle(q.opts);
+      game.gates = shuffled.map((opt, laneIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sky-gate-btn';
+        btn.dataset.optId = opt.id;
+        btn.dataset.correct = String(Boolean(opt.correct));
+
+        const rw = document.createElement('span');
+        rw.className = 'gate-ring-wrap';
+        const rbg = document.createElement('img');
+        rbg.className = 'gate-ring-bg';
+        rbg.src = './assets/prop-skyring.webp';
+        rbg.width = 250; rbg.height = 230; rbg.decoding = 'async'; rbg.alt = '';
+        const ico = document.createElement('img');
+        ico.className = 'gate-ico';
+        ico.src = `./assets/${opt.img}.webp`;
+        ico.width = 176; ico.height = 176; ico.decoding = 'async';
+        ico.alt = lang === 'en' ? opt.en : opt.ms;
+        rw.append(rbg, ico);
+
+        const cp = document.createElement('span');
+        cp.className = 'gate-copy';
+        const lb = document.createElement('span');
+        lb.className = 'gate-lbl';
+        lb.textContent = lang === 'en' ? opt.en : opt.ms;
+        cp.appendChild(lb);
+
+        if (showJawi && opt.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'gate-jawi ds-jawi-sub';
+          jw.textContent = opt.jawi;
+          cp.appendChild(jw);
+        }
+
+        btn.append(rw, cp);
+        const gateObj = {
+          opt,
+          laneIdx,
+          yFrac: LANE_Y_FRACS[laneIdx],
+          xFrac: 1.18 + laneIdx * 0.05,
+          restXFrac: 0.77,
+          btn,
+          wrong: false,
+          hit: false,
+        };
+        btn.style.left = `${gateObj.xFrac * 100}%`;
+        btn.style.top = `${gateObj.yFrac * 100}%`;
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          steerIntoGate(gateObj);
+        });
+        el.gatesLayer.appendChild(btn);
+        return gateObj;
+      });
+
+      speakCurrentQuestion();
+    }
+
+    function steerIntoGate(gateObj) {
+      if (game.phase !== 'gates' || gateObj.wrong || gateObj.hit) return;
+      DSAudio.unlock();
+      SkySFX.whoosh();
+      game.phase = 'flythrough';
+      game.activeTargetGate = gateObj;
+      game.targetYFrac = gateObj.yFrac;
+      // Stop right at the golden ring entrance so the plane NEVER slides behind the answer pill!
+      game.targetXFrac = gateObj.xFrac - 0.12;
+      game.idleTimer = 0;
+    }
+
+    function syncStreakUI() {
+      if (game.streak >= 2) {
+        el.streakPill.textContent = `x${game.streak}`;
+        el.streakPill.classList.remove('hidden');
+      } else {
+        el.streakPill.classList.add('hidden');
+      }
+    }
+
+    function catchParachute(ch, w, h) {
+      if (ch.taken) return;
+      ch.taken = true;
+      const cx = ch.drawX || ch.xFrac * w;
+      const cy = ch.drawY || ch.yFrac * h;
+      SkySFX.parachuteCatch();
+      addStars(3, cx, cy);
+      spawnBurst(cx, cy, ['#fde047', '#4ade80', '#38bdf8', '#ffffff'], 24);
+      setSkyTip(DSI18n.t('play.parachute', { n: 3 }), 'good', 1.6);
+    }
+
+    function resolveGateCollision(gateObj) {
+      if (gateObj.hit) return;
+      const q = currentQuestion();
+      if (!q) return;
+      const lang = DSI18n.getState().uiLang;
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+      const gx = gateObj.xFrac * w;
+      const gy = gateObj.yFrac * h;
+
+      if (gateObj.opt.correct) {
+        gateObj.hit = true;
+        // Immediately burst & clear ALL 3 answer pills + top radio ribbon so Kancil performs in 100% open sky!
+        gateObj.btn.classList.add('is-correct');
+        game.gates.forEach((g) => { if (g !== gateObj) g.btn.classList.add('is-hidden-gate'); });
+        el.radioRibbon.classList.remove('is-active');
+        meta.recordSkillAttempt(game.topic, true);
+
+        game.streak += 1;
+        syncStreakUI();
+
+        // Pick Flight Stunt Style: Standard 360 Roll (1-2), Easter Egg #1 Grand Sky Loop (3,4,6,8...),
+        // Easter Egg #2 Supersonic Rainbow Wave (5,7...)!
+        let style = 'roll';
+        let dur = 1.25;
+        if (game.streak >= 5 && game.streak % 2 === 1) {
+          style = 'wave';
+          dur = 1.72;
+          SkySFX.stuntRainbow();
+          el.stuntBanner.textContent = DSI18n.t('play.stuntWave', { n: game.streak });
+          el.stuntBanner.classList.add('is-show');
+          game.stuntBannerTimer = 1.75;
+        } else if (game.streak >= 3) {
+          style = 'loop';
+          dur = 1.68;
+          SkySFX.stuntLoop();
+          el.stuntBanner.textContent = DSI18n.t('play.stuntLoop', { n: game.streak });
+          el.stuntBanner.classList.add('is-show');
+          game.stuntBannerTimer = 1.7;
+        } else {
+          SkySFX.playTopicFx(q.sfx);
+        }
+
+        // Play authentic topic SFX subtly alongside streak fanfare too
+        if (style !== 'roll') {
+          setTimeout(() => SkySFX.playTopicFx(q.sfx), 260);
+        }
+
+        game.phase = 'stunt';
+        game.activeTargetGate = null;
+        game.stuntType = style;
+        game.stuntT = 0;
+        game.stuntDur = dur;
+        game.stuntRingsFired = 0;
+        game.loopTrail = [];
+        game.sonicRings = [];
+        game.turboTimer = dur + 0.35;
+        game.targetXFrac = 0.46;
+        game.targetYFrac = 0.50;
+
+        addStars(6, gx, gy);
+        spawnBurst(gx, gy, activePlaneDef().trail, 30);
+
+        const ansLbl = lang === 'en' ? gateObj.opt.en : gateObj.opt.ms;
+        const goodMsg = DSI18n.t('play.good', { ans: ansLbl });
+        setSkyTip(goodMsg, 'good', dur + 0.25);
+        DSAudio.speak(ansLbl, lang);
+
+        game.round += 1;
+        el.flightFill.style.width = `${(game.round / TOTAL_ROUNDS) * 100}%`;
+      } else {
+        // Gentle kid-safe bouncy cloud bump! Resets streak cleanly, zero penalty!
+        gateObj.wrong = true;
+        gateObj.btn.classList.add('is-wrong');
+        game.streak = 0;
+        syncStreakUI();
+        meta.recordSkillAttempt(game.topic, false);
+        SkySFX.cloudBounce();
+        game.bounceX = 1;
+        game.phase = 'gates';
+        game.activeTargetGate = null;
+        game.targetXFrac = 0.21;
+        spawnBurst(gx, gy, ['#ffffff', '#e0f2fe', '#bae6fd'], 16);
+        const softMsg = DSI18n.t('play.bounce');
+        setSkyTip(softMsg, 'soft', 1.65);
+        DSAudio.speak(softMsg, lang);
+      }
+    }
+
+    function beginLanding() {
+      game.phase = 'landing';
+      game.gates = [];
+      el.gatesLayer.innerHTML = '';
+      el.radioRibbon.classList.remove('is-active');
+      game.archXFrac = 1.25;
+      game.targetXFrac = 0.28;
+      game.targetYFrac = 0.56;
+      game.turboTimer = 2.4;
+      el.flightFill.style.width = '100%';
+      setSkyTip(DSI18n.t('play.landing'), 'good', 2.4);
+      DSAudio.playBoost(4);
+    }
+
+    function finishFlight() {
+      if (game.phase === 'win') return;
+      game.phase = 'win';
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+      addStars(12, w * 0.52, h * 0.44);
+      spawnBurst(w * 0.52, h * 0.44, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 46);
+
+      saved.flightsWon = (saved.flightsWon || 0) + 1;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Sky Captain' : 'Kapten Cilik');
+      const pl = activePlaneDef();
+      el.winPlaneImg.src = pl.src; el.winPlaneImg.width = pl.w; el.winPlaneImg.height = pl.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisFlight });
+
+      if (hasAffordablePlane()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+      el.btnFlyAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    function startFlight() {
+      DSAudio.unlock();
+      SkySFX.whoosh();
+      DSAudio.playSnap();
+      game.topic = saved.topic || 'pekerjaan';
+      game.round = 0;
+      game.streak = 0;
+      syncStreakUI();
+      el.stuntBanner.classList.remove('is-show');
+      game.stuntBannerTimer = 0;
+      game.stuntType = 'none';
+      game.stuntT = 0;
+      game.loopTrail = [];
+      game.sonicRings = [];
+      game.parachutes = [];
+      game.parachuteCooldown = 3.0;
+      game.scrollX = 0;
+      game.planeXFrac = 0.16;
+      game.targetXFrac = 0.21;
+      game.planeYFrac = 0.54;
+      game.targetYFrac = 0.54;
+      game.tilt = 0;
+      game.turboTimer = 0.6;
+      game.bounceX = 0;
+      game.earnedThisFlight = 0;
+      game.particles = [];
+      game.contrails = [];
+      game.flyingStars = [];
+      game.floatPopups = [];
+      el.winOverlay.classList.add('hidden');
+      showScreen('play');
+      beginCruiseStretch(1.25);
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Seamless Side-Scrolling Sky World Renderer
+    // ------------------------------------------------------------------
+    function resizeCanvas() {
+      const rect = el.canvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(320, Math.floor(rect.height));
+      el.canvas.width = Math.floor(w * dpr);
+      el.canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+
+      // Keyboard vertical flight controls
+      if (game.phase === 'cruise' || game.phase === 'gates') {
+        if (game.keys.up) game.targetYFrac = Math.max(0.24, game.targetYFrac - dt * 0.65);
+        if (game.keys.down) game.targetYFrac = Math.min(0.80, game.targetYFrac + dt * 0.65);
+      }
+
+      if (game.turboTimer > 0) game.turboTimer = Math.max(0, game.turboTimer - dt);
+      if (game.bounceX > 0) game.bounceX = Math.max(0, game.bounceX - dt * 2.8);
+      if (game.stuntBannerTimer > 0) {
+        game.stuntBannerTimer = Math.max(0, game.stuntBannerTimer - dt);
+        if (game.stuntBannerTimer === 0) el.stuntBanner.classList.remove('is-show');
+      }
+
+      // Occasional Floating Mini Parachute Bonus Drop (+3 Stars!)
+      if (game.phase === 'cruise' || game.phase === 'gates') {
+        game.parachuteCooldown -= dt;
+        if (game.parachuteCooldown <= 0 && game.parachutes.length < 1) {
+          game.parachuteCooldown = 5.6 + Math.random() * 2.8;
+          game.parachutes.push({
+            xFrac: 0.28 + Math.random() * 0.24,
+            yFrac: -0.09,
+            age: 0,
+            taken: false,
+            drawX: 0,
+            drawY: 0,
+          });
+        }
+      }
+
+      // Revert temporary tip toast back to helpful control hint
+      if (game.tipTimer > 0) {
+        game.tipTimer = Math.max(0, game.tipTimer - dt);
+        if (game.tipTimer === 0 && game.phase !== 'landing') {
+          setSkyTip(DSI18n.t('play.tip'));
+        }
+      }
+
+      const cruiseSpd = game.turboTimer > 0 ? 430 : 215;
+      game.scrollX += cruiseSpd * dt;
+
+      // Smooth aircraft steering & realistic nose bank tilt!
+      const prevY = game.planeYFrac;
+      const followRate = game.phase === 'flythrough' ? 7.8 : (game.phase === 'stunt' ? 6.5 : 6.2);
+      game.planeYFrac += (game.targetYFrac - game.planeYFrac) * Math.min(1, dt * followRate);
+      game.planeXFrac += (game.targetXFrac - game.planeXFrac) * Math.min(1, dt * (game.phase === 'flythrough' ? 5.8 : 4.2));
+      const dyVel = (game.planeYFrac - prevY) / Math.max(0.008, dt);
+      game.tilt += (Math.max(-0.32, Math.min(0.32, dyVel * 0.65)) - game.tilt) * Math.min(1, dt * 10);
+
+      // Phase progression
+      if (game.phase === 'cruise') {
+        game.cruiseTimer -= dt;
+        if (game.cruiseTimer <= 0) spawnDestinationGates();
+      } else if (game.phase === 'gates') {
+        // Glide 3 Sky-Ring Gates smoothly from right edge into hover formation (77% X)
+        game.idleTimer += dt;
+        game.gates.forEach((g) => {
+          if (g.xFrac > g.restXFrac) {
+            g.xFrac = Math.max(g.restXFrac, g.xFrac - dt * 0.62);
+          }
+          const bob = Math.sin(now * 0.0038 + g.laneIdx * 1.6) * 0.012;
+          g.btn.style.left = `${g.xFrac * 100}%`;
+          g.btn.style.top = `${(g.yFrac + bob) * 100}%`;
+        });
+        // 12s gentle visual glow nudge if child is thinking
+        if (game.idleTimer > 12 && !game.nudgeShown) {
+          game.nudgeShown = true;
+          const rightGate = game.gates.find((g) => g.opt.correct);
+          if (rightGate) rightGate.btn.classList.add('is-nudge');
+        }
+      } else if (game.phase === 'flythrough' && game.activeTargetGate) {
+        const g = game.activeTargetGate;
+        const bob = Math.sin(now * 0.0038 + g.laneIdx * 1.6) * 0.012;
+        g.btn.style.left = `${g.xFrac * 100}%`;
+        g.btn.style.top = `${(g.yFrac + bob) * 100}%`;
+        if (Math.abs(game.planeXFrac - (g.xFrac - 0.12)) < 0.05 && Math.abs(game.planeYFrac - g.yFrac) < 0.065) {
+          resolveGateCollision(g);
+        }
+      } else if (game.phase === 'stunt') {
+        game.stuntT += dt / Math.max(0.5, game.stuntDur);
+        if (game.stuntT >= 1) {
+          game.stuntType = 'none';
+          game.stuntT = 0;
+          el.stuntBanner.classList.remove('is-show');
+          if (game.round >= TOTAL_ROUNDS) beginLanding();
+          else beginCruiseStretch(1.35);
+        }
+      } else if (game.phase === 'landing') {
+        game.archXFrac -= dt * 0.44;
+        if (game.archXFrac <= game.planeXFrac + 0.05) {
+          finishFlight();
+        }
+      }
+
+      // ---------------- RENDER SEAMLESS SCROLLING SKY WORLD ----------------
+      ctx.clearRect(0, 0, w, h);
+      if (bgSky.complete && bgSky.naturalWidth) {
+        const bgH = h;
+        const bgW = Math.max(w, h * (bgSky.naturalWidth / bgSky.naturalHeight));
+        const off = -((game.scrollX * 0.52) % bgW);
+        ctx.drawImage(bgSky, off, 0, bgW + 1, bgH);
+        ctx.drawImage(bgSky, off + bgW, 0, bgW + 1, bgH);
+      } else {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Compute Kancil's exact unobstructed sky position & aerobatic stunt angle!
+      let px = game.planeXFrac * w - Math.sin(game.bounceX * Math.PI) * 44;
+      let py = game.planeYFrac * h + Math.sin(now * 0.005) * 6;
+      let stuntAngle = game.tilt;
+
+      if (game.phase === 'stunt') {
+        const t = Math.min(1, game.stuntT);
+        const cx = w * 0.48;
+        const cy = h * 0.52;
+        if (game.stuntType === 'roll') {
+          // Style 1: Smooth unobstructed center-sky 360 Barrel Roll!
+          px = game.planeXFrac * w + Math.sin(t * Math.PI) * 34;
+          py = game.planeYFrac * h - Math.sin(t * Math.PI) * 44;
+          stuntAngle = t * Math.PI * 2;
+        } else if (game.stuntType === 'loop') {
+          // Easter Egg Style 2: GIANT VERTICAL SKY LOOP-DE-LOOP with skywriting trail!
+          const R = Math.min(h * 0.21, 108);
+          const theta = Math.PI * 0.5 - t * Math.PI * 2; // bottom -> right -> top(upside down) -> left -> bottom
+          px = cx + Math.cos(theta) * R * 1.15;
+          py = cy - R * 0.22 + Math.sin(theta) * R;
+          stuntAngle = -t * Math.PI * 2;
+          game.loopTrail.push({ x: px, y: py, hue: (t * 360) % 360, life: 1 });
+          if (game.loopTrail.length > 56) game.loopTrail.shift();
+        } else if (game.stuntType === 'wave') {
+          // Easter Egg Style 3: SUPERSONIC RAINBOW WAVE DANCE + Expanding Sonic-Boom Rings!
+          const sweepX = w * (0.28 + t * 0.38);
+          const waveY = h * 0.50 + Math.sin(t * Math.PI * 4) * Math.min(h * 0.17, 94);
+          px = sweepX;
+          py = waveY;
+          stuntAngle = Math.cos(t * Math.PI * 4) * 0.48;
+          game.loopTrail.push({ x: px, y: py, hue: (t * 540) % 360, life: 1 });
+          if (game.loopTrail.length > 64) game.loopTrail.shift();
+          const wantRings = Math.floor(t * 3) + 1;
+          if (wantRings > game.stuntRingsFired && t < 0.9) {
+            game.stuntRingsFired = wantRings;
+            game.sonicRings.push({ x: px, y: py, r: 16, life: 1, col: ['#fde047', '#38bdf8', '#f472b6'][wantRings % 3] });
+            spawnBurst(px, py, ['#fde047', '#f472b6', '#38bdf8', '#4ade80'], 12);
+          }
+        }
+      }
+
+      // Draw Luminous Skywriting Trail & Expanding Rainbow Sonic-Boom Rings!
+      game.loopTrail = game.loopTrail.filter((pt) => pt.life > 0.04);
+      if (game.loopTrail.length > 1) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 1; i < game.loopTrail.length; i += 1) {
+          const p0 = game.loopTrail[i - 1];
+          const p1 = game.loopTrail[i];
+          p1.life -= dt * 0.72;
+          ctx.strokeStyle = `hsla(${p1.hue}, 95%, 64%, ${Math.max(0, p1.life * 0.82)})`;
+          ctx.lineWidth = 10 * p1.life;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      game.sonicRings = game.sonicRings.filter((sr) => sr.life > 0.04);
+      for (const sr of game.sonicRings) {
+        sr.life -= dt * 1.15;
+        sr.r += dt * 185;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sr.life * 0.85);
+        ctx.strokeStyle = sr.col;
+        ctx.lineWidth = 6 * sr.life;
+        ctx.beginPath();
+        ctx.ellipse(sr.x, sr.y, sr.r * 0.45, sr.r, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Collectible Winged Golden Sky-Stars (Nano Banana 3 prop-skystar.webp!)
+      for (const st of game.skyStars) {
+        if (st.taken) continue;
+        st.xFrac -= dt * 0.34;
+        if (st.xFrac < -0.1) { st.taken = true; continue; }
+        const sx = st.xFrac * w;
+        const sy = st.yFrac * h + Math.sin(now * 0.007 + st.xFrac * 8) * 10;
+        if (skyStarImg.complete && skyStarImg.naturalWidth) {
+          ctx.drawImage(skyStarImg, sx - 28, sy - 20, 56, 40);
+        }
+        if (Math.hypot(sx - px, sy - py) < 74) {
+          st.taken = true;
+          DSAudio.playCoin();
+          addStars(1, sx, sy);
+          spawnBurst(sx, sy, ['#fde047', '#ffffff', '#38bdf8'], 10);
+        }
+      }
+
+      // Floating Mini Parachute Star-Gift Bonus (Catch by flying into it OR tapping it!)
+      game.parachutes = game.parachutes.filter((ch) => !ch.taken && ch.yFrac < 1.12);
+      for (const ch of game.parachutes) {
+        ch.age += dt;
+        ch.yFrac += dt * 0.095;
+        const swayX = Math.sin(ch.age * 2.5) * 0.036;
+        const cx = (ch.xFrac + swayX) * w;
+        const cy = ch.yFrac * h;
+        ch.drawX = cx;
+        ch.drawY = cy;
+        if (parachuteImg.complete && parachuteImg.naturalWidth) {
+          const chw = Math.min(w * 0.095, 76);
+          const chh = chw * (parachuteImg.naturalHeight / parachuteImg.naturalWidth);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.cos(ch.age * 2.5) * 0.14);
+          // Gentle golden glow halo so kids spot the bonus parachute instantly!
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 14;
+          ctx.drawImage(parachuteImg, -chw / 2, -chh / 2, chw, chh);
+          ctx.restore();
+        }
+        if (Math.hypot(cx - px, cy - py) < 84) {
+          catchParachute(ch, w, h);
+        }
+      }
+
+      // Festive Malaysian Sky-Island Archway on Final Landing!
+      if (game.phase === 'landing' || game.phase === 'win') {
+        const ax = game.archXFrac * w;
+        if (runwayArchImg.complete && runwayArchImg.naturalWidth) {
+          const ah = Math.min(h * 0.54, 300);
+          const aw = ah * (runwayArchImg.naturalWidth / runwayArchImg.naturalHeight);
+          ctx.drawImage(runwayArchImg, ax - aw / 2, h * 0.56 - ah * 0.52, aw, ah);
+        }
+      }
+
+      // Soft White Sky Contrail Puffs behind Kancil's Aircraft
+      if (Math.random() < (game.turboTimer > 0 ? 0.85 : 0.42)) {
+        const trailCols = activePlaneDef().trail;
+        game.contrails.push({
+          x: px - 64,
+          y: py + 4 + (Math.random() - 0.5) * 8,
+          r: game.turboTimer > 0 ? 10 : 6,
+          color: game.turboTimer > 0 ? trailCols[Math.floor(Math.random() * trailCols.length)] : 'rgba(255,255,255,0.88)',
+          life: 1,
+        });
+      }
+      game.contrails = game.contrails.filter((c) => c.life > 0.05);
+      for (const c of game.contrails) {
+        c.life -= dt * 2.1;
+        c.x -= (cruiseSpd * 0.8) * dt;
+        ctx.save();
+        ctx.globalAlpha = c.life * 0.65;
+        ctx.fillStyle = c.color;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r * (1.7 - c.life * 0.6), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw Kancil's Piloted Aircraft + Rainbow Jet Boost Flame!
+      const plDef = activePlaneDef();
+      const plIm = sprites[plDef.id] || sprites.prop;
+      if (plIm && plIm.complete && plIm.naturalWidth) {
+        const pw = Math.min(w * 0.21, plDef.id === 'balloon' ? 148 : 196);
+        const ph = pw * (plIm.naturalHeight / plIm.naturalWidth);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(stuntAngle);
+
+        // Bespoke Rainbow Jet-Boost Flame Swoosh behind tail!
+        if (game.turboTimer > 0 && jetBoostImg.complete && jetBoostImg.naturalWidth) {
+          const pulse = 0.9 + Math.sin(now * 0.045) * 0.16;
+          const fw = pw * 0.72 * pulse;
+          const fh = fw * (jetBoostImg.naturalHeight / jetBoostImg.naturalWidth);
+          ctx.drawImage(jetBoostImg, -pw * 0.44 - fw * 0.85, -fh * 0.46, fw, fh);
+        }
+
+        ctx.drawImage(plIm, -pw / 2, -ph / 2, pw, ph);
+        ctx.restore();
+      }
+
+      // Sparkle Particles, Flying HUD Stars & +1/+6 Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 150 * dt; p.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(p.x, p.y, p.size, p.color);
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.75;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (92 - fs.x) * ease;
+        const fy = fs.y + (34 - fs.y) * ease - Math.sin(ease * Math.PI) * 32;
+        if (uiStarImg.complete && uiStarImg.naturalWidth) {
+          const sz = 28 - ease * 8;
+          ctx.drawImage(uiStarImg, fx - sz / 2, fy - sz / 2, sz, sz);
+        }
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 42 * dt; fp.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 24px "Baloo 2", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Parent Gate & Settings Dialog
+    // ------------------------------------------------------------------
+    function syncParentDialog() {
+      const st = DSI18n.getState();
+      el.ptLang.textContent = st.uiLang === 'en' ? 'EN' : 'BM';
+      el.ptLang.classList.toggle('is-on', st.uiLang === 'en');
+      el.ptJawi.textContent = st.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', st.jawiOverlay);
+      el.ptQuiet.textContent = DSAudio.prefs.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', DSAudio.prefs.classroomMode);
+      el.ptMusic.textContent = DSAudio.prefs.musicEnabled ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', DSAudio.prefs.musicEnabled);
+      el.ptSmartboard.textContent = DSClassroom.isSmartboard() ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', DSClassroom.isSmartboard());
+      el.ptEphemeral.textContent = DSClassroom.isEphemeral() ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', DSClassroom.isEphemeral());
+      el.ptBreak.value = String(meta.getBreakMinutes());
+      el.ptName.value = DSSaveVault.getChildProfile().name || '';
+      meta.renderParentReport(el.parentReportMount, { lang: st.uiLang });
+    }
+
+    function openParentZone() {
+      DSParentGate.open({
+        lang: DSI18n.getState().uiLang,
+        onUnlock: () => {
+          syncParentDialog();
+          if (typeof el.parentDialog.showModal === 'function') el.parentDialog.showModal();
+        },
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 11. Event Wiring (Touch, Pointer Drag, Direct Gate Tap & Keyboard)
+    // ------------------------------------------------------------------
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    el.btnPlaneHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      SkySFX.whoosh();
+      DSAudio.playCoin();
+      el.btnPlaneHero.classList.remove('is-swoop');
+      void el.btnPlaneHero.offsetWidth;
+      el.btnPlaneHero.classList.add('is-swoop');
+    });
+
+    el.btnStartFly.addEventListener('click', startFlight);
+    el.btnSpeakRadio.addEventListener('click', () => { DSAudio.unlock(); speakCurrentQuestion(); });
+    el.btnFlyAgain.addEventListener('click', startFlight);
+    el.btnOpenHub.addEventListener('click', () => showScreen('hub'));
+
+    // Steer aircraft smoothly up & down by tapping or dragging anywhere in the open sky!
+    function steerToClientY(clientY) {
+      if (game.phase !== 'cruise' && game.phase !== 'gates') return;
+      const rect = el.canvas.getBoundingClientRect();
+      const frac = (clientY - rect.top) / Math.max(200, rect.height);
+      game.targetYFrac = Math.max(0.24, Math.min(0.80, frac));
+    }
+    el.canvas.addEventListener('pointerdown', (e) => {
+      DSAudio.unlock();
+      // Check if player directly tapped a floating Mini Parachute bonus!
+      const rect = el.canvas.getBoundingClientRect();
+      const tx = e.clientX - rect.left;
+      const ty = e.clientY - rect.top;
+      for (const ch of game.parachutes) {
+        if (!ch.taken && Math.hypot(ch.drawX - tx, ch.drawY - ty) < 62) {
+          catchParachute(ch, rect.width, rect.height);
+          return;
+        }
+      }
+      game.dragging = true;
+      steerToClientY(e.clientY);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (game.dragging) steerToClientY(e.clientY);
+    });
+    window.addEventListener('pointerup', () => { game.dragging = false; });
+
+    window.addEventListener('keydown', (e) => {
+      if (game.screen !== 'play') return;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { game.keys.up = true; e.preventDefault(); }
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { game.keys.down = true; e.preventDefault(); }
+      if (game.phase === 'gates' && (e.key === '1' || e.key === '2' || e.key === '3')) {
+        const g = game.gates[Number(e.key) - 1];
+        if (g) steerIntoGate(g);
+      }
+      if (game.phase === 'gates' && (e.key === 'Enter' || e.key === ' ')) {
+        // Fly through whichever lane Kancil is currently closest to!
+        let best = null, bestDist = 99;
+        game.gates.forEach((g) => {
+          if (!g.wrong && !g.hit) {
+            const d = Math.abs(g.yFrac - game.planeYFrac);
+            if (d < bestDist) { bestDist = d; best = g; }
+          }
+        });
+        if (best) { e.preventDefault(); steerIntoGate(best); }
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') game.keys.up = false;
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') game.keys.down = false;
+    });
+
+    el.btnSettings.addEventListener('click', openParentZone);
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value.trim() });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.screen === 'play' && game.phase === 'gates') spawnDestinationGates();
+    });
+    el.ptLang.addEventListener('click', () => {
+      DSI18n.setLanguage(DSI18n.getState().uiLang === 'en' ? 'ms' : 'en');
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptJawi.addEventListener('click', () => {
+      DSI18n.setJawiOverlay(!DSI18n.getState().jawiOverlay);
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptQuiet.addEventListener('click', () => {
+      DSAudio.setClassroomMode(!DSAudio.prefs.classroomMode);
+      syncParentDialog();
+    });
+    el.ptMusic.addEventListener('click', () => {
+      DSAudio.setMusicEnabled(!DSAudio.prefs.musicEnabled);
+      syncParentDialog();
+    });
+    el.ptSmartboard.addEventListener('click', () => {
+      DSClassroom.toggleSmartboard();
+      syncParentDialog();
+    });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSClassroom.setEphemeral(!DSClassroom.isEphemeral());
+      syncParentDialog();
+    });
+    el.btnExportSave.addEventListener('click', () => DSSaveVault.exportAllBackup());
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudentPrompt({ onReset: () => window.location.reload() });
+    });
+
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && game.screen === 'play') startLoop();
+    });
+
+    // Boot
+    DSClassroom.init();
+    DSI18n.applyDOM();
+    syncHubUI();
+    showScreen('hub');
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('sayap-awan-ilmu', 'Sayap Awan Ilmu', 'Sky Wings of Knowledge');</script>
+</body>
+</html>

@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perisai Wira Cilik — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Perisai Wira Cilik — Markas Wira Keselamatan (Live Rescue Dispatch & Shield)
+       100% Bespoke Nano Banana 3 WebP Art — ZERO Emojis, ZERO Stickers!
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0f4c3a;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .ms-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #0f4c3a url("./assets/bg-zone-road.webp") center center / cover no-repeat;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .ms-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 42;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .ms-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .ms-sq-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: 3px solid #163a2e;
+      font-size: 1.44rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .ms-sq-btn:active { transform: translateY(4px); }
+    .ms-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .ms-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+    .ms-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.24);
+    }
+    .ms-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .ms-star-badge {
+      min-height: 50px;
+      padding: 6px 15px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #f2b134;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-size: 1.28rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .ms-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: MARKAS WIRA KESELAMATAN ==================== */
+    .hub-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+      background: rgba(7, 46, 34, 0.28);
+      backdrop-filter: blur(2px);
+    }
+
+    .hub-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      background: linear-gradient(180deg, #0b5c44 0%, #063829 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 20px 8px;
+      box-shadow: 0 6px 0 #042219, 0 12px 22px rgba(0, 0, 0, 0.3);
+      color: #fef08a;
+      font-size: clamp(1rem, 2.2vw, 1.42rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hub-grid {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(230px, 0.88fr) minmax(320px, 1.28fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hub-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+      padding: 10px;
+    }
+
+    .hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 14px 18px rgba(7, 42, 26, 0.48));
+      animation: heroFloat 2.6s ease-in-out infinite;
+    }
+    .hero-btn.is-leap { animation: heroLeap 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hero-btn img {
+      display: block;
+      width: clamp(150px, 21vw, 215px);
+      height: auto;
+      max-height: 245px;
+      object-fit: contain;
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes heroLeap {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-30px) scale(1.08, 0.94); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .hub-tap-hint {
+      margin-top: 10px;
+      background: rgba(255, 253, 245, 0.94);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hub-panel {
+      background: rgba(255, 252, 240, 0.95);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 15px 17px 17px;
+      box-shadow: 0 9px 0 #0b3c2d, 0 18px 34px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0e4a38;
+      gap: 8px;
+    }
+    .tray-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .hero-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 17px;
+      padding: 7px 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 96px;
+      transition: transform 0.12s ease;
+    }
+    .hero-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .hero-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .hero-card.is-locked img.hr-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .hero-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .hero-card img.hr-thumb { width: 48px; height: 54px; object-fit: contain; display: block; }
+    .hr-name { font-size: 0.71rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.1; }
+    .hr-price {
+      font-size: 0.71rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .hero-card.is-equipped .hr-price { background: #15803d; color: #ffffff; }
+    .hero-card.is-owned:not(.is-equipped) .hr-price { background: #e2e8f0; color: #163a2e; }
+
+    .zone-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .zone-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 16px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+      transition: transform 0.12s ease;
+    }
+    .zone-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .zone-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .zone-pill img { width: 38px; height: 38px; object-fit: contain; display: block; }
+    .zone-pill .zp-tt { font-size: 0.79rem; font-weight: 900; text-align: center; line-height: 1.12; }
+    .zone-pill .zp-sb { font-size: 0.67rem; font-weight: 700; color: #0e6b4f; }
+
+    .btn-start-rescue {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.18rem, 2.4vw, 1.46rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-rescue:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: LIVE RESCUE DISPATCH STAGE ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      overflow: hidden;
+    }
+
+    #rescue-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    /* Compact Top 8-Segment Rescue Shield Charge Bar */
+    .shield-bar {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 34;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 46, 33, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(253, 224, 71, 0.85);
+      border-radius: 999px;
+      padding: 5px 14px 5px 10px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+    .shield-segs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .shield-seg {
+      width: 15px;
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      transition: background 0.24s ease, transform 0.24s ease;
+    }
+    .shield-seg.is-on {
+      background: linear-gradient(180deg, #fde047 0%, #4ade80 100%);
+      border-color: #ffffff;
+      transform: scale(1.1);
+    }
+    .shield-lbl {
+      color: #fef9c3;
+      font-size: 0.86rem;
+      font-weight: 900;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-pill {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      border: 2px solid #163a2e;
+      border-radius: 999px;
+      padding: 1px 9px;
+      color: #163a2e;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Translucent Emerald-Gold Dispatch Radio Banner */
+    .dispatch-ribbon {
+      position: absolute;
+      top: calc(64px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      max-width: min(760px, calc(100vw - 24px));
+      background: rgba(6, 46, 33, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid rgba(253, 224, 71, 0.9);
+      border-radius: 22px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: 0 8px 22px rgba(4, 30, 22, 0.34);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-speak-dispatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 2.5px solid #163a2e;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 3px 0 #9a6700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak-dispatch:active { transform: translateY(2px); }
+    .dispatch-tag {
+      background: linear-gradient(180deg, #fecaca 0%, #fb7185 100%);
+      color: #4c0519;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .dispatch-text {
+      color: #ffffff;
+      font-size: clamp(0.92rem, 2.05vw, 1.18rem);
+      font-weight: 800;
+      line-height: 1.24;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Translucent Crystal-Cyan Rescue Belt Dock (Drag-to-Shield OR Tap!) */
+    .rescue-belt {
+      position: absolute;
+      left: 50%;
+      bottom: calc(14px + var(--ds-safe-bottom));
+      transform: translateX(-50%);
+      z-index: 35;
+      width: min(780px, calc(100vw - 20px));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gear-pad {
+      background: rgba(224, 247, 255, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3.5px solid rgba(56, 189, 248, 0.94);
+      border-radius: 22px;
+      padding: 9px 10px 8px;
+      box-shadow: 0 6px 0 rgba(12, 74, 110, 0.55), 0 10px 22px rgba(7, 45, 78, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: grab;
+      font-family: inherit;
+      color: #082f49;
+      min-height: 112px;
+      transition: transform 0.14s ease, opacity 0.2s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .gear-pad:hover {
+      background: rgba(254, 249, 195, 0.92);
+      border-color: #f59e0b;
+      transform: translateY(-4px);
+    }
+    .gear-pad:active { transform: translateY(2px) scale(0.97); cursor: grabbing; }
+    .gear-pad.is-nudge {
+      border-color: #fde047;
+      box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.65), 0 6px 0 rgba(12, 74, 110, 0.55);
+    }
+    .gear-pad.is-solved {
+      background: rgba(187, 247, 208, 0.95);
+      border-color: #16a34a;
+      transform: scale(1.06);
+    }
+    .gear-pad.is-dim {
+      opacity: 0.26;
+      pointer-events: none;
+    }
+    .gear-pad.is-unsafe {
+      background: rgba(254, 226, 226, 0.92);
+      border-color: #f97316;
+      animation: padWobble 0.4s ease;
+    }
+    @keyframes padWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-2deg); }
+      75% { transform: translateX(8px) rotate(2deg); }
+    }
+    .gear-art {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.16));
+    }
+    .gear-lbl {
+      font-size: clamp(0.78rem, 1.5vw, 0.94rem);
+      font-weight: 900;
+      line-height: 1.14;
+      text-align: center;
+      color: #082f49;
+    }
+    .gear-jawi {
+      font-size: 0.84rem;
+      color: #0e6b4f;
+      line-height: 1.05;
+    }
+
+    /* Rescue Result Toast */
+    .rescue-toast {
+      position: absolute;
+      left: 50%;
+      top: calc(134px + var(--ds-safe-top));
+      transform: translate(-50%, -10px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 38;
+      max-width: min(640px, calc(100vw - 28px));
+      background: rgba(21, 128, 61, 0.94);
+      border: 3px solid #fde047;
+      border-radius: 999px;
+      padding: 8px 20px;
+      color: #ffffff;
+      font-size: clamp(0.88rem, 1.9vw, 1.08rem);
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rescue-toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .rescue-toast.is-warn {
+      background: rgba(180, 83, 9, 0.94);
+      border-color: #fde68a;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.16);
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.36));
+    }
+    .drag-ghost img { width: 84px; height: 84px; object-fit: contain; display: block; }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 46, 33, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .win-card {
+      width: min(470px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-hero { width: 124px; height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22)); }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.54rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.96rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.88rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.4);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 46, 33, 0.65); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title {
+      font-size: 0.8rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px;
+    }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .hub-screen { justify-content: flex-start; overflow-y: auto; }
+      .hub-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hub-stage { min-height: 150px; padding: 4px; }
+      .hero-btn img { width: 126px; }
+      .hub-sign { font-size: 0.94rem; padding: 5px 14px; }
+      .hero-tray { gap: 6px; }
+      .hero-card { min-height: 84px; padding: 5px 4px; }
+      .hero-card img.hr-thumb { width: 38px; height: 42px; }
+      .shield-segs { display: none; }
+      .dispatch-tag { display: none; }
+      .rescue-belt { gap: 7px; }
+      .gear-pad { min-height: 92px; padding: 7px 6px; }
+      .gear-art { width: 42px; height: 42px; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ms-root" id="ms-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="ms-hud">
+      <div class="ms-hud-group">
+        <button type="button" class="ms-sq-btn ms-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="ms-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="ms-hud-group">
+        <button type="button" class="ms-sq-btn ms-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MARKAS WIRA KESELAMATAN ==================== -->
+    <section class="hub-screen" id="screen-hub" aria-label="Markas Wira Keselamatan">
+      <div class="hub-sign">
+        <img class="ui-ico ui-ico-lg" src="./assets/prop-beacon.webp" width="200" height="250" decoding="async" alt="">
+        <span id="lbl-hub-sign">PERISAI WIRA CILIK · MARKAS WIRA</span>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-stage">
+          <button type="button" class="hero-btn" id="btn-hero-mascot" aria-label="Sentuh Wira Kancil">
+            <img id="img-hero-mascot" src="./assets/hero-cadet.webp" width="176" height="250" decoding="async" alt="Wira Kancil">
+          </button>
+          <div class="hub-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-hub-hint">Sentuh Wira Kancil untuk aktifkan Perisai!</span>
+          </div>
+        </div>
+
+        <div class="hub-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-hero-shop">Seragam Wira Keselamatan</span>
+            </span>
+            <span id="lbl-hero-active">Kadet Perisai</span>
+          </div>
+          <div class="hero-tray" id="hero-tray" role="group" aria-label="Pilih Seragam Wira"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="./assets/prop-badgecoin.webp" width="250" height="142" decoding="async" alt="">
+              <span id="lbl-zone-title">Pilih Zon Penyelamatan (8 Misi)</span>
+            </span>
+            <span id="lbl-missions-won">0 Zon Selamat</span>
+          </div>
+          <div class="zone-picker" id="zone-picker" role="group" aria-label="Pilih Zon Keselamatan"></div>
+
+          <button type="button" class="btn-start-rescue" id="btn-start-rescue">
+            <img id="img-start-hero" class="ui-ico ui-ico-lg" src="./assets/prop-beacon.webp" width="200" height="250" decoding="async" alt="">
+            <span id="lbl-start-rescue">MULA MISI WIRA!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LIVE RESCUE DISPATCH STAGE ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Pentas Penyelamatan Perisai Wira Cilik">
+      <canvas id="rescue-canvas"></canvas>
+
+      <!-- Compact Top 8-Segment Rescue Shield Charge Bar -->
+      <div class="shield-bar" aria-label="Kuasa Perisai Wira">
+        <img class="ui-ico ui-ico-sm" src="./assets/prop-beacon.webp" width="200" height="250" decoding="async" alt="">
+        <div class="shield-segs" id="shield-segs"></div>
+        <span class="shield-lbl" id="shield-lbl">Misi 1 / 8</span>
+        <span class="combo-pill hidden" id="combo-pill">WIRA x3!</span>
+      </div>
+
+      <!-- Translucent Emerald-Gold Dispatch Radio Banner -->
+      <div class="dispatch-ribbon" id="dispatch-ribbon">
+        <button type="button" class="btn-speak-dispatch" id="btn-speak-dispatch" aria-label="Dengar panggilan misi">
+          <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt="">
+        </button>
+        <span class="dispatch-tag" id="dispatch-tag">ISYARAT MISI</span>
+        <div class="dispatch-text" id="dispatch-text">Sebelum makan, kita perlu basuh tangan dengan air dan ___</div>
+      </div>
+
+      <!-- Translucent Crystal-Cyan Rescue Belt (Drag-to-Shield OR Tap!) -->
+      <div class="rescue-belt" id="rescue-belt" role="group" aria-label="Tali Pinggang Alat Wira"></div>
+
+      <div class="rescue-toast" id="rescue-toast" aria-live="polite">Perisai Wira Aktif!</div>
+
+      <div class="drag-ghost hidden" id="drag-ghost" aria-hidden="true">
+        <img id="drag-ghost-img" src="./assets/ms-soap.webp" width="176" height="160" decoding="async" alt="">
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== RESCUE VICTORY OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <img class="win-hero" id="win-hero-img" src="./assets/hero-cadet.webp" width="176" height="250" decoding="async" alt="Wira Keselamatan">
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="./assets/prop-beacon.webp" width="200" height="250" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Tahniah! Wira Keselamatan!</h2>
+      <p class="win-sub" id="win-sub">Zon 100% Selamat! +62 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-play-again" style="flex:1;min-width:152px;">MISI LAGI</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-hub" style="flex:1;min-width:136px;">MARKAS WIRA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. i18n Strings — Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN
+    //    ZERO Emojis! DBP Jawi only.
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'hub.sign':      { ms: 'PERISAI WIRA CILIK · MARKAS WIRA', en: 'JUNIOR SAFETY SHIELD · HERO HQ', jawi: 'ڤريساي ويرا چيليق' },
+      'hub.hint':      { ms: 'Sentuh Wira Kancil untuk aktifkan Perisai!', en: 'Tap Safety Hero Kancil to charge the Shield!', jawi: '' },
+      'hub.shop':      { ms: 'Seragam Wira Keselamatan', en: 'Safety Hero Uniforms', jawi: '' },
+      'hub.zones':     { ms: 'Pilih Zon Penyelamatan (8 Misi)', en: 'Choose Rescue Zone (8 Missions)', jawi: '' },
+      'hub.won':       { ms: '{n} Zon Selamat', en: '{n} Zones Secured', jawi: '' },
+      'hub.play':      { ms: 'MULA MISI WIRA!', en: 'LAUNCH RESCUE!', jawi: 'مولا ميسي' },
+      'hub.bought':    { ms: 'Seragam Wira baharu dibuka: {label}!', en: 'Unlocked new Hero Uniform: {label}!', jawi: '' },
+      'hub.needMore':  { ms: 'Perlukan {price} bintang untuk buka {label}. Teruskan misi!', en: 'Need {price} stars for {label}. Keep rescuing!', jawi: '' },
+      'play.step':     { ms: 'Misi {n} / {total}', en: 'Mission {n} / {total}', jawi: '' },
+      'play.tag':      { ms: 'ISYARAT MISI', en: 'RESCUE ALERT', jawi: '' },
+      'play.safe':     { ms: 'Perisai Wira Aktif! {ans} — pilihan tepat & selamat!', en: 'Hero Shield Activated! {ans} — safe & smart!', jawi: '' },
+      'play.unsafe':   { ms: 'Bahaya atau kurang selamat! Cuba seret alat penyelamat yang betul.', en: 'Not safe! Try dragging or tapping the safe hero gear.', jawi: '' },
+      'play.bonus':    { ms: 'Lencana Wira Emas! +2 bintang bonus!', en: 'Golden Hero Badge! +2 bonus stars!', jawi: '' },
+      'play.combo':    { ms: 'WIRA x{n}!', en: 'HERO x{n}!', jawi: '' },
+      'win.title':     { ms: 'Tahniah, {name}! Wira Keselamatan!', en: 'Hooray, {name}! Safety Hero!', jawi: 'ويرا كسلامتن' },
+      'win.sub':       { ms: 'Semua 8 misi zon berjaya diselamatkan! +{earned} bintang terkumpul!', en: 'All 8 safety missions secured! +{earned} stars earned!', jawi: '' },
+      'win.canBuy':    { ms: 'Bintang cukup untuk buka Seragam Wira baharu di Markas!', en: 'Enough stars to unlock a new Hero Uniform at HQ!', jawi: '' },
+      'win.again':     { ms: 'MISI LAGI', en: 'RESCUE AGAIN', jawi: '' },
+      'win.hub':       { ms: 'MARKAS WIRA', en: 'HERO HQ', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. Full Original 3-Zone × 8-Mission Curriculum (24 Safety Missions!)
+    //    Dedicated Zone Backdrop per Mode + Bespoke NB3 Icon per Choice!
+    // ------------------------------------------------------------------
+    const ZONES = [
+      { id: 'kebersihan', bg: 'bg-zone-home', img: 'ms-soap',     ms: 'Kebersihan & Sihat', en: 'Hygiene & Health', subMs: '8 Misi Rumah',   subEn: '8 Home Missions' },
+      { id: 'jalan',      bg: 'bg-zone-road', img: 'ms-redstop',  ms: 'Jalan Raya',         en: 'Road Safety',      subMs: '8 Misi Sekolah', subEn: '8 Street Missions' },
+      { id: 'rumah',      bg: 'bg-zone-pool', img: 'ms-lifebuoy', ms: 'Air & Di Rumah',     en: 'Water & Home',     subMs: '8 Misi Kolam',   subEn: '8 Pool & Home' },
+    ];
+
+    const MISSIONS = {
+      kebersihan: [
+        {
+          qMs: 'Sebelum makan, kita perlu basuh tangan dengan air dan ___',
+          qEn: 'Before eating, we must wash our hands with water and ___',
+          cueImg: 'ms-soap', fx: 'bubbles',
+          opts: [
+            { id: 'soap', correct: true,  img: 'ms-soap',   ms: 'Sabun',  en: 'Soap',   jawi: 'سابون' },
+            { id: 'cry',  correct: false, img: 'ms-crayon', ms: 'Krayon', en: 'Crayon', jawi: 'كرايون' },
+            { id: 'snd',  correct: false, img: 'ms-sand',   ms: 'Pasir',  en: 'Sand',   jawi: 'ڤاسير' },
+          ],
+        },
+        {
+          qMs: 'Alat untuk memberus gigi setiap pagi dan malam:',
+          qEn: 'The tool we use to brush our teeth every morning and night:',
+          cueImg: 'ms-toothbrush', fx: 'bubbles',
+          opts: [
+            { id: 'brsh', correct: true,  img: 'ms-toothbrush', ms: 'Berus Gigi', en: 'Toothbrush', jawi: 'بروس ڬيڬي' },
+            { id: 'spn',  correct: false, img: 'ms-spoon',      ms: 'Sudu',       en: 'Spoon',      jawi: 'سودو' },
+            { id: 'scs',  correct: false, img: 'ms-scissors',   ms: 'Gunting',    en: 'Scissors',   jawi: 'ڬونتيڠ' },
+          ],
+        },
+        {
+          qMs: 'Apabila batuk atau bersin, kita tutup mulut dengan ___',
+          qEn: 'When we cough or sneeze, we cover our mouth with ___',
+          cueImg: 'ms-tissue', fx: 'bubbles',
+          opts: [
+            { id: 'tis', correct: true,  img: 'ms-tissue', ms: 'Tisu / Siku', en: 'Tissue / Elbow', jawi: 'تيسو' },
+            { id: 'sho', correct: false, img: 'ms-shoe',   ms: 'Kasut',       en: 'Shoe',           jawi: 'كاسوت' },
+            { id: 'bal', correct: false, img: 'ms-ball',   ms: 'Bola',        en: 'Ball',           jawi: 'بولا' },
+          ],
+        },
+        {
+          qMs: 'Makanan manakah yang paling berkhasiat untuk tubuh?',
+          qEn: 'Which food is the healthiest and most nutritious for our body?',
+          cueImg: 'ms-veggies', fx: 'health',
+          opts: [
+            { id: 'veg', correct: true,  img: 'ms-veggies', ms: 'Buah & Sayur', en: 'Fruits & Veggies', jawi: 'بواه دان سايور' },
+            { id: 'cnd', correct: false, img: 'ms-candy',   ms: 'Gula-gula',    en: 'Sweets',           jawi: 'ڬولا-ڬولا' },
+            { id: 'sod', correct: false, img: 'ms-soda',    ms: 'Air Bergas',   en: 'Fizzy Soda',       jawi: 'اءير برڬس' },
+          ],
+        },
+        {
+          qMs: 'Minuman terbaik supaya badan kekal sihat dan cergas:',
+          qEn: 'The best drink to keep our body healthy, hydrated and energetic:',
+          cueImg: 'ms-water', fx: 'health',
+          opts: [
+            { id: 'wtr', correct: true,  img: 'ms-water',  ms: 'Air Masak',  en: 'Clean Water',   jawi: 'اءير ماسق' },
+            { id: 'cof', correct: false, img: 'ms-coffee', ms: 'Kopi Pekat', en: 'Strong Coffee', jawi: 'كوڤي' },
+            { id: 'slt', correct: false, img: 'ms-soda',   ms: 'Air Garam',  en: 'Salty Drink',   jawi: 'اءير ڬارم' },
+          ],
+        },
+        {
+          qMs: 'Di manakah kita patut membuang sampah?',
+          qEn: 'Where should we throw our rubbish to keep kampung clean?',
+          cueImg: 'ms-trashbin', fx: 'health',
+          opts: [
+            { id: 'bin', correct: true,  img: 'ms-trashbin', ms: 'Tong Sampah',  en: 'Rubbish Bin',  jawi: 'توڠ سمڤه' },
+            { id: 'riv', correct: false, img: 'ms-river',    ms: 'Dalam Sungai', en: 'In the River', jawi: 'سوڠاي' },
+            { id: 'rds', correct: false, img: 'ms-roadside', ms: 'Tepi Jalan',   en: 'On the Road',  jawi: 'تڤي جالن' },
+          ],
+        },
+        {
+          qMs: 'Kuku yang panjang dan kotor perlu ___',
+          qEn: 'Long and dirty fingernails should be ___',
+          cueImg: 'ms-nailclip', fx: 'bubbles',
+          opts: [
+            { id: 'clp', correct: true,  img: 'ms-nailclip', ms: 'Dipotong Pendek',  en: 'Trimmed Short', jawi: 'دڤوتوڠ ڤينديق' },
+            { id: 'lng', correct: false, img: 'ms-palette',  ms: 'Dibiarkan Panjang', en: 'Left Long',     jawi: 'دبياركن' },
+            { id: 'bit', correct: false, img: 'ms-candy',    ms: 'Digigit',           en: 'Bitten',        jawi: 'دڬيڬيت' },
+          ],
+        },
+        {
+          qMs: 'Supaya badan bertenaga esok pagi, kanak-kanak perlu ___',
+          qEn: 'To wake up full of energy tomorrow morning, kids need to ___',
+          cueImg: 'ms-sleepbed', fx: 'health',
+          opts: [
+            { id: 'slp', correct: true,  img: 'ms-sleepbed', ms: 'Tidur Awal',        en: 'Sleep Early',     jawi: 'تيدور اول' },
+            { id: 'phn', correct: false, img: 'ms-phone',    ms: 'Main Skrin Lewat',  en: 'Late Screen Time',jawi: 'سكيرين ليوات' },
+            { id: 'run', correct: false, img: 'ms-run',      ms: 'Lari Tengah Malam', en: 'Run at Midnight', jawi: 'لاري مالم' },
+          ],
+        },
+      ],
+      jalan: [
+        {
+          qMs: 'Lampu isyarat berwarna MERAH bermaksud kenderaan perlu ___',
+          qEn: 'When the traffic light turns RED, vehicles must ___',
+          cueImg: 'ms-redstop', fx: 'traffic',
+          opts: [
+            { id: 'stp', correct: true,  img: 'ms-redstop', ms: 'Berhenti',   en: 'Stop',        jawi: 'برهنتي' },
+            { id: 'fst', correct: false, img: 'ms-car',     ms: 'Jalan Laju', en: 'Drive Fast',  jawi: 'جالن لاجو' },
+            { id: 'utr', correct: false, img: 'ms-uturn',   ms: 'Pusing',     en: 'Turn Around', jawi: 'ڤوسيڠ' },
+          ],
+        },
+        {
+          qMs: 'Di manakah tempat paling selamat untuk melintas jalan?',
+          qEn: 'Where is the safest place to cross the street?',
+          cueImg: 'ms-zebra', fx: 'traffic',
+          opts: [
+            { id: 'zbr', correct: true,  img: 'ms-zebra',    ms: 'Lintasan Belang', en: 'Zebra Crossing', jawi: 'لينتسن بلڠ' },
+            { id: 'crv', correct: false, img: 'ms-roadside', ms: 'Tengah Selekoh',  en: 'Middle of Bend', jawi: 'سليكوه' },
+            { id: 'bus', correct: false, img: 'ms-bus',      ms: 'Belakang Bas',    en: 'Behind a Bus',   jawi: 'بلاكڠ بس' },
+          ],
+        },
+        {
+          qMs: 'Apabila menunggang basikal, kita wajib memakai ___',
+          qEn: 'Whenever we ride a bicycle, we must wear a ___',
+          cueImg: 'ms-helmet', fx: 'buckle',
+          opts: [
+            { id: 'hlm', correct: true,  img: 'ms-helmet',     ms: 'Topi Keledar',       en: 'Safety Helmet', jawi: 'توڤي كليدر' },
+            { id: 'prt', correct: false, img: 'ms-partyhat',   ms: 'Topi Parti',         en: 'Party Hat',     jawi: 'توڤي ڤرتي' },
+            { id: 'sng', correct: false, img: 'ms-sunglasses', ms: 'Cermin Mata Hitam',  en: 'Sunglasses',    jawi: 'چرمين مات' },
+          ],
+        },
+        {
+          qMs: 'Di dalam kereta, kanak-kanak perlu memakai ___',
+          qEn: 'Inside a car, children must buckle up their ___',
+          cueImg: 'ms-seatbelt', fx: 'buckle',
+          opts: [
+            { id: 'blt', correct: true,  img: 'ms-seatbelt', ms: 'Tali Pinggang Keledar', en: 'Seatbelt',   jawi: 'تالي ڤيڠڬڠ' },
+            { id: 'bln', correct: false, img: 'ms-balloon',  ms: 'Belon',                 en: 'Balloon',    jawi: 'بيلون' },
+            { id: 'scf', correct: false, img: 'ms-scarf',    ms: 'Selendang',             en: 'Scarf',      jawi: 'سليندڠ' },
+          ],
+        },
+        {
+          qMs: 'Semasa melintas jalan, kanak-kanak mesti memegang ___',
+          qEn: 'While crossing the road, young children must hold ___',
+          cueImg: 'ms-holdhand', fx: 'buckle',
+          opts: [
+            { id: 'hnd', correct: true,  img: 'ms-holdhand', ms: 'Tangan Ibu Bapa', en: 'Parents’ Hand', jawi: 'تاڠن ايبو باڤ' },
+            { id: 'phn', correct: false, img: 'ms-phone',    ms: 'Telefon Bimbit',  en: 'Mobile Phone',  jawi: 'تيليفون' },
+            { id: 'bal', correct: false, img: 'ms-ball',     ms: 'Bola Sepak',      en: 'Football',      jawi: 'بولا سيڤق' },
+          ],
+        },
+        {
+          qMs: 'Sebelum melintas jalan, kita lihat ke kanan, kiri dan ___',
+          qEn: 'Before crossing the street, look right, left, and ___',
+          cueImg: 'ms-lookboth', fx: 'traffic',
+          opts: [
+            { id: 'lkr', correct: true,  img: 'ms-lookboth', ms: 'Kanan Semula',    en: 'Right Again',    jawi: 'كانن سمولا' },
+            { id: 'sky', correct: false, img: 'ms-cloud',    ms: 'Ke Atas Langit',  en: 'Up at the Sky',  jawi: 'لاڠيت' },
+            { id: 'cls', correct: false, img: 'ms-hide',     ms: 'Tutup Mata',      en: 'Close Eyes',     jawi: 'توتوڤ مات' },
+          ],
+        },
+        {
+          qMs: 'Simbol papan tanda kuning dengan dua murid berjalan bermaksud:',
+          qEn: 'The yellow road sign showing two school children walking means:',
+          cueImg: 'ms-schoolsign', fx: 'traffic',
+          opts: [
+            { id: 'sch', correct: true,  img: 'ms-schoolsign', ms: 'Kawasan Sekolah', en: 'School Zone',  jawi: 'كاوسن سكوله' },
+            { id: 'bch', correct: false, img: 'ms-sand',       ms: 'Kawasan Pantai',  en: 'Beach Area',   jawi: 'ڤنتاي' },
+            { id: 'zoo', correct: false, img: 'ms-lion',       ms: 'Taman Haiwan',    en: 'Animal Zoo',   jawi: 'تامن حيوان' },
+          ],
+        },
+        {
+          qMs: 'Lampu isyarat pejalan kaki bertukar HIJAU bermaksud:',
+          qEn: 'When the pedestrian crossing signal turns GREEN, it means:',
+          cueImg: 'ms-greenwalk', fx: 'traffic',
+          opts: [
+            { id: 'grn', correct: true,  img: 'ms-greenwalk', ms: 'Boleh Melintas', en: 'Safe to Cross', jawi: 'بوليه ملينتس' },
+            { id: 'red', correct: false, img: 'ms-redstop',   ms: 'Jangan Jalan',   en: 'Do Not Walk',   jawi: 'جاڠن جالن' },
+            { id: 'run', correct: false, img: 'ms-run',       ms: 'Lari Laju',      en: 'Sprint Fast',   jawi: 'لاري لاجو' },
+          ],
+        },
+      ],
+      rumah: [
+        {
+          qMs: 'Alat keselamatan yang dipakai di kolam renang atau bot:',
+          qEn: 'The safety gear worn at the swimming pool or on a boat:',
+          cueImg: 'ms-lifebuoy', fx: 'water',
+          opts: [
+            { id: 'lfb', correct: true,  img: 'ms-lifebuoy', ms: 'Jaket / Pelampung', en: 'Life Jacket / Buoy', jawi: 'ڤلمڤوڠ' },
+            { id: 'bag', correct: false, img: 'ms-backpack', ms: 'Beg Sekolah',       en: 'School Bag',         jawi: 'بيڬ سكوله' },
+            { id: 'umb', correct: false, img: 'ms-umbrella', ms: 'Payung',            en: 'Umbrella',           jawi: 'ڤايوڠ' },
+          ],
+        },
+        {
+          qMs: 'Bolehkah kita menyentuh soket elektrik dengan tangan basah?',
+          qEn: 'May we touch an electrical wall socket with wet hands?',
+          cueImg: 'ms-nosocket', fx: 'shield',
+          opts: [
+            { id: 'no',  correct: true,  img: 'ms-nosocket', ms: 'Tidak Boleh! Bahaya', en: 'Never! Dangerous', jawi: 'تيدق بوليه' },
+            { id: 'ok',  correct: false, img: 'ms-water',    ms: 'Boleh Sahaja',        en: 'It’s Fine',        jawi: 'بوليه' },
+            { id: 'ply', correct: false, img: 'ms-toy',      ms: 'Untuk Bermain',       en: 'For Playing',      jawi: 'برماين' },
+          ],
+        },
+        {
+          qMs: 'Kuali di atas dapur yang sedang menyala api adalah ___',
+          qEn: 'A frying pan cooking on a lit stove flame is ___',
+          cueImg: 'ms-hotpan', fx: 'shield',
+          opts: [
+            { id: 'hot', correct: true,  img: 'ms-hotpan',  ms: 'Sangat Panas', en: 'Very Hot', jawi: 'ساڠت ڤانس' },
+            { id: 'cld', correct: false, img: 'ms-icecube', ms: 'Sejuk',        en: 'Cold',     jawi: 'سجوق' },
+            { id: 'toy', correct: false, img: 'ms-toy',     ms: 'Mainan',       en: 'A Toy',    jawi: 'ماينن' },
+          ],
+        },
+        {
+          qMs: 'Objek tajam seperti pisau dan gunting besar hanya untuk ___',
+          qEn: 'Sharp objects like kitchen knives and big scissors are only for ___',
+          cueImg: 'ms-knife', fx: 'shield',
+          opts: [
+            { id: 'adl', correct: true,  img: 'ms-adults', ms: 'Orang Dewasa',      en: 'Grown-Ups', jawi: 'اورڠ ديواس' },
+            { id: 'bby', correct: false, img: 'ms-baby',   ms: 'Bayi',              en: 'Babies',    jawi: 'بايي' },
+            { id: 'pet', correct: false, img: 'ms-pet',    ms: 'Haiwan Peliharaan', en: 'Pets',      jawi: 'حيوان' },
+          ],
+        },
+        {
+          qMs: 'Jika terjumpa botol ubat di rumah, apa yang patut dibuat?',
+          qEn: 'If you find a bottle of medicine at home, what should you do?',
+          cueImg: 'ms-medicine', fx: 'shield',
+          opts: [
+            { id: 'ask', correct: true,  img: 'ms-medicine', ms: 'Tanya Ibu Bapa',       en: 'Ask Parents First', jawi: 'تاڽ ايبو باڤ' },
+            { id: 'eat', correct: false, img: 'ms-candy',    ms: 'Makan Macam Gula-gula',en: 'Eat Like Candy',    jawi: 'ڬولا-ڬولا' },
+            { id: 'mix', correct: false, img: 'ms-coffee',   ms: 'Campur Dalam Air',     en: 'Mix Into a Drink',  jawi: 'چمڤور' },
+          ],
+        },
+        {
+          qMs: 'Lantai bilik air licin dan basah. Bagaimana cara berjalan?',
+          qEn: 'The bathroom floor is wet and slippery. How should we walk?',
+          cueImg: 'ms-slowturtle', fx: 'water',
+          opts: [
+            { id: 'slw', correct: true,  img: 'ms-slowturtle', ms: 'Jalan Perlahan & Hati-hati', en: 'Walk Slowly & Carefully', jawi: 'جالن ڤرلاهن' },
+            { id: 'run', correct: false, img: 'ms-run',        ms: 'Berlari Laju',               en: 'Run Fast',                jawi: 'برلاري' },
+            { id: 'jmp', correct: false, img: 'ms-shoe',       ms: 'Melompat',                   en: 'Jump Around',             jawi: 'ملومڤت' },
+          ],
+        },
+        {
+          qMs: 'Jika terhidu bau asap atau ternampak api kecil, cepat ___',
+          qEn: 'If you smell smoke or spot a small fire, quickly ___',
+          cueImg: 'ms-telladult', fx: 'shield',
+          opts: [
+            { id: 'tel', correct: true,  img: 'ms-telladult', ms: 'Beritahu Orang Dewasa', en: 'Tell a Grown-Up',   jawi: 'بريتاهو ديواس' },
+            { id: 'hid', correct: false, img: 'ms-hide',      ms: 'Sorok Bawah Katil',     en: 'Hide Under Bed',    jawi: 'سوروق' },
+            { id: 'pap', correct: false, img: 'ms-paper',     ms: 'Letak Kertas Atas Api', en: 'Put Paper on Fire', jawi: 'كرتس' },
+          ],
+        },
+        {
+          qMs: 'Kanak-kanak hanya boleh mandi di kolam renang apabila ___',
+          qEn: 'Children should only swim in the pool when ___',
+          cueImg: 'ms-supervise', fx: 'water',
+          opts: [
+            { id: 'sup', correct: true,  img: 'ms-supervise', ms: 'Diawasi Ibu Bapa',   en: 'Supervised by Parents', jawi: 'داوسي ايبو باڤ' },
+            { id: 'ngt', correct: false, img: 'ms-night',     ms: 'Pergi Seorang Diri', en: 'Alone at Night',        jawi: 'سأورڠ ديري' },
+            { id: 'stm', correct: false, img: 'ms-storm',     ms: 'Semasa Ribut Petir', en: 'During a Storm',        jawi: 'ريبوت ڤتير' },
+          ],
+        },
+      ],
+    };
+
+    const HEROES = [
+      { id: 'cadet',     price: 0,  ms: 'Kadet Perisai',    en: 'Shield Cadet',     src: './assets/hero-cadet.webp',     w: 176, h: 250, trail: ['#4ade80', '#fde047', '#ffffff'] },
+      { id: 'bomba',     price: 25, ms: 'Bomba Cilik',      en: 'Junior Fire Hero', src: './assets/hero-bomba.webp',     w: 158, h: 250, trail: ['#f97316', '#fde047', '#ef4444'] },
+      { id: 'lifeguard', price: 40, ms: 'Penyelamat Air',   en: 'Water Lifeguard',  src: './assets/hero-lifeguard.webp', w: 168, h: 250, trail: ['#38bdf8', '#fde047', '#fb923c'] },
+      { id: 'golden',    price: 60, ms: 'Kapten Emas',      en: 'Golden Captain',   src: './assets/hero-golden.webp',    w: 176, h: 250, trail: ['#fde047', '#4ade80', '#38bdf8', '#f472b6'] },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload All 69 Bespoke Nano Banana 3 WebP Assets!
+    // ------------------------------------------------------------------
+    const zoneBgs = {};
+    ZONES.forEach((z) => { const im = new Image(); im.src = `./assets/${z.bg}.webp`; zoneBgs[z.id] = im; });
+    const beaconImg = new Image(); beaconImg.src = './assets/prop-beacon.webp';
+    const badgeCoinImg = new Image(); badgeCoinImg.src = './assets/prop-badgecoin.webp';
+    const bubblesFxImg = new Image(); bubblesFxImg.src = './assets/fx-bubbles.webp';
+    const shieldWaveImg = new Image(); shieldWaveImg.src = './assets/fx-shieldwave.webp';
+    const uiStarImg = new Image(); uiStarImg.src = '../../shared/assets/ui-star.webp';
+    const sprites = {};
+    HEROES.forEach((h) => { const im = new Image(); im.src = h.src; sprites[h.id] = im; });
+    Object.values(MISSIONS).flat().forEach((m) => {
+      if (!sprites[m.cueImg]) { const im = new Image(); im.src = `./assets/${m.cueImg}.webp`; sprites[m.cueImg] = im; }
+      m.opts.forEach((o) => {
+        if (!sprites[o.img]) { const im = new Image(); im.src = `./assets/${o.img}.webp`; sprites[o.img] = im; }
+      });
+    });
+
+    // ------------------------------------------------------------------
+    // 4. Bespoke Web Audio Rescue Sound Effects (RescueSFX, 0 KB Audio!)
+    // ------------------------------------------------------------------
+    const RescueSFX = (() => {
+      let ac = null;
+      let noiseBuf = null;
+      function ready() {
+        if (DSAudio.prefs && DSAudio.prefs.classroomMode) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        return ac;
+      }
+      function getNoise(a) {
+        if (noiseBuf && noiseBuf.sampleRate === a.sampleRate) return noiseBuf;
+        const len = Math.floor(a.sampleRate * 0.8);
+        const buf = a.createBuffer(1, len, a.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i += 1) d[i] = Math.random() * 2 - 1;
+        noiseBuf = buf;
+        return buf;
+      }
+      function tone(a, f, t0, dur, type, vol, fEnd) {
+        const osc = a.createOscillator();
+        const g = a.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(f, t0);
+        if (fEnd) osc.frequency.exponentialRampToValueAtTime(fEnd, t0 + dur);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.linearRampToValueAtTime(vol || 0.14, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        osc.connect(g).connect(a.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+      return {
+        gentleWarn() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          tone(a, 300, t, 0.16, 'triangle', 0.13, 210);
+          tone(a, 240, t + 0.13, 0.18, 'sine', 0.11, 180);
+        },
+        badgeCatch() {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          [880, 1174.66, 1567.98].forEach((f, i) => tone(a, f, t + i * 0.06, 0.2, 'sine', 0.14));
+        },
+        playRescue(fx) {
+          const a = ready(); if (!a) return;
+          const t = a.currentTime;
+          if (fx === 'bubbles') {
+            // Popping sparkling soap bubbles!
+            [420, 580, 740, 960, 1240].forEach((f, i) => tone(a, f, t + i * 0.065, 0.11, 'sine', 0.13, f * 1.45));
+          } else if (fx === 'traffic') {
+            // Crisp crossing safety ding-ding!
+            tone(a, 1046.5, t, 0.16, 'sine', 0.16);
+            tone(a, 1318.5, t + 0.14, 0.24, 'sine', 0.16);
+            tone(a, 1567.98, t + 0.28, 0.28, 'triangle', 0.14);
+          } else if (fx === 'buckle') {
+            // Metallic safety belt KLIK-KLAK! + chime
+            tone(a, 1420, t, 0.055, 'square', 0.10, 620);
+            tone(a, 1840, t + 0.08, 0.065, 'square', 0.11, 900);
+            tone(a, 783.99, t + 0.18, 0.2, 'triangle', 0.14);
+            tone(a, 1046.5, t + 0.28, 0.24, 'triangle', 0.15);
+          } else if (fx === 'water') {
+            // Splash ripple + safe chime
+            const n = a.createBufferSource(); n.buffer = getNoise(a);
+            const bp = a.createBiquadFilter(); bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1400, t);
+            bp.frequency.exponentialRampToValueAtTime(520, t + 0.26);
+            const g = a.createGain();
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.12, t + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            n.connect(bp).connect(g).connect(a.destination);
+            n.start(t); n.stop(t + 0.3);
+            [587.33, 783.99, 1046.5].forEach((f, i) => tone(a, f, t + 0.16 + i * 0.08, 0.22, 'sine', 0.14));
+          } else if (fx === 'shield') {
+            // Heroic emerald forcefield lock + bright rescue fanfare!
+            [440, 659.25, 880, 1318.5].forEach((f, i) => tone(a, f, t + i * 0.065, 0.26, 'triangle', 0.15));
+          } else {
+            // Healthy golden heart chime!
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(a, f, t + i * 0.075, 0.24, 'sine', 0.14));
+          }
+        },
+      };
+    })();
+
+    // ------------------------------------------------------------------
+    // 5. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_perisai_wira', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        zonesWon: 0,
+        hero: 'cadet',
+        ownedHeroes: ['cadet'],
+        zone: 'kebersihan',
+      },
+    });
+    let saved = vault.load().data;
+    if (!Array.isArray(saved.ownedHeroes)) saved.ownedHeroes = ['cadet'];
+
+    const meta = DSMetaProgress.createEngine('misi_selamat', {
+      skillLabels: {
+        kebersihan: { ms: 'Kebersihan & Sihat', en: 'Hygiene & Health' },
+        jalan:      { ms: 'Keselamatan Jalan',  en: 'Road Safety' },
+        rumah:      { ms: 'Air & Di Rumah',     en: 'Water & Home Safety' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 6. DOM References & Live Rescue Dispatch State
+    // ------------------------------------------------------------------
+    const el = {
+      root: document.getElementById('ms-root'),
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenHub: document.getElementById('screen-hub'),
+      screenPlay: document.getElementById('screen-play'),
+      lblHubSign: document.getElementById('lbl-hub-sign'),
+      lblHubHint: document.getElementById('lbl-hub-hint'),
+      lblHeroShop: document.getElementById('lbl-hero-shop'),
+      lblHeroActive: document.getElementById('lbl-hero-active'),
+      lblZoneTitle: document.getElementById('lbl-zone-title'),
+      lblMissionsWon: document.getElementById('lbl-missions-won'),
+      lblStartRescue: document.getElementById('lbl-start-rescue'),
+      imgHeroMascot: document.getElementById('img-hero-mascot'),
+      btnHeroMascot: document.getElementById('btn-hero-mascot'),
+      heroTray: document.getElementById('hero-tray'),
+      zonePicker: document.getElementById('zone-picker'),
+      btnStartRescue: document.getElementById('btn-start-rescue'),
+      canvas: document.getElementById('rescue-canvas'),
+      shieldSegs: document.getElementById('shield-segs'),
+      shieldLbl: document.getElementById('shield-lbl'),
+      comboPill: document.getElementById('combo-pill'),
+      btnSpeakDispatch: document.getElementById('btn-speak-dispatch'),
+      dispatchTag: document.getElementById('dispatch-tag'),
+      dispatchText: document.getElementById('dispatch-text'),
+      rescueBelt: document.getElementById('rescue-belt'),
+      rescueToast: document.getElementById('rescue-toast'),
+      dragGhost: document.getElementById('drag-ghost'),
+      dragGhostImg: document.getElementById('drag-ghost-img'),
+      winOverlay: document.getElementById('win-overlay'),
+      winHeroImg: document.getElementById('win-hero-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnPlayAgain: document.getElementById('btn-play-again'),
+      btnOpenHub: document.getElementById('btn-open-hub'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+    const TOTAL_ROUNDS = 8;
+
+    const game = {
+      screen: 'hub',
+      zone: saved.zone || 'kebersihan',
+      round: 0,
+      streak: 0,
+      locked: false,
+      heroLeap: 0,
+      heroShake: 0,
+      shieldPulse: 0,
+      activeFx: null,      // { type, t: 0..1, img }
+      flyingGear: null,
+      dragging: null,
+      hoveringTarget: false,
+      bonusBadges: [],     // occasional floating winged Wira badges (+2 stars!)
+      badgeTimer: 3.4,
+      toastTimer: 0,
+      idleTimer: 0,
+      nudgeShown: false,
+      earnedThisZone: 0,
+      particles: [],
+      flyingStars: [],
+      floatPopups: [],
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeHeroDef() { return HEROES.find((h) => h.id === saved.hero) || HEROES[0]; }
+    function hasAffordableHero() { return HEROES.some((h) => !saved.ownedHeroes.includes(h.id) && saved.totalStars >= h.price); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Stars, Particles, Toast & Markas Wira Hub UI
+    // ------------------------------------------------------------------
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisZone += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 16, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 75 + Math.random() * 170;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 55,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 0.85 + Math.random() * 0.35,
+        });
+      }
+    }
+
+    function showToast(text, isWarn = false, dur = 1.55) {
+      el.rescueToast.textContent = text;
+      el.rescueToast.className = 'rescue-toast is-show' + (isWarn ? ' is-warn' : '');
+      game.toastTimer = dur;
+    }
+
+    function handleHeroSelect(hr) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? hr.en : hr.ms;
+      const owned = hr.price === 0 || saved.ownedHeroes.includes(hr.id);
+      if (owned) {
+        saved.hero = hr.id;
+        vault.save(saved);
+        RescueSFX.playRescue('shield');
+        syncHubUI();
+        el.btnHeroMascot.classList.remove('is-leap');
+        void el.btnHeroMascot.offsetWidth;
+        el.btnHeroMascot.classList.add('is-leap');
+        return;
+      }
+      if (saved.totalStars >= hr.price) {
+        saved.totalStars -= hr.price;
+        saved.ownedHeroes.push(hr.id);
+        saved.hero = hr.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('hub.bought', { label }));
+        syncHubUI();
+        el.btnHeroMascot.classList.remove('is-leap');
+        void el.btnHeroMascot.offsetWidth;
+        el.btnHeroMascot.classList.add('is-leap');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('hub.needMore', { price: hr.price, label }));
+    }
+
+    function syncHubUI() {
+      const lang = DSI18n.getState().uiLang;
+      const hr = activeHeroDef();
+      const zDef = ZONES.find((z) => z.id === (saved.zone || 'kebersihan')) || ZONES[0];
+      el.root.style.backgroundImage = `url("./assets/${zDef.bg}.webp")`;
+
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblHubSign.textContent = DSI18n.t('hub.sign');
+      el.lblHubHint.textContent = DSI18n.t('hub.hint');
+      el.lblHeroShop.textContent = DSI18n.t('hub.shop');
+      el.lblHeroActive.textContent = lang === 'en' ? hr.en : hr.ms;
+      el.lblZoneTitle.textContent = DSI18n.t('hub.zones');
+      el.lblMissionsWon.textContent = DSI18n.t('hub.won', { n: saved.zonesWon || 0 });
+      el.lblStartRescue.textContent = DSI18n.t('hub.play');
+      el.dispatchTag.textContent = DSI18n.t('play.tag');
+
+      el.imgHeroMascot.src = hr.src; el.imgHeroMascot.width = hr.w; el.imgHeroMascot.height = hr.h;
+
+      el.heroTray.innerHTML = '';
+      HEROES.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedHeroes.includes(item.id);
+        const equipped = saved.hero === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hero-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'hr-thumb';
+        im.src = item.src; im.width = item.w; im.height = item.h; im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'hr-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'hr-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handleHeroSelect(item));
+        el.heroTray.appendChild(btn);
+      });
+
+      el.zonePicker.innerHTML = '';
+      ZONES.forEach((z) => {
+        const active = (saved.zone || 'kebersihan') === z.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'zone-pill';
+        btn.dataset.zoneId = z.id;
+        btn.setAttribute('aria-pressed', String(active));
+
+        const im = document.createElement('img');
+        im.src = `./assets/${z.img}.webp`;
+        im.width = 176; im.height = 176; im.decoding = 'async'; im.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'zp-tt';
+        tt.textContent = lang === 'en' ? z.en : z.ms;
+
+        const sb = document.createElement('span');
+        sb.className = 'zp-sb';
+        sb.textContent = lang === 'en' ? z.subEn : z.subMs;
+
+        btn.append(im, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          saved.zone = z.id;
+          game.zone = z.id;
+          vault.save(saved);
+          syncHubUI();
+        });
+        el.zonePicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Live Rescue Missions (Drag Gear to Target Ring OR Tap!)
+    // ------------------------------------------------------------------
+    function currentMission() {
+      const list = MISSIONS[game.zone] || MISSIONS.kebersihan;
+      return list[game.round] || null;
+    }
+
+    function speakCurrentMission() {
+      const m = currentMission();
+      if (!m) return;
+      const lang = DSI18n.getState().uiLang;
+      DSAudio.speak(lang === 'en' ? m.qEn : m.qMs, lang);
+    }
+
+    function renderShieldBar() {
+      el.shieldSegs.innerHTML = '';
+      for (let i = 0; i < TOTAL_ROUNDS; i += 1) {
+        const seg = document.createElement('span');
+        seg.className = 'shield-seg' + (i < game.round ? ' is-on' : '');
+        el.shieldSegs.appendChild(seg);
+      }
+      el.shieldLbl.textContent = DSI18n.t('play.step', { n: Math.min(TOTAL_ROUNDS, game.round + 1), total: TOTAL_ROUNDS });
+      if (game.streak >= 3) {
+        el.comboPill.textContent = DSI18n.t('play.combo', { n: game.streak });
+        el.comboPill.classList.remove('hidden');
+      } else {
+        el.comboPill.classList.add('hidden');
+      }
+    }
+
+    function loadMission() {
+      if (game.round >= TOTAL_ROUNDS) {
+        finishZone();
+        return;
+      }
+      const m = currentMission();
+      game.locked = false;
+      game.idleTimer = 0;
+      game.nudgeShown = false;
+      game.activeFx = null;
+      game.hoveringTarget = false;
+
+      const lang = DSI18n.getState().uiLang;
+      const showJawi = DSI18n.getState().jawiOverlay;
+      el.dispatchText.textContent = lang === 'en' ? m.qEn : m.qMs;
+      renderShieldBar();
+
+      el.rescueBelt.innerHTML = '';
+      shuffle(m.opts).forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gear-pad';
+        btn.dataset.optId = opt.id;
+        btn.dataset.correct = String(Boolean(opt.correct));
+
+        const im = document.createElement('img');
+        im.className = 'gear-art';
+        im.src = `./assets/${opt.img}.webp`;
+        im.width = 176; im.height = 176; im.decoding = 'async';
+        im.alt = lang === 'en' ? opt.en : opt.ms;
+
+        const lb = document.createElement('span');
+        lb.className = 'gear-lbl';
+        lb.textContent = lang === 'en' ? opt.en : opt.ms;
+        btn.append(im, lb);
+
+        if (showJawi && opt.jawi) {
+          const jw = document.createElement('bdi');
+          jw.dir = 'rtl';
+          jw.lang = 'ms-Arab';
+          jw.className = 'gear-jawi ds-jawi-sub';
+          jw.textContent = opt.jawi;
+          btn.appendChild(jw);
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (game.locked) return;
+          DSAudio.unlock();
+          game.dragging = { opt, padBtn: btn, startX: e.clientX, startY: e.clientY, moved: false };
+        });
+
+        btn.addEventListener('click', () => {
+          if (game.locked || (game.dragging && game.dragging.moved)) return;
+          const rect = btn.getBoundingClientRect();
+          deployRescueGear(opt, btn, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        el.rescueBelt.appendChild(btn);
+      });
+
+      speakCurrentMission();
+    }
+
+    function deployRescueGear(opt, btn, startX, startY) {
+      if (game.locked) return;
+      const m = currentMission();
+      if (!m) return;
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+      const tx = w * 0.62;
+      const ty = h * 0.54;
+      game.idleTimer = 0;
+
+      if (opt.correct) {
+        game.locked = true;
+        meta.recordSkillAttempt(game.zone, true);
+        [...el.rescueBelt.children].forEach((b) => b.classList.add(b === btn ? 'is-solved' : 'is-dim'));
+
+        game.flyingGear = {
+          img: opt.img,
+          sx: startX, sy: startY,
+          tx, ty,
+          t: 0,
+          onDone: () => {
+            game.streak += 1;
+            game.heroLeap = 1;
+            game.shieldPulse = 1;
+            game.activeFx = { type: m.fx, t: 0, img: opt.img };
+
+            RescueSFX.playRescue(m.fx);
+            addStars(6, tx, ty - 20);
+            spawnBurst(tx, ty, activeHeroDef().trail, game.streak >= 3 ? 38 : 24);
+
+            const ansLbl = lang === 'en' ? opt.en : opt.ms;
+            const msg = DSI18n.t('play.safe', { ans: ansLbl });
+            showToast(msg, false, 1.45);
+            DSAudio.speak(ansLbl, lang);
+
+            game.round += 1;
+            renderShieldBar();
+            setTimeout(() => {
+              if (game.screen !== 'play') return;
+              loadMission();
+            }, 1180);
+          },
+        };
+        DSAudio.playSnap();
+      } else {
+        game.streak = 0;
+        renderShieldBar();
+        meta.recordSkillAttempt(game.zone, false);
+        btn.classList.add('is-unsafe');
+        game.heroShake = 1;
+        RescueSFX.gentleWarn();
+        const warnTxt = DSI18n.t('play.unsafe');
+        showToast(warnTxt, true, 1.5);
+        DSAudio.speak(warnTxt, lang);
+        setTimeout(() => btn.classList.remove('is-unsafe'), 460);
+      }
+    }
+
+    function startRescue() {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.zone = saved.zone || 'kebersihan';
+      game.round = 0;
+      game.streak = 0;
+      game.locked = false;
+      game.heroLeap = 0;
+      game.heroShake = 0;
+      game.shieldPulse = 0;
+      game.activeFx = null;
+      game.flyingGear = null;
+      game.bonusBadges = [];
+      game.badgeTimer = 3.2;
+      game.earnedThisZone = 0;
+      game.particles = [];
+      game.flyingStars = [];
+      game.floatPopups = [];
+      el.winOverlay.classList.add('hidden');
+      el.rescueToast.classList.remove('is-show');
+      showScreen('play');
+      loadMission();
+    }
+
+    function finishZone() {
+      game.locked = true;
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+      addStars(12, w * 0.5, h * 0.44);
+      spawnBurst(w * 0.5, h * 0.44, ['#fde047', '#4ade80', '#38bdf8', '#f472b6'], 50);
+
+      saved.zonesWon = (saved.zonesWon || 0) + 1;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Safety Hero' : 'Wira Cilik');
+      const hr = activeHeroDef();
+      el.winHeroImg.src = hr.src; el.winHeroImg.width = hr.w; el.winHeroImg.height = hr.h;
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisZone });
+
+      if (hasAffordableHero()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+      el.btnPlayAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenHub.textContent = DSI18n.t('win.hub');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('hub') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Live Rescue Zone & Interactive Shield Stage Renderer
+    // ------------------------------------------------------------------
+    function resizeCanvas() {
+      const rect = el.canvas.parentElement.getBoundingClientRect();
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(320, Math.floor(rect.height));
+      el.canvas.width = Math.floor(w * dpr);
+      el.canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawStar(cx, cy, r, fill) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = el.canvas.parentElement.clientWidth || 960;
+      const h = el.canvas.parentElement.clientHeight || 540;
+
+      if (game.toastTimer > 0) {
+        game.toastTimer = Math.max(0, game.toastTimer - dt);
+        if (game.toastTimer === 0) el.rescueToast.classList.remove('is-show');
+      }
+
+      if (!game.locked && currentMission()) {
+        game.idleTimer += dt;
+        if (game.idleTimer > 12 && !game.nudgeShown) {
+          game.nudgeShown = true;
+          const rb = [...el.rescueBelt.children].find((b) => b.dataset.correct === 'true');
+          if (rb) rb.classList.add('is-nudge');
+        }
+      }
+
+      if (game.heroLeap > 0) game.heroLeap = Math.max(0, game.heroLeap - dt * 2.1);
+      if (game.heroShake > 0) game.heroShake = Math.max(0, game.heroShake - dt * 2.8);
+      if (game.shieldPulse > 0) game.shieldPulse = Math.max(0, game.shieldPulse - dt * 1.4);
+      if (game.activeFx && game.activeFx.t < 1) {
+        game.activeFx.t = Math.min(1, game.activeFx.t + dt * 1.15);
+      }
+
+      // Occasional Floating Winged Golden Wira Badge (+2 Bonus Stars!)
+      if (!game.locked) {
+        game.badgeTimer -= dt;
+        if (game.badgeTimer <= 0 && game.bonusBadges.length < 1) {
+          game.badgeTimer = 6.2 + Math.random() * 3.2;
+          game.bonusBadges.push({ xFrac: 1.08, yFrac: 0.30 + Math.random() * 0.14, age: 0, taken: false, dx: 0, dy: 0 });
+        }
+      }
+
+      if (game.flyingGear) {
+        game.flyingGear.t += dt * 3.8;
+        if (game.flyingGear.t >= 1) {
+          const cb = game.flyingGear.onDone;
+          game.flyingGear = null;
+          if (cb) cb();
+        }
+      }
+
+      // ---------------- RENDER DEDICATED ZONE BACKDROP ----------------
+      ctx.clearRect(0, 0, w, h);
+      const bgIm = zoneBgs[game.zone] || zoneBgs.kebersihan;
+      if (bgIm && bgIm.complete && bgIm.naturalWidth) {
+        const sc = Math.max(w / bgIm.naturalWidth, h / bgIm.naturalHeight);
+        const bw = bgIm.naturalWidth * sc;
+        const bh = bgIm.naturalHeight * sc;
+        ctx.drawImage(bgIm, (w - bw) / 2, (h - bh) / 2, bw, bh);
+      } else {
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Draw Wira Kancil Hero Mascot (Left-Center Action Stance!)
+      const hx = w * 0.28;
+      const hy = h * 0.62;
+      const hrDef = activeHeroDef();
+      const hIm = sprites[hrDef.id] || sprites.cadet;
+      if (hIm && hIm.complete && hIm.naturalWidth) {
+        const hh = Math.min(h * 0.34, 198);
+        const hw = hh * (hIm.naturalWidth / hIm.naturalHeight);
+        const idleBob = Math.sin(now * 0.005) * 4;
+        const leapY = Math.sin(game.heroLeap * Math.PI) * 38;
+        const shakeX = Math.sin(game.heroShake * Math.PI * 4) * 9;
+
+        ctx.fillStyle = 'rgba(10, 42, 26, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(hx + shakeX, hy + hh * 0.44, hw * 0.45, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(hx + shakeX, hy - leapY + idleBob);
+        ctx.rotate(game.heroLeap > 0 ? Math.sin(game.heroLeap * Math.PI) * 0.1 : 0);
+        ctx.drawImage(hIm, -hw / 2, -hh / 2, hw, hh);
+        ctx.restore();
+      }
+
+      // ---------------- CENTER-RIGHT LIVE RESCUE TARGET SHIELD RING ----------------
+      const tx = w * 0.62;
+      const ty = h * 0.54;
+      const ringR = Math.min(w * 0.13, h * 0.19, 108);
+
+      // Soft translucent glowing medallion backdrop inside target zone
+      ctx.save();
+      const grad = ctx.createRadialGradient(tx, ty, ringR * 0.2, tx, ty, ringR * 1.15);
+      if (game.activeFx) {
+        grad.addColorStop(0, 'rgba(187, 247, 208, 0.85)');
+        grad.addColorStop(1, 'rgba(22, 163, 74, 0.18)');
+      } else if (game.hoveringTarget) {
+        grad.addColorStop(0, 'rgba(254, 249, 195, 0.9)');
+        grad.addColorStop(1, 'rgba(74, 222, 128, 0.3)');
+      } else {
+        grad.addColorStop(0, 'rgba(255, 253, 240, 0.78)');
+        grad.addColorStop(1, 'rgba(253, 224, 71, 0.12)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(tx, ty, ringR * 1.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Rotating Magical Emerald-Gold Shield Forcefield Frame (fx-shieldwave.webp!)
+      if (shieldWaveImg.complete && shieldWaveImg.naturalWidth) {
+        const pulse = game.activeFx
+          ? (1.06 + Math.sin(game.activeFx.t * Math.PI) * 0.22)
+          : (game.hoveringTarget ? 1.12 : (1 + Math.sin(now * 0.0055) * 0.04));
+        const sw = ringR * 2.28 * pulse;
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(now * (game.activeFx ? 0.0024 : 0.00055));
+        ctx.drawImage(shieldWaveImg, -sw / 2, -sw / 2, sw, sw);
+        ctx.restore();
+      }
+
+      // Draw Live Mission Cue OR Rescued Safety Transformation Inside the Ring!
+      const m = currentMission();
+      if (game.activeFx) {
+        const fx = game.activeFx;
+        const solvedIm = sprites[fx.img];
+        if (solvedIm && solvedIm.complete && solvedIm.naturalWidth) {
+          const sz = ringR * 1.3 * (0.9 + Math.sin(fx.t * Math.PI) * 0.22);
+          const asp = solvedIm.naturalWidth / solvedIm.naturalHeight;
+          const dw = asp >= 1 ? sz : sz * asp;
+          const dh = asp >= 1 ? sz / asp : sz;
+          ctx.drawImage(solvedIm, tx - dw / 2, ty - dh / 2, dw, dh);
+        }
+        // Per-Mission Bespoke Visual Overlay FX!
+        if (fx.type === 'bubbles' && bubblesFxImg.complete) {
+          ctx.save();
+          ctx.globalAlpha = Math.sin(fx.t * Math.PI);
+          const bs = ringR * 2.2 * (0.75 + fx.t * 0.45);
+          ctx.drawImage(bubblesFxImg, tx - bs / 2, ty - bs / 2 - fx.t * 28, bs, bs);
+          ctx.restore();
+        } else if (fx.type === 'shield' && beaconImg.complete) {
+          ctx.save();
+          ctx.globalAlpha = Math.sin(fx.t * Math.PI);
+          const bs = ringR * 1.45 * (0.8 + fx.t * 0.35);
+          ctx.shadowColor = '#4ade80';
+          ctx.shadowBlur = 22;
+          ctx.drawImage(beaconImg, tx - bs * 0.4, ty - bs * 0.5, bs * 0.8, bs);
+          ctx.restore();
+        } else {
+          // Expanding glowing rescue wave halo
+          ctx.save();
+          ctx.strokeStyle = `rgba(253, 224, 71, ${Math.max(0, 1 - fx.t)})`;
+          ctx.lineWidth = 8 * (1 - fx.t);
+          ctx.beginPath();
+          ctx.arc(tx, ty, ringR * (0.9 + fx.t * 0.9), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (m && beaconImg.complete && beaconImg.naturalWidth) {
+        // Pulsing Wira Shield Beacon inside target ring inviting the child to drag or tap the right gear!
+        const bob = Math.sin(now * 0.006) * 5;
+        const bh = ringR * 1.24;
+        const bw = bh * (beaconImg.naturalWidth / beaconImg.naturalHeight);
+        ctx.drawImage(beaconImg, tx - bw / 2, ty - bh / 2 + bob, bw, bh);
+      }
+
+      // Bonus Floating Winged Wira Badges (+2 Stars!)
+      game.bonusBadges = game.bonusBadges.filter((b) => !b.taken && b.xFrac > -0.1);
+      for (const b of game.bonusBadges) {
+        b.age += dt;
+        b.xFrac -= dt * 0.14;
+        const bx = b.xFrac * w;
+        const by = (b.yFrac + Math.sin(b.age * 4) * 0.03) * h;
+        b.dx = bx; b.dy = by;
+        if (badgeCoinImg.complete && badgeCoinImg.naturalWidth) {
+          ctx.save();
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 12;
+          ctx.drawImage(badgeCoinImg, bx - 34, by - 20, 68, 40);
+          ctx.restore();
+        }
+      }
+
+      // Flying Rescue Gear Arc
+      if (game.flyingGear) {
+        const fg = game.flyingGear;
+        const ease = 1 - Math.pow(1 - Math.min(1, fg.t), 3);
+        const fx = fg.sx + (fg.tx - fg.sx) * ease;
+        const fy = fg.sy + (fg.ty - fg.sy) * ease - Math.sin(ease * Math.PI) * 88;
+        const fim = sprites[fg.img];
+        if (fim && fim.complete) {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.rotate(ease * 0.35);
+          ctx.drawImage(fim, -40, -40, 80, 80);
+          ctx.restore();
+        }
+      }
+
+      // Particles, Flying Stars & Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 170 * dt; p.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        drawStar(p.x, p.y, p.size, p.color);
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.75;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (92 - fs.x) * ease;
+        const fy = fs.y + (34 - fs.y) * ease - Math.sin(ease * Math.PI) * 32;
+        if (uiStarImg.complete && uiStarImg.naturalWidth) {
+          const sz = 28 - ease * 8;
+          ctx.drawImage(uiStarImg, fx - sz / 2, fy - sz / 2, sz, sz);
+        }
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 42 * dt; fp.life -= dt * 1.25;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 24px "Baloo 2", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenHub.classList.toggle('hidden', name !== 'hub');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        el.winOverlay.classList.add('hidden');
+        syncHubUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Parent Gate & Settings Dialog
+    // ------------------------------------------------------------------
+    function syncParentDialog() {
+      const st = DSI18n.getState();
+      el.ptLang.textContent = st.uiLang === 'en' ? 'EN' : 'BM';
+      el.ptLang.classList.toggle('is-on', st.uiLang === 'en');
+      el.ptJawi.textContent = st.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', st.jawiOverlay);
+      el.ptQuiet.textContent = DSAudio.prefs.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', DSAudio.prefs.classroomMode);
+      el.ptMusic.textContent = DSAudio.prefs.musicEnabled ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', DSAudio.prefs.musicEnabled);
+      el.ptSmartboard.textContent = DSClassroom.isSmartboard() ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', DSClassroom.isSmartboard());
+      el.ptEphemeral.textContent = DSClassroom.isEphemeral() ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', DSClassroom.isEphemeral());
+      el.ptBreak.value = String(meta.getBreakMinutes());
+      el.ptName.value = DSSaveVault.getChildProfile().name || '';
+      meta.renderParentReport(el.parentReportMount, { lang: st.uiLang });
+    }
+
+    function openParentZone() {
+      DSParentGate.open({
+        lang: DSI18n.getState().uiLang,
+        onUnlock: () => {
+          syncParentDialog();
+          if (typeof el.parentDialog.showModal === 'function') el.parentDialog.showModal();
+        },
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 11. Event Wiring (Drag-to-Shield, Tap Gear, Bonus Badge Catch, Keys)
+    // ------------------------------------------------------------------
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('hub');
+      else window.location.href = '../../';
+    });
+
+    el.btnHeroMascot.addEventListener('click', () => {
+      DSAudio.unlock();
+      RescueSFX.playRescue('shield');
+      el.btnHeroMascot.classList.remove('is-leap');
+      void el.btnHeroMascot.offsetWidth;
+      el.btnHeroMascot.classList.add('is-leap');
+    });
+
+    el.btnStartRescue.addEventListener('click', startRescue);
+    el.btnSpeakDispatch.addEventListener('click', () => { DSAudio.unlock(); speakCurrentMission(); });
+    el.btnPlayAgain.addEventListener('click', startRescue);
+    el.btnOpenHub.addEventListener('click', () => showScreen('hub'));
+
+    // Tap Bonus Floating Winged Wira Badges on canvas!
+    el.canvas.addEventListener('pointerdown', (e) => {
+      DSAudio.unlock();
+      const rect = el.canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      for (const b of game.bonusBadges) {
+        if (!b.taken && Math.hypot(b.dx - px, b.dy - py) < 58) {
+          b.taken = true;
+          RescueSFX.badgeCatch();
+          addStars(2, b.dx, b.dy);
+          spawnBurst(b.dx, b.dy, ['#fde047', '#4ade80', '#ffffff'], 18);
+          showToast(DSI18n.t('play.bonus'), false, 1.35);
+          return;
+        }
+      }
+    });
+
+    // Magnetic Drag-and-Drop Rescue Gear straight into Target Shield Ring!
+    window.addEventListener('pointermove', (e) => {
+      if (!game.dragging || game.locked) return;
+      const d = game.dragging;
+      if (!d.moved && Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 12) {
+        d.moved = true;
+        el.dragGhostImg.src = `./assets/${d.opt.img}.webp`;
+        el.dragGhost.classList.remove('hidden');
+      }
+      if (d.moved) {
+        el.dragGhost.style.left = `${e.clientX}px`;
+        el.dragGhost.style.top = `${e.clientY}px`;
+        const w = el.canvas.parentElement.clientWidth || 960;
+        const h = el.canvas.parentElement.clientHeight || 540;
+        game.hoveringTarget = Math.hypot(e.clientX - w * 0.62, e.clientY - h * 0.54) < 165;
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!game.dragging) return;
+      const d = game.dragging;
+      game.dragging = null;
+      game.hoveringTarget = false;
+      el.dragGhost.classList.add('hidden');
+      if (!game.locked && d.moved && e.clientY < (window.innerHeight - 115)) {
+        deployRescueGear(d.opt, d.padBtn, e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (game.screen !== 'play' || game.locked) return;
+      if (e.key === '1' || e.key === '2' || e.key === '3') {
+        const b = el.rescueBelt.children[Number(e.key) - 1];
+        if (b) b.click();
+      }
+    });
+
+    el.btnSettings.addEventListener('click', openParentZone);
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value.trim() });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncHubUI();
+      if (game.screen === 'play' && !game.locked) loadMission();
+    });
+    el.ptLang.addEventListener('click', () => {
+      DSI18n.setLanguage(DSI18n.getState().uiLang === 'en' ? 'ms' : 'en');
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptJawi.addEventListener('click', () => {
+      DSI18n.setJawiOverlay(!DSI18n.getState().jawiOverlay);
+      syncParentDialog(); syncHubUI();
+    });
+    el.ptQuiet.addEventListener('click', () => {
+      DSAudio.setClassroomMode(!DSAudio.prefs.classroomMode);
+      syncParentDialog();
+    });
+    el.ptMusic.addEventListener('click', () => {
+      DSAudio.setMusicEnabled(!DSAudio.prefs.musicEnabled);
+      syncParentDialog();
+    });
+    el.ptSmartboard.addEventListener('click', () => {
+      DSClassroom.toggleSmartboard();
+      syncParentDialog();
+    });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSClassroom.setEphemeral(!DSClassroom.isEphemeral());
+      syncParentDialog();
+    });
+    el.btnExportSave.addEventListener('click', () => DSSaveVault.exportAllBackup());
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudentPrompt({ onReset: () => window.location.reload() });
+    });
+
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && game.screen === 'play') startLoop();
+    });
+
+    // Boot
+    DSClassroom.init();
+    DSI18n.applyDOM();
+    syncHubUI();
+    showScreen('hub');
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('perisai-wira-cilik', 'Perisai Wira Cilik', 'Junior Safety Shield');</script>
+</body>
+</html>

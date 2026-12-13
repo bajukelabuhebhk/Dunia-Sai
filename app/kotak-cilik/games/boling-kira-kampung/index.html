@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boling Kira Kampung — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Boling Kira Kampung — Playable 3D-Perspective Kampung Coconut Bowling Arcade
+       Faithful to original 3 modes x 8 frames (24 challenges) + Kedai Boling
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0b4f3c;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .bn-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #164e3b url("./assets/bg-bowling-alley.webp") center center / cover no-repeat;
+    }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .bn-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .bn-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .bn-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.5rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .bn-sq-btn:active { transform: translateY(4px); }
+
+    .bn-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .bn-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .bn-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .bn-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .bn-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #163a2e;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .bn-star-badge.is-bump { transform: scale(1.16); }
+
+    /* ==================== SCREEN 1: KEDAI BOLING KANCIL ==================== */
+    .shop-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+    }
+
+    .shop-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #0e6b4f 0%, #074432 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 24px 8px;
+      box-shadow: 0 6px 0 #052c20, 0 12px 22px rgba(0, 0, 0, 0.28);
+      color: #ffe89e;
+      font-size: clamp(1.18rem, 3.2vw, 1.7rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 2px 0 #052c20;
+    }
+
+    .shop-layout {
+      width: min(1020px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .shop-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .shop-sign { font-size: 1.05rem; padding: 5px 16px; }
+    }
+
+    .shop-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mascot-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mascot-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.34));
+      transition: transform 0.16s ease;
+    }
+    .mascot-btn img {
+      display: block;
+      width: clamp(135px, 20vw, 225px);
+      height: auto;
+      pointer-events: none;
+    }
+    .mascot-btn.is-hop { animation: bnHop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .preview-ball-btn {
+      width: clamp(92px, 13vw, 132px);
+      height: clamp(92px, 13vw, 132px);
+      border-radius: 50%;
+      border: 4px solid #163a2e;
+      padding: 0;
+      cursor: pointer;
+      background: #fdf6e3;
+      box-shadow: 0 9px 0 rgba(7, 42, 30, 0.55), 0 16px 26px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      transition: transform 0.18s ease;
+    }
+    .preview-ball-btn:hover { transform: scale(1.06); }
+    .preview-ball-btn.is-spin { animation: ballSpinPop 0.55s ease; }
+
+    @keyframes bnHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-20px) scale(1.06); }
+    }
+    @keyframes ballSpinPop {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(190deg) scale(1.14); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .shop-tap-hint {
+      background: rgba(7, 58, 44, 0.86);
+      color: #fff8e7;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 5px 15px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 780px) {
+      .mascot-btn img { width: clamp(98px, 26vw, 135px); }
+      .preview-ball-btn { width: 80px; height: 80px; }
+      .shop-tap-hint { display: none; }
+    }
+
+    /* Cream & Gold Toy Tray */
+    .bn-tray {
+      background: linear-gradient(180deg, #fffdf6 0%, #f9efd9 100%);
+      border: 4px solid #f2b134;
+      border-radius: 30px;
+      padding: 15px 16px 16px;
+      box-shadow: 0 9px 0 #b87900, 0 20px 38px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tray-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #0b4f3c;
+      letter-spacing: 0.02em;
+    }
+
+    .ball-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pin-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .shop-item-btn {
+      position: relative;
+      min-height: 62px;
+      border-radius: 18px;
+      border: 3px solid #163a2e;
+      background: #ffffff;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .shop-item-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
+    .shop-item-btn[aria-pressed="true"] {
+      background: #fef3c7;
+      border-color: #0b4f3c;
+      box-shadow: 0 0 0 3px #f2b134, 0 4px 0 #0b4f3c;
+      transform: translateY(-2px);
+    }
+    .shop-item-btn.is-locked { opacity: 0.88; background: #f3ece0; }
+    .shop-item-btn.is-affordable {
+      box-shadow: 0 0 0 3px #fde047, 0 4px 0 #b87900;
+    }
+
+    .item-price-tag {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b4f3c;
+      color: #ffd166;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .bn-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .bn-mode-pill {
+      min-height: 46px;
+      border-radius: 15px;
+      border: 2.5px solid #163a2e;
+      background: #ffffff;
+      color: #163a2e;
+      font-family: var(--ds-font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .bn-mode-pill[aria-pressed="true"] {
+      background: #0f7a5c;
+      color: #ffffff;
+      border-color: #073a2c;
+      box-shadow: 0 3px 0 #073a2c;
+    }
+
+    .btn-bowl-play {
+      min-height: 68px;
+      width: 100%;
+      border-radius: 22px;
+      border: 4px solid #14532d;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: var(--ds-font-display);
+      font-size: clamp(1.55rem, 4vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 3px 0 #14532d;
+      box-shadow: 0 7px 0 #14532d, 0 12px 22px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-bowl-play:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #14532d;
+    }
+
+    /* ==================== SCREEN 2: LIVE PERSPECTIVE BOWLING ALLEY ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+    }
+
+    canvas#alley-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Frame Scoreboard Strip (Top-Left below Star Jar) */
+    .frame-bar {
+      position: absolute;
+      top: calc(70px + var(--ds-safe-top));
+      left: calc(14px + var(--ds-safe-left));
+      z-index: 25;
+      background: rgba(7, 58, 44, 0.86);
+      border: 2.5px solid #f2b134;
+      border-radius: 18px;
+      padding: 6px 11px 7px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+      pointer-events: none;
+    }
+
+    .frame-bar-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffe8a3;
+      margin-bottom: 4px;
+    }
+
+    .frame-pips {
+      display: flex;
+      gap: 5px;
+    }
+
+    .frame-pip {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .frame-pip.is-done {
+      background: #ffd166;
+      border-color: #ffffff;
+      transform: scale(1.16);
+    }
+
+    /* Top-Center Interactive Counting Cloud Scoreboard */
+    .clue-board-wrap {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      width: min(560px, calc(100% - 168px));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .clue-board-wrap {
+        top: calc(68px + var(--ds-safe-top));
+        width: min(94vw, 440px);
+      }
+      .frame-bar {
+        top: auto;
+        bottom: calc(12px + var(--ds-safe-bottom));
+        left: calc(10px + var(--ds-safe-left));
+      }
+    }
+
+    .clue-board {
+      position: relative;
+      pointer-events: auto;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef4dc 100%);
+      border: 4px solid #f2b134;
+      border-radius: 28px;
+      padding: 10px 56px 10px 18px;
+      box-shadow: 0 7px 0 #b87900, 0 14px 28px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: min(290px, 84vw);
+      max-width: 100%;
+      transition: transform 0.2s ease;
+    }
+    .clue-board.is-pop { transform: scale(1.07); }
+
+    .clue-prompt {
+      font-size: clamp(0.92rem, 2.5vw, 1.12rem);
+      font-weight: 800;
+      color: #0b4f3c;
+      text-align: center;
+    }
+
+    .clue-objects {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+    }
+
+    .count-token {
+      position: relative;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 2.5px solid #e7d3ad;
+      background: #ffffff;
+      font-size: clamp(1.55rem, 3.8vw, 1.95rem);
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .count-token:active { transform: scale(0.92); }
+    .count-token.is-counted {
+      background: #fef08a;
+      border-color: #0b4f3c;
+      transform: scale(1.08);
+    }
+    .count-token-num {
+      position: absolute;
+      top: -8px;
+      right: -7px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #0b4f3c;
+      color: #ffd166;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+    }
+
+    .plus-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0f7a5c;
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin: 0 2px;
+    }
+
+    .giant-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b4f3c;
+      color: #ffd166;
+      border: 3px solid #f2b134;
+      border-radius: 20px;
+      padding: 4px 20px;
+      font-size: clamp(1.9rem, 5vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .clue-speak-btn {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #163a2e;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1e6b8f, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .clue-speak-btn:active { transform: translateY(calc(-50% + 3px)); }
+
+    /* Cheering Corner Mascot Reaction during Strike */
+    .corner-cheer {
+      position: absolute;
+      right: calc(14px + var(--ds-safe-right));
+      bottom: calc(10px + var(--ds-safe-bottom));
+      z-index: 26;
+      pointer-events: none;
+      width: clamp(92px, 13vw, 146px);
+      transform: translateY(18px);
+      opacity: 0.96;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .corner-cheer img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+    }
+    .corner-cheer.is-strike {
+      transform: translateY(-18px) scale(1.12);
+    }
+
+    @media (max-width: 640px) {
+      .corner-cheer { width: 76px; }
+    }
+
+    .bowl-guide-toast {
+      position: absolute;
+      bottom: calc(14px + var(--ds-safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(7, 58, 44, 0.9);
+      color: #fff8e7;
+      border: 2px solid #f2b134;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.35s ease;
+    }
+    .bowl-guide-toast.is-hidden { opacity: 0; }
+
+    /* Celebration Overlay */
+    .win-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      background: rgba(7, 58, 44, 0.56);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .win-card {
+      background: #fff9eb;
+      border: 5px solid #f2b134;
+      border-radius: 32px;
+      padding: 24px 22px;
+      width: min(460px, 94vw);
+      text-align: center;
+      box-shadow: 0 10px 0 #b87900, 0 24px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .win-stars { font-size: 3rem; letter-spacing: 5px; line-height: 1.1; }
+    .win-title { margin: 0; font-size: 1.8rem; color: #0b4f3c; }
+    .win-sub { margin: 0; font-family: var(--ds-font-body); color: #4a6b5e; font-weight: 600; font-size: 0.96rem; }
+    .win-unlock { background: #fef3c7; border: 2px solid #f2b134; border-radius: 16px; padding: 8px 14px; font-weight: 800; color: #78350f; }
+    .win-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; margin-top: 6px; }
+
+    /* Parent / Teacher Ruang Ibu Bapa Modal */
+    dialog.parent-dlg {
+      border: 4px solid #f2b134;
+      border-radius: 26px;
+      padding: 18px 20px;
+      width: min(470px, calc(100% - 20px));
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff9eb;
+      color: #123b2e;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+      font-family: var(--ds-font-body);
+    }
+    dialog.parent-dlg::backdrop { background: rgba(7, 58, 44, 0.65); backdrop-filter: blur(4px); }
+    .parent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-family: var(--ds-font-display); font-size: 1.32rem; }
+    .parent-sec-title { margin: 12px 0 6px; font-family: var(--ds-font-display); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0b4f3c; }
+    .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1.5px solid #ead9bd; font-weight: 700; font-size: 0.92rem; }
+    .parent-toggle { min-height: 44px; min-width: 96px; border-radius: 12px; border: 2px solid #123b2e; background: #ffffff; color: #123b2e; font-family: var(--ds-font-display); font-weight: 800; cursor: pointer; padding: 6px 12px; }
+    .parent-toggle.is-on { background: #0f7a5c; color: #ffffff; }
+    .parent-name-input { width: 165px; min-height: 44px; border-radius: 12px; border: 2px solid #0f7a5c; padding: 6px 10px; font-weight: 700; font-size: 0.92rem; }
+    .parent-select { min-height: 44px; border-radius: 12px; border: 2px solid #0f7a5c; background: #ffffff; color: #123b2e; padding: 6px 10px; font-weight: 800; font-size: 0.9rem; }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+
+    html.ds-smartboard .clue-board {
+      border-width: 5px;
+      padding: 12px 60px 12px 24px;
+    }
+    html.ds-smartboard .clue-prompt { font-size: 1.3rem; }
+    .bn-ui-ico { width: 26px; height: 26px; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .bn-ui-ico-lg { width: 32px; height: 32px; }
+    .count-token img { width: 34px; height: 34px; object-fit: contain; display: block; pointer-events: none; }
+    .shop-mini-cv { width: 44px; height: 44px; display: block; }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body data-age-tier="early">
+  <div class="bn-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <div class="bn-hud">
+      <div class="bn-hud-group">
+        <button type="button" class="bn-sq-btn bn-sq-mango" id="btn-home-back" aria-label="Kembali"><img id="ico-home" class="bn-ui-ico bn-ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt=""><span id="lbl-back" class="hidden" aria-hidden="true">&larr;</span></button>
+        <div class="bn-star-badge" id="hud-star-badge" aria-live="polite" title="Bintang">
+          <img class="bn-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span class="ds-ltr-num" id="hud-stars">0</span>
+        </div>
+      </div>
+
+      <div class="bn-hud-group">
+        <button type="button" class="bn-sq-btn bn-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa dan Guru"><img class="bn-ui-ico bn-ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt=""></button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 1: KEDAI BOLING KANCIL ==================== -->
+    <section class="shop-screen" id="screen-shop" aria-label="Kedai Boling Kira Kampung">
+      <div class="shop-sign">
+        BOLING KIRA KAMPUNG
+        <span class="ds-jawi-block ds-jawi-only">بوليڠ كيرا كمڤوڠ</span>
+      </div>
+
+      <div class="shop-layout">
+        <div class="shop-stage">
+          <div class="mascot-row">
+            <button type="button" class="mascot-btn" id="btn-mascot" aria-label="Sentuh Kancil">
+              <img src="./assets/bowler-mascot.webp" width="290" height="501" decoding="async" alt="Maskot Boling Kira Kampung">
+            </button>
+            <button type="button" class="preview-ball-btn" id="btn-preview-ball" aria-label="Pusing bola boling">
+              <canvas id="preview-ball-canvas" width="140" height="140"></canvas>
+            </button>
+          </div>
+          <div class="shop-tap-hint" id="shop-tap-hint">Sentuh bola atau Kancil untuk main!</div>
+        </div>
+
+        <div class="bn-tray" aria-label="Kedai Bola dan Pin Boling">
+          <div class="tray-label">
+            <span id="lbl-ball-shop">Pilih Bola Boling</span>
+            <span id="lbl-ball-active">Kelapa Kampung</span>
+          </div>
+          <div class="ball-row" id="ball-tray" role="group" aria-label="Bola Boling"></div>
+
+          <div class="tray-label" style="margin-top:4px;">
+            <span id="lbl-pin-shop">Gaya Pin Boling</span>
+            <span id="lbl-pin-active">Pin Klasik</span>
+          </div>
+          <div class="pin-row" id="pin-tray" role="group" aria-label="Pin Boling"></div>
+
+          <div class="bn-modes" role="group" aria-label="Pilih Tahap">
+            <button type="button" class="bn-mode-pill" data-mode="kenal" aria-pressed="true"><span id="lbl-m-kenal">Kenal</span></button>
+            <button type="button" class="bn-mode-pill" data-mode="bilang" aria-pressed="false"><span id="lbl-m-bilang">Bilang</span></button>
+            <button type="button" class="bn-mode-pill" data-mode="tambah" aria-pressed="false"><span id="lbl-m-tambah">Tambah</span></button>
+          </div>
+
+          <button type="button" class="btn-bowl-play" id="btn-start-bowl">
+            <img class="bn-ui-ico bn-ui-ico-lg" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+            <span id="lbl-start-bowl">BALING!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: PLAYABLE BOWLING ALLEY ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Lorong Boling Kira Kampung">
+      <canvas id="alley-canvas"></canvas>
+
+      <!-- Frame Scoreboard -->
+      <div class="frame-bar" aria-label="Bingkai permainan">
+        <div class="frame-bar-head" id="frame-bar-label">Bingkai 1 / 8</div>
+        <div class="frame-pips" id="frame-pips"></div>
+      </div>
+
+      <!-- Interactive Counting & Clue Board -->
+      <div class="clue-board-wrap">
+        <div class="clue-board" id="clue-board">
+          <div class="clue-prompt" id="clue-prompt">Baling bola ke pin nombor 3!</div>
+          <div class="clue-objects" id="clue-objects"></div>
+          <button type="button" class="clue-speak-btn" id="btn-clue-speak" aria-label="Dengar soalan"><img class="bn-ui-ico" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt=""></button>
+        </div>
+      </div>
+
+      <!-- Sideline Cheering Mascot -->
+      <div class="corner-cheer" id="corner-cheer" aria-hidden="true">
+        <img src="./assets/bowler-mascot.webp" width="290" height="501" decoding="async" alt="">
+      </div>
+
+      <!-- Subtle First-Throw Hint -->
+      <div class="bowl-guide-toast" id="bowl-guide-toast">Leret bola ke atas ATAU sentuh pin nombor yang betul!</div>
+
+      <!-- Celebration Overlay -->
+      <div class="win-overlay hidden" id="win-overlay">
+        <div class="win-card">
+          <div class="win-stars" id="win-stars"><img class="bn-ui-ico bn-ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt=""> <img class="bn-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""> <img class="bn-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""> <img class="bn-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""></div>
+          <h2 class="win-title" id="win-title">Strike Hebat!</h2>
+          <p class="win-sub" id="win-sub">+42 bintang terkumpul untuk Kedai Boling!</p>
+          <div class="win-unlock hidden" id="win-unlock"></div>
+          <div class="win-btns">
+            <button type="button" class="ds-btn ds-btn-leaf" id="btn-play-again" style="flex:1;min-width:148px;">BALING LAGI!</button>
+            <button type="button" class="ds-btn ds-btn-mango" id="btn-open-shop" style="flex:1;min-width:148px;">KEDAI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">Ruang Ibu Bapa &amp; Guru</h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. Bahasa Melayu Baku (ms-MY) / English + DBP-Verified Jawi Numerals
+    // ------------------------------------------------------------------
+    const NUM_WORDS = {
+      1:  { ms: 'Satu',    en: 'One',   jawi: 'ساتو' },
+      2:  { ms: 'Dua',     en: 'Two',   jawi: 'دوا' },
+      3:  { ms: 'Tiga',    en: 'Three', jawi: 'تيڬ' },
+      4:  { ms: 'Empat',   en: 'Four',  jawi: 'امڤت' },
+      5:  { ms: 'Lima',    en: 'Five',  jawi: 'ليما' },
+      6:  { ms: 'Enam',    en: 'Six',   jawi: 'انم' },
+      7:  { ms: 'Tujuh',   en: 'Seven', jawi: 'توجوه' },
+      8:  { ms: 'Lapan',   en: 'Eight', jawi: 'لاڤن' },
+      9:  { ms: 'Sembilan',en: 'Nine',  jawi: 'سمبيلن' },
+      10: { ms: 'Sepuluh', en: 'Ten',   jawi: 'سڤولوه' },
+    };
+
+    DSI18n.register({
+      'shop.balls':   { ms: 'Pilih Bola Boling', en: 'Choose Bowling Ball', jawi: '' },
+      'shop.pins':    { ms: 'Gaya Pin Boling', en: 'Bowling Pin Style', jawi: '' },
+      'shop.hint':    { ms: 'Sentuh bola atau Kancil untuk main!', en: 'Tap the ball or Kancil to play!', jawi: '' },
+      'shop.play':    { ms: 'BALING!', en: 'BOWL!', jawi: 'باليڠ' },
+      'shop.bought':  { ms: 'Berjaya dibeli: {label}!', en: 'Bought: {label}!', jawi: '' },
+      'shop.needMore':{ ms: 'Perlukan {price} ⭐ untuk beli {label}. Skor strike di lorong!', en: 'Need {price} ⭐ for {label}. Bowl strikes to earn stars!', jawi: '' },
+      'mode.kenal':   { ms: 'Kenal', en: 'Numbers', jawi: '' },
+      'mode.bilang':  { ms: 'Bilang', en: 'Count', jawi: '' },
+      'mode.tambah':  { ms: 'Tambah', en: 'Add', jawi: '' },
+      'play.frame':   { ms: 'Bingkai {n} / {total}', en: 'Frame {n} / {total}', jawi: '' },
+      'play.guide':   { ms: 'Leret bola ke atas ATAU sentuh pin nombor yang betul!', en: 'Swipe the ball up OR tap the right numbered pin!', jawi: '' },
+      'play.tapCount':{ ms: 'Sentuh gambar untuk mengira!', en: 'Tap pictures to count aloud!', jawi: '' },
+      'win.title':    { ms: 'Strike Hebat, {name}!', en: 'Super Strike, {name}!', jawi: 'سترايك هيبت' },
+      'win.sub':      { ms: '+{earned} ⭐ terkumpul! Jom pilih bola atau pin baharu di Kedai!', en: '+{earned} ⭐ earned! Spend them in the Bowling Shop!', jawi: '' },
+      'win.canBuy':   { ms: 'Bintang cukup untuk beli bola atau pin baharu!', en: 'Enough stars to unlock a new ball or pin style!', jawi: '' },
+      'win.again':    { ms: 'BALING LAGI!', en: 'BOWL AGAIN!', jawi: '' },
+      'win.shop':     { ms: 'KEDAI', en: 'SHOP', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. All 24 Original Boling Kira Kampung Challenges (3 Modes × 8 Frames)
+    // ------------------------------------------------------------------
+    const ROUNDS = {
+      kenal: [
+        { ms: 'Baling bola ke pin nombor 3!',  en: 'Bowl to pin number 3!',  ans: 3,  opts: [3, 5, 8] },
+        { ms: 'Baling bola ke pin nombor 7!',  en: 'Bowl to pin number 7!',  ans: 7,  opts: [2, 7, 9] },
+        { ms: 'Baling bola ke pin nombor 1!',  en: 'Bowl to pin number 1!',  ans: 1,  opts: [1, 4, 6] },
+        { ms: 'Baling bola ke pin nombor 9!',  en: 'Bowl to pin number 9!',  ans: 9,  opts: [6, 8, 9] },
+        { ms: 'Baling bola ke pin nombor 4!',  en: 'Bowl to pin number 4!',  ans: 4,  opts: [4, 7, 2] },
+        { ms: 'Baling bola ke pin nombor 6!',  en: 'Bowl to pin number 6!',  ans: 6,  opts: [3, 6, 9] },
+        { ms: 'Baling bola ke pin nombor 2!',  en: 'Bowl to pin number 2!',  ans: 2,  opts: [2, 5, 8] },
+        { ms: 'Baling bola ke pin nombor 10!', en: 'Bowl to pin number 10!', ans: 10, opts: [1, 8, 10] },
+      ],
+      bilang: [
+        { ms: 'Berapa biji epal semuanya?',   en: 'How many apples?',   img: './assets/item-apple.webp', count: 3, ans: 3, opts: [2, 3, 4] },
+        { ms: 'Berapa bintang semuanya?',     en: 'How many stars?',    img: '../../shared/assets/ui-star.webp', count: 5, ans: 5, opts: [4, 5, 6] },
+        { ms: 'Berapa ekor ikan semuanya?',   en: 'How many fish?',     img: './assets/item-fish.webp', count: 2, ans: 2, opts: [1, 2, 3] },
+        { ms: 'Berapa kuntum bunga semuanya?',en: 'How many flowers?',  img: './assets/item-flower.webp', count: 6, ans: 6, opts: [5, 6, 7] },
+        { ms: 'Berapa biji kek semuanya?',    en: 'How many cupcakes?', img: './assets/item-cupcake.webp', count: 4, ans: 4, opts: [3, 4, 5] },
+        { ms: 'Berapa biji oren semuanya?',   en: 'How many oranges?',  img: './assets/item-orange.webp', count: 7, ans: 7, opts: [6, 7, 8] },
+        { ms: 'Berapa biji bola semuanya?',   en: 'How many balls?',    img: './assets/item-ball.webp', count: 8, ans: 8, opts: [7, 8, 9] },
+        { ms: 'Berapa biji pisang semuanya?', en: 'How many bananas?',  img: './assets/item-banana.webp', count: 1, ans: 1, opts: [1, 2, 3] },
+      ],
+      tambah: [
+        { ms: 'Kira jumlah: 1 + 2 = ?', en: 'Add them up: 1 + 2 = ?', img: './assets/item-strawberry.webp', a: 1, b: 2, ans: 3,  opts: [2, 3, 4] },
+        { ms: 'Kira jumlah: 2 + 2 = ?', en: 'Add them up: 2 + 2 = ?', img: './assets/item-car.webp', a: 2, b: 2, ans: 4,  opts: [3, 4, 5] },
+        { ms: 'Kira jumlah: 3 + 2 = ?', en: 'Add them up: 3 + 2 = ?', img: '../../shared/assets/ui-star.webp', a: 3, b: 2, ans: 5,  opts: [4, 5, 6] },
+        { ms: 'Kira jumlah: 4 + 2 = ?', en: 'Add them up: 4 + 2 = ?', img: './assets/item-balloon.webp', a: 4, b: 2, ans: 6,  opts: [5, 6, 7] },
+        { ms: 'Kira jumlah: 3 + 4 = ?', en: 'Add them up: 3 + 4 = ?', img: './assets/item-cookie.webp', a: 3, b: 4, ans: 7,  opts: [6, 7, 8] },
+        { ms: 'Kira jumlah: 5 + 3 = ?', en: 'Add them up: 5 + 3 = ?', img: './assets/item-chick.webp', a: 5, b: 3, ans: 8,  opts: [7, 8, 9] },
+        { ms: 'Kira jumlah: 4 + 5 = ?', en: 'Add them up: 4 + 5 = ?', img: './assets/item-grape.webp', a: 4, b: 5, ans: 9,  opts: [8, 9, 10] },
+        { ms: 'Kira jumlah: 5 + 5 = ?', en: 'Add them up: 5 + 5 = ?', img: './assets/item-hand.webp', a: 5, b: 5, ans: 10, opts: [8, 9, 10], handMode: true },
+      ],
+    };
+
+    // ------------------------------------------------------------------
+    // 3. Balanced Kedai Boling Shop (1 game ≈ 42–50 ⭐: 8×1 coin + 8×3 strike + 10 bonus)
+    // ------------------------------------------------------------------
+    const BALL_SHOP = [
+      { id: 'kelapa',   price: 0,  ms: 'Kelapa Kampung', en: 'Kampung Coconut', c1: '#8c5327', c2: '#5c3314', stripe: '#d6a46c', trail: '#f59e0b' },
+      { id: 'zamrud',   price: 25, ms: 'Bola Zamrud',    en: 'Emerald Swirl',   c1: '#2dd4bf', c2: '#0f766e', stripe: '#99f6e4', trail: '#34d399' },
+      { id: 'tembikai', price: 40, ms: 'Bola Tembikai',  en: 'Watermelon',      c1: '#22c55e', c2: '#14532d', stripe: '#ef4444', trail: '#f43f5e' },
+      { id: 'emas',     price: 55, ms: 'Bola Songket',   en: 'Golden Songket',  c1: '#fde047', c2: '#ca8a04', stripe: '#0b4f3c', trail: '#ffd166' },
+      { id: 'pelangi',  price: 65, ms: 'Bola Pelangi',   en: 'Rainbow Star',    c1: '#ec4899', c2: '#6366f1', stripe: '#fde047', trail: '#a78bfa' },
+    ];
+
+    const PIN_SHOP = [
+      { id: 'klasik',  price: 0,  ms: 'Pin Klasik',     en: 'Classic Pins',   body: '#ffffff', stripe: '#ef4444', ink: '#163a2e' },
+      { id: 'songket', price: 30, ms: 'Pin Songket',    en: 'Songket Pins',   body: '#fdf6e3', stripe: '#0f7a5c', ink: '#073a2c', goldBand: true },
+      { id: 'kucing',  price: 45, ms: 'Pin Kucing',     en: 'Cute Cat Pins',  body: '#fff7ed', stripe: '#fb923c', ink: '#431407', catFace: true },
+      { id: 'emas',    price: 60, ms: 'Pin Juara Emas', en: 'Gold Trophy',    body: '#fef08a', stripe: '#d97706', ink: '#451a03', goldBand: true },
+    ];
+
+    // ------------------------------------------------------------------
+    // 4. Persistent Save Vault & SDT Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_boling_kira', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        ball: 'kelapa',
+        pinStyle: 'klasik',
+        mode: 'kenal',
+        ownedBalls: ['kelapa'],
+        ownedPins: ['klasik'],
+        modes: {
+          kenal:  { bestStars: 0, plays: 0 },
+          bilang: { bestStars: 0, plays: 0 },
+          tambah: { bestStars: 0, plays: 0 },
+        },
+      },
+    });
+    let saved = vault.load().data;
+
+    const meta = DSMetaProgress.createEngine('boling_nombor', {
+      skillLabels: {
+        kenal:  { ms: 'Kenal Nombor (1–10)', en: 'Number Recognition' },
+        bilang: { ms: 'Membilang Objek', en: 'Counting Objects' },
+        tambah: { ms: 'Tambah Mudah', en: 'Simple Addition' },
+      },
+    });
+
+    // Procedural Web Audio Bowling Roll & Pin Crash SFX (0 KB binary audio!)
+    function playPinCrash() {
+      DSAudio.unlock();
+      if (DSAudio.prefs.muted || DSAudio.prefs.classroomMode) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ac = new AudioCtx();
+        const now = ac.currentTime;
+        // Crisp wooden bowling-pin clatter (4 staggered resonant knocks)
+        [0, 0.045, 0.095, 0.14].forEach((delay, idx) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520 + idx * 140, now + delay);
+          osc.frequency.exponentialRampToValueAtTime(160, now + delay + 0.09);
+          g.gain.setValueAtTime(0.18, now + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + 0.12);
+        });
+        setTimeout(() => ac.close().catch(() => {}), 420);
+      } catch (_) {}
+    }
+
+    // ------------------------------------------------------------------
+    // 5. DOM References & Bowling Physics State
+    // ------------------------------------------------------------------
+    const TOTAL_FRAMES = 8;
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      hudStars: document.getElementById('hud-stars'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      btnSettings: document.getElementById('btn-settings'),
+      screenShop: document.getElementById('screen-shop'),
+      screenPlay: document.getElementById('screen-play'),
+      btnMascot: document.getElementById('btn-mascot'),
+      btnPreviewBall: document.getElementById('btn-preview-ball'),
+      previewBallCanvas: document.getElementById('preview-ball-canvas'),
+      shopTapHint: document.getElementById('shop-tap-hint'),
+      lblBallShop: document.getElementById('lbl-ball-shop'),
+      lblBallActive: document.getElementById('lbl-ball-active'),
+      lblPinShop: document.getElementById('lbl-pin-shop'),
+      lblPinActive: document.getElementById('lbl-pin-active'),
+      ballTray: document.getElementById('ball-tray'),
+      pinTray: document.getElementById('pin-tray'),
+      lblMKenal: document.getElementById('lbl-m-kenal'),
+      lblMBilang: document.getElementById('lbl-m-bilang'),
+      lblMTambah: document.getElementById('lbl-m-tambah'),
+      btnStartBowl: document.getElementById('btn-start-bowl'),
+      lblStartBowl: document.getElementById('lbl-start-bowl'),
+      canvas: document.getElementById('alley-canvas'),
+      frameBarLabel: document.getElementById('frame-bar-label'),
+      framePips: document.getElementById('frame-pips'),
+      clueBoard: document.getElementById('clue-board'),
+      cluePrompt: document.getElementById('clue-prompt'),
+      clueObjects: document.getElementById('clue-objects'),
+      btnClueSpeak: document.getElementById('btn-clue-speak'),
+      cornerCheer: document.getElementById('corner-cheer'),
+      bowlGuideToast: document.getElementById('bowl-guide-toast'),
+      winOverlay: document.getElementById('win-overlay'),
+      winStars: document.getElementById('win-stars'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnPlayAgain: document.getElementById('btn-play-again'),
+      btnOpenShop: document.getElementById('btn-open-shop'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+    };
+
+    const ctx = el.canvas.getContext('2d');
+    const handImg = new Image(); handImg.src = '../../shared/assets/ui-hand.webp';
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const game = {
+      screen: 'shop',
+      deck: [],
+      frame: 0,
+      mistakes: 0,
+      earnedThisGame: 0,
+      bowledOnce: false,
+      demoTimer: 0,
+      hintGlow: false,
+      locked: false,
+      opts: [3, 5, 8],
+      // Live ball physics (0 = bottom launch, 1 = pin deck)
+      ballState: 'ready', // 'ready' | 'aiming' | 'rolling' | 'returning'
+      ballT: 0,
+      ballSpin: 0,
+      aimLane: 1,         // 0 = left, 1 = center, 2 = right
+      dragStartX: 0,
+      dragStartY: 0,
+      dragCurX: 0,
+      dragCurY: 0,
+      // Standing + flying pin physics
+      pins: [],           // [{ lane, num, isRight, x, y, vx, vy, rot, vrot, knocked, wobble }]
+      decoPins: [],       // Flanking mini-pins that scatter on STRIKE!
+      laneCoins: [],      // 3 collectible stars sitting along the 3 tracks
+      particles: [],
+      floatPopups: [],
+      flyingStars: [],
+      shakeTimer: 0,
+      strikeBannerTimer: 0,
+      countedTokens: 0,
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activeBallDef() {
+      return BALL_SHOP.find((b) => b.id === saved.ball) || BALL_SHOP[0];
+    }
+
+    function activePinDef() {
+      return PIN_SHOP.find((p) => p.id === saved.pinStyle) || PIN_SHOP[0];
+    }
+
+    // ------------------------------------------------------------------
+    // 6. Procedural Illustrated Ball & Pin Renderers (Reusable Shop + Alley)
+    // ------------------------------------------------------------------
+    function drawBowlingBall(c, cx, cy, r, spinAngle, def) {
+      c.save();
+      c.translate(cx, cy);
+
+      // Glossy radial shading
+      const grad = c.createRadialGradient(-r * 0.3, -r * 0.32, r * 0.12, 0, 0, r);
+      grad.addColorStop(0, def.c1);
+      grad.addColorStop(1, def.c2);
+      c.fillStyle = grad;
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+
+      // Clip interior stripes & finger holes cleanly inside sphere
+      c.save();
+      c.beginPath();
+      c.arc(0, 0, r - 1.5, 0, Math.PI * 2);
+      c.clip();
+      c.rotate(spinAngle);
+
+      if (def.id === 'pelangi') {
+        const bands = ['#ef4444', '#fbbf24', '#22c55e', '#38bdf8', '#a855f7'];
+        bands.forEach((col, i) => {
+          c.fillStyle = col;
+          c.fillRect(-r, -r + (i * (r * 2)) / bands.length, r * 2, (r * 2) / bands.length + 1);
+        });
+      } else if (def.id === 'tembikai') {
+        c.strokeStyle = '#14532d';
+        c.lineWidth = Math.max(3, r * 0.16);
+        for (let i = -2; i <= 2; i += 1) {
+          c.beginPath();
+          c.moveTo(i * r * 0.45, -r);
+          c.quadraticCurveTo(i * r * 0.45 + 6, 0, i * r * 0.45, r);
+          c.stroke();
+        }
+      } else {
+        // Signature rotating belt stripe
+        c.strokeStyle = def.stripe;
+        c.lineWidth = Math.max(3, r * 0.22);
+        c.beginPath();
+        c.moveTo(-r, 0);
+        c.lineTo(r, 0);
+        c.stroke();
+      }
+
+      // 3 authentic bowling finger holes rotating with the ball!
+      c.fillStyle = '#163a2e';
+      [[-0.24, -0.22], [0.22, -0.22], [0, 0.14]].forEach(([dx, dy]) => {
+        c.beginPath();
+        c.arc(dx * r, dy * r, Math.max(2.2, r * 0.115), 0, Math.PI * 2);
+        c.fill();
+      });
+      c.restore();
+
+      // Crisp storybook ink outline + bright top specular shine
+      c.strokeStyle = '#163a2e';
+      c.lineWidth = Math.max(2.5, r * 0.09);
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.stroke();
+
+      c.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      c.beginPath();
+      c.ellipse(-r * 0.34, -r * 0.36, r * 0.26, r * 0.15, -0.5, 0, Math.PI * 2);
+      c.fill();
+
+      c.restore();
+    }
+
+    function drawBowlingPin(c, x, y, scale, pinObj, def, now, isSpotlight) {
+      c.save();
+      c.translate(x, y);
+
+      if (isSpotlight && !pinObj.knocked) {
+        // Warm inviting golden spotlight behind the correct pin when hint is active!
+        const pulse = 0.65 + 0.35 * Math.sin(now * 0.009);
+        c.fillStyle = `rgba(253, 224, 71, ${0.38 + pulse * 0.28})`;
+        c.beginPath();
+        c.ellipse(0, -14 * scale, 38 * scale, 56 * scale, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      const wob = pinObj.wobble > 0 ? Math.sin(pinObj.wobble * 28) * 0.28 : 0;
+      c.rotate(pinObj.rot + wob);
+      c.scale(scale, scale);
+
+      // Ground shadow when standing
+      if (!pinObj.knocked) {
+        c.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        c.beginPath();
+        c.ellipse(0, 32, 22, 6, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Cute cat ears if Pin Kucing Comel!
+      if (def.catFace) {
+        c.fillStyle = def.body;
+        c.strokeStyle = def.ink;
+        c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(-12, -40); c.lineTo(-18, -56); c.lineTo(-4, -46); c.closePath();
+        c.fill(); c.stroke();
+        c.beginPath();
+        c.moveTo(12, -40); c.lineTo(18, -56); c.lineTo(4, -46); c.closePath();
+        c.fill(); c.stroke();
+      }
+
+      // Iconic curvy bowling pin silhouette
+      c.fillStyle = def.body;
+      c.strokeStyle = def.ink;
+      c.lineWidth = 3.2;
+      c.beginPath();
+      c.moveTo(-16, 30);
+      c.bezierCurveTo(-24, 16, -24, -4, -12, -16);
+      c.bezierCurveTo(-9, -22, -15, -34, -11, -43);
+      c.arc(0, -43, 11, Math.PI, 0, false);
+      c.bezierCurveTo(15, -34, 9, -22, 12, -16);
+      c.bezierCurveTo(24, -4, 24, 16, 16, 30);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Neck racing stripes
+      c.fillStyle = def.stripe;
+      c.fillRect(-10.5, -26, 21, 5.5);
+      c.fillStyle = def.goldBand ? '#f2b134' : def.stripe;
+      c.fillRect(-11.5, -18, 23, 4.5);
+
+      // Cute eyes on Pin Kucing
+      if (def.catFace) {
+        c.fillStyle = def.ink;
+        c.beginPath();
+        c.arc(-4.5, -43, 2, 0, Math.PI * 2);
+        c.arc(4.5, -43, 2, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Bold High-Contrast Number Medallion on Pin Belly!
+      if (pinObj.num !== undefined && pinObj.num !== null) {
+        c.fillStyle = isSpotlight ? '#fef08a' : '#ffffff';
+        c.strokeStyle = def.ink;
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.arc(0, 8, 17, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = '#0b4f3c';
+        c.font = '900 22px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(String(pinObj.num), 0, 9);
+      }
+
+      c.restore();
+    }
+
+    function drawStarShape(cx, cy, r, fill, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = cx + Math.cos(a) * rad;
+        const py = cy + Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Kedai Boling Shop Logic & Economy
+    // ------------------------------------------------------------------
+    function hasAffordableUpgrade() {
+      return (
+        BALL_SHOP.some((b) => !saved.ownedBalls.includes(b.id) && saved.totalStars >= b.price) ||
+        PIN_SHOP.some((p) => !saved.ownedPins.includes(p.id) && saved.totalStars >= p.price)
+      );
+    }
+
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisGame += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 12, text: `+${amount} ⭐`, life: 1 });
+      }
+    }
+
+    function renderPreviewBall() {
+      const pctx = el.previewBallCanvas.getContext('2d');
+      pctx.clearRect(0, 0, 140, 140);
+      drawBowlingBall(pctx, 70, 70, 56, 0.3, activeBallDef());
+    }
+
+    function handlePurchase(item, ownedArr, onEquip) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? item.en : item.ms;
+      const owned = item.price === 0 || ownedArr.includes(item.id);
+      if (owned) {
+        onEquip(item.id);
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncShopUI();
+        return;
+      }
+      if (saved.totalStars >= item.price) {
+        saved.totalStars -= item.price;
+        ownedArr.push(item.id);
+        onEquip(item.id);
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('shop.bought', { label }));
+        syncShopUI();
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('shop.needMore', { price: item.price, label }));
+    }
+
+    function syncShopUI() {
+      const lang = DSI18n.getState().uiLang;
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblBallShop.textContent = DSI18n.t('shop.balls');
+      el.lblPinShop.textContent = DSI18n.t('shop.pins');
+      el.shopTapHint.textContent = DSI18n.t('shop.hint');
+      el.lblStartBowl.textContent = DSI18n.t('shop.play');
+      el.lblMKenal.textContent = DSI18n.t('mode.kenal');
+      el.lblMBilang.textContent = DSI18n.t('mode.bilang');
+      el.lblMTambah.textContent = DSI18n.t('mode.tambah');
+      el.bowlGuideToast.textContent = DSI18n.t('play.guide');
+      el.btnPlayAgain.textContent = DSI18n.t('win.again');
+      el.btnOpenShop.textContent = DSI18n.t('win.shop');
+
+      const curBall = activeBallDef();
+      const curPin = activePinDef();
+      el.lblBallActive.textContent = lang === 'en' ? curBall.en : curBall.ms;
+      el.lblPinActive.textContent = lang === 'en' ? curPin.en : curPin.ms;
+      renderPreviewBall();
+
+      el.ballTray.innerHTML = '';
+      for (const b of BALL_SHOP) {
+        const owned = b.price === 0 || saved.ownedBalls.includes(b.id);
+        const canBuy = !owned && saved.totalStars >= b.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shop-item-btn' + (owned ? '' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.setAttribute('aria-label', lang === 'en' ? b.en : b.ms);
+        btn.setAttribute('aria-pressed', String(owned && saved.ball === b.id));
+        const cv = document.createElement('canvas');
+        cv.className = 'shop-mini-cv';
+        cv.width = 64; cv.height = 64;
+        drawBowlingBall(cv.getContext('2d'), 32, 32, 24, 0.25, b);
+        btn.appendChild(cv);
+        if (!owned) { const tg = document.createElement('span'); tg.className = 'item-price-tag'; tg.textContent = `${b.price}`; btn.appendChild(tg); }
+        btn.addEventListener('click', () => handlePurchase(b, saved.ownedBalls, (id) => { saved.ball = id; }));
+        el.ballTray.appendChild(btn);
+      }
+
+      el.pinTray.innerHTML = '';
+      for (const p of PIN_SHOP) {
+        const owned = p.price === 0 || saved.ownedPins.includes(p.id);
+        const canBuy = !owned && saved.totalStars >= p.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shop-item-btn' + (owned ? '' : ' is-locked') + (canBuy ? ' is-affordable' : '');
+        btn.setAttribute('aria-label', lang === 'en' ? p.en : p.ms);
+        btn.setAttribute('aria-pressed', String(owned && saved.pinStyle === p.id));
+        const cv = document.createElement('canvas');
+        cv.className = 'shop-mini-cv';
+        cv.width = 64; cv.height = 64;
+        drawBowlingPin(cv.getContext('2d'), 32, 42, 0.56, { rot: 0, wobble: 0, knocked: false }, p, 0, false);
+        btn.appendChild(cv);
+        if (!owned) { const tg = document.createElement('span'); tg.className = 'item-price-tag'; tg.textContent = `${p.price}`; btn.appendChild(tg); }
+        btn.addEventListener('click', () => handlePurchase(p, saved.ownedPins, (id) => { saved.pinStyle = id; }));
+        el.pinTray.appendChild(btn);
+      }
+
+      document.querySelectorAll('.bn-mode-pill').forEach((btn) =>
+        btn.setAttribute('aria-pressed', String(btn.dataset.mode === saved.mode))
+      );
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Alley Geometry, Frame Loader & Interactive Counting Board
+    // ------------------------------------------------------------------
+    function getAlleyGeo(w, h) {
+      const topY = Math.round(h * 0.50);
+      const botY = h;
+      const topHalfW = Math.min(w * 0.25, 210);
+      const botHalfW = Math.min(w * 0.45, 420);
+      const cx = w * 0.5;
+      const pinY = topY + Math.max(24, (botY - topY) * 0.14);
+      const ballStartY = botY - Math.max(58, h * 0.11);
+      const pinXs = [cx - topHalfW * 0.62, cx, cx + topHalfW * 0.62];
+      const pinScale = Math.max(0.74, Math.min(1.16, Math.min(w / 760, h / 680)));
+      return { cx, topY, botY, topHalfW, botHalfW, pinY, ballStartY, pinXs, pinScale };
+    }
+
+    function resizeCanvas() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = window.DSStorageGuard ? DSStorageGuard.getOptimalCanvasDpr() : Math.min(window.devicePixelRatio || 1, 2);
+      el.canvas.width = Math.max(320, Math.floor(w * dpr));
+      el.canvas.height = Math.max(320, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function renderFramePips() {
+      el.frameBarLabel.textContent = DSI18n.t('play.frame', { n: Math.min(TOTAL_FRAMES, game.frame + 1), total: TOTAL_FRAMES });
+      el.framePips.innerHTML = '';
+      for (let i = 0; i < TOTAL_FRAMES; i += 1) {
+        const s = document.createElement('span');
+        s.className = 'frame-pip' + (i < game.frame ? ' is-done' : '');
+        el.framePips.appendChild(s);
+      }
+    }
+
+    function speakCurrentPrompt() {
+      const item = game.deck[game.frame];
+      if (!item) return;
+      const lang = DSI18n.getState().uiLang;
+      const numWord = NUM_WORDS[item.ans];
+      DSAudio.speak(lang === 'en' ? item.en : item.ms, lang, numWord ? numWord.jawi : '');
+    }
+
+    function renderClueBoard() {
+      const item = game.deck[game.frame];
+      if (!item) return;
+      const lang = DSI18n.getState().uiLang;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      const nw = NUM_WORDS[item.ans] || { ms: '', en: '', jawi: '' };
+      el.cluePrompt.textContent = lang === 'en' ? item.en : item.ms;
+      el.clueObjects.innerHTML = '';
+      game.countedTokens = 0;
+
+      if (saved.mode === 'kenal') {
+        const pill = document.createElement('div');
+        pill.className = 'giant-num-pill';
+        pill.innerHTML =
+          `<span>${item.ans}</span>` +
+          `<span style="font-size:0.54em;color:#fff8e7;">${lang === 'en' ? nw.en : nw.ms}</span>` +
+          (jawiOn ? `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub" style="font-size:0.62em;color:#fde047;">${nw.jawi}</bdi>` : '');
+        el.clueObjects.appendChild(pill);
+        return;
+      }
+
+      const makeToken = (imgSrc) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'count-token';
+        const im = document.createElement('img');
+        im.src = imgSrc;
+        im.width = 160;
+        im.height = 160;
+        im.decoding = 'async';
+        im.alt = '';
+        btn.appendChild(im);
+        btn.dataset.counted = '0';
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          if (btn.dataset.counted === '1') {
+            DSAudio.playSnap();
+            return;
+          }
+          btn.dataset.counted = '1';
+          game.countedTokens += 1;
+          btn.classList.add('is-counted');
+          const badge = document.createElement('span');
+          badge.className = 'count-token-num';
+          badge.textContent = String(game.countedTokens);
+          btn.appendChild(badge);
+          DSAudio.playCombo(game.countedTokens);
+          const cw = NUM_WORDS[game.countedTokens];
+          if (cw) DSAudio.speak(lang === 'en' ? cw.en : cw.ms, lang, cw.jawi);
+        });
+        return btn;
+      };
+
+      if (saved.mode === 'bilang') {
+        for (let i = 0; i < item.count; i += 1) {
+          el.clueObjects.appendChild(makeToken(item.img));
+        }
+      } else if (item.handMode) {
+        // 5 + 5 fingers visual
+        const g1 = makeToken('./assets/item-hand.webp');
+        const plus = document.createElement('span');
+        plus.className = 'plus-badge';
+        plus.textContent = '+';
+        const g2 = makeToken('./assets/item-hand.webp');
+        g1.addEventListener('click', () => {
+          const cw = NUM_WORDS[5];
+          DSAudio.speak(lang === 'en' ? cw.en : cw.ms, lang, cw.jawi);
+        });
+        g2.addEventListener('click', () => {
+          const cw = NUM_WORDS[10];
+          DSAudio.speak(lang === 'en' ? cw.en : cw.ms, lang, cw.jawi);
+        });
+        el.clueObjects.append(g1, plus, g2);
+      } else {
+        for (let i = 0; i < item.a; i += 1) el.clueObjects.appendChild(makeToken(item.img));
+        const plus = document.createElement('span');
+        plus.className = 'plus-badge';
+        plus.textContent = '+';
+        el.clueObjects.appendChild(plus);
+        for (let i = 0; i < item.b; i += 1) el.clueObjects.appendChild(makeToken(item.img));
+      }
+    }
+
+    function setupFramePins() {
+      const item = game.deck[game.frame];
+      if (!item) return;
+      const geo = getAlleyGeo(window.innerWidth, window.innerHeight);
+      game.opts = shuffle(item.opts);
+      game.locked = false;
+      game.hintGlow = false;
+      game.ballState = 'ready';
+      game.ballT = 0;
+      game.aimLane = 1;
+      game.strikeBannerTimer = 0;
+      if (!game.bowledOnce && game.frame === 0) game.demoTimer = 3.2;
+
+      game.pins = game.opts.map((num, idx) => ({
+        lane: idx,
+        num,
+        isRight: num === item.ans,
+        x: geo.pinXs[idx],
+        y: geo.pinY,
+        vx: 0,
+        vy: 0,
+        rot: 0,
+        vrot: 0,
+        knocked: false,
+        wobble: 0,
+      }));
+
+      // Decorative back-row mini-pins for dramatic real bowling STRIKE scatter!
+      game.decoPins = [-0.88, -0.32, 0.32, 0.88].map((f) => ({
+        x: geo.cx + geo.topHalfW * f,
+        y: geo.pinY - 14,
+        vx: 0,
+        vy: 0,
+        rot: 0,
+        vrot: 0,
+        knocked: false,
+        wobble: 0,
+        num: null,
+      }));
+
+      // Place 1 collectible Star Coin halfway down the lane on a random track!
+      const coinLane = game.pins.findIndex((p) => p.isRight);
+      game.laneCoins = [
+        { lane: coinLane >= 0 ? coinLane : 1, t: 0.54, collected: false, phase: 0 },
+      ];
+
+      renderFramePips();
+      renderClueBoard();
+    }
+
+    function launchBowl(laneIdx) {
+      if (game.locked || game.ballState === 'rolling' || game.ballState === 'returning') return;
+      DSAudio.unlock();
+      game.aimLane = Math.max(0, Math.min(2, laneIdx));
+      game.ballState = 'rolling';
+      game.ballT = 0;
+      game.locked = true;
+      if (!game.bowledOnce) {
+        game.bowledOnce = true;
+        game.demoTimer = 0;
+        el.bowlGuideToast.classList.add('is-hidden');
+      }
+      DSAudio.playBoost(1);
+    }
+
+    function spawnBurst(x, y, count = 24) {
+      if (prefersReducedMotion()) return;
+      const cols = ['#ffd166', '#3fbf7f', '#38bdf8', '#ef6f6c', '#a78bfa'];
+      for (let i = 0; i < count; i += 1) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 90 + Math.random() * 230;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 65,
+          life: 1.15,
+          size: 5 + Math.random() * 7,
+          color: cols[i % cols.length],
+          star: i % 2 === 0,
+        });
+      }
+    }
+
+    function handlePinImpact() {
+      const targetPin = game.pins[game.aimLane];
+      const item = game.deck[game.frame];
+      if (!targetPin || !item) return;
+      const lang = DSI18n.getState().uiLang;
+
+      if (targetPin.isRight) {
+        // MEGA STRIKE!! Knock down target pin + scatter ALL flanking pins!
+        meta.recordSkillAttempt(saved.mode, true);
+        playPinCrash();
+        DSAudio.playBoost(game.frame + 1);
+        game.shakeTimer = 0.28;
+        game.strikeBannerTimer = 1.15;
+
+        targetPin.knocked = true;
+        targetPin.vx = (Math.random() - 0.5) * 260;
+        targetPin.vy = -270 - Math.random() * 90;
+        targetPin.vrot = (Math.random() < 0.5 ? -1 : 1) * 9.5;
+
+        // Scatter all flanking mini-pins for mega bowling joy!
+        game.decoPins.forEach((dp) => {
+          dp.knocked = true;
+          dp.vx = (dp.x - targetPin.x) * 2.1 + (Math.random() - 0.5) * 120;
+          dp.vy = -190 - Math.random() * 140;
+          dp.vrot = (Math.random() - 0.5) * 16;
+        });
+
+        spawnBurst(targetPin.x, targetPin.y, 28);
+        addStars(3, targetPin.x, targetPin.y - 18);
+        el.clueBoard.classList.add('is-pop');
+        el.cornerCheer.classList.add('is-strike');
+        setTimeout(() => {
+          el.clueBoard.classList.remove('is-pop');
+          el.cornerCheer.classList.remove('is-strike');
+        }, 700);
+
+        const nw = NUM_WORDS[item.ans];
+        const shout = lang === 'en' ? `Strike! ${nw.en}!` : `Strike! ${nw.ms}! Hebat!`;
+        setTimeout(() => {
+          if (game.screen === 'play') DSAudio.speak(shout, lang, nw.jawi);
+        }, 160);
+
+        setTimeout(() => {
+          if (game.screen !== 'play') return;
+          game.frame += 1;
+          if (game.frame >= TOTAL_FRAMES) {
+            finishGame();
+          } else {
+            setupFramePins();
+            setTimeout(speakCurrentPrompt, 240);
+          }
+        }, 1350);
+      } else {
+        // Gentle Bouncy Roly-Poly Boing! (Zero punishment — highlights right pin gold!)
+        game.mistakes += 1;
+        meta.recordSkillAttempt(saved.mode, false);
+        targetPin.wobble = 0.7;
+        game.hintGlow = true;
+        game.ballState = 'returning';
+        DSAudio.playBoing();
+        spawnBurst(targetPin.x, targetPin.y, 10);
+        game.floatPopups.push({
+          x: targetPin.x,
+          y: targetPin.y - 34,
+          text: lang === 'en' ? 'Try again!' : 'Cuba lagi!',
+          life: 1.0,
+        });
+        DSAudio.speak(
+          lang === 'en' ? 'Oops! Let us count again!' : 'Cuba kira sekali lagi ya!',
+          lang
+        );
+      }
+    }
+
+    function startGame() {
+      DSAudio.unlock();
+      DSAudio.playBoost(2);
+      const list = ROUNDS[saved.mode] || ROUNDS.kenal;
+      game.deck = list.slice(0, TOTAL_FRAMES);
+      game.frame = 0;
+      game.mistakes = 0;
+      game.earnedThisGame = 0;
+      game.particles = [];
+      game.floatPopups = [];
+      game.flyingStars = [];
+      el.winOverlay.classList.add('hidden');
+      el.bowlGuideToast.classList.toggle('is-hidden', game.bowledOnce);
+
+      showScreen('play');
+      setupFramePins();
+      setTimeout(speakCurrentPrompt, 280);
+    }
+
+    function finishGame() {
+      addStars(10);
+      const starRating = game.mistakes <= 1 ? 3 : game.mistakes <= 3 ? 2 : 1;
+      const m = saved.modes[saved.mode];
+      m.bestStars = Math.max(Number(m.bestStars || 0), starRating);
+      m.plays = (m.plays || 0) + 1;
+      vault.save(saved);
+
+      const roundMeta = meta.recordRoundComplete();
+      DSAudio.playWin();
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 42);
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Champion' : 'Juara');
+      el.winStars.innerHTML = '<img class="bn-ui-ico bn-ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt=""> ' + '<img class="bn-ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt=""> '.repeat(starRating);
+      el.winTitle.textContent = DSI18n.t('win.title', { name: childName });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisGame });
+      if (hasAffordableUpgrade()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+      el.winOverlay.classList.remove('hidden');
+
+      if (roundMeta.shouldSuggestBreak) {
+        setTimeout(() => {
+          if (game.screen !== 'play') return;
+          meta.showBreakModal({
+            lang,
+            onRest: () => showScreen('shop'),
+            onContinue: () => {},
+          });
+        }, 1600);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Perspective Alley Canvas Loop
+    // ------------------------------------------------------------------
+    function lanePointAt(geo, laneIdx, t) {
+      // Smooth perspective interpolation from bottom ball start to chosen pin
+      const endX = geo.pinXs[laneIdx];
+      const startX = geo.cx + (laneIdx - 1) * (geo.botHalfW * 0.32);
+      const x = startX + (endX - startX) * t;
+      const y = geo.ballStartY + (geo.pinY + 18 - geo.ballStartY) * t;
+      return { x, y };
+    }
+
+    function updateAndDraw(now) {
+      const dt = Math.min(0.05, game.lastTime ? (now - game.lastTime) / 1000 : 0.016);
+      game.lastTime = now;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const geo = getAlleyGeo(w, h);
+      const reduced = prefersReducedMotion();
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (game.demoTimer > 0) game.demoTimer = Math.max(0, game.demoTimer - dt);
+      if (game.shakeTimer > 0) game.shakeTimer = Math.max(0, game.shakeTimer - dt);
+      if (game.strikeBannerTimer > 0) game.strikeBannerTimer = Math.max(0, game.strikeBannerTimer - dt);
+
+      // Update ball rolling / returning physics
+      if (game.ballState === 'rolling') {
+        game.ballT = Math.min(1, game.ballT + dt * 1.95);
+        game.ballSpin += dt * 16;
+
+        // Check bonus lane coin pickup along throw!
+        for (const c of game.laneCoins) {
+          if (!c.collected && c.lane === game.aimLane && Math.abs(game.ballT - c.t) < 0.09) {
+            c.collected = true;
+            const pt = lanePointAt(geo, c.lane, c.t);
+            DSAudio.playCoin();
+            addStars(1, pt.x, pt.y);
+            spawnBurst(pt.x, pt.y, 12);
+          }
+        }
+
+        if (game.ballT >= 1) {
+          game.ballState = 'impact';
+          handlePinImpact();
+        }
+      } else if (game.ballState === 'returning') {
+        game.ballT = Math.max(0, game.ballT - dt * 2.6);
+        game.ballSpin -= dt * 10;
+        if (game.ballT <= 0) {
+          game.ballState = 'ready';
+          game.locked = false;
+        }
+      }
+
+      // Update knocked pin flight & wobble decay
+      [...game.pins, ...game.decoPins].forEach((p) => {
+        if (p.wobble > 0) p.wobble = Math.max(0, p.wobble - dt);
+        if (p.knocked) {
+          p.vy += 680 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+        } else if (p.lane !== undefined) {
+          p.x = geo.pinXs[p.lane];
+          p.y = geo.pinY;
+        }
+      });
+
+      const shake = !reduced && game.shakeTimer > 0 ? game.shakeTimer * 18 : 0;
+      ctx.save();
+      if (shake > 0) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      }
+
+      // 1. Gleaming Perspective Honey-Wood Bowling Lane + Songket Bumper Rails
+      const laneGrad = ctx.createLinearGradient(0, geo.topY, 0, geo.botY);
+      laneGrad.addColorStop(0, '#f7d08a');
+      laneGrad.addColorStop(0.5, '#f2bc63');
+      laneGrad.addColorStop(1, '#e6a347');
+      ctx.fillStyle = laneGrad;
+      ctx.beginPath();
+      ctx.moveTo(geo.cx - geo.topHalfW, geo.topY);
+      ctx.lineTo(geo.cx + geo.topHalfW, geo.topY);
+      ctx.lineTo(geo.cx + geo.botHalfW, geo.botY);
+      ctx.lineTo(geo.cx - geo.botHalfW, geo.botY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Wood grain perspective lines
+      ctx.strokeStyle = 'rgba(138, 79, 20, 0.24)';
+      ctx.lineWidth = 2;
+      for (let i = -3; i <= 3; i += 1) {
+        const f = i / 4;
+        ctx.beginPath();
+        ctx.moveTo(geo.cx + geo.topHalfW * f, geo.topY);
+        ctx.lineTo(geo.cx + geo.botHalfW * f, geo.botY);
+        ctx.stroke();
+      }
+
+      // 3-Track Soft Aim Chevrons (shows kids the 3 pin tracks clearly!)
+      [0, 1, 2].forEach((laneIdx) => {
+        const active = game.aimLane === laneIdx && (game.ballState === 'aiming' || game.ballState === 'rolling');
+        ctx.strokeStyle = active ? 'rgba(11, 79, 60, 0.55)' : 'rgba(120, 63, 14, 0.22)';
+        ctx.lineWidth = active ? 4 : 2.5;
+        [0.35, 0.58, 0.78].forEach((t) => {
+          const pt = lanePointAt(geo, laneIdx, t);
+          const sz = 12 * (1.2 - t * 0.45);
+          ctx.beginPath();
+          ctx.moveTo(pt.x - sz, pt.y + sz * 0.6);
+          ctx.lineTo(pt.x, pt.y - sz * 0.4);
+          ctx.lineTo(pt.x + sz, pt.y + sz * 0.6);
+          ctx.stroke();
+        });
+      });
+
+      // Left & Right Songket Emerald-Gold Bumper Rails (No Gutter Tears!)
+      [-1, 1].forEach((dir) => {
+        ctx.fillStyle = '#0b4f3c';
+        ctx.strokeStyle = '#f2b134';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(geo.cx + dir * geo.topHalfW, geo.topY);
+        ctx.lineTo(geo.cx + dir * (geo.topHalfW + 16), geo.topY);
+        ctx.lineTo(geo.cx + dir * (geo.botHalfW + 28), geo.botY);
+        ctx.lineTo(geo.cx + dir * geo.botHalfW, geo.botY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Pin deck shadow mat at far archway end
+      ctx.fillStyle = 'rgba(11, 79, 60, 0.2)';
+      ctx.fillRect(geo.cx - geo.topHalfW, geo.topY, geo.topHalfW * 2, 22);
+
+      // 2. Dotted Aim Laser when Dragging/Aiming the Ball
+      if (game.ballState === 'aiming') {
+        const p0 = lanePointAt(geo, game.aimLane, 0);
+        const p1 = lanePointAt(geo, game.aimLane, 0.96);
+        ctx.save();
+        ctx.setLineDash([10, 10]);
+        ctx.strokeStyle = '#0b4f3c';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Bonus Lane Star Coins
+      for (const c of game.laneCoins) {
+        if (c.collected) continue;
+        const pt = lanePointAt(geo, c.lane, c.t);
+        const bob = Math.sin(now * 0.008) * 4;
+        const spinW = 0.72 + Math.abs(Math.cos(now * 0.006)) * 0.28;
+        ctx.save();
+        ctx.translate(pt.x, pt.y + bob);
+        ctx.scale(spinW, 1);
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        drawStarShape(0, 0, 8.5, '#fef08a', '#78350f');
+        ctx.restore();
+      }
+
+      // 4. Flanking Back-Row Mini Pins + 3 Giant Numbered Pins!
+      const pinDef = activePinDef();
+      game.decoPins.forEach((dp) => {
+        drawBowlingPin(ctx, dp.x, dp.y, geo.pinScale * 0.66, dp, pinDef, now, false);
+      });
+      game.pins.forEach((p) => {
+        const spot = p.isRight && (game.hintGlow || game.demoTimer > 0);
+        drawBowlingPin(ctx, p.x, p.y, geo.pinScale, p, pinDef, now, spot);
+      });
+
+      // 5. 3-Second Animated Visual Goal Demo (Ages 3–5 swipe/tap cue!)
+      if (game.demoTimer > 0 && !game.bowledOnce && game.ballState === 'ready') {
+        const rightPin = game.pins.find((p) => p.isRight);
+        if (rightPin) {
+          const cycle = (now % 1400) / 1400;
+          const pt = lanePointAt(geo, rightPin.lane, cycle * 0.85);
+          ctx.save();
+          ctx.globalAlpha = 1 - Math.abs(cycle - 0.5) * 1.4;
+          ctx.fillStyle = 'rgba(7, 58, 44, 0.86)';
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 26, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '28px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (handImg.complete && handImg.naturalWidth) ctx.drawImage(handImg, pt.x - 16, pt.y - 16, 36, 36);
+          ctx.restore();
+        }
+      }
+
+      // 6. Live Spinning Bowling Ball (with glow trail!)
+      const bDef = activeBallDef();
+      const bPt =
+        game.ballState === 'ready'
+          ? { x: geo.cx, y: geo.ballStartY }
+          : lanePointAt(geo, game.aimLane, game.ballT);
+      const bR = Math.max(16, (38 - game.ballT * 18) * geo.pinScale);
+
+      // Ball roll sparkle trail
+      if (!reduced && game.ballState === 'rolling') {
+        for (let k = 1; k <= 4; k += 1) {
+          const tp = lanePointAt(geo, game.aimLane, Math.max(0, game.ballT - k * 0.045));
+          ctx.save();
+          ctx.globalAlpha = 0.45 - k * 0.09;
+          ctx.fillStyle = bDef.trail;
+          ctx.beginPath();
+          ctx.arc(tp.x, tp.y, bR * (1 - k * 0.16), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Ground shadow under ball
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(bPt.x, bPt.y + bR * 0.78, bR * 0.9, bR * 0.28, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawBowlingBall(ctx, bPt.x, bPt.y, bR, game.ballSpin, bDef);
+
+      // 7. Giant Arcade STRIKE! Banner Burst
+      if (game.strikeBannerTimer > 0) {
+        const sPop = 1 + Math.sin((1.15 - game.strikeBannerTimer) * 5) * 0.08;
+        ctx.save();
+        ctx.translate(geo.cx, geo.topY - 22);
+        ctx.scale(sPop, sPop);
+        ctx.font = '900 44px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#073a2c';
+        ctx.fillStyle = '#fde047';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.strokeText('STRIKE!!', 0, 0);
+        ctx.fillText('STRIKE!!', 0, 0);
+        ctx.restore();
+      }
+
+      // 8. Particles, Flying Stars & Floating Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 260 * dt;
+        p.life -= dt * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        if (p.star) drawStarShape(p.x, p.y, p.size, p.color, '#163a2e');
+        else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.65;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (108 - fs.x) * ease;
+        const fy = fs.y + (36 - fs.y) * ease - Math.sin(ease * Math.PI) * 50;
+        drawStarShape(fx, fy, 18 - ease * 5, '#ffd166', '#163a2e');
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 52 * dt;
+        fp.life -= dt * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 22px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#163a2e';
+        ctx.fillStyle = '#fde047';
+        ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y);
+        ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+
+    function startLoop() {
+      game.lastTime = 0;
+      if (!game.rafId) game.rafId = requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+      if (game.rafId) {
+        cancelAnimationFrame(game.rafId);
+        game.rafId = null;
+      }
+    }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenShop.classList.toggle('hidden', name !== 'shop');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      document.getElementById('ico-home').classList.toggle('hidden', name === 'play');
+      document.getElementById('lbl-back').classList.toggle('hidden', name !== 'play');
+      if (name === 'play') {
+        resizeCanvas();
+        startLoop();
+      } else {
+        stopLoop();
+        syncShopUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Dual Controls: Direct Pin Tap OR Swipe-to-Bowl Physics!
+    // ------------------------------------------------------------------
+    function laneFromX(clientX, geo) {
+      if (clientX < geo.cx - geo.topHalfW * 0.34) return 0;
+      if (clientX > geo.cx + geo.topHalfW * 0.34) return 2;
+      return 1;
+    }
+
+    el.canvas.addEventListener('pointerdown', (e) => {
+      if (game.screen !== 'play' || game.locked || game.ballState !== 'ready') return;
+      DSAudio.unlock();
+      const geo = getAlleyGeo(window.innerWidth, window.innerHeight);
+
+      // 1. Direct tap on any of the 3 giant pins -> instant satisfying roll!
+      for (const p of game.pins) {
+        if (Math.hypot(e.clientX - p.x, e.clientY - (p.y - 10)) < 68 * geo.pinScale) {
+          launchBowl(p.lane);
+          return;
+        }
+      }
+
+      // 2. Otherwise start aiming / swipe-to-bowl!
+      game.ballState = 'aiming';
+      game.dragStartX = e.clientX;
+      game.dragStartY = e.clientY;
+      game.dragCurX = e.clientX;
+      game.dragCurY = e.clientY;
+      game.aimLane = laneFromX(e.clientX, geo);
+      DSAudio.playSnap();
+    });
+
+    el.canvas.addEventListener('pointermove', (e) => {
+      if (game.ballState !== 'aiming') return;
+      const geo = getAlleyGeo(window.innerWidth, window.innerHeight);
+      game.dragCurX = e.clientX;
+      game.dragCurY = e.clientY;
+      const dx = e.clientX - game.dragStartX;
+      const nextLane = dx < -42 ? 0 : dx > 42 ? 2 : laneFromX(e.clientX, geo);
+      if (nextLane !== game.aimLane) {
+        game.aimLane = nextLane;
+        DSAudio.playSnap();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (game.ballState !== 'aiming') return;
+      const dy = game.dragStartY - game.dragCurY;
+      // Either a swipe up OR releasing on upper lane launches cleanly!
+      if (dy > 26 || game.dragCurY < window.innerHeight * 0.78) {
+        launchBowl(game.aimLane);
+      } else {
+        game.ballState = 'ready';
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 11. Wire Up Shop, Gated Ruang Ibu Bapa, DELIMa Classroom & StorageGuard
+    // ------------------------------------------------------------------
+    el.btnMascot.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnMascot.classList.remove('is-hop');
+      void el.btnMascot.offsetWidth;
+      el.btnMascot.classList.add('is-hop');
+    });
+
+    el.btnPreviewBall.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnPreviewBall.classList.remove('is-spin');
+      void el.btnPreviewBall.offsetWidth;
+      el.btnPreviewBall.classList.add('is-spin');
+    });
+
+    document.querySelectorAll('.bn-mode-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        DSAudio.unlock();
+        DSAudio.playSnap();
+        saved.mode = btn.dataset.mode;
+        vault.save(saved);
+        syncShopUI();
+      });
+    });
+
+    el.btnStartBowl.addEventListener('click', startGame);
+    el.btnPlayAgain.addEventListener('click', startGame);
+    el.btnOpenShop.addEventListener('click', () => { DSAudio.playSnap(); showScreen('shop'); });
+    el.btnClueSpeak.addEventListener('click', () => { DSAudio.unlock(); speakCurrentPrompt(); });
+
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('shop');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => {
+          syncParentDrawer();
+          el.parentDialog.showModal();
+        },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncShopUI();
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('shop');
+        syncShopUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && idx >= 0 && idx <= 2) launchBowl(idx);
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => {
+      if (game.screen === 'play') startLoop();
+    });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncShopUI();
+      if (game.screen === 'play') {
+        renderFramePips();
+        renderClueBoard();
+      }
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+
+    // Boot
+    DSI18n.applyDOM();
+    syncShopUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('boling-kira-kampung', 'Boling Kira Kampung', 'Kampung Count Bowling');</script>
+</body>
+</html>

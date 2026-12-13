@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="ms-MY" data-jawi="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kebun Sains Si Oren — Kotak Cilik S.A.I</title>
+  <link rel="stylesheet" href="../../shared/ds-kids-ui.css">
+  <style>
+    /* =====================================================================
+       Kebun Sains Si Oren — Gaya 1: Eksperimen Hidup Oren!
+       100% Bespoke 2D Storybook Illustrated WebP Art — ZERO Emojis or Stickers!
+       9 Tactile Drag-or-Tap Live Cause-and-Effect Science Experiments
+       ===================================================================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0d4a34;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .os-root {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--ds-font-display);
+      background: #14532d url("./assets/bg-science-garden.webp") center center / cover no-repeat;
+    }
+
+    .ui-ico {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .ui-ico-lg { width: 32px; height: 32px; }
+    .ui-ico-sm { width: 20px; height: 20px; }
+
+    /* ==================== MINIMAL KID TOP HUD ==================== */
+    .os-hud {
+      position: absolute;
+      inset: calc(10px + var(--ds-safe-top)) calc(12px + var(--ds-safe-right)) auto calc(12px + var(--ds-safe-left));
+      z-index: 35;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .os-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .os-sq-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      border: 3px solid #163a2e;
+      font-size: 1.48rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .os-sq-btn:active { transform: translateY(4px); }
+
+    .os-sq-mango {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      color: #2a1a00;
+      box-shadow: 0 5px 0 #b87900, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .os-sq-mango:active { box-shadow: 0 1px 0 #b87900; }
+
+    .os-sq-emerald {
+      background: linear-gradient(180deg, #2fb886 0%, #147a5b 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0a4d38, 0 8px 14px rgba(0, 0, 0, 0.22);
+    }
+    .os-sq-emerald:active { box-shadow: 0 1px 0 #0a4d38; }
+
+    .os-star-badge {
+      min-height: 52px;
+      padding: 6px 16px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8a68 0%, #0e5c45 100%);
+      border: 3px solid #163a2e;
+      box-shadow: 0 5px 0 #083b2c, 0 8px 14px rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+    .os-star-badge.is-bump { transform: scale(1.18); }
+
+    /* ==================== SCREEN 1: MAKMAL OREN ==================== */
+    .lab-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(74px + var(--ds-safe-top)) calc(18px + var(--ds-safe-right)) calc(16px + var(--ds-safe-bottom)) calc(18px + var(--ds-safe-left));
+    }
+
+    .lab-sign {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #0e6b4f 0%, #074432 100%);
+      border: 4px solid #f2b134;
+      border-radius: 20px;
+      padding: 6px 22px 8px;
+      box-shadow: 0 6px 0 #052c20, 0 12px 22px rgba(0, 0, 0, 0.28);
+      color: #ffe89e;
+      font-size: clamp(1.06rem, 2.4vw, 1.48rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .lab-grid {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.95fr) minmax(300px, 1.15fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .lab-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      padding: 14px;
+    }
+
+    .lab-stage-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lab-hero-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 16px rgba(10, 44, 26, 0.34));
+      animation: orenIdle 2.8s ease-in-out infinite;
+    }
+    .lab-hero-btn.is-hop { animation: orenHop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .lab-hero-btn img { display: block; width: clamp(150px, 22vw, 224px); height: auto; }
+
+    .lab-pet-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      margin-bottom: 42px;
+      filter: drop-shadow(0 10px 14px rgba(10, 44, 26, 0.3));
+      animation: petHover 2.2s ease-in-out infinite;
+    }
+    .lab-pet-btn.is-spin { animation: petSpin 0.55s ease; }
+    .lab-pet-btn img { display: block; width: clamp(86px, 12vw, 128px); height: auto; }
+
+    .lab-tap-hint {
+      margin-top: 8px;
+      background: rgba(255, 250, 232, 0.94);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #163a2e;
+      box-shadow: 0 4px 0 rgba(22, 58, 46, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @keyframes orenIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes orenHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-28px) scale(1.08, 0.96); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes petHover {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-14px) rotate(5deg); }
+    }
+    @keyframes petSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(360deg) translateY(-18px); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .lab-panel {
+      background: rgba(255, 251, 238, 0.94);
+      border: 4px solid #163a2e;
+      border-radius: 26px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 9px 0 #163a2e, 0 18px 34px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tray-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #14532d;
+      gap: 8px;
+    }
+    .tray-label-left { display: inline-flex; align-items: center; gap: 6px; }
+
+    .pet-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .pet-card {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 18px;
+      padding: 8px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #163a2e;
+      min-height: 98px;
+    }
+    .pet-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .pet-card.is-equipped {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #0e6b4f;
+      box-shadow: 0 4px 0 #0e6b4f, 0 0 0 3px #f2b134;
+    }
+    .pet-card.is-locked img.pet-thumb { filter: grayscale(0.45) brightness(0.92); }
+    .pet-card.is-affordable {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      animation: affordPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes affordPulse {
+      0%, 100% { box-shadow: 0 4px 0 #163a2e, 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 4px 0 #163a2e, 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+    .pet-card img.pet-thumb { width: 54px; height: 54px; object-fit: contain; display: block; }
+    .pet-name { font-size: 0.72rem; font-weight: 900; color: #163a2e; text-align: center; line-height: 1.1; }
+    .pet-price {
+      font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #163a2e; color: #fde047; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .pet-card.is-equipped .pet-price { background: #15803d; color: #ffffff; }
+    .pet-card.is-owned:not(.is-equipped) .pet-price { background: #e2e8f0; color: #163a2e; }
+
+    .garden-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .garden-pill {
+      background: #ffffff;
+      border: 3px solid #163a2e;
+      border-radius: 16px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      color: #163a2e;
+      box-shadow: 0 4px 0 #163a2e;
+    }
+    .garden-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #163a2e; }
+    .garden-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .garden-pill img { width: 32px; height: 32px; object-fit: contain; display: block; }
+    .garden-pill .gp-title { font-size: 0.8rem; font-weight: 900; text-align: center; }
+    .garden-pill .gp-sub { font-size: 0.68rem; font-weight: 700; color: #15803d; }
+
+    .btn-explore-play {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 20px;
+      border: 4px solid #163a2e;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1.2rem, 2.5vw, 1.48rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 0 #0a4d38;
+      box-shadow: 0 6px 0 #0a4d38, 0 10px 18px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-explore-play:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a4d38; }
+
+    /* ==================== SCREEN 2: LIVE EXPERIMENT PLAYGROUND ==================== */
+    .play-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #exp-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #exp-canvas.is-dragging { cursor: grabbing; }
+
+    .exp-header {
+      position: absolute;
+      top: calc(10px + var(--ds-safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      max-width: calc(100% - 170px);
+      pointer-events: none;
+    }
+
+    .exp-pips-bar {
+      pointer-events: auto;
+      background: rgba(255, 251, 238, 0.94);
+      border: 3px solid #163a2e;
+      border-radius: 999px;
+      padding: 4px 12px;
+      box-shadow: 0 4px 0 rgba(22, 58, 46, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-garden-name { font-size: 0.84rem; font-weight: 900; color: #14532d; white-space: nowrap; }
+    .exp-pips { display: flex; gap: 6px; }
+
+    .exp-pip {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #163a2e;
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .exp-pip img { width: 20px; height: 20px; object-fit: contain; display: block; }
+    .exp-pip.is-active {
+      background: #bae6fd;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+    }
+    .exp-pip.is-done { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); }
+
+    .exp-cue-bubble {
+      pointer-events: auto;
+      background: rgba(255, 253, 245, 0.96);
+      border: 3.5px solid #163a2e;
+      border-radius: 22px;
+      padding: 8px 14px 8px 10px;
+      box-shadow: 0 6px 0 #163a2e, 0 12px 24px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(600px, 92vw);
+    }
+
+    .cue-speak-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: 3px solid #163a2e;
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 100%);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 #b87900;
+    }
+    .cue-speak-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b87900; }
+
+    .cue-text-wrap { display: flex; flex-direction: column; text-align: left; }
+    .cue-main { font-size: clamp(0.95rem, 2.2vw, 1.16rem); font-weight: 900; color: #163a2e; line-height: 1.25; }
+    .cue-sub { font-size: 0.78rem; font-weight: 800; color: #15803d; }
+
+    /* Non-blocking Live Science Discovery Ribbon */
+    .fact-ribbon {
+      position: absolute;
+      left: 50%;
+      bottom: calc(18px + var(--ds-safe-bottom));
+      transform: translateX(-50%);
+      z-index: 32;
+      background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      padding: 10px 20px;
+      box-shadow: 0 7px 0 #163a2e, 0 16px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: min(640px, calc(100vw - 28px));
+      animation: popRibbon 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popRibbon {
+      0% { transform: translateX(-50%) scale(0.8) translateY(20px); opacity: 0; }
+      100% { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; }
+    }
+    .fact-ribbon-text { font-size: clamp(0.95rem, 2.1vw, 1.12rem); font-weight: 900; color: #0b4f3c; line-height: 1.25; }
+    .fact-next-btn {
+      flex-shrink: 0;
+      min-height: 48px;
+      padding: 8px 18px;
+      border-radius: 16px;
+      border: 3px solid #163a2e;
+      background: linear-gradient(180deg, #ffd166 0%, #f59e0b 100%);
+      color: #163a2e;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9a6700;
+    }
+    .fact-next-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a6700; }
+
+    /* ==================== WIN OVERLAY ==================== */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(6, 36, 25, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .win-card {
+      width: min(460px, 100%);
+      background: #fffdf5;
+      border: 4px solid #163a2e;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 10px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.36);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popCard 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popCard {
+      0% { transform: scale(0.84) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-sprites { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+    .win-sprites img.ws-oren { width: 102px; height: auto; }
+    .win-sprites img.ws-pet { width: 66px; height: auto; margin-bottom: 16px; }
+    .win-stars-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .win-title { margin: 0; font-size: 1.58rem; font-weight: 900; color: #0e6b4f; }
+    .win-sub { margin: 0; font-size: 0.98rem; font-weight: 700; color: #334155; }
+    .win-unlock {
+      background: #fef9c3; border: 2.5px solid #ca8a04; border-radius: 14px;
+      padding: 7px 14px; font-size: 0.9rem; font-weight: 900; color: #854d0e;
+    }
+    .win-btns { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* ==================== RUANG IBU BAPA DIALOG ==================== */
+    .parent-dlg {
+      width: min(470px, calc(100vw - 24px));
+      max-height: 88dvh;
+      overflow-y: auto;
+      border: 4px solid #163a2e;
+      border-radius: 24px;
+      background: #fffdf5;
+      color: #163a2e;
+      padding: 18px;
+      box-shadow: 0 12px 0 #163a2e, 0 24px 48px rgba(0, 0, 0, 0.36);
+      font-family: var(--ds-font-body);
+    }
+    .parent-dlg::backdrop { background: rgba(6, 36, 25, 0.62); backdrop-filter: blur(3px); }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .parent-head h2 { margin: 0; font-size: 1.2rem; font-family: var(--ds-font-display); display: inline-flex; align-items: center; gap: 8px; }
+    .parent-sec-title { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #0e6b4f; margin: 14px 0 6px; }
+    .parent-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid rgba(22, 58, 46, 0.12);
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .parent-toggle {
+      min-width: 68px; min-height: 38px; border-radius: 12px; border: 2.5px solid #163a2e;
+      background: #e2e8f0; color: #163a2e; font-weight: 900; cursor: pointer;
+    }
+    .parent-toggle.is-on { background: #22c55e; color: #ffffff; }
+    .parent-select, .parent-name-input {
+      border: 2.5px solid #163a2e; border-radius: 10px; padding: 6px 10px;
+      font-weight: 700; font-family: inherit; background: #ffffff; color: #163a2e;
+    }
+    .parent-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 780px) {
+      .lab-screen { justify-content: flex-start; overflow-y: auto; }
+      .lab-grid { grid-template-columns: 1fr; gap: 10px; }
+      .lab-stage { min-height: 150px; padding: 4px; }
+      .lab-hero-btn img { width: 122px; }
+      .lab-pet-btn { margin-bottom: 20px; }
+      .lab-pet-btn img { width: 74px; }
+      .lab-sign { font-size: 1rem; padding: 5px 14px; }
+      .pet-tray { gap: 6px; }
+      .pet-card { min-height: 86px; padding: 6px 4px; }
+      .pet-card img.pet-thumb { width: 44px; height: 44px; }
+      .exp-header { top: calc(68px + var(--ds-safe-top)); max-width: calc(100% - 20px); }
+      .exp-garden-name { display: none; }
+      .fact-ribbon { flex-direction: column; text-align: center; padding: 12px 16px; }
+    }
+  
+    /* === Kotak Cilik S.A.I Mobile Safe Overflow Guard === */
+    html, body { max-width: 100%; overflow-x: clip; }
+    @media (max-width: 680px) {
+      .garage-sign, .hub-sign, .shop-sign, .lab-sign, .cove-sign {
+        max-width: calc(100vw - 24px);
+        white-space: normal !important;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem) !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="os-root">
+    <!-- ==================== MINIMAL KID TOP HUD ==================== -->
+    <header class="os-hud">
+      <div class="os-hud-group">
+        <button type="button" class="os-sq-btn os-sq-mango" id="btn-home-back" aria-label="Utama">
+          <img id="ico-home-back" class="ui-ico ui-ico-lg" src="../../shared/assets/ui-home.webp" width="128" height="124" decoding="async" alt="">
+          <span id="lbl-back-arrow" class="hidden" aria-hidden="true">&larr;</span>
+        </button>
+        <div class="os-star-badge" id="hud-star-badge" aria-label="Jumlah bintang">
+          <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+          <span id="hud-stars">0</span>
+        </div>
+      </div>
+      <div class="os-hud-group">
+        <button type="button" class="os-sq-btn os-sq-emerald" id="btn-settings" aria-label="Ruang Ibu Bapa">
+          <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: MAKMAL OREN ==================== -->
+    <section class="lab-screen" id="screen-lab" aria-label="Makmal Kebun Sains Si Oren">
+      <div class="lab-sign">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-flask.webp" width="94" height="140" decoding="async" alt="">
+        <span id="lbl-lab-sign">MAKMAL EKSPERIMEN OREN</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-stage">
+          <div class="lab-stage-pair">
+            <button type="button" class="lab-hero-btn" id="btn-oren-hero" aria-label="Sentuh Oren">
+              <img src="./assets/oren-hero.webp" width="292" height="320" decoding="async" alt="Oren Saintis Cilik">
+            </button>
+            <button type="button" class="lab-pet-btn" id="btn-pet-preview" aria-label="Sentuh Kawan Sains">
+              <img id="img-pet-preview" src="./assets/pet-ladybug.webp" width="260" height="239" decoding="async" alt="Kawan Sains Oren">
+            </button>
+          </div>
+          <div class="lab-tap-hint">
+            <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-hand.webp" width="119" height="128" decoding="async" alt="">
+            <span id="lbl-lab-hint">Sentuh Oren atau Kawan Sains!</span>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="tray-label">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-shop.webp" width="125" height="140" decoding="async" alt="">
+              <span id="lbl-pet-shop">Kawan Sains Oren</span>
+            </span>
+            <span id="lbl-pet-active">Kumbang Comel</span>
+          </div>
+          <div class="pet-tray" id="pet-tray" role="group" aria-label="Pilih Kawan Sains"></div>
+
+          <div class="tray-label" style="margin-top:2px;">
+            <span class="tray-label-left">
+              <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-flask.webp" width="94" height="140" decoding="async" alt="">
+              <span id="lbl-garden-pick">Pilih Taman Eksperimen</span>
+            </span>
+            <span id="lbl-garden-cleared">0 / 3 Selesai</span>
+          </div>
+          <div class="garden-picker" id="garden-picker" role="group" aria-label="Pilih Taman Sains"></div>
+
+          <button type="button" class="btn-explore-play" id="btn-start-exp">
+            <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-flask.webp" width="94" height="140" decoding="async" alt="">
+            <span id="lbl-start-exp">MULA EKSPERIMEN!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LIVE EXPERIMENT PLAYGROUND ==================== -->
+    <section class="play-screen hidden" id="screen-play" aria-label="Eksperimen Hidup Oren">
+      <canvas id="exp-canvas"></canvas>
+
+      <div class="exp-header">
+        <div class="exp-pips-bar">
+          <span class="exp-garden-name" id="hud-garden-name">Taman 1: Tumbuhan &amp; Deria</span>
+          <div class="exp-pips" id="exp-pips"></div>
+        </div>
+
+        <div class="exp-cue-bubble" id="exp-cue-bubble">
+          <button type="button" class="cue-speak-btn" id="btn-cue-speak" aria-label="Dengar arahan">
+            <img class="ui-ico" src="../../shared/assets/ui-sound.webp" width="128" height="107" decoding="async" alt="">
+          </button>
+          <div class="cue-text-wrap">
+            <span class="cue-main" id="lbl-cue-main">Siram bahagian pokok yang menyerap air dari tanah!</span>
+            <span class="cue-sub" id="lbl-cue-sub">Seret alat ke sasaran ATAU sentuh terus!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-blocking Live Science Discovery Ribbon -->
+      <div class="fact-ribbon hidden" id="fact-ribbon" role="status" aria-live="polite">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <span class="fact-ribbon-text" id="lbl-fact-text">Hebat! Akar menyerap air dari tanah!</span>
+        <button type="button" class="fact-next-btn" id="btn-next-exp">Seterusnya &rarr;</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== GARDEN CLEAR / GRAND WIN OVERLAY ==================== -->
+  <div class="win-overlay hidden" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-card">
+      <div class="win-sprites">
+        <img class="ws-oren" src="./assets/oren-hero.webp" width="292" height="320" decoding="async" alt="Oren">
+        <img class="ws-pet" id="win-pet-img" src="./assets/pet-ladybug.webp" width="260" height="239" decoding="async" alt="Kawan Sains">
+      </div>
+      <div class="win-stars-row" aria-hidden="true">
+        <img class="ui-ico ui-ico-lg" src="../../shared/assets/ui-trophy.webp" width="149" height="160" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+        <img class="ui-ico" src="../../shared/assets/ui-star.webp" width="128" height="124" decoding="async" alt="">
+      </div>
+      <h2 class="win-title" id="win-title">Eksperimen Berjaya!</h2>
+      <p class="win-sub" id="win-sub">+30 bintang terkumpul!</p>
+      <div class="win-unlock hidden" id="win-unlock"></div>
+      <div class="win-btns">
+        <button type="button" class="ds-btn ds-btn-leaf" id="btn-next-garden" style="flex:1;min-width:152px;">TAMAN SETERUSNYA</button>
+        <button type="button" class="ds-btn ds-btn-mango" id="btn-open-lab" style="flex:1;min-width:136px;">MAKMAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RUANG IBU BAPA & GURU (GATED BY DSParentGate) ==================== -->
+  <dialog class="parent-dlg" id="parent-dialog" aria-labelledby="parent-dlg-title">
+    <div class="parent-head">
+      <h2 id="parent-dlg-title">
+        <img class="ui-ico ui-ico-sm" src="../../shared/assets/ui-gear.webp" width="128" height="128" decoding="async" alt="">
+        <span>Ruang Ibu Bapa &amp; Guru</span>
+      </h2>
+      <button type="button" class="ds-hud-btn is-mango" id="btn-close-parent" style="min-width:44px;min-height:44px;" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div id="parent-report-mount"></div>
+
+    <div class="parent-sec-title">Bahasa &amp; Audio</div>
+    <div class="parent-row">
+      <span>Bahasa / Language</span>
+      <button type="button" class="parent-toggle" id="pt-lang">BM</button>
+    </div>
+    <div class="parent-row">
+      <span>Paparan Jawi DBP <bdi dir="rtl" lang="ms-Arab" class="ds-jawi-sub">جاوي</bdi></span>
+      <button type="button" class="parent-toggle" id="pt-jawi">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Kelas (Senyap + Sarikata)</span>
+      <button type="button" class="parent-toggle" id="pt-quiet">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Muzik Latar Lembut</span>
+      <button type="button" class="parent-toggle" id="pt-music">OFF</button>
+    </div>
+
+    <div class="parent-sec-title">Bilik Darjah &amp; Kesejahteraan</div>
+    <div class="parent-row">
+      <span>Mod Papan Pintar / Skrin Penuh (F)</span>
+      <button type="button" class="parent-toggle" id="pt-smartboard">OFF</button>
+    </div>
+    <div class="parent-row">
+      <span>Mod Makmal DELIMa (Tukar Murid)</span>
+      <button type="button" class="parent-toggle" id="pt-ephemeral">OFF</button>
+    </div>
+    <div class="parent-row">
+      <label for="pt-break">Peringatan Rehat Mata</label>
+      <select id="pt-break" class="parent-select">
+        <option value="15">15 minit</option>
+        <option value="20" selected>20 minit</option>
+        <option value="30">30 minit</option>
+        <option value="0">Tiada</option>
+      </select>
+    </div>
+    <div class="parent-row">
+      <label for="pt-name">Nama Anak</label>
+      <input type="text" id="pt-name" class="parent-name-input" maxlength="24" placeholder="Aisyah / Adam">
+    </div>
+
+    <div class="parent-action-grid">
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-export-save" style="min-height:46px;font-size:0.88rem;">Sandaran JSON</button>
+      <button type="button" class="ds-btn ds-btn-cream" id="btn-switch-student" style="min-height:46px;font-size:0.88rem;">Tukar Murid</button>
+      <a href="../../" class="ds-btn ds-btn-cream" style="min-height:46px;font-size:0.9rem;">Kotak Cilik S.A.I</a>
+      <button type="button" class="ds-btn ds-btn-leaf" id="btn-save-parent" style="min-height:46px;font-size:0.92rem;">Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="../../shared/ds-i18n.js"></script>
+  <script src="../../shared/ds-audio-juice.js"></script>
+  <script src="../../shared/ds-save-vault.js"></script>
+  <script src="../../shared/ds-meta-progress.js"></script>
+  <script src="../../shared/ds-parent-gate.js"></script>
+  <script src="../../shared/ds-classroom.js"></script>
+  <script src="../../shared/storage-guard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ------------------------------------------------------------------
+    // 1. Pure Malaysian Bahasa Melayu Baku (ms-MY) + EN (ZERO Emojis!)
+    // ------------------------------------------------------------------
+    DSI18n.register({
+      'lab.sign':     { ms: 'MAKMAL EKSPERIMEN OREN', en: "OREN'S SCIENCE LAB", jawi: 'معمل اورين' },
+      'lab.hint':     { ms: 'Sentuh Oren atau Kawan Sains!', en: 'Tap Oren or your Science Buddy!', jawi: '' },
+      'lab.pets':     { ms: 'Kawan Sains Oren', en: "Oren's Science Buddies", jawi: '' },
+      'lab.gardens':  { ms: 'Pilih Taman Eksperimen', en: 'Choose Experiment Garden', jawi: '' },
+      'lab.cleared':  { ms: '{n} / 3 Selesai', en: '{n} / 3 Cleared', jawi: '' },
+      'lab.play':     { ms: 'MULA EKSPERIMEN!', en: 'START EXPERIMENTS!', jawi: 'مولا ايكسڤيريمن' },
+      'lab.bought':   { ms: 'Kawan baharu menyertai Oren: {label}!', en: 'New buddy joined Oren: {label}!', jawi: '' },
+      'lab.needMore': { ms: 'Perlukan {price} bintang untuk jemput {label}. Cuba eksperimen sains!', en: 'Need {price} stars to unlock {label}. Try science experiments!', jawi: '' },
+      'exp.dragHint': { ms: 'Seret alat ke sasaran ATAU sentuh terus!', en: 'Drag the tool to the target OR just tap!', jawi: '' },
+      'exp.pickHint': { ms: 'Seret jawapan ke pentas ATAU sentuh terus!', en: 'Drag the right piece to the stage OR tap it!', jawi: '' },
+      'exp.next':     { ms: 'Seterusnya', en: 'Next', jawi: '' },
+      'exp.finish':   { ms: 'Tamat Taman', en: 'Finish Garden', jawi: '' },
+      'win.garden':   { ms: 'Syabas, {name}! Taman {n} Selesai!', en: 'Awesome, {name}! Garden {n} Cleared!', jawi: 'شابس' },
+      'win.allTitle': { ms: 'Tahniah, {name}! Saintis Cilik Hebat!', en: 'Hooray, {name}! Junior Scientist Champion!', jawi: 'ساءينتيس چيليق' },
+      'win.sub':      { ms: '+{earned} bintang terkumpul daripada eksperimen hidup!', en: '+{earned} stars earned from live experiments!', jawi: '' },
+      'win.canBuy':   { ms: 'Bintang cukup untuk jemput Kawan Sains baharu di Makmal!', en: 'Enough stars to invite a new Science Buddy in the Lab!', jawi: '' },
+      'win.next':     { ms: 'TAMAN SETERUSNYA', en: 'NEXT GARDEN', jawi: '' },
+      'win.again':    { ms: 'CUBA LAGI', en: 'PLAY AGAIN', jawi: '' },
+      'win.lab':      { ms: 'MAKMAL', en: 'LAB', jawi: '' },
+    });
+
+    // ------------------------------------------------------------------
+    // 2. All 9 Original Science Facts — 100% Bespoke Illustrated WebP Sprites
+    // ------------------------------------------------------------------
+    const GARDENS = [
+      {
+        id: 'taman1',
+        shortMs: 'Taman 1',
+        shortEn: 'Garden 1',
+        iconKey: 'roots',
+        nameMs: 'Taman 1: Tumbuhan & Deria',
+        nameEn: 'Garden 1: Plants & Senses',
+        experiments: [
+          {
+            id: 'akar',
+            skill: 'sains:tumbuhan',
+            mode: 'tool-to-target',
+            pipKey: 'roots',
+            toolKey: 'wateringCan',
+            promptMs: 'Siram bahagian pokok yang menyerap air dari tanah!',
+            promptEn: 'Water the plant part that drinks water from the soil!',
+            factMs: 'Tepat! Akar menyerap air dari dalam tanah — lihat bunga matahari mekar!',
+            factEn: 'Right! Roots absorb water from the soil — watch the sunflower bloom!',
+            nudgeMs: 'Air diserap dari dalam tanah — cuba siram Akar!',
+            nudgeEn: 'Water comes from the soil — try watering the Roots!',
+            options: [
+              { id: 'bunga', ms: 'Bunga', en: 'Flower', jawi: 'بوڠا', artKey: 'hibiscus', correct: false },
+              { id: 'buah',  ms: 'Buah',  en: 'Fruit',  jawi: 'بواه', artKey: 'fruit',    correct: false },
+              { id: 'akar',  ms: 'Akar',  en: 'Roots',  jawi: 'اكر',  artKey: 'roots',    correct: true  },
+            ],
+          },
+          {
+            id: 'hidung',
+            skill: 'sains:deria',
+            mode: 'tool-to-target',
+            pipKey: 'nose',
+            toolKey: 'hibiscus',
+            promptMs: 'Bawa Bunga Raya wangi ke organ untuk menghidu bau!',
+            promptEn: 'Bring the fragrant hibiscus to the organ that smells!',
+            factMs: 'Mmm, wanginya! Kita guna Hidung untuk menghidu bau bunga!',
+            factEn: 'Mmm, so sweet! We use our Nose to smell flowers!',
+            nudgeMs: 'Organ mana di muka untuk menghidu bau wangi?',
+            nudgeEn: 'Which part on our face smells sweet scents?',
+            options: [
+              { id: 'hidung',  ms: 'Hidung',  en: 'Nose', jawi: 'هيدوڠ', artKey: 'nose', correct: true  },
+              { id: 'telinga', ms: 'Telinga', en: 'Ear',  jawi: 'تليڠا', artKey: 'ear',  correct: false },
+              { id: 'lutut',   ms: 'Lutut',   en: 'Knee', jawi: 'لوتوت', artKey: 'knee', correct: false },
+            ],
+          },
+          {
+            id: 'matahari',
+            skill: 'sains:tumbuhan',
+            mode: 'card-to-stage',
+            pipKey: 'sun',
+            promptMs: 'Letakkan sumber cahaya di langit supaya anak pokok membesar!',
+            promptEn: 'Put the right light in the sky so the baby sprout grows tall!',
+            factMs: 'Hebat! Cahaya Matahari memberi tenaga kepada tumbuhan untuk membesar!',
+            factEn: 'Awesome! Sunlight gives plants energy to grow big and strong!',
+            nudgeMs: 'Pokok sukakan cahaya terang waktu siang — cuba Matahari!',
+            nudgeEn: 'Plants love bright daytime light — try the Sun!',
+            options: [
+              { id: 'lampu',    ms: 'Lampu tidur', en: 'Night lamp', jawi: 'لمڤو تيدور', artKey: 'lamp', correct: false },
+              { id: 'matahari', ms: 'Matahari',    en: 'Sun',        jawi: 'ماتهاري',    artKey: 'sun',  correct: true  },
+              { id: 'bulan',    ms: 'Bulan',       en: 'Moon',       jawi: 'بولن',       artKey: 'moon', correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'taman2',
+        shortMs: 'Taman 2',
+        shortEn: 'Garden 2',
+        iconKey: 'butterfly',
+        nameMs: 'Taman 2: Haiwan & Alam',
+        nameEn: 'Garden 2: Animals & Nature',
+        experiments: [
+          {
+            id: 'ikan',
+            skill: 'sains:haiwan',
+            mode: 'tool-to-target',
+            pipKey: 'fish',
+            toolKey: 'fish',
+            promptMs: 'Hantar ikan comel ke tempat ia hidup dan bernafas!',
+            promptEn: 'Drop the little fish into the home where it lives and breathes!',
+            factMs: 'Bloop-bloop! Ikan hidup dan bernafas dengan gembira di dalam air!',
+            factEn: 'Splash! Fish live and breathe happily underwater!',
+            nudgeMs: 'Ikan perlukan air untuk berenang — cuba Di dalam air!',
+            nudgeEn: 'Fish need water to swim — try In water!',
+            options: [
+              { id: 'pokok', ms: 'Di atas pokok', en: 'In a tree',   jawi: 'د اتس ڤوكوق', artKey: 'tree', correct: false },
+              { id: 'air',   ms: 'Di dalam air',  en: 'In water',    jawi: 'د دالم اءير', artKey: 'pond', correct: true  },
+              { id: 'pasir', ms: 'Di dalam pasir',en: 'In the sand', jawi: 'د دالم ڤاسير',artKey: 'sand', correct: false },
+            ],
+          },
+          {
+            id: 'awan',
+            skill: 'sains:alam',
+            mode: 'card-to-stage',
+            pipKey: 'raincloud',
+            promptMs: 'Pilih awan hujan yang betul supaya hujan turun menyegarkan taman!',
+            promptEn: 'Pick the heavy rain cloud to shower the garden!',
+            factMs: 'Hujan turun! Awan hampir hujan lebat berwarna Kelabu gelap!',
+            factEn: 'Pitter-patter rain! Clouds before heavy rain turn Dark grey!',
+            nudgeMs: 'Awan yang sarat dengan air berwarna kelabu gelap!',
+            nudgeEn: 'Clouds packed with rain look dark grey!',
+            options: [
+              { id: 'pink',   ms: 'Merah jambu',  en: 'Pink',      jawi: 'ميره جمبو', artKey: 'cloudPink',  correct: false },
+              { id: 'hijau',  ms: 'Hijau',        en: 'Green',     jawi: 'هيجاو',     artKey: 'cloudGreen', correct: false },
+              { id: 'kelabu', ms: 'Kelabu gelap', en: 'Dark grey', jawi: 'كلابو ڬلڤ', artKey: 'raincloud',  correct: true  },
+            ],
+          },
+          {
+            id: 'ramarama',
+            skill: 'sains:haiwan',
+            mode: 'card-to-stage',
+            pipKey: 'butterfly',
+            promptMs: 'Jemput haiwan bersayap warna-warni terbang di gerbang bunga!',
+            promptEn: 'Invite the animal with colourful wings to fly through the flowers!',
+            factMs: 'Cantiknya! Rama-rama mempunyai sayap berwarna-warni!',
+            factEn: 'So pretty! Butterflies have colourful wings!',
+            nudgeMs: 'Cari haiwan yang ada sayap besar berwarna-warni!',
+            nudgeEn: 'Find the creature with big colourful wings!',
+            options: [
+              { id: 'ramarama', ms: 'Rama-rama', en: 'Butterfly', jawi: 'راما-راما', artKey: 'butterfly', correct: true  },
+              { id: 'kurakura', ms: 'Kura-kura', en: 'Turtle',    jawi: 'كورا-كورا', artKey: 'turtle',    correct: false },
+              { id: 'siput',    ms: 'Siput',     en: 'Snail',     jawi: 'سيڤوت',     artKey: 'snail',     correct: false },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'taman3',
+        shortMs: 'Taman 3',
+        shortEn: 'Garden 3',
+        iconKey: 'magnet',
+        nameMs: 'Taman 3: Bahan & Deria',
+        nameEn: 'Garden 3: Materials & Senses',
+        experiments: [
+          {
+            id: 'ais',
+            skill: 'sains:bahan',
+            mode: 'card-to-stage',
+            pipKey: 'ice',
+            promptMs: 'Ais kena cahaya matahari panas! Apa yang akan berlaku?',
+            promptEn: 'The ice cube sits in the hot sun! What happens next?',
+            factMs: 'Tepat! Haba panas membuatkan ais mencair menjadi air!',
+            factEn: 'Spot on! Warm sunlight melts solid ice into water!',
+            nudgeMs: 'Apabila ais kena panas, ia bertukar menjadi air!',
+            nudgeEn: 'When ice warms up, it turns into liquid water!',
+            options: [
+              { id: 'cair',    ms: 'Mencair jadi air', en: 'Melts into water', jawi: 'منچاءير جادي اءير', artKey: 'puddle',  correct: true  },
+              { id: 'batu',    ms: 'Jadi batu',        en: 'Turns to stone',   jawi: 'جادي باتو',         artKey: 'rock',    correct: false },
+              { id: 'terbang', ms: 'Ia terbang',       en: 'It flies away',    jawi: 'اي تربڠ',           artKey: 'balloon', correct: false },
+            ],
+          },
+          {
+            id: 'telinga',
+            skill: 'sains:deria',
+            mode: 'tool-to-target',
+            pipKey: 'ear',
+            toolKey: 'kompang',
+            promptMs: 'Bawa Kompang bermuzik ke organ yang membantu kita mendengar!',
+            promptEn: 'Bring the musical Kompang to the body part that helps us hear!',
+            factMs: 'Merdunya! Kita mendengar muzik menggunakan Telinga!',
+            factEn: 'Lovely music! We hear sounds and songs with our Ears!',
+            nudgeMs: 'Bahagian mana di tepi kepala untuk mendengar bunyi?',
+            nudgeEn: 'Which body part on the side of our head hears sound?',
+            options: [
+              { id: 'lidah',   ms: 'Lidah',   en: 'Tongue',  jawi: 'ليده',  artKey: 'tongue', correct: false },
+              { id: 'telinga', ms: 'Telinga', en: 'Ears',    jawi: 'تليڠا', artKey: 'ear',    correct: true  },
+              { id: 'jari',    ms: 'Jari',    en: 'Fingers', jawi: 'جاري',  artKey: 'hand',   correct: false },
+            ],
+          },
+          {
+            id: 'magnet',
+            skill: 'sains:bahan',
+            mode: 'tool-to-target',
+            pipKey: 'magnet',
+            toolKey: 'magnet',
+            promptMs: 'Seret Magnet Ajaib ke objek yang boleh ditarik magnet!',
+            promptEn: 'Sweep the Magic Magnet over the object it can attract!',
+            factMs: 'ZAP! Magnet menarik klip kertas besi dengan kuat!',
+            factEn: 'ZAP! Magnets strongly attract metal paperclips!',
+            nudgeMs: 'Magnet hanya menarik logam besi — cuba Klip kertas besi!',
+            nudgeEn: 'Magnets attract metal — try the Metal paperclip!',
+            options: [
+              { id: 'pemadam', ms: 'Pemadam getah',   en: 'Rubber eraser',  jawi: 'ڤمادم ڬته',     artKey: 'eraser',    correct: false },
+              { id: 'tisu',    ms: 'Kertas tisu',     en: 'Tissue paper',   jawi: 'كرتس تيسو',     artKey: 'tissue',    correct: false },
+              { id: 'klip',    ms: 'Klip kertas besi',en: 'Metal paperclip',jawi: 'كليڤ كرتس بسي', artKey: 'paperclip', correct: true  },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const PET_SHOP = [
+      { id: 'ladybug',   price: 0,  ms: 'Kumbang Comel',     en: 'Cute Ladybug',  src: './assets/pet-ladybug.webp',   w: 260, h: 239 },
+      { id: 'butterfly', price: 25, ms: 'Rama-rama Malaysia',en: 'Raja Brooke',   src: './assets/pet-butterfly.webp', w: 280, h: 214 },
+      { id: 'bee',       price: 40, ms: 'Lebah Madu',        en: 'Honey Bee',     src: './assets/pet-bee.webp',       w: 250, h: 260 },
+      { id: 'firefly',   price: 60, ms: 'Kelip-kelip Ajaib', en: 'Magic Firefly', src: './assets/pet-firefly.webp',   w: 260, h: 254 },
+    ];
+
+    // ------------------------------------------------------------------
+    // 3. Preload ALL Bespoke Illustrated WebP Assets
+    // ------------------------------------------------------------------
+    const ART_SRC = {
+      oren: './assets/oren-hero.webp',
+      star: '../../shared/assets/ui-star.webp',
+      hand: '../../shared/assets/ui-hand.webp',
+      wateringCan: './assets/exp-watering-can.webp',
+      roots: './assets/exp-roots.webp',
+      hibiscus: './assets/exp-hibiscus.webp',
+      fruit: './assets/exp-fruit.webp',
+      sun: './assets/exp-sun.webp',
+      moon: './assets/exp-moon.webp',
+      lamp: './assets/exp-lamp.webp',
+      fish: './assets/exp-fish.webp',
+      raincloud: './assets/exp-raincloud.webp',
+      nose: './assets/exp-nose.webp',
+      ear: './assets/exp-ear.webp',
+      knee: './assets/exp-knee.webp',
+      tongue: './assets/exp-tongue.webp',
+      handSense: './assets/exp-hand.webp',
+      magnet: './assets/exp-magnet.webp',
+      paperclip: './assets/exp-paperclip.webp',
+      eraser: './assets/exp-eraser.webp',
+      tissue: './assets/exp-tissue.webp',
+      pond: './assets/exp-pond.webp',
+      tree: './assets/exp-tree.webp',
+      sand: './assets/exp-sand.webp',
+      cloudPink: './assets/exp-cloud-pink.webp',
+      cloudGreen: './assets/exp-cloud-green.webp',
+      turtle: './assets/exp-turtle.webp',
+      snail: './assets/exp-snail.webp',
+      ice: './assets/exp-ice.webp',
+      puddle: './assets/exp-puddle.webp',
+      rock: './assets/exp-rock.webp',
+      balloon: './assets/exp-balloon.webp',
+      kompang: './assets/exp-kompang.webp',
+      sunflower: './assets/exp-sunflower.webp',
+      butterfly: './assets/exp-butterfly.webp',
+    };
+    // Alias 'hand' inside experiment options to exp-hand (so ui-hand stays demo pointer!)
+    const OPT_ART = { ...ART_SRC, hand: './assets/exp-hand.webp' };
+
+    const artImgs = {};
+    Object.entries(ART_SRC).forEach(([k, src]) => {
+      const im = new Image();
+      im.src = src;
+      artImgs[k] = im;
+    });
+    const optArtImgs = { ...artImgs, hand: (() => { const im = new Image(); im.src = './assets/exp-hand.webp'; return im; })() };
+    const petImgs = {};
+    PET_SHOP.forEach((p) => {
+      const im = new Image();
+      im.src = p.src;
+      petImgs[p.id] = im;
+    });
+
+    function drawSpriteFit(im, cx, cy, maxW, maxH) {
+      if (!im || !im.complete || !im.naturalWidth) return;
+      const asp = im.naturalWidth / im.naturalHeight;
+      let dw = maxW;
+      let dh = dw / asp;
+      if (dh > maxH) {
+        dh = maxH;
+        dw = dh * asp;
+      }
+      ctx.drawImage(im, cx - dw / 2, cy - dh / 2, dw, dh);
+    }
+
+    // ------------------------------------------------------------------
+    // 4. Vault & Meta-Progress
+    // ------------------------------------------------------------------
+    const vault = DSSaveVault.create('kc_kebun_sains', {
+      schemaVersion: 1,
+      defaults: {
+        totalStars: 0,
+        selectedGarden: 0,
+        clearedGardens: [],
+        pet: 'ladybug',
+        ownedPets: ['ladybug'],
+      },
+    });
+    let saved = vault.load().data;
+
+    const meta = DSMetaProgress.createEngine('oren_sains', {
+      skillLabels: {
+        'sains:tumbuhan': { ms: 'Tumbuhan & Cahaya', en: 'Plants & Sunlight' },
+        'sains:deria':    { ms: 'Organ Deria',       en: 'Human Senses' },
+        'sains:haiwan':   { ms: 'Haiwan',            en: 'Animals' },
+        'sains:alam':     { ms: 'Alam Sekitar',      en: 'Nature & Weather' },
+        'sains:bahan':    { ms: 'Bahan & Magnet',    en: 'Materials & Magnets' },
+      },
+    });
+
+    // ------------------------------------------------------------------
+    // 5. DOM References & Experiment State
+    // ------------------------------------------------------------------
+    const el = {
+      btnHomeBack: document.getElementById('btn-home-back'),
+      icoHomeBack: document.getElementById('ico-home-back'),
+      lblBackArrow: document.getElementById('lbl-back-arrow'),
+      btnSettings: document.getElementById('btn-settings'),
+      hudStarBadge: document.getElementById('hud-star-badge'),
+      hudStars: document.getElementById('hud-stars'),
+      screenLab: document.getElementById('screen-lab'),
+      screenPlay: document.getElementById('screen-play'),
+      lblLabSign: document.getElementById('lbl-lab-sign'),
+      lblLabHint: document.getElementById('lbl-lab-hint'),
+      lblPetShop: document.getElementById('lbl-pet-shop'),
+      lblPetActive: document.getElementById('lbl-pet-active'),
+      lblGardenPick: document.getElementById('lbl-garden-pick'),
+      lblGardenCleared: document.getElementById('lbl-garden-cleared'),
+      lblStartExp: document.getElementById('lbl-start-exp'),
+      btnOrenHero: document.getElementById('btn-oren-hero'),
+      btnPetPreview: document.getElementById('btn-pet-preview'),
+      imgPetPreview: document.getElementById('img-pet-preview'),
+      petTray: document.getElementById('pet-tray'),
+      gardenPicker: document.getElementById('garden-picker'),
+      btnStartExp: document.getElementById('btn-start-exp'),
+      canvas: document.getElementById('exp-canvas'),
+      hudGardenName: document.getElementById('hud-garden-name'),
+      expPips: document.getElementById('exp-pips'),
+      btnCueSpeak: document.getElementById('btn-cue-speak'),
+      lblCueMain: document.getElementById('lbl-cue-main'),
+      lblCueSub: document.getElementById('lbl-cue-sub'),
+      factRibbon: document.getElementById('fact-ribbon'),
+      lblFactText: document.getElementById('lbl-fact-text'),
+      btnNextExp: document.getElementById('btn-next-exp'),
+      winOverlay: document.getElementById('win-overlay'),
+      winPetImg: document.getElementById('win-pet-img'),
+      winTitle: document.getElementById('win-title'),
+      winSub: document.getElementById('win-sub'),
+      winUnlock: document.getElementById('win-unlock'),
+      btnNextGarden: document.getElementById('btn-next-garden'),
+      btnOpenLab: document.getElementById('btn-open-lab'),
+      parentDialog: document.getElementById('parent-dialog'),
+      parentReportMount: document.getElementById('parent-report-mount'),
+      btnCloseParent: document.getElementById('btn-close-parent'),
+      btnSaveParent: document.getElementById('btn-save-parent'),
+      btnExportSave: document.getElementById('btn-export-save'),
+      btnSwitchStudent: document.getElementById('btn-switch-student'),
+      ptLang: document.getElementById('pt-lang'),
+      ptJawi: document.getElementById('pt-jawi'),
+      ptQuiet: document.getElementById('pt-quiet'),
+      ptMusic: document.getElementById('pt-music'),
+      ptSmartboard: document.getElementById('pt-smartboard'),
+      ptEphemeral: document.getElementById('pt-ephemeral'),
+      ptBreak: document.getElementById('pt-break'),
+      ptName: document.getElementById('pt-name'),
+    };
+    const ctx = el.canvas.getContext('2d');
+
+    const game = {
+      screen: 'lab',
+      gardenIdx: 0,
+      expIdx: 0,
+      earnedThisGarden: 0,
+      tries: 0,
+      solved: false,
+      reactionT: 0,
+      hintGlow: false,
+      idleTimer: 0,
+      cards: [],
+      tool: { x: 0, y: 0, homeX: 0, homeY: 0, r: 46, dragging: false },
+      dragCardIdx: -1,
+      dragStart: null,
+      skyStars: [],
+      particles: [],
+      flyingStars: [],
+      floatPopups: [],
+      orenJoy: 0,
+      lastTime: 0,
+      rafId: null,
+    };
+
+    function activePetDef() { return PET_SHOP.find((p) => p.id === saved.pet) || PET_SHOP[0]; }
+    function currentGarden() { return GARDENS[game.gardenIdx] || GARDENS[0]; }
+    function currentExp() { return currentGarden().experiments[game.expIdx] || currentGarden().experiments[0]; }
+    function hasAffordablePet() { return PET_SHOP.some((p) => !saved.ownedPets.includes(p.id) && saved.totalStars >= p.price); }
+
+    // ------------------------------------------------------------------
+    // 6. Custom Science Sound Effects (0 KB Web Audio)
+    // ------------------------------------------------------------------
+    function playMagnetZap() {
+      const ac = DSAudio.unlock();
+      if (!ac || DSAudio.prefs.classroomMode) return;
+      const now = ac.currentTime;
+      [520, 780, 1040].forEach((f, idx) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now + idx * 0.04);
+        g.gain.setValueAtTime(0.08, now + idx * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.14);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(now + idx * 0.04); osc.stop(now + idx * 0.04 + 0.15);
+      });
+    }
+
+    function playWaterSplash() {
+      const ac = DSAudio.unlock();
+      if (!ac || DSAudio.prefs.classroomMode) return;
+      const now = ac.currentTime;
+      [340, 480, 620, 820].forEach((f, idx) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.055);
+        osc.frequency.exponentialRampToValueAtTime(f * 1.35, now + idx * 0.055 + 0.09);
+        g.gain.setValueAtTime(0.11, now + idx * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.12);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(now + idx * 0.055); osc.stop(now + idx * 0.055 + 0.13);
+      });
+    }
+
+    function addStars(amount, fxX, fxY) {
+      saved.totalStars += amount;
+      game.earnedThisGarden += amount;
+      vault.save(saved);
+      el.hudStars.textContent = String(saved.totalStars);
+      if (fxX !== undefined && fxY !== undefined) {
+        game.flyingStars.push({ x: fxX, y: fxY, t: 0 });
+        game.floatPopups.push({ x: fxX, y: fxY - 14, text: `+${amount}`, life: 1 });
+      } else {
+        el.hudStarBadge.classList.add('is-bump');
+        setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+      }
+    }
+
+    function spawnBurst(x, y, colors, count) {
+      for (let i = 0; i < count; i += 1) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+        const spd = 75 + Math.random() * 170;
+        game.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 70,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          star: i % 2 === 0,
+          life: 0.95 + Math.random() * 0.4,
+        });
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 7. Makmal Oren Shop UI (100% Illustrated WebP!)
+    // ------------------------------------------------------------------
+    function handlePetSelect(pet) {
+      DSAudio.unlock();
+      const lang = DSI18n.getState().uiLang;
+      const label = lang === 'en' ? pet.en : pet.ms;
+      const owned = pet.price === 0 || saved.ownedPets.includes(pet.id);
+      if (owned) {
+        saved.pet = pet.id;
+        vault.save(saved);
+        DSAudio.playCoin();
+        syncLabUI();
+        el.btnPetPreview.classList.remove('is-spin');
+        void el.btnPetPreview.offsetWidth;
+        el.btnPetPreview.classList.add('is-spin');
+        return;
+      }
+      if (saved.totalStars >= pet.price) {
+        saved.totalStars -= pet.price;
+        saved.ownedPets.push(pet.id);
+        saved.pet = pet.id;
+        vault.save(saved);
+        DSAudio.playWin();
+        DSAudio.showCaption(DSI18n.t('lab.bought', { label }));
+        syncLabUI();
+        el.btnPetPreview.classList.remove('is-spin');
+        void el.btnPetPreview.offsetWidth;
+        el.btnPetPreview.classList.add('is-spin');
+        return;
+      }
+      DSAudio.playBoing();
+      DSAudio.showCaption(DSI18n.t('lab.needMore', { price: pet.price, label }));
+    }
+
+    function syncLabUI() {
+      const lang = DSI18n.getState().uiLang;
+      const pet = activePetDef();
+      el.hudStars.textContent = String(saved.totalStars);
+      el.lblLabSign.textContent = DSI18n.t('lab.sign');
+      el.lblLabHint.textContent = DSI18n.t('lab.hint');
+      el.lblPetShop.textContent = DSI18n.t('lab.pets');
+      el.lblPetActive.textContent = lang === 'en' ? pet.en : pet.ms;
+      el.lblGardenPick.textContent = DSI18n.t('lab.gardens');
+      el.lblGardenCleared.textContent = DSI18n.t('lab.cleared', { n: saved.clearedGardens.length });
+      el.lblStartExp.textContent = DSI18n.t('lab.play');
+
+      el.imgPetPreview.src = pet.src;
+      el.imgPetPreview.width = pet.w;
+      el.imgPetPreview.height = pet.h;
+
+      el.petTray.innerHTML = '';
+      PET_SHOP.forEach((item) => {
+        const owned = item.price === 0 || saved.ownedPets.includes(item.id);
+        const equipped = saved.pet === item.id;
+        const affordable = !owned && saved.totalStars >= item.price;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pet-card'
+          + (owned ? ' is-owned' : ' is-locked')
+          + (equipped ? ' is-equipped' : '')
+          + (affordable ? ' is-affordable' : '');
+        btn.setAttribute('aria-pressed', String(equipped));
+
+        const im = document.createElement('img');
+        im.className = 'pet-thumb';
+        im.src = item.src;
+        im.width = item.w;
+        im.height = item.h;
+        im.decoding = 'async';
+        im.alt = lang === 'en' ? item.en : item.ms;
+
+        const nm = document.createElement('span');
+        nm.className = 'pet-name';
+        nm.textContent = lang === 'en' ? item.en : item.ms;
+
+        const pr = document.createElement('span');
+        pr.className = 'pet-price';
+        if (equipped) {
+          pr.textContent = lang === 'en' ? 'Active' : 'Aktif';
+        } else if (owned) {
+          pr.textContent = lang === 'en' ? 'Pick' : 'Pilih';
+        } else {
+          const st = document.createElement('img');
+          st.src = '../../shared/assets/ui-star.webp';
+          st.width = 128; st.height = 124; st.decoding = 'async'; st.alt = '';
+          st.style.width = '14px'; st.style.height = '14px';
+          const num = document.createElement('span');
+          num.textContent = String(item.price);
+          pr.append(st, num);
+        }
+
+        btn.append(im, nm, pr);
+        btn.addEventListener('click', () => handlePetSelect(item));
+        el.petTray.appendChild(btn);
+      });
+
+      el.gardenPicker.innerHTML = '';
+      GARDENS.forEach((g, idx) => {
+        const cleared = saved.clearedGardens.includes(g.id);
+        const active = saved.selectedGarden === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'garden-pill';
+        btn.setAttribute('aria-pressed', String(active));
+
+        const ic = document.createElement('img');
+        ic.src = ART_SRC[g.iconKey];
+        ic.width = 200; ic.height = 200; ic.decoding = 'async'; ic.alt = '';
+
+        const tt = document.createElement('span');
+        tt.className = 'gp-title';
+        tt.textContent = lang === 'en' ? g.shortEn : g.shortMs;
+
+        const sb = document.createElement('span');
+        sb.className = 'gp-sub';
+        sb.textContent = cleared ? (lang === 'en' ? 'Cleared' : 'Selesai') : (lang === 'en' ? '3 Labs' : '3 Misi');
+
+        btn.append(ic, tt, sb);
+        btn.addEventListener('click', () => {
+          DSAudio.unlock();
+          DSAudio.playSnap();
+          saved.selectedGarden = idx;
+          vault.save(saved);
+          syncLabUI();
+        });
+        el.gardenPicker.appendChild(btn);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 8. Responsive Stage Layout & Experiment Flow
+    // ------------------------------------------------------------------
+    function resizeCanvas() {
+      const dpr = DSStorageGuard.getOptimalCanvasDpr();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      el.canvas.width = Math.max(320, Math.floor(w * dpr));
+      el.canvas.height = Math.max(320, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layoutExperimentItems();
+    }
+
+    function getStageGeo(w, h) {
+      const isNarrow = w < 720;
+      const stageW = Math.min(w - (isNarrow ? 24 : 210), 660);
+      const stageH = Math.min(h * (isNarrow ? 0.34 : 0.42), 295);
+      const stageX = Math.floor(isNarrow ? (w - stageW) / 2 : (w - stageW) / 2 + 44);
+      const stageY = Math.floor(isNarrow ? Math.max(158, h * 0.24) : Math.max(138, h * 0.22));
+      const trayY = Math.min(h - 78, stageY + stageH + (isNarrow ? 66 : 78));
+      return {
+        isNarrow, stageX, stageY, stageW, stageH,
+        stageCx: stageX + stageW * 0.5,
+        stageCy: stageY + stageH * 0.5,
+        trayY,
+        orenX: isNarrow ? 58 : Math.max(82, stageX - 96),
+        orenY: isNarrow ? stageY + stageH + 8 : stageY + stageH * 0.68,
+      };
+    }
+
+    function layoutExperimentItems() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const geo = getStageGeo(w, h);
+      const exp = currentExp();
+
+      const cardW = Math.min(184, Math.floor((Math.min(w - 28, 620) - 28) / 3));
+      const cardH = geo.isNarrow ? 98 : 114;
+      const gap = Math.min(18, Math.max(8, Math.floor((w - cardW * 3) / 6)));
+      const totalW = cardW * 3 + gap * 2;
+      const startX = (w - totalW) / 2 + cardW / 2;
+
+      game.cards.forEach((card, i) => {
+        card.w = cardW;
+        card.h = cardH;
+        card.homeX = startX + i * (cardW + gap);
+        card.homeY = geo.trayY;
+        if (game.dragCardIdx !== i && !card.snapped) {
+          card.x = card.homeX;
+          card.y = card.homeY;
+        }
+      });
+
+      if (exp.mode === 'tool-to-target') {
+        game.tool.homeX = geo.stageCx;
+        game.tool.homeY = geo.stageCy + (exp.id === 'magnet' ? -geo.stageH * 0.2 : 12);
+        game.tool.r = geo.isNarrow ? 42 : 50;
+        if (!game.tool.dragging && !game.solved) {
+          game.tool.x = game.tool.homeX;
+          game.tool.y = game.tool.homeY;
+        }
+      }
+    }
+
+    function updateExpHud() {
+      const lang = DSI18n.getState().uiLang;
+      const g = currentGarden();
+      const exp = currentExp();
+      el.hudGardenName.textContent = lang === 'en' ? g.nameEn : g.nameMs;
+
+      el.expPips.innerHTML = '';
+      g.experiments.forEach((ex, i) => {
+        const done = i < game.expIdx || (i === game.expIdx && game.solved);
+        const d = document.createElement('div');
+        d.className = 'exp-pip' + (done ? ' is-done' : '') + (i === game.expIdx && !game.solved ? ' is-active' : '');
+        const im = document.createElement('img');
+        im.src = done ? ART_SRC.star : ART_SRC[ex.pipKey];
+        im.width = 128; im.height = 128; im.decoding = 'async'; im.alt = '';
+        d.appendChild(im);
+        el.expPips.appendChild(d);
+      });
+
+      el.lblCueMain.textContent = lang === 'en' ? exp.promptEn : exp.promptMs;
+      el.lblCueSub.textContent = exp.mode === 'tool-to-target'
+        ? DSI18n.t('exp.dragHint')
+        : DSI18n.t('exp.pickHint');
+    }
+
+    function speakCurrentPrompt() {
+      const lang = DSI18n.getState().uiLang;
+      const exp = currentExp();
+      DSAudio.speak(lang === 'en' ? exp.promptEn : exp.promptMs, lang);
+    }
+
+    function loadExperiment(expIdx) {
+      game.expIdx = expIdx;
+      game.tries = 0;
+      game.solved = false;
+      game.reactionT = 0;
+      game.hintGlow = false;
+      game.idleTimer = 0;
+      game.dragCardIdx = -1;
+      game.tool.dragging = false;
+      game.orenJoy = 0;
+
+      const exp = currentExp();
+      game.cards = exp.options.map((opt) => ({
+        opt, x: 0, y: 0, homeX: 0, homeY: 0, w: 150, h: 108,
+        wobble: 0, wronged: false, snapped: false,
+      }));
+
+      const w = window.innerWidth;
+      game.skyStars = [
+        { x: Math.max(70, w * 0.14), y: 120 + Math.random() * 45, phase: 0, collected: false },
+        { x: Math.min(w - 70, w * 0.86), y: 130 + Math.random() * 45, phase: 2.1, collected: false },
+      ];
+
+      el.factRibbon.classList.add('hidden');
+      layoutExperimentItems();
+      updateExpHud();
+      setTimeout(speakCurrentPrompt, 120);
+    }
+
+    function startGarden(idx) {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      game.gardenIdx = idx;
+      game.earnedThisGarden = 0;
+      saved.selectedGarden = idx;
+      vault.save(saved);
+      el.winOverlay.classList.add('hidden');
+      showScreen('play');
+      loadExperiment(0);
+    }
+
+    function triggerOption(cardIdx) {
+      if (game.solved || cardIdx < 0 || cardIdx >= game.cards.length) return;
+      DSAudio.unlock();
+      const exp = currentExp();
+      const card = game.cards[cardIdx];
+      const lang = DSI18n.getState().uiLang;
+      const geo = getStageGeo(window.innerWidth, window.innerHeight);
+
+      if (card.opt.correct) {
+        game.solved = true;
+        game.reactionT = 0;
+        game.orenJoy = 1.6;
+        card.snapped = true;
+
+        if (exp.mode === 'tool-to-target') {
+          game.tool.x = card.homeX;
+          game.tool.y = card.homeY - 26;
+        } else {
+          card.x = geo.stageCx;
+          card.y = geo.stageCy - 12;
+        }
+
+        if (exp.id === 'magnet') playMagnetZap();
+        else if (exp.id === 'akar' || exp.id === 'ikan' || exp.id === 'awan' || exp.id === 'ais') playWaterSplash();
+        else DSAudio.playCombo(game.expIdx + 1);
+
+        meta.recordSkillAttempt(exp.skill, true);
+        const reward = game.tries === 0 ? 8 : 5;
+        addStars(reward, geo.stageCx, geo.stageCy);
+        spawnBurst(geo.stageCx, geo.stageCy, ['#fde047', '#4ade80', '#38bdf8', '#fb7185'], 28);
+        updateExpHud();
+
+        const fact = lang === 'en' ? exp.factEn : exp.factMs;
+        el.lblFactText.textContent = `+${reward} · ${fact}`;
+        el.btnNextExp.textContent = game.expIdx < currentGarden().experiments.length - 1
+          ? `${DSI18n.t('exp.next')} →`
+          : DSI18n.t('exp.finish');
+        el.factRibbon.classList.remove('hidden');
+        DSAudio.speak(fact, lang);
+      } else {
+        game.tries += 1;
+        game.hintGlow = true;
+        card.wobble = 1;
+        card.wronged = true;
+        card.x = card.homeX;
+        card.y = card.homeY;
+        game.tool.x = game.tool.homeX;
+        game.tool.y = game.tool.homeY;
+        DSAudio.playBoing();
+        meta.recordSkillAttempt(exp.skill, false);
+        el.lblCueSub.textContent = lang === 'en' ? exp.nudgeEn : exp.nudgeMs;
+        DSAudio.speak(lang === 'en' ? exp.nudgeEn : exp.nudgeMs, lang);
+      }
+    }
+
+    function advanceOrFinishGarden() {
+      DSAudio.unlock();
+      DSAudio.playSnap();
+      if (game.expIdx < currentGarden().experiments.length - 1) {
+        loadExperiment(game.expIdx + 1);
+        return;
+      }
+
+      const g = currentGarden();
+      const geo = getStageGeo(window.innerWidth, window.innerHeight);
+      addStars(6, geo.stageCx, geo.stageCy);
+      spawnBurst(geo.stageCx, geo.stageCy, ['#fde047', '#4ade80', '#fb7185', '#38bdf8'], 34);
+
+      if (!saved.clearedGardens.includes(g.id)) saved.clearedGardens.push(g.id);
+      saved.selectedGarden = (game.gardenIdx + 1) % GARDENS.length;
+      vault.save(saved);
+
+      const breakCheck = meta.recordRoundComplete();
+      DSAudio.playWin();
+
+      const lang = DSI18n.getState().uiLang;
+      const childName = DSSaveVault.getChildProfile().name || (lang === 'en' ? 'Explorer' : 'Saintis Cilik');
+      const isFinal = game.gardenIdx === GARDENS.length - 1;
+      const pet = activePetDef();
+
+      el.winPetImg.src = pet.src;
+      el.winPetImg.width = pet.w;
+      el.winPetImg.height = pet.h;
+      el.winTitle.textContent = isFinal
+        ? DSI18n.t('win.allTitle', { name: childName })
+        : DSI18n.t('win.garden', { name: childName, n: game.gardenIdx + 1 });
+      el.winSub.textContent = DSI18n.t('win.sub', { earned: game.earnedThisGarden });
+
+      if (hasAffordablePet()) {
+        el.winUnlock.textContent = DSI18n.t('win.canBuy');
+        el.winUnlock.classList.remove('hidden');
+      } else {
+        el.winUnlock.classList.add('hidden');
+      }
+
+      el.btnNextGarden.textContent = isFinal ? DSI18n.t('win.again') : DSI18n.t('win.next');
+      el.btnOpenLab.textContent = DSI18n.t('win.lab');
+      el.factRibbon.classList.add('hidden');
+      el.winOverlay.classList.remove('hidden');
+      DSAudio.speak(el.winTitle.textContent, lang);
+
+      if (breakCheck.shouldSuggestBreak) {
+        setTimeout(() => meta.showBreakModal({ lang, onRest: () => showScreen('lab') }), 900);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 60fps Bespoke Illustrated Cause-and-Effect Canvas Scenes!
+    //    ZERO EMOJIS — 100% Nano Banana 3 Illustrated WebP Sprites!
+    // ------------------------------------------------------------------
+    function drawStarShape(cx, cy, r, fill, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const rad = i % 2 === 0 ? r : r * 0.46;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        else ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+    }
+
+    function drawExperimentScene(geo, exp, now) {
+      const { stageX: sx, stageY: sy, stageW: sw, stageH: sh, stageCx: cx, stageCy: cy } = geo;
+      const t = game.reactionT;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 253, 245, 0.93)';
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.roundRect(sx, sy, sw, sh, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.roundRect(sx + 3, sy + 3, sw - 6, sh - 6, 25);
+      ctx.clip();
+
+      const sky = ctx.createLinearGradient(sx, sy, sx, sy + sh);
+      if (exp.id === 'awan' && game.solved) {
+        sky.addColorStop(0, '#bae6fd');
+        sky.addColorStop(1, '#dcfce7');
+      } else if (exp.id === 'matahari' && !game.solved) {
+        sky.addColorStop(0, '#cbd5e1');
+        sky.addColorStop(1, '#e2e8f0');
+      } else {
+        sky.addColorStop(0, '#e0f2fe');
+        sky.addColorStop(0.7, '#f0fdf4');
+        sky.addColorStop(1, '#dcfce7');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(sx, sy, sw, sh);
+
+      if (exp.id === 'akar') {
+        // Cutaway soil + illustrated roots -> blooms into tall happy Sunflower!
+        const soilY = sy + sh * 0.66;
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(sx, soilY, sw, sh - (soilY - sy));
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(sx, soilY - 10, sw, 14);
+
+        if (game.solved) {
+          // Rising blue water droplets + blooming illustrated Sunflower + tilted Watering Can!
+          for (let i = 0; i < 6; i += 1) {
+            const prog = ((now * 0.002 + i * 0.18) % 1);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(cx + Math.sin(prog * 8) * 10, soilY + 28 - prog * 110, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.save();
+          ctx.translate(cx - 86, soilY - 68);
+          ctx.rotate(0.45);
+          drawSpriteFit(artImgs.wateringCan, 0, 0, 108, 92);
+          ctx.restore();
+          drawSpriteFit(artImgs.sunflower, cx, soilY - 40 - t * 38, 120 + t * 44, 150 + t * 50);
+        } else {
+          drawSpriteFit(artImgs.roots, cx, soilY - 4, 138, 148);
+        }
+      } else if (exp.id === 'hidung') {
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.ellipse(cx, sy + sh + 10, sw * 0.55, sh * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (let i = 0; i < 3; i += 1) {
+          const wave = ((now * 0.0014 + i * 0.33) % 1);
+          ctx.strokeStyle = `rgba(244, 114, 182, ${(1 - wave) * (game.solved ? 0.92 : 0.55)})`;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, cy - wave * 56, 24 + wave * 44, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+        }
+        if (game.solved) {
+          drawSpriteFit(artImgs.hibiscus, cx - 54, cy + 16, 118, 118);
+          drawSpriteFit(artImgs.nose, cx + 56, cy + 4 - Math.sin(now * 0.008) * 6, 108, 108);
+        } else {
+          drawSpriteFit(artImgs.hibiscus, cx, cy + 28, 118, 118);
+        }
+      } else if (exp.id === 'matahari') {
+        ctx.fillStyle = '#86efac';
+        ctx.fillRect(sx, sy + sh * 0.72, sw, sh * 0.3);
+        const skySlotY = sy + sh * 0.27;
+        ctx.strokeStyle = game.solved ? '#f59e0b' : '#94a3b8';
+        ctx.setLineDash([7, 6]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, skySlotY, 44, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (game.solved) {
+          const rayG = ctx.createRadialGradient(cx, skySlotY, 14, cx, skySlotY, sw * 0.56);
+          rayG.addColorStop(0, 'rgba(253, 224, 71, 0.75)');
+          rayG.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          ctx.fillStyle = rayG;
+          ctx.fillRect(sx, sy, sw, sh);
+          drawSpriteFit(artImgs.sun, cx, skySlotY, 102, 102);
+          drawSpriteFit(artImgs.sunflower, cx, sy + sh * 0.72 - 22 - t * 22, 105 + t * 32, 130 + t * 44);
+        } else {
+          drawSpriteFit(artImgs.roots, cx, sy + sh * 0.68, 104, 112);
+        }
+      } else if (exp.id === 'ikan') {
+        ctx.fillStyle = '#86efac';
+        ctx.fillRect(sx, sy + sh * 0.55, sw, sh * 0.5);
+        drawSpriteFit(artImgs.pond, cx, sy + sh * 0.68, sw * 0.56, sh * 0.5);
+        if (game.solved) {
+          const swimX = cx + Math.sin(now * 0.004) * (sw * 0.16);
+          const swimY = sy + sh * 0.65 + Math.cos(now * 0.006) * 10;
+          ctx.save();
+          ctx.translate(swimX, swimY);
+          ctx.scale(Math.cos(now * 0.004) >= 0 ? 1 : -1, 1);
+          drawSpriteFit(artImgs.fish, 0, 0, 104, 86);
+          ctx.restore();
+        }
+      } else if (exp.id === 'awan') {
+        ctx.fillStyle = '#4ade80';
+        ctx.fillRect(sx, sy + sh * 0.72, sw, sh * 0.3);
+        if (game.solved) {
+          ctx.strokeStyle = '#0284c7';
+          ctx.lineWidth = 3;
+          for (let i = 0; i < 16; i += 1) {
+            const rx = sx + 45 + ((i * 39) % (sw - 90));
+            const ry = sy + 80 + ((now * 0.28 + i * 31) % (sh * 0.52));
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 4, ry + 14);
+            ctx.stroke();
+          }
+          drawSpriteFit(artImgs.raincloud, cx, sy + 56, 128, 114);
+          drawSpriteFit(artImgs.hibiscus, cx - 86, sy + sh * 0.76, 62 + t * 18, 62 + t * 18);
+          drawSpriteFit(artImgs.sunflower, cx, sy + sh * 0.73, 66 + t * 20, 88 + t * 22);
+          drawSpriteFit(artImgs.hibiscus, cx + 86, sy + sh * 0.76, 62 + t * 18, 62 + t * 18);
+        } else {
+          drawSpriteFit(artImgs.roots, cx - 72, sy + sh * 0.74, 62, 68);
+          drawSpriteFit(artImgs.roots, cx + 72, sy + sh * 0.74, 62, 68);
+          ctx.strokeStyle = '#64748b';
+          ctx.setLineDash([7, 6]);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(cx - 64, sy + 20, 128, 72, 36);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      } else if (exp.id === 'ramarama') {
+        ctx.fillStyle = '#86efac';
+        ctx.fillRect(sx, sy + sh * 0.72, sw, sh * 0.3);
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(cx, sy + sh * 0.76, sh * 0.52, Math.PI, 0);
+        ctx.stroke();
+        drawSpriteFit(artImgs.hibiscus, cx - 96, sy + sh * 0.34, 48, 48);
+        drawSpriteFit(artImgs.hibiscus, cx + 96, sy + sh * 0.34, 48, 48);
+        if (game.solved) {
+          for (let i = 0; i < 3; i += 1) {
+            const bx = cx + Math.sin(now * 0.003 + i * 2.1) * (sw * 0.25);
+            const by = cy - 8 + Math.cos(now * 0.005 + i * 1.7) * 26;
+            drawSpriteFit(artImgs.butterfly, bx, by, 84, 70);
+          }
+        }
+      } else if (exp.id === 'ais') {
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(sx, sy + sh * 0.68, sw, sh * 0.35);
+        drawSpriteFit(artImgs.sun, sx + sw - 58, sy + 50, 86, 86);
+        if (game.solved) {
+          drawSpriteFit(artImgs.puddle, cx, sy + sh * 0.66, 150 + t * 70, 95 + t * 44);
+        } else {
+          const shiver = Math.sin(now * 0.015) * 2.5;
+          drawSpriteFit(artImgs.ice, cx + shiver, sy + sh * 0.56, 122, 122);
+        }
+      } else if (exp.id === 'telinga') {
+        ctx.fillStyle = '#fef9c3';
+        ctx.fillRect(sx, sy + sh * 0.72, sw, sh * 0.3);
+        const beat = Math.sin(now * 0.012) * (game.solved ? 10 : 3);
+        if (game.solved) {
+          for (let r = 44; r <= 96; r += 26) {
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(cx, cy + 4, r + Math.sin(now * 0.014) * 5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          drawSpriteFit(artImgs.kompang, cx - 56, cy + 6 + beat * 0.4, 126, 126);
+          drawSpriteFit(artImgs.ear, cx + 62, cy + 6 - beat * 0.4, 108, 108);
+        } else {
+          drawSpriteFit(artImgs.kompang, cx, cy + 16 + beat * 0.4, 126, 126);
+        }
+      } else if (exp.id === 'magnet') {
+        const tblY = sy + sh * 0.68;
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(sx, tblY, sw, sh - (tblY - sy));
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(sx, tblY, sw, 14);
+        if (game.solved) {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 4;
+          for (let r = 34; r <= 82; r += 22) {
+            ctx.beginPath();
+            ctx.arc(cx, cy + 4, r + Math.sin(now * 0.02) * 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          drawSpriteFit(artImgs.magnet, cx - 32, cy + 2, 116, 116);
+          drawSpriteFit(artImgs.paperclip, cx + 44, cy + 8, 92, 92);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawOptionCard(card, idx, now) {
+      const lang = DSI18n.getState().uiLang;
+      const jawiOn = DSI18n.getState().jawiOverlay;
+      const isSpotlight = game.hintGlow && card.opt.correct && !game.solved;
+      const wob = card.wobble > 0 ? Math.sin(card.wobble * 32) * 9 : 0;
+
+      ctx.save();
+      ctx.translate(card.x + wob, card.y);
+
+      if (isSpotlight) {
+        const pulse = 0.55 + 0.45 * Math.sin(now * 0.01);
+        ctx.fillStyle = `rgba(253, 224, 71, ${0.42 + pulse * 0.35})`;
+        ctx.beginPath();
+        ctx.roundRect(-card.w / 2 - 8, -card.h / 2 - 8, card.w + 16, card.h + 16, 26);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = card.snapped ? '#15803d' : '#163a2e';
+      ctx.beginPath();
+      ctx.roundRect(-card.w / 2, -card.h / 2 + 5, card.w, card.h, 20);
+      ctx.fill();
+
+      ctx.fillStyle = card.snapped
+        ? '#86efac'
+        : card.wronged
+          ? '#fee2e2'
+          : (isSpotlight ? '#fef9c3' : '#fffdf5');
+      ctx.strokeStyle = card.snapped ? '#15803d' : '#163a2e';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(-card.w / 2, -card.h / 2, card.w, card.h, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      // Key badge (1 / 2 / 3)
+      ctx.fillStyle = '#ffd166';
+      ctx.strokeStyle = '#163a2e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(-card.w / 2 + 18, -card.h / 2 + 18, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#163a2e';
+      ctx.font = '900 13px "Baloo 2", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(idx + 1), -card.w / 2 + 18, -card.h / 2 + 19);
+
+      // Bespoke Illustrated WebP Artwork!
+      const art = optArtImgs[card.opt.artKey];
+      drawSpriteFit(art, 0, -card.h * 0.13, card.w * 0.56, card.h * 0.56);
+
+      const label = lang === 'en' ? card.opt.en : card.opt.ms;
+      ctx.fillStyle = '#163a2e';
+      ctx.font = `900 ${card.w < 130 ? 12 : 14}px "Baloo 2", "Trebuchet MS", system-ui, sans-serif`;
+      ctx.fillText(label, 0, card.h * 0.27);
+
+      if (jawiOn && card.opt.jawi) {
+        ctx.fillStyle = '#0e6b4f';
+        ctx.font = '700 13px serif';
+        ctx.fillText(card.opt.jawi, 0, card.h * 0.43);
+      }
+
+      ctx.restore();
+    }
+
+    function updateAndDraw(now) {
+      if (!game.lastTime) game.lastTime = now;
+      const dt = Math.min(0.05, (now - game.lastTime) / 1000);
+      game.lastTime = now;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const geo = getStageGeo(w, h);
+      const exp = currentExp();
+
+      if (game.solved) game.reactionT = Math.min(1, game.reactionT + dt * 1.45);
+      else game.idleTimer += dt;
+      if (game.orenJoy > 0) game.orenJoy = Math.max(0, game.orenJoy - dt);
+
+      game.cards.forEach((c) => { if (c.wobble > 0) c.wobble = Math.max(0, c.wobble - dt * 2.4); });
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Bonus Sky Stars (+1)
+      game.skyStars.forEach((st) => {
+        if (st.collected) return;
+        const sy = st.y + Math.sin(now * 0.004 + st.phase) * 9;
+        drawSpriteFit(artImgs.star, st.x, sy, 36, 36);
+      });
+
+      // 2. Main Interactive Cause-and-Effect Stage
+      drawExperimentScene(geo, exp, now);
+
+      // 3. Cheering Oren + Illustrated Pet Buddy
+      const hopY = game.orenJoy > 0 ? Math.abs(Math.sin(now * 0.02)) * 22 : Math.sin(now * 0.004) * 5;
+      const orenH = geo.isNarrow ? 98 : 156;
+      drawSpriteFit(artImgs.oren, geo.orenX, geo.orenY - orenH * 0.15 - hopY, orenH, orenH);
+
+      const pet = activePetDef();
+      const petImg = petImgs[pet.id];
+      const pSize = geo.isNarrow ? 54 : 84;
+      const px = geo.isNarrow ? w - 54 : geo.orenX + 34;
+      const py = (geo.isNarrow ? geo.stageY + geo.stageH - 12 : geo.orenY - orenH * 0.8) + Math.sin(now * 0.007) * 9;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(Math.sin(now * 0.009) * 0.1);
+      drawSpriteFit(petImg, 0, 0, pSize, pSize);
+      ctx.restore();
+
+      // 4. Option Cards
+      game.cards.forEach((card, i) => { if (i !== game.dragCardIdx) drawOptionCard(card, i, now); });
+      if (game.dragCardIdx >= 0 && game.cards[game.dragCardIdx]) {
+        drawOptionCard(game.cards[game.dragCardIdx], game.dragCardIdx, now);
+      }
+
+      // 5. Draggable Bespoke Science Tool!
+      if (exp.mode === 'tool-to-target' && !game.solved) {
+        const bob = game.tool.dragging ? 0 : Math.sin(now * 0.006) * 6;
+        const tx = game.tool.x;
+        const ty = game.tool.y + bob;
+        const r = game.tool.r;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
+        ctx.beginPath();
+        ctx.arc(tx, ty, r + 9 + Math.sin(now * 0.008) * 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fffdf5';
+        ctx.strokeStyle = '#163a2e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(tx, ty, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        drawSpriteFit(artImgs[exp.toolKey], tx, ty, r * 1.48, r * 1.48);
+        ctx.restore();
+      }
+
+      // 6. Illustrated Cartoon Demo Hand (ui-hand.webp!)
+      if (!game.solved && game.idleTimer > 2.5 && !game.tool.dragging && game.dragCardIdx < 0) {
+        const rightCard = game.cards.find((c) => c.opt.correct);
+        if (rightCard) {
+          const prog = ((now * 0.0008) % 1);
+          const fromX = exp.mode === 'tool-to-target' ? game.tool.homeX : rightCard.homeX;
+          const fromY = exp.mode === 'tool-to-target' ? game.tool.homeY : rightCard.homeY;
+          const toX = exp.mode === 'tool-to-target' ? rightCard.homeX : geo.stageCx;
+          const toY = exp.mode === 'tool-to-target' ? rightCard.homeY : geo.stageCy;
+          const hx = fromX + (toX - fromX) * prog;
+          const hy = fromY + (toY - fromY) * prog - Math.sin(prog * Math.PI) * 28;
+          drawSpriteFit(artImgs.hand, hx + 18, hy + 20, 48, 48);
+        }
+      }
+
+      // 7. Particles, Flying Stars & Popups
+      game.particles = game.particles.filter((p) => p.life > 0.02);
+      for (const p of game.particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 190 * dt; p.life -= dt * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        if (p.star) drawStarShape(p.x, p.y, p.size, p.color, '#163a2e');
+        else { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+
+      game.flyingStars = game.flyingStars.filter((fs) => fs.t < 1);
+      for (const fs of game.flyingStars) {
+        fs.t += dt * 1.65;
+        const ease = 1 - Math.pow(1 - Math.min(1, fs.t), 3);
+        const fx = fs.x + (108 - fs.x) * ease;
+        const fy = fs.y + (36 - fs.y) * ease - Math.sin(ease * Math.PI) * 48;
+        drawSpriteFit(artImgs.star, fx, fy, 36 - ease * 10, 36 - ease * 10);
+        if (fs.t >= 1) {
+          el.hudStarBadge.classList.add('is-bump');
+          setTimeout(() => el.hudStarBadge.classList.remove('is-bump'), 220);
+        }
+      }
+
+      game.floatPopups = game.floatPopups.filter((fp) => fp.life > 0.02);
+      for (const fp of game.floatPopups) {
+        fp.y -= 48 * dt; fp.life -= dt * 1.1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, fp.life);
+        ctx.font = '900 24px "Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#163a2e'; ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+        ctx.strokeText(fp.text, fp.x, fp.y); ctx.fillText(fp.text, fp.x, fp.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      if (game.screen !== 'play') return;
+      updateAndDraw(now);
+      if (!document.hidden) game.rafId = requestAnimationFrame(loop);
+      else game.rafId = null;
+    }
+
+    function startLoop() { game.lastTime = 0; if (!game.rafId) game.rafId = requestAnimationFrame(loop); }
+    function stopLoop() { if (game.rafId) { cancelAnimationFrame(game.rafId); game.rafId = null; } }
+
+    function showScreen(name) {
+      game.screen = name;
+      el.screenLab.classList.toggle('hidden', name !== 'lab');
+      el.screenPlay.classList.toggle('hidden', name !== 'play');
+      el.icoHomeBack.classList.toggle('hidden', name === 'play');
+      el.lblBackArrow.classList.toggle('hidden', name !== 'play');
+      if (name === 'play') { resizeCanvas(); startLoop(); }
+      else {
+        stopLoop();
+        el.factRibbon.classList.add('hidden');
+        el.winOverlay.classList.add('hidden');
+        syncLabUI();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // 10. Dual Tactile Controls: DRAG Tool/Card OR Instant 1-Tap!
+    // ------------------------------------------------------------------
+    function hitCardIndex(px, py) {
+      for (let i = 0; i < game.cards.length; i += 1) {
+        const c = game.cards[i];
+        if (Math.abs(px - c.x) <= c.w * 0.54 && Math.abs(py - c.y) <= c.h * 0.56) return i;
+      }
+      return -1;
+    }
+
+    el.canvas.addEventListener('pointerdown', (e) => {
+      if (game.screen !== 'play') return;
+      DSAudio.unlock();
+      const px = e.clientX;
+      const py = e.clientY;
+
+      for (const st of game.skyStars) {
+        if (!st.collected && Math.hypot(px - st.x, py - st.y) < 34) {
+          st.collected = true;
+          DSAudio.playCoin();
+          addStars(1, st.x, st.y);
+          spawnBurst(st.x, st.y, ['#fde047', '#ffffff', '#fbbf24'], 10);
+          return;
+        }
+      }
+
+      if (game.solved) return;
+      game.idleTimer = 0;
+      game.dragStart = { x: px, y: py };
+      const exp = currentExp();
+
+      if (exp.mode === 'tool-to-target' && Math.hypot(px - game.tool.x, py - game.tool.y) <= game.tool.r + 18) {
+        game.tool.dragging = true;
+        el.canvas.classList.add('is-dragging');
+        DSAudio.playSnap();
+        return;
+      }
+
+      const idx = hitCardIndex(px, py);
+      if (idx >= 0) {
+        if (exp.mode === 'card-to-stage') {
+          game.dragCardIdx = idx;
+          el.canvas.classList.add('is-dragging');
+          DSAudio.playSnap();
+        } else {
+          triggerOption(idx);
+        }
+      }
+    });
+
+    el.canvas.addEventListener('pointermove', (e) => {
+      if (game.screen !== 'play' || game.solved) return;
+      if (game.tool.dragging) {
+        game.tool.x = e.clientX;
+        game.tool.y = e.clientY;
+        if (currentExp().id === 'magnet') {
+          const idx = hitCardIndex(e.clientX, e.clientY);
+          if (idx >= 0 && game.cards[idx].opt.correct) {
+            game.tool.dragging = false;
+            el.canvas.classList.remove('is-dragging');
+            triggerOption(idx);
+          }
+        }
+      } else if (game.dragCardIdx >= 0) {
+        game.cards[game.dragCardIdx].x = e.clientX;
+        game.cards[game.dragCardIdx].y = e.clientY;
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      el.canvas.classList.remove('is-dragging');
+      if (game.screen !== 'play' || game.solved) {
+        game.tool.dragging = false;
+        game.dragCardIdx = -1;
+        return;
+      }
+      const geo = getStageGeo(window.innerWidth, window.innerHeight);
+
+      if (game.tool.dragging) {
+        game.tool.dragging = false;
+        const idx = hitCardIndex(e.clientX, e.clientY);
+        if (idx >= 0) triggerOption(idx);
+        else { game.tool.x = game.tool.homeX; game.tool.y = game.tool.homeY; }
+        return;
+      }
+
+      if (game.dragCardIdx >= 0) {
+        const idx = game.dragCardIdx;
+        game.dragCardIdx = -1;
+        const moved = game.dragStart ? Math.hypot(e.clientX - game.dragStart.x, e.clientY - game.dragStart.y) : 0;
+        if (moved < 24 || e.clientY < geo.trayY - 40) triggerOption(idx);
+        else { game.cards[idx].x = game.cards[idx].homeX; game.cards[idx].y = game.cards[idx].homeY; }
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 11. Wire Lab, Stage, Win, Gated Ruang Ibu Bapa & R&D Stack
+    // ------------------------------------------------------------------
+    el.btnOrenHero.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playSunGiggle();
+      el.btnOrenHero.classList.remove('is-hop');
+      void el.btnOrenHero.offsetWidth;
+      el.btnOrenHero.classList.add('is-hop');
+    });
+
+    el.btnPetPreview.addEventListener('click', () => {
+      DSAudio.unlock();
+      DSAudio.playCoin();
+      el.btnPetPreview.classList.remove('is-spin');
+      void el.btnPetPreview.offsetWidth;
+      el.btnPetPreview.classList.add('is-spin');
+    });
+
+    el.btnStartExp.addEventListener('click', () => startGarden(saved.selectedGarden || 0));
+    el.btnCueSpeak.addEventListener('click', () => { DSAudio.unlock(); speakCurrentPrompt(); });
+    el.btnNextExp.addEventListener('click', advanceOrFinishGarden);
+    el.btnNextGarden.addEventListener('click', () => startGarden((game.gardenIdx + 1) % GARDENS.length));
+    el.btnOpenLab.addEventListener('click', () => { DSAudio.playSnap(); showScreen('lab'); });
+    el.btnHomeBack.addEventListener('click', () => {
+      DSAudio.playSnap();
+      if (game.screen === 'play') showScreen('lab');
+      else window.location.href = '../../';
+    });
+
+    function syncParentDrawer() {
+      const l = DSI18n.getState();
+      const a = DSAudio.prefs;
+      const c = DSClassroom.getState();
+      const snap = meta.getSnapshot();
+      el.parentReportMount.innerHTML = DSParentGate.renderParentReportHTML(snap, l.uiLang);
+      el.ptLang.textContent = l.uiLang.toUpperCase();
+      el.ptLang.classList.toggle('is-on', l.uiLang === 'en');
+      el.ptJawi.textContent = l.jawiOverlay ? 'ON' : 'OFF';
+      el.ptJawi.classList.toggle('is-on', l.jawiOverlay);
+      el.ptQuiet.textContent = a.classroomMode ? 'ON' : 'OFF';
+      el.ptQuiet.classList.toggle('is-on', a.classroomMode);
+      el.ptMusic.textContent = a.music ? 'ON' : 'OFF';
+      el.ptMusic.classList.toggle('is-on', a.music);
+      el.ptSmartboard.textContent = c.smartboardOn ? 'ON' : 'OFF';
+      el.ptSmartboard.classList.toggle('is-on', c.smartboardOn);
+      el.ptEphemeral.textContent = c.ephemeralOn ? 'ON' : 'OFF';
+      el.ptEphemeral.classList.toggle('is-on', c.ephemeralOn);
+      el.ptBreak.value = String(snap.breakMinutes ?? 20);
+      el.ptName.value = DSSaveVault.getChildProfile().name;
+    }
+
+    el.btnSettings.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSParentGate.requestAccess({
+        lang: DSI18n.getState().uiLang,
+        onSuccess: () => { syncParentDrawer(); el.parentDialog.showModal(); },
+      });
+    });
+
+    el.btnCloseParent.addEventListener('click', () => el.parentDialog.close());
+    el.btnSaveParent.addEventListener('click', () => {
+      DSSaveVault.setChildProfile({ name: el.ptName.value });
+      meta.setBreakMinutes(Number(el.ptBreak.value));
+      el.parentDialog.close();
+      syncLabUI();
+    });
+    el.ptLang.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleLang(); syncParentDrawer(); });
+    el.ptJawi.addEventListener('click', () => { DSAudio.playSnap(); DSI18n.toggleJawi(); syncParentDrawer(); });
+    el.ptQuiet.addEventListener('click', () => { DSAudio.toggleClassroomMode(); syncParentDrawer(); });
+    el.ptMusic.addEventListener('click', () => { DSAudio.toggleMusic(); syncParentDrawer(); });
+    el.ptSmartboard.addEventListener('click', () => { DSAudio.playSnap(); DSClassroom.toggleSmartboard(); syncParentDrawer(); });
+    el.ptEphemeral.addEventListener('click', () => {
+      DSAudio.playSnap();
+      DSClassroom.setEphemeralStudentMode(!DSClassroom.getState().ephemeralOn);
+      syncParentDrawer();
+    });
+    el.ptBreak.addEventListener('change', () => meta.setBreakMinutes(Number(el.ptBreak.value)));
+
+    el.btnExportSave.addEventListener('click', () => {
+      const bundle = DSSaveVault.exportAllGames();
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotak-cilik-sai-sandaran-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      DSAudio.playCoin();
+    });
+
+    el.btnSwitchStudent.addEventListener('click', () => {
+      DSClassroom.switchStudent(() => {
+        saved = vault.load().data;
+        meta.reload();
+        DSSaveVault.setChildProfile({ name: '' });
+        el.parentDialog.close();
+        showScreen('lab');
+        syncLabUI();
+        DSAudio.playCoin();
+      });
+    });
+
+    DSClassroom.init({
+      onToggleMute: () => DSAudio.toggleClassroomMode(),
+      onToggleLang: () => DSI18n.toggleLang(),
+      onToggleJawi: () => DSI18n.toggleJawi(),
+      onNumberKey: (idx) => {
+        if (game.screen === 'play' && !game.solved && idx >= 0 && idx <= 2) triggerOption(idx);
+      },
+    });
+
+    DSStorageGuard.init({ lang: DSI18n.getState().uiLang });
+    DSStorageGuard.onVisibilityPause(stopLoop, () => { if (game.screen === 'play') startLoop(); });
+
+    window.addEventListener('ds:langchange', () => {
+      DSI18n.applyDOM();
+      syncLabUI();
+      if (game.screen === 'play') updateExpHud();
+    });
+    window.addEventListener('resize', () => { if (game.screen === 'play') resizeCanvas(); });
+
+    DSI18n.applyDOM();
+    syncLabUI();
+  })();
+  </script>
+  <script src="/shared/js/config.js"></script>
+  <script src="/shared/js/lesen-lib.js"></script>
+  <script src="../../shared/kc-licence.js"></script>
+  <script>window.KCLicence && KCLicence.guardSubgame('kebun-sains-si-oren', 'Kebun Sains Si Oren', 'Oren’s Science Garden');</script>
+</body>
+</html>

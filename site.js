@@ -11,6 +11,7 @@
   const PIN_KEY = 'ds_parent_pin_v1';
 
   const GAMES = [
+    { id: 'kotak-cilik', name: 'Kotak Cilik S.A.I', nameEn: 'Kotak Cilik S.A.I (11-in-1)', nameJawi: 'كوتق چيليق س.ا.ي', path: '/app/kotak-cilik/', img: '/img/kotak-cilik.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'Hab 11 Game', subjEn: '11-in-1 Hub', subjJawi: 'حب 11 ڬيم', free: false, price: 'RM29.90', priceNum: 29.9, trial: '3 game penuh percuma (Pecut Kata, Tanglung Ingatan, Kampung Budi)', trialCard: '🎁 Demo percuma: 3 game penuh', trialEn: '🎁 Free demo: 3 full games', trialJawi: '🎁 ديمو ڤرچوما: 3 ڬيم ڤنوه', size: '7 MB', inBundle: false, notice: '🎒 Hab 11 permainan prasekolah (BM/EN + Jawi DBP) · Dijual berasingan RM29.90 (di luar Pakej RM50).', noticeEn: '🎒 11-in-1 Malaysian preschool hub (BM/EN + DBP Jawi) · Sold separately RM29.90 (outside RM50 Pack).', noticeJawi: '🎒 حب 11 ڤرماءينن ڤراسكوله (BM/EN + جاوي د.ب.ڤ) · دجوال براسيڠن RM29.90.', desc: 'Hab prasekolah 11-dalam-1 berlatar kampung Malaysia untuk umur 4–6 tahun: Pecut Kata Kancil, Pulau Huruf Kapten, Boling Kira Kampung, Kebun Sains Si Oren, Tanglung Ingatan, Detektif Helang Cilik, Rali Logik Kancil, Ekspedisi Jip Bijak, Sayap Awan Ilmu, Kampung Budi Kancil & Perisai Wira Cilik. 3 game penuh percuma, 1 kod PK2 #15 buka kesemua 11 game (5 peranti, 100% offline).', descEn: '11-in-1 Malaysian kampung preschool hub for ages 4–6 covering Malay & English literacy, Maths, Science, Memory, Visual Focus, Logic, Problem Solving, Careers, Kindness & Safety. 3 full games free to try; 1 PK2 #15 family code unlocks all 11 games across 5 devices, 100% offline.', descJawi: 'حب ڤراسكوله 11-دالم-1 برلاتر كمڤوڠ مليسيا اونتوق عمور 4–6 تاهون: ليتراسي، ماتماتيك، ساءينس، ميموري، لوڬيك دان نيلاي مورني. 3 ڬيم ڤنوه ڤرچوما دان 100% لوار تالين.' },
     { id: 'kenal-jawi', name: 'Kenal Jawi', nameEn: 'Kenal Jawi', nameJawi: 'كنل جاوي', path: '/app/kenal-jawi/', img: '/img/kenal-jawi.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'Jawi DBP', subjEn: 'Malay Jawi', subjJawi: 'جاوي د.ب.ڤ', free: false, price: 'RM9.90', priceNum: 9.9, trial: '17 huruf pertama percuma', trialCard: '🎁 Demo percuma: 17 huruf pertama', trialEn: '🎁 Free demo: first 17 letters', trialJawi: '🎁 ديمو ڤرچوما: 17 حروف ڤرتام', size: '4 MB', inBundle: true, desc: 'Kenal 37 huruf Jawi DBP sambil bermain, lengkap dengan suara sebutan yang jelas dan 8 permainan mini interaktif.', descEn: 'Learn all 37 DBP Malay Jawi letters through play, with clear voice pronunciation and 8 interactive mini-games.', descJawi: 'كنل 37 حروف جاوي د.ب.ڤ سمبيل برماءين، لڠكڤ دڠن سوارا سبوتن يڠ جلس دان 8 ڤرماءينن ميني اينتركتيف.' },
     { id: 'wira-matematik', name: 'Wira Matematik', nameEn: 'Math Hero (Wira Matematik)', nameJawi: 'ويرا ماتماتيك', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg?v=paid1', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 5–10', ageEn: 'Ages 5–10', ageJawi: 'عمور 5–10', subject: 'Matematik KSSR', subjEn: 'KSSR Maths', subjJawi: 'ماتماتيك', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Dunia 1 hingga 5 percuma', trialCard: '🎁 Demo percuma: Dunia 1–5', trialEn: '🎁 Free demo: Worlds 1–5', trialJawi: '🎁 ديمو ڤرچوما: دنيا 1–5', size: '8 MB', inBundle: true, desc: 'RPG Matematik 14 dunia & 42 pertempuran: tambah, tolak, darab, bahagi, wang, masa, pecahan, ukuran dan data. Dwibahasa BM & English.', descEn: 'Math RPG with 14 worlds & 42 battles: addition, subtraction, multiplication, division, money, time, fractions & data. Bilingual BM & EN.', descJawi: 'ار.ڤي.جي ماتماتيك 14 دنيا دان 42 ڤرتمڤورن: تمبه، تولق، ضرب، بهاڬي، واڠ، ماس، ڤچهن دان داتا.' },
     { id: 'taman-sekata', name: 'Bengkel Pecahan Taman Sekata', nameEn: 'Taman Sekata Fractions Workshop', nameJawi: 'بڠكيل ڤچهن تامن سكات', path: '/app/taman-sekata/', img: '/img/taman-sekata.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Pecahan KSSR', subjEn: 'KSSR Fractions', subjJawi: 'ڤچهن KSSR', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 (Kuih Raya) & Kotak Pasir Bebas percuma', trialCard: '🎁 Demo percuma: Bab 1 & Kotak Pasir', trialEn: '🎁 Free demo: Ch. 1 & Sandbox', trialJawi: '🎁 ديمو ڤرچوما: باب 1 دان كوتق ڤاسير', size: '3 MB', inBundle: true, desc: 'Bengkel pecahan interaktif KSSR Tahun 1–6 berlatar Malam Raya kampung: potong kuih lapis, bina jambatan, gear tembaga, air sirap & sepanduk batik bersama Kancil-Bot dan papan PBD. Dwibahasa BM & English.', descEn: 'Handcrafted KSSR Years 1–6 fractions workshop set in a festive kampung: slice kuih lapis, build bridges, mesh brass gears, pour sirap & scale batik banners with Kancil-Bot and PBD mastery dashboard. Bilingual BM & EN.', descJawi: 'بڠكيل ڤچهن اينتركتيف KSSR تاهون 1–6 برلاتر مالم راي كمڤوڠ: ڤوتوڠ كويه لاڤيس، بينا جمبتن، ڬيار تمباڬ، اءير سيرڤ دان سڤندوق باتيك برسام كنچيل-بوت.' },
@@ -33,6 +34,7 @@
 
   const PLANS = {
     semua:   { label: 'Pakej Lengkap Semua 12 Game (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture)', amount: 50 },
+    kotakcilik: { label: 'Kotak Cilik S.A.I — Hab 11 Permainan Prasekolah (4–6 thn, jualan berasingan · Slot PK2 #15)', amount: 29.9 },
     tadika:  { label: 'Pakej Tadika (3 Game: Kenal Jawi, Kenal ABC, Wonder Island)', amount: 19.9 },
     jawi:    { label: 'Pakej Jawi Lengkap (2 Game: Kenal Jawi + Nakhoda Jawi)', amount: 19.9 },
     sekolah: { label: 'Pakej Sekolah Rendah (4 Game + Bonus Street Venture)', amount: 29.9 },
@@ -51,11 +53,11 @@
   if (window.DSI18n) {
     window.DSI18n.register({
       'brand.tagline': { ms: 'Santai Asah Ilmu · Laman Cilik', en: 'Playful Learning · Kids Portal', jawi: 'سنتاي اسه علمو · لامن چيليق' },
-      'header.pill': { ms: '✨ 17 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 17 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 17 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
+      'header.pill': { ms: '✨ 18 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 18 Learning Apps · 0 Ads · 100% Offline', jawi: '✨ 18 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
       'header.kidmode': { ms: '🛡️ Mod Anak', en: '🛡️ Kids Mode', jawi: '🛡️ مود انق' },
       'header.parent': { ms: '🔒 Ibu Bapa', en: '🔒 Parents', jawi: '🔒 ايبو باڤ' },
       'arcade.title': { ms: 'Pilih Permainan & Jom Santai Asah Ilmu!', en: 'Pick a Game & Play to Learn!', jawi: 'ڤيليه ڤرماءينن دان جوم سنتاي اسه علمو!' },
-      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 17 Malaysian kids learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
+      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 18 Malaysian kids learning apps (including 11-in-1 Kotak Cilik) · zero ads & 100% offline.', jawi: 'لامن چيليق مڠاسه كماهيرن انق — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
       'cat.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
       'cat.jawi': { ms: 'Jawi', en: 'Jawi', jawi: 'جاوي' },
       'cat.math': { ms: 'Matematik', en: 'Maths', jawi: 'ماتماتيك' },
@@ -70,14 +72,14 @@
       'age.10_14': { ms: '10–14 Thn', en: '10–14 Yrs', jawi: '10–14 تاهون' },
       'search.placeholder': { ms: 'Cari game: Jawi, Pecahan, Sifir, Sains, Robot...', en: 'Search games: Jawi, Fractions, Maths, Science, Robot...', jawi: 'چاري ڬيم: جاوي، ڤچهن، سيفير، ساءينس، روبوت...' },
       'empty.msg': { ms: 'Tiada permainan padan dengan tapisan anda buat masa ini.', en: 'No games match your filter right now.', jawi: 'تياد ڤرماءينن ڤادن دڠن تاڤيسن اندا بوات ماس اين.' },
-      'empty.reset': { ms: 'Tunjukkan semua 17 permainan', en: 'Show all 17 games', jawi: 'تونجوقكن سموا 17 ڤرماءينن' },
+      'empty.reset': { ms: 'Tunjukkan semua 18 permainan', en: 'Show all 18 games', jawi: 'تونجوقكن سموا 18 ڤرماءينن' },
       'teen.tag': { ms: '⚔️ ZON REMAJA (12–17 TAHUN) · SGIELD STUDIO', en: '⚔️ TEEN ZONE (AGES 12–17) · SGIELD STUDIO', jawi: '⚔️ زون رماج (12–17 تاهون) · SGIELD STUDIO' },
       'teen.title': { ms: 'Ada anak remaja 12–17 tahun? Terokai Ashes of the Veyr', en: 'Have a teen aged 12–17? Explore Ashes of the Veyr', jawi: 'اد انق رماج 12–17 تاهون؟ تروكاءي Ashes of the Veyr' },
       'teen.desc': { ms: 'RPG taktikal grid deterministik & peribahasa Melayu KOMSAS (15 pertempuran, dwibahasa BM & EN, 100% offline). Ditempatkan di halaman matang khusus di luar Laman Cilik — dijual berasingan RM14.90.', en: 'Deterministic grid tactical RPG & Malay KOMSAS literary proverbs (15 battles, bilingual BM & EN, 100% offline). Hosted on a dedicated mature page outside Laman Cilik — RM14.90 separately.', jawi: 'ار.ڤي.جي تكتيكل ڬريد دان ڤريبهاس ملايو KOMSAS (15 ڤرتمڤورن، دويبهاس BM دان EN). دجوال براسيڠن RM14.90 د هلامن خصوص رماج.' },
       'teen.btn': { ms: '⚔️ Buka Zon Remaja (/remaja/) →', en: '⚔️ Open Teen Zone (/remaja/) →', jawi: '⚔️ بوك زون رماج (/remaja/) →' },
       'parent.pill': { ms: '🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I', en: '🔒 PARENTS ZONE · SUPPORT DUNIA S.A.I', jawi: '🔒 رواڠ ايبو باڤ · سوكوڠ ڤمباڠونن دنيا S.A.I' },
       'parent.heading': { ms: 'Sokong & Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan', en: 'Support & Unlock Family License — Pay Once, Play Ad-Free', jawi: 'سوكوڠ دان داڤتكن ليسين كلوارڬ — باير سكالي، ماءين تنڤا ايكلن' },
-      'parent.sub': { ms: 'Semua 17 game Laman Cilik boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 17 Laman Cilik games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 17 ڬيم لامن چيليق بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
+      'parent.sub': { ms: 'Semua 18 game & hab Laman Cilik boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 18 Laman Cilik apps free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 18 ڬيم لامن چيليق بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
       'trust.1.t': { ms: '100% Offline', en: '100% Offline', jawi: '100% لوار تالين' },
       'trust.1.s': { ms: 'Main tanpa Wi-Fi / data', en: 'Play without Wi-Fi or data', jawi: 'ماءين تنڤا Wi-Fi اتاو داتا' },
       'trust.2.t': { ms: 'Tiada Iklan · 0 Akaun', en: 'Zero Ads · 0 Accounts', jawi: 'تياد ايكلن · 0 اكاءون' },
@@ -746,6 +748,8 @@
         if (g) {
           if (g.id === 'robot-rumble-3d') {
             selectedPlan = 'robot3d';
+          } else if (g.id === 'kotak-cilik') {
+            selectedPlan = 'kotakcilik';
           } else if (g.id === 'ashes-of-the-veyr') {
             selectedPlan = 'veyr';
           } else {
@@ -817,16 +821,16 @@
 
       let labelTxt = `✅ Termasuk kesemua ${paid.length} game berbayar (termasuk Robot Rumble 3D &amp; Taman Sekata):`;
       let bonusTxt = `🎁 Bonus percuma: ${bonusNames} (terbuka automatik dengan lesen Boss Gerai) + 4 game percuma selamanya.`;
-      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Judul remaja (<b>Zon Remaja /remaja/</b>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.`;
+      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Hab 11-dalam-1 <b>Kotak Cilik S.A.I</b> (RM29.90), judul remaja (<b>Zon Remaja /remaja/</b>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.`;
 
       if (lang === 'en') {
         labelTxt = `✅ Includes all ${paid.length} paid games (including Robot Rumble 3D &amp; Taman Sekata):`;
         bonusTxt = `🎁 Free bonus: ${bonusNames} (unlocked automatically with Boss Gerai licence) + 4 forever-free games.`;
-        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. Teen titles (<b>Teen Zone /remaja/</b>) &amp; new releases after 13 December 2026 are sold separately.`;
+        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. <b>Kotak Cilik S.A.I</b> 11-in-1 Preschool Hub (RM29.90), teen titles (<b>Teen Zone /remaja/</b>) &amp; new releases after 13 December 2026 are sold separately.`;
       } else if (lang === 'jawi') {
         labelTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">✅ ترماسوق كسموا ${paid.length} ڬيم برباير (ترماسوق روبوت رمبل 3D دان تامن سكات):</bdi>`;
         bonusTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">🎁 بونوس ڤرچوما: ${bonusNames} (تربوك اوتوماتيك دڠن ليسين بوس ڬراي) + 4 ڬيم ڤرچوما سلاماڽ.</bdi>`;
-        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. جودول رماج (/remaja/) دان ڬيم بهارو سلڤس 13 ديسيمبر 2026 دجوال براسيڠن.</bdi>`;
+        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. كوتق چيليق س.ا.ي (RM29.90)، جودول رماج (/remaja/) دان ڬيم بهارو سلڤس 13 ديسيمبر 2026 دجوال براسيڠن.</bdi>`;
       }
 
       rmBox.innerHTML =
