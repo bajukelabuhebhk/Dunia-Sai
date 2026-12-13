@@ -179,14 +179,15 @@
 
   <!-- Quick Filter Pills -->
   <div class="l-filter-row" role="group" aria-label="Tapis pelancar">
-    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (18)</button>
+    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Laman Cilik (17)</button>
     <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
     <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma (4)</button>
     <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
     <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Matematik, Sains &amp; STEM</button>
+    <button type="button" class="l-pill" data-lfilter="remaja" aria-pressed="false">⚔️ Zon Remaja (12–17)</button>
   </div>
 
-  <!-- 18 Real Game Cartridges -->
+  <!-- Real Game Cartridges -->
   <div class="game-grid" id="senarai"></div>
 
   <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Private Feedback -->
@@ -235,10 +236,10 @@
   </div>
 </nav>
 
-<script src="/shared/js/config.js?v=28"></script>
+<script src="/shared/js/config.js?v=29"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script src="/shared/js/anak.js"></script>
-<script src="/shared/js/lesen-lib.js?v=28"></script>
+<script src="/shared/js/lesen-lib.js?v=29"></script>
 <script src="/shared/js/lesen.js"></script>
 <script src="/shared/js/maklum-balas.js"></script>
 <script src="/shared/js/main-tv.js"></script>
@@ -278,11 +279,13 @@
       const full = DSLesen.isFull(g);
       const isFree = !g.lic || g.price === 0;
       const unlocked = isFree || full;
+      const isRemaja = (g.portal || 'cilik') === 'remaja';
       const subj = (g.subject || '').toLowerCase();
-      const isJawi = /jawi|membaca|english|geografi|sastera/.test(subj);
-      const isStem = /matematik|sains|koding|robotik|duit/.test(subj);
+      const isJawi = !isRemaja && /jawi|membaca|english|geografi/.test(subj);
+      const isStem = !isRemaja && /matematik|sains|koding|robotik|duit/.test(subj);
       const show =
-        activeFilter === 'all' ||
+        (activeFilter === 'all' && !isRemaja) ||
+        (activeFilter === 'remaja' && isRemaja) ||
         (activeFilter === 'unlocked' && unlocked) ||
         (activeFilter === 'free' && isFree) ||
         (activeFilter === 'jawi' && isJawi) ||
@@ -391,6 +394,11 @@
       if (r.already.length) parts.push('Sudah dibuka sebelum ini: ' + r.already.map((g) => g.name).join(', ') + '.');
       m.className = 'mesej baik'; m.textContent = parts.join(' ');
       $('kod').value = '';
+      const allTouched = r.unlocked.concat(r.already);
+      if (allTouched.length && allTouched.every((g) => (g.portal || 'cilik') === 'remaja')) {
+        activeFilter = 'remaja';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-lfilter') === 'remaja')));
+      }
       render();
     } else {
       m.className = 'mesej salah';
@@ -419,7 +427,7 @@
       `<div class="plan-title-chips">${paidGames.map((g) => `<span class="plan-title-chip${g.id === 'taman-sekata' || g.id === 'robot-rumble-3d' ? ' is-new' : ''}">${esc(g.name)}</span>`).join('')}</div>` +
     `</div>` +
     `<div class="plan-meta-line is-bonus">🎁 Bonus percuma: <b>${bonusGames.map((g) => esc(g.name)).join(', ') || 'Street Venture'}</b> (terbuka automatik bersama lesen Boss Gerai) + 4 game percuma selamanya</div>` +
-    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Tidak termasuk <b>Ashes of the Veyr</b> (dijual berasingan RM14.90) &amp; game baharu selepas 13 Disember 2026.</div>`;
+    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Judul remaja (<a href="/remaja/"><b>Zon Remaja /remaja/</b></a>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.</div>`;
   $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture) (${DS.rm(P.price)}).`);
   $('waNo').textContent = DS.whatsappText;
 

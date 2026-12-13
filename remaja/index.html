@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zon Remaja (12–17 Thn) — Ashes of the Veyr · Sgield Studio (DUNIA S.A.I)</title>
+<meta name="description" content="Zon Remaja Sgield Studio (DUNIA S.A.I) untuk umur 12–17 tahun. Main Ashes of the Veyr — RPG taktikal grid deterministik dengan peribahasa Melayu KOMSAS, 15 pertempuran &amp; 3 sinematik. Dwibahasa BM &amp; EN, 100% offline, 0 iklan.">
+<link rel="canonical" href="https://dunia-sai.pages.dev/remaja/">
+<meta property="og:title" content="Ashes of the Veyr — Zon Remaja Sgield Studio (DUNIA S.A.I)">
+<meta property="og:description" content="RPG Taktikal Naratif &amp; Sastera Melayu untuk remaja 12–17 tahun. Cuba Prolog &amp; Bab 1 percuma (~67 minit), versi penuh RM14.90 sekali bayar (5 peranti, 100% offline).">
+<meta property="og:url" content="https://dunia-sai.pages.dev/remaja/">
+<meta property="og:image" content="https://dunia-sai.pages.dev/img/ashes-of-the-veyr.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1119">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+<script defer src="/shared/js/jejak.js"></script>
+<style>
+:root {
+  --bg: #0b0e15;
+  --bg-soft: #121724;
+  --card: #161c2b;
+  --card-2: #1c2436;
+  --line: rgba(226, 168, 75, 0.2);
+  --line-soft: rgba(255, 255, 255, 0.09);
+  --ink: #f1efe9;
+  --ink-soft: #b8bfce;
+  --muted: #8b95ab;
+  --gold: #e6ad4f;
+  --gold-bright: #f7c96e;
+  --gold-dark: #9c6a1f;
+  --ember: #d9534f;
+  --teal: #2dd4bf;
+  --ok: #34d399;
+  --duitnow: #e11d69;
+  --wa: #16a34a;
+  --font-serif: Georgia, "Times New Roman", Cambria, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(230, 173, 79, 0.13), transparent 65%),
+    radial-gradient(circle at 88% 24%, rgba(217, 83, 79, 0.09), transparent 40%),
+    var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.6 var(--font-sans);
+  min-height: 100vh;
+}
+a { color: var(--gold-bright); }
+.wrap { width: min(1080px, 100%); margin: 0 auto; padding-inline: clamp(16px, 3.2vw, 28px); }
+
+/* Header */
+.r-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 14, 21, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.r-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  flex-wrap: wrap;
+}
+.r-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.r-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #2b2114, #141925);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.r-brand-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold-bright);
+  line-height: 1.15;
+}
+.r-brand-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+.r-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lang-pill {
+  display: inline-flex;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  padding: 2px;
+}
+.lang-pill button {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: 700 12px var(--font-sans);
+  cursor: pointer;
+}
+.lang-pill button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #161108;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  font: 700 14.5px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s, background 0.14s, border-color 0.14s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-sm { min-height: 36px; padding: 7px 13px; font-size: 13px; border-radius: 9px; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), #d6932d);
+  color: #151007;
+  box-shadow: 0 8px 22px rgba(230, 173, 79, 0.24);
+}
+.btn-gold:hover { background: linear-gradient(135deg, #fbd78b, var(--gold)); }
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  border-color: var(--line-soft);
+}
+.btn-ghost:hover { border-color: var(--line); background: rgba(255, 255, 255, 0.09); }
+.btn-duitnow { background: var(--duitnow); color: #fff; }
+.btn-duitnow:hover { background: #be1255; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: #15803d; }
+
+/* Hero */
+.hero {
+  padding-block: clamp(28px, 4.5vw, 48px) 28px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(22px, 4vw, 42px);
+  align-items: center;
+}
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(230, 173, 79, 0.12);
+  border: 1px solid var(--line);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.08;
+  margin: 0 0 12px;
+  letter-spacing: 0.3px;
+  color: #fbf7ee;
+}
+.hero-lead {
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin: 0 0 18px;
+  max-width: 56ch;
+}
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip.is-live { border-color: rgba(52, 211, 153, 0.4); color: var(--ok); background: rgba(52, 211, 153, 0.08); }
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.hero-subnote {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero-art-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+.hero-art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 945 / 750;
+  object-fit: cover;
+}
+.art-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  background: linear-gradient(180deg, rgba(16, 20, 32, 0.94), #111622);
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+}
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.4px;
+  background: rgba(230, 173, 79, 0.16);
+  color: var(--gold-bright);
+  border: 1px solid var(--line);
+}
+.status-badge.unlocked {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--ok);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+/* Feature Grid */
+.sec { padding-block: 26px; }
+.sec-head { margin-bottom: 16px; }
+.sec-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 29px);
+  margin: 0 0 5px;
+  color: #faf5e8;
+}
+.sec-head p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .pillars { grid-template-columns: 1fr; } }
+.pillar {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 16px;
+}
+.pillar-ico { font-size: 22px; margin-bottom: 8px; display: block; }
+.pillar h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--gold-bright); }
+.pillar p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+/* Two-Column Buy & Activate Zone */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 860px) { .action-grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: clamp(18px, 2.8vw, 24px);
+}
+.panel.featured { border-color: var(--line); }
+.panel h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 6px 0 6px;
+  color: #faf5e8;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.price-big {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1;
+}
+.price-meta { font-size: 13px; color: var(--ink-soft); }
+
+.qr-box {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 14px 0;
+}
+@media (max-width: 520px) { .qr-box { flex-direction: column; text-align: center; } }
+.qr-img-wrap {
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+.qr-img-wrap img { display: block; width: 136px; height: 136px; object-fit: contain; }
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+@media (max-width: 520px) { .input-row { grid-template-columns: 1fr; } }
+.field, textarea.code-in {
+  width: 100%;
+  background: #0d111a;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 600 14px var(--font-sans);
+}
+textarea.code-in {
+  min-height: 86px;
+  font: 600 13.5px/1.45 var(--font-mono);
+  resize: vertical;
+}
+.field:focus, textarea.code-in:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(230, 173, 79, 0.18);
+}
+.pay-toggle {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.pay-toggle button {
+  flex: 1 1 160px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line-soft);
+  background: #0f1420;
+  color: var(--ink-soft);
+  font: 700 12.5px var(--font-sans);
+  cursor: pointer;
+}
+.pay-toggle button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(230, 173, 79, 0.14);
+  color: var(--gold-bright);
+}
+.wa-box {
+  background: #0d111a;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.msg-status {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 1.4em;
+}
+.msg-status.ok { color: var(--ok); }
+.msg-status.err { color: #fb7185; }
+
+.sep-note {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(230, 173, 79, 0.08);
+  border: 1px solid var(--line);
+  font-size: 12.8px;
+  color: var(--ink-soft);
+}
+
+/* Footer */
+.r-footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--line-soft);
+  padding-block: 24px 36px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.r-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.r-footer-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.r-footer-links a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+.r-footer-links a:hover { color: var(--gold-bright); }
+
+/* QR Zoom Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(5, 7, 12, 0.82);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.modal-bg[hidden] { display: none; }
+.modal-card {
+  position: relative;
+  width: min(390px, 100%);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+.modal-card img {
+  width: 260px;
+  max-width: 100%;
+  background: #fff;
+  padding: 10px;
+  border-radius: 14px;
+  margin: 12px auto;
+  display: block;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: #0e131e;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<header class="r-header">
+  <div class="wrap r-nav">
+    <a class="r-brand" href="/remaja/">
+      <span class="r-emblem" aria-hidden="true">⚔️</span>
+      <span>
+        <span class="r-brand-title">SGIELD STUDIO · ZON REMAJA</span>
+        <span class="r-brand-sub" data-i18n="brand.sub">Edisi Matang 12–17 Tahun · Ekosistem DUNIA S.A.I</span>
+      </span>
+    </a>
+    <div class="r-nav-actions">
+      <div class="lang-pill" role="group" aria-label="Pilih bahasa">
+        <button type="button" data-rlang="bm" aria-pressed="true">BM</button>
+        <button type="button" data-rlang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/" data-i18n="nav.kids">← Laman Cilik (4–12 Thn)</a>
+      <a class="btn btn-gold btn-sm" href="/app/ashes-of-the-veyr/" id="navPlayBtn" data-i18n="nav.play">▶ Main Demo</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">⚔️ EDISI FLAGSHIP REMAJA (12–17 TAHUN) · SLOT PK2 #14</span>
+      <h1>Ashes of the Veyr</h1>
+      <p class="hero-lead" data-i18n="hero.lead">RPG taktikal berasaskan grid deterministik dengan naratif sastera Melayu &amp; peribahasa KOMSAS. Pimpin empat utusan merentas Lembah Veyr yang runtuh dalam 15 pertempuran strategik, 3 sinematik penuh dan 3 kes risikan lapangan.</p>
+      <div class="meta-chips">
+        <span class="chip" data-i18n="chip.age">🎯 Umur 12–17 Tahun</span>
+        <span class="chip" data-i18n="chip.lang">🌐 Dwibahasa BM &amp; EN</span>
+        <span class="chip" data-i18n="chip.offline">✈️ 100% Offline (11 MB)</span>
+        <span class="chip is-live" data-i18n="chip.safe">🛡️ 0 Iklan · 0 Akaun</span>
+      </div>
+      <div class="hero-cta-row">
+        <a class="btn btn-gold" href="/app/ashes-of-the-veyr/" id="heroPlayBtn" data-i18n="cta.play">▶ Main Demo Percuma (Bab 0–1 · ~67 Min)</a>
+        <a class="btn btn-ghost" href="#beli" data-i18n="cta.buy">💳 Versi Penuh RM14.90</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="saveOfflineBtn" hidden>📥 Simpan Offline (11 MB)</button>
+      </div>
+      <p class="hero-subnote" data-i18n="hero.note">💡 Kemajuan Demo Bab 0–1 (3 pertempuran) disimpan automatik dan terus bersambung ke Bab 2–5 sebaik kod lesen diaktifkan.</p>
+    </div>
+
+    <div class="hero-art-card">
+      <img src="/img/ashes-of-the-veyr.jpg" alt="Paparan utama Ashes of the Veyr — Kaelen, Sera, Lyra dan Orin di Menara Loceng terbakar" width="945" height="750">
+      <div class="art-caption">
+        <span data-i18n="art.cap">Desktop, Tablet &amp; Telefon · Kawalan Sentuh 2-Ketik</span>
+        <span class="status-badge" id="licenceStatusBadge">DEMO PERCUMA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PILLARS -->
+  <section class="sec" aria-labelledby="pillarsHeading">
+    <div class="sec-head">
+      <h2 id="pillarsHeading" data-i18n="pillars.title">Direka Khusus Untuk Pemain Remaja &amp; Strategi Tulen</h2>
+      <p data-i18n="pillars.sub">Tiada elemen gacha, tiada iklan, tiada nasib rawak (RNG) tidak adil — setiap langkah boleh dihitung dan diundur semula untuk belajar daripada kesilapan.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pillar-ico" aria-hidden="true">♟️</span>
+        <h3 data-i18n="p1.t">15 Pertempuran Grid Taktikal</h3>
+        <p data-i18n="p1.d">Ramalan kerosakan matematik 100% tepat, bonus kepungan Sisi (1.25×) &amp; Belakang (1.40×), tolakan dinding/gaung serta Undur Giliran (Rewind).</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-ico" aria-hidden="true">📜</span>
+        <h3 data-i18n="p2.t">Peribahasa Melayu &amp; KOMSAS</h3>
+        <p data-i18n="p2.d">Glosari interaktif peribahasa Melayu dan rujukan sastera klasik yang dijalin secara semula jadi dalam dilema moral, dialog dan sinematik dwibahasa.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-ico" aria-hidden="true">🔍</span>
+        <h3 data-i18n="p3.t">3 Kes Risikan Lapangan</h3>
+        <p data-i18n="p3.d">Semak dokumen manifest, berat muatan dan bukti bercanggah untuk membongkar sabotaj Konklaf sebelum memasuki pertempuran bos.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-ico" aria-hidden="true">📱</span>
+        <h3 data-i18n="p4.t">100% Luar Talian &amp; Mesra Telefon</h3>
+        <p data-i18n="p4.d">Dioptimumkan kepada 11 MB (.webp + sinematik mampat) dengan susun atur responsif telefon &amp; pengesahan serangan 2-ketik.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BUY + ACTIVATE -->
+  <section class="sec action-grid">
+    <!-- LEFT: STANDALONE PURCHASE -->
+    <div class="panel featured" id="beli">
+      <span class="eyebrow" style="margin-bottom:6px" data-i18n="buy.pill">🇲🇾 BELIAN BERASINGAN · SEKALI BAYAR</span>
+      <h2 data-i18n="buy.title">Dapatkan Versi Penuh Ashes of the Veyr</h2>
+      <div class="price-row">
+        <span class="price-big">RM14.90</span>
+        <span class="price-meta" data-i18n="buy.meta">sekali bayar · 1 kod lesen untuk sehingga 5 peranti sekeluarga</span>
+      </div>
+      <p style="margin:0;color:var(--ink-soft);font-size:13.8px" data-i18n="buy.desc">Membuka kesemua 5 Bab (15 pertempuran penuh, 3 misi sampingan, 3 kes Risikan Lapangan, 3 sinematik &amp; epilog berbilang cabang). Tiada langganan bulanan.</p>
+
+      <div class="qr-box">
+        <div class="qr-img-wrap">
+          <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I / Sgield Studio" width="136" height="136">
+        </div>
+        <div>
+          <strong style="display:block;font-size:14.5px;color:#fff;margin-bottom:4px" data-i18n="qr.title">Langkah 1: Imbas DuitNow QR (RM14.90)</strong>
+          <p style="margin:0 0 10px;font-size:12.8px;color:var(--ink-soft)" data-i18n="qr.desc">Guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png" data-i18n="qr.save">📥 Simpan QR</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="openQrZoom" data-i18n="qr.zoom">🔍 Besarkan QR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-toggle" role="group" aria-label="Status bayaran">
+        <button type="button" data-rpay="sudah" aria-pressed="true" data-i18n="pay.done">✅ Sudah bayar QR (hantar resit)</button>
+        <button type="button" data-rpay="tanya" aria-pressed="false" data-i18n="pay.ask">💬 Tanya / sahkan dahulu</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" class="field" id="buyerName" placeholder="Nama anda (pilihan)" maxlength="40">
+        <input type="text" class="field" id="buyerPlatform" placeholder="Platform cth: Web / Telefon / itch.io (pilihan)" maxlength="40">
+      </div>
+
+      <div class="wa-box" id="waPreview"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-wa" id="waSendBtn" href="https://wa.me/601137865789" rel="noopener" style="flex:1 1 220px">💬 Hantar Resit WhatsApp (011-3786 5789) ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="copyWaBtn" data-i18n="wa.copy">📋 Salin Mesej</button>
+      </div>
+
+      <div class="sep-note" data-i18n="buy.sep">
+        ℹ️ <b>Nota Katalog:</b> <i>Ashes of the Veyr</i> (Slot <code>PK2 #14</code>) ialah judul khusus remaja dan <b>dijual berasingan daripada Pakej Laman Cilik RM50</b>. Kod lesen yang sama turut sah untuk versi web di sini dan versi <a href="https://sgield.itch.io/" target="_blank" rel="noopener">sgield.itch.io</a>.
+      </div>
+    </div>
+
+    <!-- RIGHT: 1-PASTE LICENCE ACTIVATOR -->
+    <div class="panel" id="lesen">
+      <span class="eyebrow" style="margin-bottom:6px" data-i18n="act.pill">🔑 PENGAKTIFAN 1-TAMPAL · ED25519 OFFLINE</span>
+      <h2 data-i18n="act.title">Sudah Ada Kod Lesen?</h2>
+      <p style="margin:0 0 12px;color:var(--ink-soft);font-size:13.8px" data-i18n="act.desc">Tampal kod lesen <code>PK2-...</code> (atau seluruh mesej WhatsApp daripada kami) di bawah untuk membuka versi penuh terus pada peranti ini — sah 100% luar talian.</p>
+
+      <label for="codeIn" style="display:block;font-size:12.5px;font-weight:700;color:var(--gold-bright);margin-bottom:6px" data-i18n="act.label">Kod Lesen PK2- (Slot #14)</label>
+      <textarea class="code-in" id="codeIn" placeholder="PK2-XXXXXX-XXXXXX-... atau tampal mesej WhatsApp penuh di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <button type="button" class="btn btn-gold" id="activateBtn" data-i18n="act.btn">🔓 Aktifkan Versi Penuh</button>
+        <a class="btn btn-ghost btn-sm" href="/app/ashes-of-the-veyr/" data-i18n="act.open">▶ Buka Game</a>
+      </div>
+
+      <div class="msg-status" id="actMsg" role="status" aria-live="polite"></div>
+
+      <div class="sep-note" style="margin-top:18px" data-i18n="act.tip">
+        💾 <b>Pindah Peranti &amp; Pemulihan:</b> Kemajuan simpanan anda boleh disandarkan sebagai fail <code>.json</code> luar talian di Ruang Ibu Bapa (<a href="/#ibu-bapa"><code>/#ibu-bapa</code></a>). Jika kod lesen hilang, WhatsApp <b>011-3786 5789</b> untuk pemulihan percuma.
+      </div>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)">
+        <strong style="display:block;font-size:14px;color:#fff;margin-bottom:5px" data-i18n="kids.title">👨‍👩‍👧‍👦 Mencari permainan untuk adik kecil (Umur 4–12 Thn)?</strong>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--ink-soft)" data-i18n="kids.desc">Terokai 17 permainan pendidikan Jawi DBP, ABC, Matematik, Pecahan, Sains KSSR, Koding &amp; Robotik di Laman Cilik DUNIA S.A.I.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-ghost btn-sm" href="/" data-i18n="kids.btn1">🚀 Ke Laman Cilik DUNIA S.A.I →</a>
+          <a class="btn btn-ghost btn-sm" href="/app/" data-i18n="kids.btn2">📱 Buka Pelancar Apps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="r-footer">
+  <div class="wrap r-footer-row">
+    <span>© 2026 Sgield Studio · Zon Remaja DUNIA S.A.I (Santai Asah Ilmu) · 0 Iklan · 0 Akaun · 100% Offline</span>
+    <div class="r-footer-links">
+      <a href="/">Laman Cilik</a>
+      <a href="/app/">Pelancar Apps</a>
+      <a href="/polisi/">Polisi Lesen</a>
+      <a href="/privasi/">Dasar Privasi</a>
+      <a href="https://wa.me/601137865789" rel="noopener">WhatsApp 011-3786 5789</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeQrZoom" aria-label="Tutup">×</button>
+    <span class="eyebrow" style="margin-bottom:4px">🇲🇾 DUITNOW QR RASMI</span>
+    <h3 id="qrModalTitle" style="font-family:var(--font-serif);margin:6px 0 2px;font-size:20px">Ashes of the Veyr · RM14.90</h3>
+    <p style="margin:0;font-size:12.5px;color:var(--ink-soft)">Imbas guna mana-mana aplikasi bank / e-dompet Malaysia</p>
+    <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow bersaiz besar untuk Ashes of the Veyr RM14.90">
+    <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png">📥 Simpan QR ke Galeri</a>
+  </div>
+</div>
+
+<script src="/shared/js/config.js?v=29"></script>
+<script src="/shared/js/lesen-lib.js?v=29"></script>
+<script src="/shared/js/lesen.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const GAME_ID = 'ashes-of-the-veyr';
+  const LANG_KEY = 'ashes_veyr_lang';
+
+  const COPY = {
+    bm: {
+      'brand.sub': 'Edisi Matang 12–17 Tahun · Ekosistem DUNIA S.A.I',
+      'nav.kids': '← Laman Cilik (4–12 Thn)',
+      'nav.play': '▶ Main Demo',
+      'hero.eyebrow': '⚔️ EDISI FLAGSHIP REMAJA (12–17 TAHUN) · SLOT PK2 #14',
+      'hero.lead': 'RPG taktikal berasaskan grid deterministik dengan naratif sastera Melayu & peribahasa KOMSAS. Pimpin empat utusan merentas Lembah Veyr yang runtuh dalam 15 pertempuran strategik, 3 sinematik penuh dan 3 kes risikan lapangan.',
+      'chip.age': '🎯 Umur 12–17 Tahun',
+      'chip.lang': '🌐 Dwibahasa BM & EN',
+      'chip.offline': '✈️ 100% Offline (11 MB)',
+      'chip.safe': '🛡️ 0 Iklan · 0 Akaun',
+      'cta.play': '▶ Main Demo Percuma (Bab 0–1 · ~67 Min)',
+      'cta.playFull': '▶ Main Versi Penuh Sekarang',
+      'cta.buy': '💳 Versi Penuh RM14.90',
+      'hero.note': '💡 Kemajuan Demo Bab 0–1 (3 pertempuran) disimpan automatik dan terus bersambung ke Bab 2–5 sebaik kod lesen diaktifkan.',
+      'art.cap': 'Desktop, Tablet & Telefon · Kawalan Sentuh 2-Ketik',
+      'pillars.title': 'Direka Khusus Untuk Pemain Remaja & Strategi Tulen',
+      'pillars.sub': 'Tiada elemen gacha, tiada iklan, tiada nasib rawak (RNG) tidak adil — setiap langkah boleh dihitung dan diundur semula untuk belajar daripada kesilapan.',
+      'p1.t': '15 Pertempuran Grid Taktikal',
+      'p1.d': 'Ramalan kerosakan matematik 100% tepat, bonus kepungan Sisi (1.25×) & Belakang (1.40×), tolakan dinding/gaung serta Undur Giliran (Rewind).',
+      'p2.t': 'Peribahasa Melayu & KOMSAS',
+      'p2.d': 'Glosari interaktif peribahasa Melayu dan rujukan sastera klasik yang dijalin secara semula jadi dalam dilema moral, dialog dan sinematik dwibahasa.',
+      'p3.t': '3 Kes Risikan Lapangan',
+      'p3.d': 'Semak dokumen manifest, berat muatan dan bukti bercanggah untuk membongkar sabotaj Konklaf sebelum memasuki pertempuran bos.',
+      'p4.t': '100% Luar Talian & Mesra Telefon',
+      'p4.d': 'Dioptimumkan kepada 11 MB (.webp + sinematik mampat) dengan susun atur responsif telefon & pengesahan serangan 2-ketik.',
+      'buy.pill': '🇲🇾 BELIAN BERASINGAN · SEKALI BAYAR',
+      'buy.title': 'Dapatkan Versi Penuh Ashes of the Veyr',
+      'buy.meta': 'sekali bayar · 1 kod lesen untuk sehingga 5 peranti sekeluarga',
+      'buy.desc': 'Membuka kesemua 5 Bab (15 pertempuran penuh, 3 misi sampingan, 3 kes Risikan Lapangan, 3 sinematik & epilog berbilang cabang). Tiada langganan bulanan.',
+      'qr.title': 'Langkah 1: Imbas DuitNow QR (RM14.90)',
+      'qr.desc': 'Guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.',
+      'qr.save': '📥 Simpan QR',
+      'qr.zoom': '🔍 Besarkan QR',
+      'pay.done': '✅ Sudah bayar QR (hantar resit)',
+      'pay.ask': '💬 Tanya / sahkan dahulu',
+      'wa.copy': '📋 Salin Mesej',
+      'act.pill': '🔑 PENGAKTIFAN 1-TAMPAL · ED25519 OFFLINE',
+      'act.title': 'Sudah Ada Kod Lesen?',
+      'act.desc': 'Tampal kod lesen PK2-... (atau seluruh mesej WhatsApp daripada kami) di bawah untuk membuka versi penuh terus pada peranti ini — sah 100% luar talian.',
+      'act.label': 'Kod Lesen PK2- (Slot #14)',
+      'act.btn': '🔓 Aktifkan Versi Penuh',
+      'act.open': '▶ Buka Game',
+      'kids.title': '👨‍👩‍👧‍👦 Mencari permainan untuk adik kecil (Umur 4–12 Thn)?',
+      'kids.desc': 'Terokai 17 permainan pendidikan Jawi DBP, ABC, Matematik, Pecahan, Sains KSSR, Koding & Robotik di Laman Cilik DUNIA S.A.I.',
+      'kids.btn1': '🚀 Ke Laman Cilik DUNIA S.A.I →',
+      'kids.btn2': '📱 Buka Pelancar Apps'
+    },
+    en: {
+      'brand.sub': 'Mature Edition Ages 12–17 · DUNIA S.A.I Ecosystem',
+      'nav.kids': '← Kids Portal (Ages 4–12)',
+      'nav.play': '▶ Play Demo',
+      'hero.eyebrow': '⚔️ TEEN FLAGSHIP EDITION (AGES 12–17) · PK2 SLOT #14',
+      'hero.lead': 'A deterministic grid-based narrative tactical RPG woven with Malay KOMSAS literary proverbs. Lead four couriers across the shattered Veyr Valley through 15 tactical battles, 3 cinematics, and 3 field deduction cases.',
+      'chip.age': '🎯 Ages 12–17',
+      'chip.lang': '🌐 Bilingual BM & EN',
+      'chip.offline': '✈️ 100% Offline (11 MB)',
+      'chip.safe': '🛡️ 0 Ads · 0 Accounts',
+      'cta.play': '▶ Play Free Demo (Ch. 0–1 · ~67 Min)',
+      'cta.playFull': '▶ Play Full Version Now',
+      'cta.buy': '💳 Full Version RM14.90',
+      'hero.note': '💡 Your free Prologue & Chapter 1 demo save (3 battles) transfers seamlessly into Chapters 2–5 once activated.',
+      'art.cap': 'Desktop, Tablet & Mobile · 2-Tap Touch Strike Confirmation',
+      'pillars.title': 'Built for Teen Tacticians & Fair Strategy',
+      'pillars.sub': 'Zero gacha, zero ads, zero unfair RNG — every hit is deterministically calculated, with free turn rewind to learn from tactical mistakes.',
+      'p1.t': '15 Deterministic Grid Battles',
+      'p1.d': 'Exact math damage preview, Flank (1.25×) & Rear (1.40× + 50% Guard Pierce) bonuses, wall/chasm knockback, and turn Rewind.',
+      'p2.t': 'Malay Proverbs & KOMSAS Lore',
+      'p2.d': 'Interactive proverb glossary and classical literary ethics woven naturally into moral dilemmas, dialogue, and bilingual subtitles.',
+      'p3.t': '3 Field Deduction Cases',
+      'p3.d': 'Cross-examine manifests, wagon loads, and forged seals to uncover Conclave sabotage before facing chapter bosses.',
+      'p4.t': '100% Offline & Mobile-Ready',
+      'p4.d': 'Optimized to 11 MB (.webp artwork + compressed cinematics) with responsive mobile layout and 2-tap touch confirmation.',
+      'buy.pill': '🇲🇾 STANDALONE EDITION · ONE-TIME PAYMENT',
+      'buy.title': 'Unlock Full Version of Ashes of the Veyr',
+      'buy.meta': 'one-time · 1 family code for up to 5 devices',
+      'buy.desc': 'Unlocks all 5 Chapters (15 full battles, 3 side vaults, 3 Field Dispatch cases, 3 cinematics & branching epilogues). No subscriptions.',
+      'qr.title': 'Step 1: Scan DuitNow QR (RM14.90)',
+      'qr.desc': 'Use MAE, CIMB OCTO, TNG eWallet, Bank Islam, or any Malaysian bank app.',
+      'qr.save': '📥 Save QR',
+      'qr.zoom': '🔍 Enlarge QR',
+      'pay.done': '✅ Already paid via QR (send receipt)',
+      'pay.ask': '💬 Ask / confirm first',
+      'wa.copy': '📋 Copy Message',
+      'act.pill': '🔑 1-PASTE ACTIVATION · OFFLINE ED25519',
+      'act.title': 'Already Have a Licence Code?',
+      'act.desc': 'Paste your PK2-... licence code (or the entire WhatsApp message from us) below to unlock the full version on this device — verified 100% offline.',
+      'act.label': 'PK2- Licence Code (Slot #14)',
+      'act.btn': '🔓 Activate Full Version',
+      'act.open': '▶ Launch Game',
+      'kids.title': '👨‍👩‍👧‍👦 Looking for learning games for younger kids (Ages 4–12)?',
+      'kids.desc': 'Explore 17 Malaysian educational games covering DBP Jawi, ABC Phonics, KSSR Maths, Fractions, Science, Python Coding & Robotics at DUNIA S.A.I.',
+      'kids.btn1': '🚀 Visit DUNIA S.A.I Kids Portal →',
+      'kids.btn2': '📱 Open App Launcher'
+    }
+  };
+
+  let lang = 'bm';
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'en' || saved === 'bm') lang = saved;
+  } catch (_) {}
+  let payStatus = 'sudah';
+
+  function gameObj() {
+    return window.DS ? window.DS.game(GAME_ID) : null;
+  }
+  function isUnlocked() {
+    const g = gameObj();
+    return !!(g && window.DSLesen && window.DSLesen.isFull(g));
+  }
+
+  function renderLang() {
+    const dict = COPY[lang] || COPY.bm;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ms';
+    document.querySelectorAll('[data-rlang]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-rlang') === lang));
+    });
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const full = isUnlocked();
+    const badge = $('licenceStatusBadge');
+    if (badge) {
+      badge.className = 'status-badge' + (full ? ' unlocked' : '');
+      badge.textContent = full
+        ? (lang === 'en' ? '✓ FULL VERSION ACTIVE' : '✓ VERSI PENUH AKTIF')
+        : (lang === 'en' ? 'FREE DEMO (CH. 0–1)' : 'DEMO PERCUMA (BAB 0–1)');
+    }
+    const heroPlay = $('heroPlayBtn');
+    const navPlay = $('navPlayBtn');
+    if (heroPlay) heroPlay.textContent = full ? dict['cta.playFull'] : dict['cta.play'];
+    if (navPlay) navPlay.textContent = full ? (lang === 'en' ? '▶ Play Full' : '▶ Main Penuh') : dict['nav.play'];
+    updateWa();
+  }
+
+  function updateWa() {
+    const name = ($('buyerName').value || '').trim();
+    const plat = ($('buyerPlatform').value || '').trim();
+    let msg = lang === 'en'
+      ? `Hi Sgield Studio / DUNIA S.A.I,${name ? ' I am ' + name + '.' : ''}\n\n` +
+        (payStatus === 'sudah'
+          ? 'I have paid RM14.90 via DuitNow QR for:\n• Ashes of the Veyr — Full Version (PK2 Slot #14, up to 5 devices)\n\nI will attach my payment receipt here to receive the licence code.'
+          : 'I am interested in:\n• Ashes of the Veyr — Full Version (RM14.90, PK2 Slot #14)\n\nCould you confirm before I pay via DuitNow QR?')
+      : `Salam Sgield Studio / DUNIA S.A.I,${name ? ' saya ' + name + '.' : ''}\n\n` +
+        (payStatus === 'sudah'
+          ? 'Saya telah membuat bayaran RM14.90 melalui DuitNow QR untuk:\n• Ashes of the Veyr — Versi Penuh (Zon Remaja, Slot PK2 #14 · sehingga 5 peranti)\n\nSaya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen.'
+          : 'Saya berminat dengan:\n• Ashes of the Veyr — Versi Penuh (RM14.90, Zon Remaja Slot PK2 #14)\n\nBoleh bantu sahkan sedikit sebelum saya buat bayaran melalui DuitNow QR?');
+    if (plat) msg += `\n• ${lang === 'en' ? 'Platform' : 'Platform'}: ${plat}`;
+    msg += lang === 'en' ? '\n\nThank you!' : '\n\nTerima kasih!';
+
+    $('waPreview').textContent = msg;
+    $('waSendBtn').href = window.DS ? window.DS.waLink(msg) : ('https://wa.me/601137865789?text=' + encodeURIComponent(msg));
+    $('waSendBtn').textContent = payStatus === 'sudah'
+      ? (lang === 'en' ? '💬 Send Receipt & Get Licence (RM14.90) ↗' : '💬 Hantar Resit & Ambil Kod Lesen (RM14.90) ↗')
+      : (lang === 'en' ? '💬 Ask About RM14.90 on WhatsApp ↗' : '💬 Tanya Tentang RM14.90 di WhatsApp ↗');
+  }
+
+  function runActivate(raw) {
+    const out = $('actMsg');
+    const txt = String(raw || '').trim();
+    if (!txt) {
+      out.className = 'msg-status err';
+      out.textContent = lang === 'en' ? 'Please paste a PK2 licence code first.' : 'Sila tampal kod lesen PK2 dahulu.';
+      return;
+    }
+    const g = gameObj();
+    if (!g || !window.DSLesen) return;
+    const r = window.DSLesen.activate(txt);
+    const hasVeyr = r.unlocked.some((x) => x.id === GAME_ID) || r.already.some((x) => x.id === GAME_ID);
+    if (hasVeyr) {
+      out.className = 'msg-status ok';
+      out.textContent = lang === 'en'
+        ? '🎉 Success! Ashes of the Veyr Full Version is unlocked on this device. Your demo save continues directly into Chapters 2–5!'
+        : '🎉 Berjaya! Versi penuh Ashes of the Veyr kini aktif pada peranti ini. Simpanan demo anda terus bersambung ke Bab 2–5!';
+      $('codeIn').value = '';
+      renderLang();
+    } else if (r.unlocked.length || r.already.length) {
+      out.className = 'msg-status err';
+      out.textContent = lang === 'en'
+        ? 'This code is valid for Laman Cilik games, but does not include Ashes of the Veyr (Slot #14 is sold separately).'
+        : 'Kod ini sah untuk game Laman Cilik, tetapi tidak merangkumi Ashes of the Veyr (Slot #14 dijual berasingan).';
+    } else {
+      out.className = 'msg-status err';
+      out.textContent = lang === 'en'
+        ? 'Invalid or unrecognized licence code. Please double-check or paste the full WhatsApp message.'
+        : 'Kod lesen tidak sah atau tidak dikenali. Semak semula atau tampal seluruh mesej WhatsApp.';
+    }
+  }
+
+  document.querySelectorAll('[data-rlang]').forEach((b) => {
+    b.addEventListener('click', () => {
+      lang = b.getAttribute('data-rlang') === 'en' ? 'en' : 'bm';
+      try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+      renderLang();
+    });
+  });
+
+  document.querySelectorAll('[data-rpay]').forEach((b) => {
+    b.addEventListener('click', () => {
+      payStatus = b.getAttribute('data-rpay') || 'sudah';
+      document.querySelectorAll('[data-rpay]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      updateWa();
+    });
+  });
+  $('buyerName').addEventListener('input', updateWa);
+  $('buyerPlatform').addEventListener('input', updateWa);
+
+  $('copyWaBtn').addEventListener('click', () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText($('waPreview').textContent || '').then(() => {
+        $('copyWaBtn').textContent = lang === 'en' ? '✓ Copied!' : '✓ Disalin!';
+        setTimeout(() => { $('copyWaBtn').textContent = (COPY[lang] || COPY.bm)['wa.copy']; }, 1600);
+      }).catch(() => {});
+    }
+  });
+
+  $('activateBtn').addEventListener('click', () => runActivate($('codeIn').value));
+
+  $('openQrZoom').addEventListener('click', () => { $('qrModal').hidden = false; });
+  $('closeQrZoom').addEventListener('click', () => { $('qrModal').hidden = true; });
+  $('qrModal').addEventListener('click', (e) => { if (e.target === $('qrModal')) $('qrModal').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('qrModal').hidden = true; });
+
+  // Support 1-click ?lesen=PK2-... link directly on /remaja/
+  const urlCode = new URLSearchParams(location.search).get('lesen');
+  if (urlCode) {
+    $('codeIn').value = urlCode;
+    runActivate(urlCode);
+    history.replaceState(null, '', location.pathname + '#lesen');
+    $('lesen').scrollIntoView();
+  }
+
+  // Register SW & offer 1-click offline save for Ashes of the Veyr (11 MB)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    const offBtn = $('saveOfflineBtn');
+    if (offBtn) {
+      offBtn.hidden = false;
+      offBtn.addEventListener('click', async () => {
+        const reg = await navigator.serviceWorker.ready;
+        offBtn.disabled = true;
+        offBtn.textContent = lang === 'en' ? '📥 Saving offline...' : '📥 Menyimpan offline...';
+        (navigator.serviceWorker.controller || reg.active).postMessage({ type: 'ds-save', id: GAME_ID });
+      });
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        const d = e.data || {};
+        if (d.type !== 'ds-save' || d.id !== GAME_ID) return;
+        if (d.final) {
+          offBtn.disabled = !d.failed;
+          offBtn.textContent = d.failed
+            ? (lang === 'en' ? '⚠️ Retry offline save' : '⚠️ Cuba simpan lagi')
+            : (lang === 'en' ? '✓ Saved Offline (11 MB)' : '✓ Sedia Offline (11 MB)');
+        } else {
+          offBtn.textContent = `📥 ${Math.floor((100 * d.done) / d.total)}%`;
+        }
+      });
+    }
+  }
+
+  renderLang();
+})();
+</script>
+</body>
+</html>

@@ -14,9 +14,11 @@
 /boss-gerai/*        /app/boss-gerai/:splat        301
 /ember-code/*        /app/ember-code/:splat        301
 /wonder-island/*     /app/wonder-island/:splat     301
+/ashes-of-the-veyr/* /app/ashes-of-the-veyr/:splat 301
 
 # Short links for sharing
 /main               /app/            302
 /lesen              /app/#lesen      302
 /beli               /#pakej          302
 /sokong             /#pakej          302
+/studio             /remaja/         302
