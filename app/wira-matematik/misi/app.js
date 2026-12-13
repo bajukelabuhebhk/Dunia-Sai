@@ -2,8 +2,8 @@
 (()=>{'use strict';
 const STORAGE='wm_parent_quest_v1', BANK=Array.isArray(window.WM_QUESTIONS)?window.WM_QUESTIONS:[];
 /* Dunia Sai: bank Tahun 1-2 percuma, Tahun 3-6 ikut lesen penuh Wira Matematik (wm_licence) */
-const FREE_YEARS=[1,2],FULL=(()=>{try{return window.DSLesen.isFull(window.DS.GAMES.find(g=>g.id==='wira-matematik'))}catch(e){return false}})(),yOpen=y=>FULL||FREE_YEARS.includes(Number(y)),WA='601137865789';
-function lockNote(){return FULL?'':`<div class="alert lock-note">🔒 ${tr('Versi percubaan: soalan Tahun 1 dan 2 dibuka. Tahun 3 hingga 6 dibuka bersama lesen penuh Wira Matematik (RM15).','Trial: Year 1 and 2 questions are open. Years 3 to 6 open with the full Wira Matematik licence (RM15).')} <a href="../">${tr('Masukkan kod dalam game','Enter code in the game')}</a> · <a href="https://wa.me/${WA}?text=${encodeURIComponent('Saya nak beli lesen penuh Wira Matematik (RM15)')}" target="_blank" rel="noopener">WhatsApp</a></div>`}
+const FREE_YEARS=[1,2],FULL=(()=>{try{return window.DSLesen.isFull(window.DS.GAMES.find(g=>g.id==='wira-matematik'))}catch(e){return false}})(),yOpen=y=>FULL||FREE_YEARS.includes(Number(y));
+function lockNote(){return FULL?'':`<div class="alert lock-note">🔒 ${tr('Versi percubaan: soalan Tahun 1 dan 2 dibuka. Tahun 3 hingga 6 dibuka bersama lesen penuh Wira Matematik (dapatkan kod lesen di laman web rasmi DUNIA S.A.I).','Trial: Year 1 and 2 questions are open. Years 3 to 6 open with the full Wira Matematik licence (get a code on the official DUNIA S.A.I website).')} <a href="../">${tr('Masukkan kod dalam game','Enter code in the game')}</a></div>`}
 /* Dunia Sai: setiap misi ialah pertarungan raksasa di arena (raksasa.js) */
 const R=window.WMRaksasa,aName=a=>lang()==='en'?a.en:a.bm;
 function beasts(){if(!db.beasts||typeof db.beasts!=='object'||Array.isArray(db.beasts))db.beasts={};const k=db.activeProfile||'_';return db.beasts[k]||(db.beasts[k]={})}

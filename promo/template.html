@@ -12,10 +12,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=24">
+<link rel="stylesheet" href="/styles.css?v=27">
 <style>
-  .promo-thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 14px; }
-  .promo-thumb-grid img { border-radius: 10px; aspect-ratio: 945 / 750; object-fit: cover; border: 2px solid #e2e8f0; }
+  .promo-thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 9px; margin-top: 12px; }
+  .promo-thumb-card { margin: 0; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 5px; text-align: center; }
+  .promo-thumb-card img { border-radius: 8px; aspect-ratio: 945 / 750; object-fit: cover; width: 100%; display: block; }
+  .promo-thumb-card figcaption { margin-top: 5px; font-size: 11px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+  .promo-bonus-card { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; font-size: 12.5px; }
+  .promo-bonus-card img { width: 58px; height: 46px; object-fit: cover; border-radius: 8px; flex: none; border: 1.5px solid #6ee7b7; }
+  .promo-note-card { margin-top: 8px; padding: 9px 11px; border-radius: 12px; background: #fffbeb; border: 1.5px solid #f59e0b; color: #92400e; font-size: 12.5px; font-weight: 700; }
   .masa { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
   .masa .unit { display: grid; place-items: center; min-width: 72px; padding: 10px 8px; border-radius: 14px; background: rgba(23, 37, 84, 0.72); color: #ffffff; border: 2px solid #38bdf8; }
   .masa .unit b { font-size: 1.65rem; line-height: 1; font-family: var(--font-display); }
@@ -62,7 +67,7 @@
   </div>
 </nav>
 
-<script src="/shared/js/config.js?v=24"></script>
+<script src="/shared/js/config.js?v=27"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script>
 (() => {
@@ -92,18 +97,24 @@
   }
 
   const games = DS.GAMES.filter((g) => (promo.games || []).includes(g.id));
+  const bonusGames = DS.GAMES.filter((g) => (promo.bonusGames || []).includes(g.id));
   const belum = now < mula(promo);
   const tamat = now > akhir(promo);
   document.title = `${promo.title} · DUNIA S.A.I (Santai Asah Ilmu)`;
-  const waHref = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya telah membuat bayaran RM${promo.price} melalui DuitNow QR untuk ${promo.title} (5 peranti sekeluarga). Saya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen. Terima kasih!`);
+  const waHref = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya telah membuat bayaran RM${promo.price} melalui DuitNow QR untuk ${promo.title} (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture, 5 peranti sekeluarga). Saya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen. Terima kasih!`);
 
   isi.innerHTML = `<div class="order-hub">
     <div class="order-card">
-      <span class="parent-pill">🎁 KATALOG SEMASA 12 DISEMBER 2026 · CUMA RM10 / PERANTI</span>
+      <span class="parent-pill">🎁 KATALOG SEMASA 13 DISEMBER 2026 · CUMA RM10 / PERANTI</span>
       <h1 style="font-size:clamp(24px,3.6vw,36px);line-height:1.16;margin:8px 0 10px">${esc(promo.title)} — RM${promo.price}</h1>
       <p style="color:var(--ink-soft);margin:0 0 14px">${esc(promo.lead)}</p>
       <ul style="margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-weight:700;font-size:14px">${(promo.points || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="promo-thumb-grid">${games.map((g) => `<img src="${g.img}" alt="${esc(g.name)}" loading="lazy">`).join('')}</div>
+      <div style="margin-top:12px">
+        <strong style="font-size:13px;color:var(--teal-dark)">✅ ${games.length} Game Berbayar Termasuk dalam Pakej RM${promo.price}:</strong>
+        <div class="promo-thumb-grid">${games.map((g) => `<figure class="promo-thumb-card"><img src="${g.img}" alt="${esc(g.name)}" loading="lazy"><figcaption>${esc(g.name)}</figcaption></figure>`).join('')}</div>
+        ${bonusGames.map((g) => `<div class="promo-bonus-card"><img src="${g.img}" alt="${esc(g.name)}" loading="lazy"><div>🎁 <b>Bonus percuma: ${esc(g.name)}</b> — turut terbuka automatik bersama lesen Boss Gerai dalam pakej RM${promo.price}.</div></div>`).join('')}
+        <div class="promo-note-card">⚠️ <b>Peringatan:</b> Bilik berbilang pemain (Room) <i>Robot Rumble 3D</i> hanyalah percuma untuk sementara waktu sahaja.</div>
+      </div>
       <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px">
         <a class="btn btn-play-3d" href="/app/">▶ Cuba Demo Percuma</a>
         <a class="btn btn-outline" href="/#ibu-bapa">Lihat Semua Pakej &amp; Soalan</a>

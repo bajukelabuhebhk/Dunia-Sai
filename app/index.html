@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pelancar Apps — 16 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
-<meta name="description" content="Semua 16 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
+<title>Pelancar Apps — 17 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
+<meta name="description" content="Semua 17 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=24">
+<link rel="stylesheet" href="/styles.css?v=27">
 <style>
   .launcher-panel {
     background: rgba(255, 255, 255, 0.96);
@@ -179,14 +179,14 @@
 
   <!-- Quick Filter Pills -->
   <div class="l-filter-row" role="group" aria-label="Tapis pelancar">
-    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (16)</button>
+    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Semua (17)</button>
     <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
     <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma (4)</button>
     <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
     <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Matematik, Sains &amp; STEM</button>
   </div>
 
-  <!-- 16 Real Game Cartridges -->
+  <!-- 17 Real Game Cartridges -->
   <div class="game-grid" id="senarai"></div>
 
   <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Private Feedback -->
@@ -207,9 +207,10 @@
     <div class="order-card" id="beli" style="display:flex;flex-direction:column;gap:12px">
       <div>
         <span class="parent-pill">🎁 PAKEJ KELUARGA · 5 PERANTI</span>
-        <h2 style="font-size:21px;margin:6px 0 4px" id="pakejNama">Pakej Semua 10 Game</h2>
+        <h2 style="font-size:21px;margin:6px 0 4px" id="pakejNama">Pakej Semua 12 Game</h2>
         <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--duitnow)" id="pakejHarga">RM50</div>
-        <p id="pakejNota" style="margin:4px 0 10px;color:var(--ink-soft);font-size:13px"></p>
+        <p id="pakejNota" style="margin:4px 0 6px;color:var(--ink-soft);font-size:13px"></p>
+        <div class="plan-breakdown" id="pakejButiran" style="margin:6px 0 12px"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <a class="btn btn-duitnow btn-sm" href="/#ibu-bapa">🇲🇾 Bayar via QR DuitNow</a>
           <a class="btn btn-wa btn-sm" id="pakejWa" target="_blank" rel="noopener">💬 WhatsApp <span id="waNo">011-3786 5789</span> ↗</a>
@@ -234,7 +235,7 @@
   </div>
 </nav>
 
-<script src="/shared/js/config.js?v=24"></script>
+<script src="/shared/js/config.js?v=27"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script src="/shared/js/anak.js"></script>
 <script src="/shared/js/lesen-lib.js"></script>
@@ -251,7 +252,8 @@
     'kenal-jawi': 'gold', 'kenal-abc': 'pink', 'wira-matematik': 'blue', 'hikayat-sungai': 'teal',
     'wonder-island': 'pink', 'kembara-malaysia': 'orange', 'boss-gerai': 'orange', 'street-venture': 'orange',
     'ember-code': 'purple', 'nakhoda-jawi': 'gold', 'robot-rumble': 'purple', 'robot-rumble-3d': 'blue',
-    'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal', 'skuad-penjaga-sungai': 'blue'
+    'taman-sekata': 'gold', 'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal',
+    'skuad-penjaga-sungai': 'blue'
   };
 
   let list = null;
@@ -310,6 +312,7 @@
           ${off}
         </div>
         <div class="card-trial-txt">${statusTxt}</div>
+        ${g.notice ? `<div class="card-room-notice">${esc(g.notice)}</div>` : ''}
         <div class="card-actions"><a class="btn btn-play-3d" href="${g.path}">${unlocked ? '▶ MAIN!' : '▶ MAIN DEMO!'}</a></div>
       </article>`;
     }).join('');
@@ -407,8 +410,17 @@
   const P = DS.PAKEJ;
   $('pakejNama').textContent = P.name;
   $('pakejHarga').innerHTML = `${DS.rm(P.price)} <s style="font-size:15px;color:var(--muted)">${DS.rm(DS.pakejWorth(P))}</s>`;
-  $('pakejNota').textContent = P.note;
-  $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (${DS.rm(P.price)}).`);
+  $('pakejNota').textContent = '1 kod lesen keluarga (5 peranti) sekali bayar — buka kesemua 12 game berbayar (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata) + bonus Street Venture (+ 4 game percuma selamanya).';
+  const paidGames = DS.pakejGames(P);
+  const bonusGames = DS.pakejBonusGames ? DS.pakejBonusGames(P) : [];
+  $('pakejButiran').innerHTML =
+    `<div class="plan-breakdown-row">` +
+      `<span class="plan-breakdown-label">✅ Termasuk kesemua ${paidGames.length} game berbayar:</span>` +
+      `<div class="plan-title-chips">${paidGames.map((g) => `<span class="plan-title-chip${g.id === 'taman-sekata' || g.id === 'robot-rumble-3d' ? ' is-new' : ''}">${esc(g.name)}</span>`).join('')}</div>` +
+    `</div>` +
+    `<div class="plan-meta-line is-bonus">🎁 Bonus percuma: <b>${bonusGames.map((g) => esc(g.name)).join(', ') || 'Street Venture'}</b> (terbuka automatik bersama lesen Boss Gerai) + 4 game percuma selamanya</div>` +
+    `<div class="plan-meta-line is-note">⚠️ Peringatan: Bilik berbilang pemain (Room) <b>Robot Rumble 3D</b> hanyalah percuma untuk sementara waktu sahaja. Tidak termasuk game baharu selepas 13 Disember 2026.</div>`;
+  $('pakejWa').href = DS.waLink(`Salam DUNIA S.A.I (Santai Asah Ilmu), saya ingin dapatkan ${P.name} (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture) (${DS.rm(P.price)}).`);
   $('waNo').textContent = DS.whatsappText;
 
   /* ---------- Offline PWA Cache (sw.js + files.json) ---------- */

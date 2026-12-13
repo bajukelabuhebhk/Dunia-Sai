@@ -947,8 +947,7 @@ function unlockScreen(){leave();page='unlock';hud();
  <div class="playarea" style="gap:9px"><p class="tiny" style="font-size:14px">Paste the licence you received (it starts with WD1-, or PK1- for the All Games Bundle).<br>Tampal lesen yang anda terima (bermula dengan WD1-, atau PK1- untuk Pakej Semua Game).</p>
  <textarea class="lic" id="lic" placeholder="WD1-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Licence"></textarea>
  <button type="button" class="btn" id="go">Activate</button><div class="licmsg" id="licmsg"></div>
- <div class="buybox"><span class="price">Only ${SHOP.price}</span><span>No licence yet? WhatsApp us. Pay by DuitNow or bank transfer and we will send your family licence.</span>
- <a class="btn wa" href="https://wa.me/${SHOP.wa}?text=${encodeURIComponent(SHOP.msg)}" target="_blank" rel="noopener">WhatsApp to buy</a></div></div>`);
+ <div class="buybox"><span>No licence yet? Purchases are only made on the official <b>DUNIA S.A.I</b> website (dunia-sai.pages.dev).<br>Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev).</span></div></div>`);
  msg('For parents 👨‍👩‍👧');action(button('🏠 Home',home,'btn alt'));
  const inp=$('lic'),out=$('licmsg');
  const tryIt=()=>{let r=checkLicence(inp.value);

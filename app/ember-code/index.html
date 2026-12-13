@@ -516,15 +516,15 @@ let licStep='intro';
 function licRender(){const info=$('licInfo'),st=$('licStage'),act=$('licAct');st.replaceChildren();$('licMsg').textContent='';act.style.display='';act.dataset.armed='';
  if(LIC.full){info.textContent='✅ Lesen penuh disahkan. Semua 15 peta terbuka.';const p=document.createElement('p');p.className='note';p.textContent='ID: '+LIC.info.id+' · '+LIC.info.name;st.appendChild(p);
   if(LIC.from===LIC.STORE){act.textContent='Padam lesen';licStep='remove'}else act.style.display='none';return}
- if(licStep==='intro'){info.textContent='Bab 1 (peta 1 hingga 3) percuma. Lesen penuh membuka peta 4 hingga 15. '+LIC.NOTE+' Pembelian dan pemasangan lesen untuk ibu bapa sahaja.';
+ if(licStep==='intro'){info.textContent='Bab 1 (peta 1 hingga 3) percuma. Lesen penuh membuka peta 4 hingga 15. Pemasangan lesen untuk ibu bapa sahaja.';
   const g=document.createElement('button');g.className='gate';g.innerHTML='<i></i><span>✋ Ibu bapa: tahan 3 saat</span>';st.appendChild(g);let down=false,t0=0,raf=0;
   const cancel=()=>{down=false;cancelAnimationFrame(raf);g.querySelector('i').style.width='0%'};
   const loop=now=>{if(!down)return;const p=Math.min(1,(now-t0)/3000);g.querySelector('i').style.width=p*100+'%';if(p>=1){cancel();licStep='form';licRender();return}raf=requestAnimationFrame(loop)};
   g.addEventListener('pointerdown',e=>{e.preventDefault();down=true;t0=performance.now();raf=requestAnimationFrame(loop)});for(const ev of['pointerup','pointercancel','pointerleave'])g.addEventListener(ev,cancel);
   act.style.display='none';return}
- info.textContent='Tampal kod PK2- yang dibeli (boleh tampal seluruh mesej WhatsApp). Kod diperiksa dalam peranti ini, tanpa internet.';
+ info.textContent='Tampal kod PK2- yang anda terima (boleh tampal seluruh mesej). Kod diperiksa dalam peranti ini, tanpa internet.';
  const ta=document.createElement('textarea');ta.id='licInput';ta.placeholder='PK2-XXXXXX-XXXXXX-…';ta.autocapitalize='characters';ta.spellcheck=false;st.appendChild(ta);
- const p=document.createElement('p'),a=document.createElement('a');a.href='https://wa.me/601137865789?text='+encodeURIComponent(LIC.WA);a.target='_blank';a.rel='noopener';a.textContent=LIC.BUY;p.appendChild(a);st.appendChild(p);
+ const p=document.createElement('p');p.className='note';p.textContent='Belum ada lesen? Pembelian hanya dibuat di laman web rasmi DUNIA S.A.I (dunia-sai.pages.dev).';st.appendChild(p);
  act.textContent='Sahkan lesen';licStep='form'}
 function openLic(){licStep=LIC.full?'remove':'intro';licRender();show('lic')}
 $('licClose').onclick=()=>{hide('lic');if($('menu').classList.contains('show'))openMenu()};

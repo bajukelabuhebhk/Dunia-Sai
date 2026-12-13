@@ -42,12 +42,17 @@
   function activate(text) {
     const code = pick(text);
     const out = { unlocked: [], already: [], reason: null };
+    const writtenStores = new Set();
     let firstFail = null;
     for (const g of DS.GAMES) {
       const r = checkFor(g, code);
       if (!r.ok) { if (!firstFail || r.reason === 'signature' || r.reason === 'blocked') firstFail = r.reason; continue; }
+      if (g.lic && writtenStores.has(g.lic.store)) { out.unlocked.push(g); continue; }
       if (isFull(g)) { out.already.push(g); continue; }
-      if (g.lic && write(g.lic.store, r.text)) out.unlocked.push(g);
+      if (g.lic && write(g.lic.store, r.text)) {
+        writtenStores.add(g.lic.store);
+        out.unlocked.push(g);
+      }
     }
     if (!out.unlocked.length && !out.already.length) out.reason = firstFail || 'format';
     return out;

@@ -128,6 +128,7 @@
         k === 'ds_lang_prefs_v1' ||
         k === 'ds_child_name' ||
         k === 'dunia_sai_nama' ||
+        k === 'sekata_ecd_v2' ||
         k.endsWith('_licence') ||
         k.endsWith('_lesen')
       )

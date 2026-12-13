@@ -435,8 +435,8 @@ ms:{back:'Kembali',sound:'Bunyi',langName:'BM',
   parents:'Untuk ibu bapa',hold:'Tekan dan tahan butang di bawah selama 3 saat.',holdBtn:'Tahan di sini',home:'🏠 Kembali',
   fullTitle:'Versi penuh',fullDesc:(n,m)=>`Buka semua ${n} tanah dan ${m} raksasa, hingga sifir dan bahagi, pada semua telefon dan tablet keluarga anda.`,
   pasteHint:'Untuk ibu bapa: salin lesen yang anda terima selepas pembelian (bermula dengan WM1-, atau PK1- untuk Pakej Semua Game) dan tampal di sini.',licAria:'Lesen',activate:'Aktifkan',
-  only:p=>`Hanya ${p}`,buyHint:'Belum ada lesen? WhatsApp kami. Bayar melalui DuitNow atau pindahan bank, dan lesen keluarga anda akan dihantar kepada anda.',
-  waBtn:'WhatsApp untuk beli',waMsg:p=>`Assalamualaikum, saya nak beli Wira Matematik versi penuh (${p}).`,
+  only:()=>'',buyHint:'Belum ada lesen? Pembelian hanya dibuat di laman web rasmi DUNIA S.A.I (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.',
+  waBtn:'',waMsg:()=>'',
   success:'Berjaya! Semua tanah sudah dibuka.',saySuccess:'Syabas!',
   licTitle:'Lesen',active:'Versi penuh aktif',yourId:'ID lesen anda:',
   issued:(d,m,y)=>`Dikeluarkan ${d}/${m}/${y}. Sebut ID ini jika anda menghubungi kami. Simpan mesej lesen anda untuk peranti lain atau jika data pelayar dipadam.`,
@@ -475,8 +475,8 @@ en:{back:'Back',sound:'Sound',langName:'EN',
   parents:'For parents',hold:'Press and hold the button below for 3 seconds.',holdBtn:'Hold here',home:'🏠 Back',
   fullTitle:'Full version',fullDesc:(n,m)=>`Unlock all ${n} lands and ${m} monsters, up to times tables and division, on all your family's phones and tablets.`,
   pasteHint:'For parents: copy the licence you received after buying (it starts with WM1-, or PK1- for the All Games Bundle) and paste it here.',licAria:'Licence',activate:'Activate',
-  only:p=>`Only ${p}`,buyHint:"No licence yet? WhatsApp us. Pay by DuitNow or bank transfer, and we'll send your family licence.",
-  waBtn:'WhatsApp to buy',waMsg:p=>`Hi, I would like to buy the full version of Wira Matematik (${p}).`,
+  only:()=>'',buyHint:'No licence yet? Purchases are only made on the official DUNIA S.A.I website (dunia-sai.pages.dev). Once you have your code, paste it above.',
+  waBtn:'',waMsg:()=>'',
   success:'Done! All lands are unlocked.',saySuccess:'Well done!',
   licTitle:'Licence',active:'Full version active',yourId:'Your licence ID:',
   issued:(d,m,y)=>`Issued ${d}/${m}/${y}. Quote this ID if you contact us. Keep your licence message for other devices or in case browser data is cleared.`,
@@ -985,9 +985,7 @@ function unlockScreen(){
     <div class="row"><button class="btn" id="go">${t('activate')}</button><button class="btn alt" id="hm">🏠</button></div>
     <div class="msg" id="msg"></div>
     <div class="buy stack" style="gap:8px">
-      <h2 style="font-size:1.5rem">${t('only')(SHOP.price)}</h2>
       <div class="lhint">${t('buyHint')}</div>
-      <a class="btn wa" href="https://wa.me/${SHOP.wa}?text=${encodeURIComponent(t('waMsg')(SHOP.price))}" target="_blank" rel="noopener">${t('waBtn')}</a>
     </div></div>`;
   const inp=$('#lic'),msg=$('#msg');
   $('#hm').onclick=()=>{SFX.tap();home()};
