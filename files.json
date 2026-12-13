@@ -1,9 +1,9 @@
 {
- "version": "8d09e49805",
+ "version": "8fa72ab1bf",
  "core": {
   "files": {
-   "/app/": "68336ac448dd",
-   "/catalog.json": "3fd7ddfc3d35",
+   "/app/": "d3a10a794cc9",
+   "/catalog.json": "a4c84fb9fb15",
    "/favicon.svg": "9f53ca60c22d",
    "/img/ashes-of-the-veyr.jpg": "768324166cb7",
    "/img/awanara.jpg": "2e406ffbba05",
@@ -24,12 +24,13 @@
    "/img/taman-sekata.jpg": "d0a2603ee94f",
    "/img/wira-matematik.jpg": "24d646e27207",
    "/img/wonder-island.jpg": "1ae683e5f7e8",
-   "/": "b0f99a711bc4",
-   "/llms.txt": "fbfffb197f35",
-   "/manifest.json": "13ddcf085a01",
-   "/polisi/": "3b66f4efe7a3",
-   "/privasi/": "799844c6d695",
+   "/": "4803e852f51c",
+   "/llms.txt": "6f4b2dd31b7d",
+   "/manifest.json": "662ff8223ea3",
+   "/polisi/": "8fcdaca8dbce",
+   "/privasi/": "2f92bb6874cd",
    "/promo/template": "e415c4adc67e",
+   "/remaja/": "025ba8d2857a",
    "/robots.txt": "8351142a003c",
    "/shared/css/ds-kids-ui.css": "5a7d93524730",
    "/shared/css/dunia.css": "7af9451f39ae",
@@ -40,7 +41,7 @@
    "/shared/icons/maskable-512.png": "78d51897dd77",
    "/shared/js/anak.js": "b26ad114d73c",
    "/shared/js/balik.js": "b25251d8c79c",
-   "/shared/js/config.js": "e24e933b2a6a",
+   "/shared/js/config.js": "d3a0f054dc55",
    "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
    "/shared/js/ds-save-vault.js": "2f009712d388",
@@ -52,11 +53,11 @@
    "/shared/js/migrate-bridge.js": "2f88003ad43b",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "ebc84129c754",
+   "/site.js": "b6fd9a202e11",
    "/sitemap.xml": "f26a8c992f75",
-   "/styles.css": "36f195f3683a"
+   "/styles.css": "a482acd8073a"
   },
-  "bytes": 2630200
+  "bytes": 2677866
  },
  "games": {
   "ashes-of-the-veyr": {

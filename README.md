@@ -1,83 +1,81 @@
-# Dunia Sai
+# DUNIA S.A.I (Santai Asah Ilmu) — oleh SgieldSai
 
-Satu laman, satu apps (PWA) untuk semua game belajar Dunia Sai oleh SgieldSai. Tiada build step: Cloudflare terus papar fail dalam repo ini setiap kali ada push ke `main`.
+Satu ekosistem web & PWA (tanpa *build step*) untuk semua permainan pendidikan Malaysia **DUNIA S.A.I** oleh pasukan dua beranak **SgieldSai**. Cloudflare Pages terus menyiarkan fail dalam repo ini setiap kali ada push ke `main`.
+
+## Laluan Utama
 
 | Laluan | Isi |
 | --- | --- |
-| `/` | Laman utama: tentang Dunia Sai, 8 game dan harga, Pakej 5 Game, cara beli melalui WhatsApp |
-| `/app/` | Apps (launcher): semua game, satu tempat masukkan kod lesen, simpan game untuk main tanpa internet |
-| `/app/<game>/` | Game sebenar: `kenal-jawi`, `kenal-abc`, `wira-matematik`, `hikayat-sungai`, `wonder-island`, `kembara-malaysia`, `boss-gerai`, `ember-code`, `nakhoda-jawi`, `robot-rumble` |
-| `/promo/<nama>` | Halaman promo dari `PROMOS` dalam `shared/js/config.js` (contoh `/promo/pakej-5-game`) |
-| `/lesen`, `/beli`, `/main` | Pautan pendek untuk dikongsi |
-| `/pantau/` | Tandakan phone pemilik supaya tidak dikira, dan pautan ke apps Pantau |
-| `/api/maklum-balas` | Maklum balas peribadi dari ibu bapa (hanya pemilik boleh baca, melalui apps Pantau) |
+| `/` | **Laman Cilik (4–14 Thn)**: 17 permainan kanak-kanak, penapis kategori & umur, Mod Anak (Parental Gate + Pemasa Lembut), sandaran JSON 1-klik (`DSSaveVault`), Pakej Lengkap RM50, QR DuitNow & WhatsApp |
+| `/remaja/` | **Zon Remaja (12–17 Thn · Sgield Studio)**: halaman matang berasingan untuk *Ashes of the Veyr* (RM14.90 berasingan, pengaktif 1-tampal `PK2 #14`, QR DuitNow & WhatsApp, dwibahasa BM & EN) |
+| `/app/` | **Pelancar Apps (PWA)**: semua permainan dengan tab Laman Cilik & Zon Remaja, pengaktif kod lesen 1-tampal (`DSLesen`), simpanan luar talian & nama anak |
+| `/app/<id>/` | Fail permainan sebenar + `/app/<id>/manifest-files.json` untuk kemas kini modular |
+| `/promo/<slug>` | Halaman promo dijana daripada `PROMOS` dalam `shared/js/config.js` (contoh `/promo/pakej-5-game`) |
+| `/polisi/` & `/privasi/` | Polisi Lesen Keluarga 5 Peranti & Dasar Privasi Zero-PII (PDPA A1727 / ONSA 2025) |
+| `/main`, `/lesen`, `/beli`, `/studio` | Pautan pendek untuk dikongsi |
+| `/pantau/` | Panel tandakan peranti pemilik & statistik tanpa nama (`/api/jejak`, `/api/maklum-balas`) |
 
-## Cara ia berfungsi
+## Katalog Semasa (Single Source of Truth)
 
-- **Satu apps.** `manifest.json` (scope `/`, mula di `/app/`) dan satu service worker `sw.js` meliputi semua game. Pembeli pasang sekali dan nampak semua game.
-- **Main tanpa internet.** Kali pertama sesuatu game dibuka, `sw.js` simpan semua failnya (HTML dan audio). Selepas itu game dibuka terus dari simpanan, walaupun ada internet. Butang "Simpan offline" di `/app/` boleh simpan awal.
-- **Kemas kini jimat data.** `files.json` senaraikan setiap fail dengan hash. Bila versi baharu keluar, hanya fail yang berubah dimuat turun semula.
-- **Kod lesen sedia ada kekal sah.** Setiap game masih semak lesennya sendiri seperti dulu. `/app/` hanya semak kod dengan cara yang sama (`shared/js/lesen-lib.js` disalin dari game) dan simpan untuk setiap game yang kod itu buka. Satu kod `PK1-` buka 5 game pakej sekali gus. Kod lesen yang sah tidak akan ditulis ganti.
-- **Butang 🏠** di tepi kiri setiap game membawa anak kembali ke senarai game (apps yang dipasang tiada butang back).
+<!-- CATALOG:START -->
+_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `8fa72ab1bf`)._
 
-## Tugas biasa
+- **Jumlah Katalog Ekosistem:** **18 permainan** (17 di *Laman Cilik* `/` + 1 di *Zon Remaja* `/remaja/`).
+- **Pakej Lengkap Laman Cilik:** **Pakej Semua 12 Game · RM50** (nilai asal RM129, 5 peranti sekeluarga, + bonus *Street Venture* + 4 game percuma selamanya).
+- **Kapasiti Slot `PK2` (32-bit):** Slot aktif sehingga `#14` (**18 slot kosong `#15–#32`** sedia untuk game baharu).
+- **Jumlah Saiz Aset Diterbitkan:** 101.1 MB (teras 2.6 MB + 18 folder permainan).
 
-**Tukar harga, nombor WhatsApp atau pakej:** sunting `shared/js/config.js` (`GAMES[].price`, `PAKEJ`, `whatsapp`). Harga di dalam game sendiri ada dalam tetapan `SHOP`/`SALE` dalam `app/<game>/index.html`.
+> ⚠️ **Amaran Saiz Fail (> 15 MiB, had keras Cloudflare 25 MiB):** `app/wonder-island/index.html` (19.99 MiB).
 
-**Kemas kini game:** salin `index.html` (dan folder `audio/` jika ada) versi baharu ke `app/<game>/`, kemudian jalankan:
+| Permainan (`id`) | Portal | Umur | Slot PK2 | Harga | Status Pakej | Had Demo | Saiz Offline |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Kenal Jawi** (`kenal-jawi`) | Laman Cilik (`/`) | 4 hingga 6 tahun | #1 | RM9.90 | Pakej RM50 | 17 huruf pertama | 3.3 MB (1 fail) |
+| **Kenal ABC** (`kenal-abc`) | Laman Cilik (`/`) | 4 hingga 6 tahun | #2 | RM5 | Pakej RM50 | Huruf A hingga Q | 3.6 MB (280 fail) |
+| **Wira Matematik** (`wira-matematik`) | Laman Cilik (`/`) | 5 hingga 10 tahun | #3 | RM9.90 | Pakej RM50 | Dunia 1 hingga 5 | 7.5 MB (260 fail) |
+| **Hikayat Sungai Ilmu** (`hikayat-sungai`) | Laman Cilik (`/`) | 7 hingga 9 tahun | #4 | RM9.90 | Pakej RM50 | Bab 1 | 7.3 MB (161 fail) |
+| **Wonder Island** (`wonder-island`) | Laman Cilik (`/`) | 4 hingga 7 tahun | #5 | RM14.90 | Pakej RM50 | Dunia Explore (6 game) | 20.0 MB (2 fail) |
+| **Kembara Malaysia Kita** (`kembara-malaysia`) | Laman Cilik (`/`) | 6 hingga 10 tahun | #6 | RM14.90 | Pakej RM50 | 4 negeri Zon Utara dan 3 arked | 5.8 MB (44 fail) |
+| **Boss Gerai** (`boss-gerai`) | Laman Cilik (`/`) | 6 hingga 12 tahun | #8 | RM9.90 | Pakej RM50 | 3 lokasi Kuala Lumpur | 3.5 MB (1 fail) |
+| **Street Venture** (`street-venture`) | Laman Cilik (`/`) | 6 hingga 12 tahun | #8 | Bonus boss-gerai | Bonus RM50 | 3 lokasi Kuala Lumpur | 0.7 MB (1 fail) |
+| **Ember Code** (`ember-code`) | Laman Cilik (`/`) | 7 hingga 12 tahun | #9 | RM9.90 | Pakej RM50 | Bab 1 (peta 1 hingga 3) | 1.9 MB (1 fail) |
+| **Nakhoda Jawi** (`nakhoda-jawi`) | Laman Cilik (`/`) | 7 hingga 12 tahun | #10 | RM14.90 | Pakej RM50 | 7 pulau pertama | 6.2 MB (234 fail) |
+| **Robot Rumble** (`robot-rumble`) | Laman Cilik (`/`) | 8 hingga 14 tahun | #11 | RM9.90 | Pakej RM50 | Misi M1 hingga M5 | 6.3 MB (126 fail) |
+| **Robot Rumble 3D** (`robot-rumble-3d`) | Laman Cilik (`/`) | 8 hingga 14 tahun | #12 | 2D + 3D RM19.90 | Pakej RM50 | Misi M26 hingga M28 | 0.9 MB (1 fail) |
+| **Bengkel Pecahan Taman Sekata** (`taman-sekata`) | Laman Cilik (`/`) | 7 hingga 12 tahun | #13 | RM9.90 | Pakej RM50 | Bab 1 (Kuih Raya) & Kotak Pasir Bebas | 2.4 MB (42 fail) |
+| **Ashes of the Veyr** (`ashes-of-the-veyr`) | Zon Remaja (`/remaja/`) | 12 hingga 17 tahun | #14 | RM14.90 (Berasingan · Zon Remaja) | Berasingan | Prolog & Bab 1 (3 pertempuran, ~67 minit demo) | 11.2 MB (48 fail) |
+| **Lembah Embun** (`lembah-embun`) | Laman Cilik (`/`) | Semua umur | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 2.3 MB (4 fail) |
+| **AWANARA — The Living Isle** (`awanara`) | Laman Cilik (`/`) | Semua umur | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 7.2 MB (3 fail) |
+| **Misi Selamat Ubat** (`misi-selamat-ubat`) | Laman Cilik (`/`) | 9 hingga 12 tahun | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 3.5 MB (24 fail) |
+| **Skuad Penjaga Sungai** (`skuad-penjaga-sungai`) | Laman Cilik (`/`) | 7 hingga 12 tahun | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 5.0 MB (48 fail) |
+<!-- CATALOG:END -->
 
-```bash
-node tools/kemas-kini.mjs
-```
+## Cara Ia Berfungsi
 
-Skrip ini tambah butang 🏠, tulis semula `files.json` dan naikkan `VERSION` dalam `sw.js`. Commit semua fail yang berubah.
+- **Satu Apps PWA & Offline:** `manifest.json` (`scope: /`, mula di `/app/`) dan `sw.js` meliputi semua permainan. Kali pertama permainan dibuka (atau melalui butang *Simpan offline*), failnya disimpan dalam cache `ds-games` untuk kegunaan 100% tanpa internet. Skrip & gaya teras menggunakan strategi *network-first* supaya kemas kini portal terus kelihatan pada lawatan pertama.
+- **Kemas Kini Modular & Jimat Data:** `files.json` dan `/app/<id>/manifest-files.json` menyenaraikan hash setiap fail supaya hanya fail yang berubah dimuat turun semula.
+- **Kriptografi Lesen Ed25519 Luar Talian:** `shared/js/lesen-lib.js` dan semua permainan berbayar menggunakan tandatangan digital **Ed25519** (TweetNaCl-js 1.0.3, Kunci Awam `#2`) dalam format bitmask 32-bit `PK2-` (serta sokongan legasi v1 `KJ1-..PK1-`). Pengesahan berlaku 100% di peranti tanpa pelayan.
+- **Butang 🏠 & 💬:** `tools/kemas-kini.mjs` menyuntik `shared/js/balik.js` pada setiap permainan supaya anak mudah kembali ke `/app/` dan ibu bapa boleh menghantar maklum balas peribadi (dilindungi pintu tahan 3 saat).
 
-**Tambah game baharu:** salin ke `app/<id>/`, tambah satu entri dalam `GAMES` di `config.js` (termasuk `lic.store`, kunci localStorage yang game itu guna), tambah gambar kad di `img/<id>.jpg`, jalankan `node tools/kemas-kini.mjs`.
+## Aliran Kerja Harian & Tambah Game Baharu (Slot `#15–#32`)
 
-**Lancar promo:** tambah entri dalam `PROMOS` di `config.js`. Ia terus hidup di `/promo/<slug>`. `endsAt` pilihan; jika ada, halaman tunjuk kiraan detik.
+1. **Tukar harga / metadata:** Sunting `shared/js/config.js` **dan** `catalog.json` (kedua-duanya disemak silang automatik oleh `kemas-kini.mjs`).
+2. **Tambah game baharu:**
+   - Salin binaan permainan ke `/app/<id>/` dan gambar kulit `945×750` ke `/img/<id>.jpg`.
+   - Daftarkan slot `PK2` seterusnya (`#15–#32`) dalam `shared/js/lesen-lib.js` (`KJL2.GAMES`), `shared/js/config.js` (`DS.GAMES`), `catalog.json`, `index.html` / `site.js` (atau `/remaja/`), serta **Penjana Lesen v2** (fail peribadi di luar repo).
+   - Jalankan skrip pengesahan & kemas kini:
+     ```bash
+     node tools/kemas-kini.mjs
+     ```
+   - Skrip ini menyuntik butang 🏠, mengesahkan **Single Source of Truth** (`config.js ↔ catalog.json ↔ lesen-lib.js ↔ /app/ ↔ /img/`), menyemak amaran saiz fail **> 15 MiB** (dan menyekat **≥ 24.5 MiB** sebelum had keras 25 MiB Cloudflare Pages), menulis `/app/<id>/manifest-files.json`, `/files.json`, `sw.js`, dan mengemas kini jadual katalog dalam `README.md` ini.
+3. **Pautan lesen satu sentuhan:**
+   - Laman Cilik / Pakej: `https://dunia-sai.pages.dev/app/?lesen=<KOD>`
+   - Zon Remaja (*Ashes of the Veyr* `#14`): `https://dunia-sai.pages.dev/remaja/?lesen=<KOD>`
 
-**Nama anak:** ibu bapa tulis nama anak sekali di `/app/` (boleh tambah dan tukar antara beberapa anak). Ia disimpan dalam peranti sahaja (`localStorage` `ds_anak`, `shared/js/anak.js`). Muka depan Kenal Jawi, Kenal ABC, Wira Matematik, Hikayat Sungai Ilmu dan Wonder Island menyapa anak dengan nama itu, dan sijil Kenal Jawi serta Kenal ABC terisi sendiri. Kemajuan permainan masih satu untuk setiap peranti, bukan berasingan untuk setiap anak. Pautan `https://<domain>/app/?nama=Aisyah` terus simpan nama. Jika game ini dikemas kini dari fail asal, tambah semula baris bertanda `Dunia Sai:` dalam game tersebut.
+## Privasi Zero-PII & Pantau Pelawat (`/pantau/`)
 
-**Pautan lesen satu sentuhan:** hantar `https://<domain>/app/?lesen=<KOD>` kepada pembeli; kod diaktifkan bila pautan dibuka.
-
-## Pantau pelawat (`/pantau/`)
-
-`shared/js/jejak.js` (dimuat di semua halaman, dan dalam game melalui `balik.js`) hantar kiraan tanpa nama ke `/api/jejak`: lawatan halaman, game dibuka, game dimain (anak betul-betul tekan skrin), masa bermain dan tekan butang WhatsApp. Tiada nama, kod lesen, cookie atau IP disimpan; pelawat dikira dengan hash yang bertukar setiap hari. Acara semasa offline disimpan dan dihantar bila ada internet.
-
-Data disimpan dalam Cloudflare D1 oleh Pages Functions (`functions/api/`). Ia hanya berfungsi di Cloudflare **Pages**. Persediaan sekali sahaja:
-
-1. Cloudflare > Storage & Databases > D1 > Create database, nama `dunia-sai-pantau`.
-2. Workers & Pages > projek `dunia-sai` > Settings > Bindings > Add > D1 database: nama pembolehubah `DB`, pilih `dunia-sai-pantau`.
-3. Settings > Variables and Secrets > Add: jenis Secret, nama `PANTAU_KUNCI`, nilai kata laluan rawak sekurang-kurangnya 20 aksara (apps Pantau beri amaran jika lebih pendek).
-4. Deployments > deploy semula `main` (binding hanya aktif selepas deploy baharu).
-
-**Apps Pantau** (folder `pantau-app/`) ialah projek Cloudflare Pages kedua dari repo yang sama, supaya ia boleh dipasang sebagai apps berasingan dengan ikon sendiri: Create > Pages > sambung repo ini, nama projek `pantau-dunia-sai`, framework None, build command kosong, build output directory `/`, root directory `pantau-app`. Jika root directory tidak berkesan, `functions/_middleware.js` tetap jawab alamat `pantau-dunia-sai.pages.dev` dari folder `pantau-app/` (hanya laluan dalam `_routes.json` melalui fungsi itu). Ia baca nombor dari `https://dunia-sai.pages.dev/api/pantau`, jadi tiada binding diperlukan di projek kedua. Jika nama projek lain, tukar `PANTAU_URL` dalam `pantau/index.html`.
-
-Buka `https://dunia-sai.pages.dev/pantau/` sekali di setiap phone atau tablet anda: lawatan dari peranti itu tidak akan dikira.
-
-Had keselamatan: satu sambungan internet boleh hantar paling banyak 2000 acara sehari ke `/api/jejak` (lebih dari itu ditolak supaya dashboard tidak diisi lawatan palsu), dan selepas 10 kunci salah dalam 1 jam `/api/pantau` tolak sambungan itu selama sejam. Kiraan had disimpan dalam jadual `had` sebagai hash, bukan IP.
-
-Jadual dicipta sendiri pada acara pertama. Acara lebih lama dari 400 hari dipadam automatik.
-
-## Maklum balas peribadi (💬)
-
-Ibu bapa boleh beri bintang (1 hingga 5) dan cadangan untuk setiap game: butang 💬 di bawah 🏠 di tepi kiri setiap game, butang dalam Ruang Ibu Bapa, dan bahagian "Pendapat anda" di `/app/`. Sebelum borang dibuka, mereka perlu tekan dan tahan 3 saat (sama seperti Ruang Ibu Bapa) supaya anak kecil tidak hantar tanpa sengaja.
-
-Tiada ruang komen awam: maklum balas **tidak dipaparkan kepada sesiapa** kecuali anda, dalam apps Pantau (bahagian 💬 Maklum balas). Di situ anda nampak purata bintang setiap game, boleh tapis 1 hingga 2 bintang, dan padam spam.
-
-- Kod: borang `shared/js/maklum-balas.js`, API `functions/api/maklum-balas.js` (POST awam, GET dan DELETE perlu `PANTAU_KUNCI`).
-- Guna D1 (`DB`) dan `PANTAU_KUNCI` yang sama dengan Pantau, jadi tiada persediaan baharu. Jadual `maklum_balas` dicipta sendiri.
-- Selamat untuk kanak-kanak: tiada nama, IP atau cookie disimpan. E-mel, nombor telefon dan pautan yang ditaip dalam teks ditukar kepada `[dibuang]` sebelum disimpan.
-- Had spam: 8 maklum balas sehari bagi satu sambungan internet, medan tersembunyi untuk bot, teks paling panjang 600 aksara. Disimpan 2 tahun.
-- Ditulis semasa offline: disimpan dalam peranti (`ds_mb_tunggu`) dan dihantar sendiri bila ada internet.
+`shared/js/jejak.js` menghantar kiraan agregat tanpa nama ke `/api/jejak` (Cloudflare D1): lawatan halaman, permainan dibuka/dimain, tempoh main, dan klik WhatsApp. **Tiada nama, kod lesen, kuki, atau alamat IP disimpan** (pelawat dianggarkan menggunakan hash harian berputar). Maklum balas ibu bapa (`/api/maklum-balas`) menapis e-mel, nombor telefon dan pautan secara automatik sebelum disimpan.
 
 ## Deploy di Cloudflare
 
-Repo ini boleh dipapar sebagai Cloudflare Pages (sambung repo, framework None, tiada build command, output directory `/`) atau Workers static assets (`wrangler.jsonc`, deploy command `npx wrangler deploy`). `_redirects` dan `_headers` berfungsi pada kedua-duanya.
-
-Had Cloudflare: 25 MiB satu fail. Fail paling besar ialah Wonder Island (~20 MB).
-
-## Nota
-
-- Kemajuan anak dan lesen disimpan dalam pelayar setiap peranti. Kod yang dimasukkan di sgield.pages.dev atau itch.io tidak terbawa ke domain baharu, jadi pembeli lama perlu tampal kod sekali lagi di `/app/`.
-- Laluan lama Sgield (`/kenal-jawi/` dan lain-lain) dihalakan ke `/app/<game>/`.
+- **Cloudflare Pages** (disyorkan): sambung repo ini (boleh dijadikan **Private Repository** — Cloudflare Pages tetap menyokong deploy percuma), framework `None`, build command kosong, output directory `/`.
+- **Had Cloudflare:** `25 MiB` bagi setiap fail tunggal. `node tools/kemas-kini.mjs` memberi amaran awal pada `> 15 MiB` dan menyekat `≥ 24.5 MiB`.

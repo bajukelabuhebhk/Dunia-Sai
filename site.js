@@ -51,11 +51,11 @@
   if (window.DSI18n) {
     window.DSI18n.register({
       'brand.tagline': { ms: 'Santai Asah Ilmu · Laman Cilik', en: 'Playful Learning · Kids Portal', jawi: 'سنتاي اسه علمو · لامن چيليق' },
-      'header.pill': { ms: '✨ 18 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 18 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 18 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
+      'header.pill': { ms: '✨ 17 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 17 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 17 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
       'header.kidmode': { ms: '🛡️ Mod Anak', en: '🛡️ Kids Mode', jawi: '🛡️ مود انق' },
       'header.parent': { ms: '🔒 Ibu Bapa', en: '🔒 Parents', jawi: '🔒 ايبو باڤ' },
       'arcade.title': { ms: 'Pilih Permainan & Jom Santai Asah Ilmu!', en: 'Pick a Game & Play to Learn!', jawi: 'ڤيليه ڤرماءينن دان جوم سنتاي اسه علمو!' },
-      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak & remaja — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 18 Malaysian kids & teens learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق دان رماج — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
+      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 17 Malaysian kids learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
       'cat.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
       'cat.jawi': { ms: 'Jawi', en: 'Jawi', jawi: 'جاوي' },
       'cat.math': { ms: 'Matematik', en: 'Maths', jawi: 'ماتماتيك' },
@@ -67,13 +67,17 @@
       'age.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
       'age.4_6': { ms: '4–6 Thn', en: '4–6 Yrs', jawi: '4–6 تاهون' },
       'age.7_9': { ms: '7–9 Thn', en: '7–9 Yrs', jawi: '7–9 تاهون' },
-      'age.10_14': { ms: '10–17 Thn', en: '10–17 Yrs', jawi: '10–17 تاهون' },
-      'search.placeholder': { ms: 'Cari game: Jawi, Pecahan, Sifir, Sains, Robot, RPG...', en: 'Search games: Jawi, Fractions, Maths, Science, Robot, RPG...', jawi: 'چاري ڬيم: جاوي، ڤچهن، سيفير، ساءينس، روبوت، RPG...' },
+      'age.10_14': { ms: '10–14 Thn', en: '10–14 Yrs', jawi: '10–14 تاهون' },
+      'search.placeholder': { ms: 'Cari game: Jawi, Pecahan, Sifir, Sains, Robot...', en: 'Search games: Jawi, Fractions, Maths, Science, Robot...', jawi: 'چاري ڬيم: جاوي، ڤچهن، سيفير، ساءينس، روبوت...' },
       'empty.msg': { ms: 'Tiada permainan padan dengan tapisan anda buat masa ini.', en: 'No games match your filter right now.', jawi: 'تياد ڤرماءينن ڤادن دڠن تاڤيسن اندا بوات ماس اين.' },
-      'empty.reset': { ms: 'Tunjukkan semua 18 permainan', en: 'Show all 18 games', jawi: 'تونجوقكن سموا 18 ڤرماءينن' },
+      'empty.reset': { ms: 'Tunjukkan semua 17 permainan', en: 'Show all 17 games', jawi: 'تونجوقكن سموا 17 ڤرماءينن' },
+      'teen.tag': { ms: '⚔️ ZON REMAJA (12–17 TAHUN) · SGIELD STUDIO', en: '⚔️ TEEN ZONE (AGES 12–17) · SGIELD STUDIO', jawi: '⚔️ زون رماج (12–17 تاهون) · SGIELD STUDIO' },
+      'teen.title': { ms: 'Ada anak remaja 12–17 tahun? Terokai Ashes of the Veyr', en: 'Have a teen aged 12–17? Explore Ashes of the Veyr', jawi: 'اد انق رماج 12–17 تاهون؟ تروكاءي Ashes of the Veyr' },
+      'teen.desc': { ms: 'RPG taktikal grid deterministik & peribahasa Melayu KOMSAS (15 pertempuran, dwibahasa BM & EN, 100% offline). Ditempatkan di halaman matang khusus di luar Laman Cilik — dijual berasingan RM14.90.', en: 'Deterministic grid tactical RPG & Malay KOMSAS literary proverbs (15 battles, bilingual BM & EN, 100% offline). Hosted on a dedicated mature page outside Laman Cilik — RM14.90 separately.', jawi: 'ار.ڤي.جي تكتيكل ڬريد دان ڤريبهاس ملايو KOMSAS (15 ڤرتمڤورن، دويبهاس BM دان EN). دجوال براسيڠن RM14.90 د هلامن خصوص رماج.' },
+      'teen.btn': { ms: '⚔️ Buka Zon Remaja (/remaja/) →', en: '⚔️ Open Teen Zone (/remaja/) →', jawi: '⚔️ بوك زون رماج (/remaja/) →' },
       'parent.pill': { ms: '🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I', en: '🔒 PARENTS ZONE · SUPPORT DUNIA S.A.I', jawi: '🔒 رواڠ ايبو باڤ · سوكوڠ ڤمباڠونن دنيا S.A.I' },
       'parent.heading': { ms: 'Sokong & Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan', en: 'Support & Unlock Family License — Pay Once, Play Ad-Free', jawi: 'سوكوڠ دان داڤتكن ليسين كلوارڬ — باير سكالي، ماءين تنڤا ايكلن' },
-      'parent.sub': { ms: 'Semua 18 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 18 games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 18 ڬيم بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
+      'parent.sub': { ms: 'Semua 17 game Laman Cilik boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 17 Laman Cilik games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 17 ڬيم لامن چيليق بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
       'trust.1.t': { ms: '100% Offline', en: '100% Offline', jawi: '100% لوار تالين' },
       'trust.1.s': { ms: 'Main tanpa Wi-Fi / data', en: 'Play without Wi-Fi or data', jawi: 'ماءين تنڤا Wi-Fi اتاو داتا' },
       'trust.2.t': { ms: 'Tiada Iklan · 0 Akaun', en: 'Zero Ads · 0 Accounts', jawi: 'تياد ايكلن · 0 اكاءون' },
@@ -811,16 +815,16 @@
 
       let labelTxt = `✅ Termasuk kesemua ${paid.length} game berbayar (termasuk Robot Rumble 3D &amp; Taman Sekata):`;
       let bonusTxt = `🎁 Bonus percuma: ${bonusNames} (terbuka automatik dengan lesen Boss Gerai) + 4 game percuma selamanya.`;
-      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Tidak termasuk <b>Ashes of the Veyr</b> (dijual berasingan RM14.90) &amp; game baharu selepas 13 Disember 2026.`;
+      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Judul remaja (<b>Zon Remaja /remaja/</b>) &amp; game baharu selepas 13 Disember 2026 dijual berasingan.`;
 
       if (lang === 'en') {
         labelTxt = `✅ Includes all ${paid.length} paid games (including Robot Rumble 3D &amp; Taman Sekata):`;
         bonusTxt = `🎁 Free bonus: ${bonusNames} (unlocked automatically with Boss Gerai licence) + 4 forever-free games.`;
-        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. Excludes <b>Ashes of the Veyr</b> (sold separately RM14.90) &amp; new releases after 13 December 2026.`;
+        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. Teen titles (<b>Teen Zone /remaja/</b>) &amp; new releases after 13 December 2026 are sold separately.`;
       } else if (lang === 'jawi') {
         labelTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">✅ ترماسوق كسموا ${paid.length} ڬيم برباير (ترماسوق روبوت رمبل 3D دان تامن سكات):</bdi>`;
         bonusTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">🎁 بونوس ڤرچوما: ${bonusNames} (تربوك اوتوماتيك دڠن ليسين بوس ڬراي) + 4 ڬيم ڤرچوما سلاماڽ.</bdi>`;
-        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. تيدق ترماسوق Ashes of the Veyr (RM14.90 براسيڠن) دان ڬيم بهارو سلڤس 13 ديسيمبر 2026.</bdi>`;
+        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. جودول رماج (/remaja/) دان ڬيم بهارو سلڤس 13 ديسيمبر 2026 دجوال براسيڠن.</bdi>`;
       }
 
       rmBox.innerHTML =

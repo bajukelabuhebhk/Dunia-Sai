@@ -5,9 +5,11 @@
 > 18 educational web games for children & teens aged 4–17 aligned to Malaysia's KSSR curriculum, DBP Jawi orthography, and Malay KOMSAS literary proverbs. Strictly 0 ads, 0 accounts, offline-capable PWA, one-time RM50 family license for up to 5 devices (no subscriptions).
 
 ## Catalog Summary (Cutoff: 13 Disember 2026)
-- **Total Games:** 18 (12 paid games including Robot Rumble 3D & Bengkel Pecahan Taman Sekata in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 1 standalone teen flagship tactical RPG **Ashes of the Veyr** at RM14.90 outside the RM50 bundle + 4 completely free-forever games).
-- **Pricing:** Unified RM50 one-time family support pack (up to 5 devices, worth RM129 individually), standalone **Ashes of the Veyr** (ages 12–17, bilingual BM & EN, PK2 slot #14) at RM14.90, themed packs from RM19.90–RM29.90, and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
+- **Total Ecosystem Games:** 18 — **17 Laman Cilik Kids Games** (ages 4–14 at `/`: 12 paid games in RM50 Pakej Lengkap + Street Venture free bonus with Boss Gerai + 4 free-forever games) + **1 Standalone Teen Flagship** at dedicated mature sub-portal `/remaja/` (**Ashes of the Veyr**, ages 12–17, bilingual BM & EN, PK2 slot #14, RM14.90 separately).
+- **Pricing:** Unified RM50 one-time family support pack for all 12 Laman Cilik paid games (up to 5 devices, worth RM129 individually), standalone **Ashes of the Veyr** at https://dunia-sai.pages.dev/remaja/ (RM14.90), themed packs from RM19.90–RM29.90, and individual games RM5–RM14.90. Note: Robot Rumble 3D multiplayer Rooms are free for a limited time only.
 - **4 Completely Free Forever Games:** Lembah Embun, AWANARA — The Living Isle, Misi Selamat Ubat, Skuad Penjaga Sungai.
 - **Game Launcher & 1-Paste License Activator:** https://dunia-sai.pages.dev/app/
+- **Teen Sub-Portal (Sgield Studio · 12–17 yrs):** https://dunia-sai.pages.dev/remaja/
+- **Privacy (Zero-PII) & Child Safety:** https://dunia-sai.pages.dev/privasi/
 - **Refund & License Policy:** https://dunia-sai.pages.dev/polisi/
 - **Sister Family Utility Portal:** https://duniasai.com/
