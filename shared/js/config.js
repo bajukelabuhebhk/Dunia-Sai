@@ -126,6 +126,17 @@
         lic: { store: 'taman_sekata_lesen', pk2: 13 },
       },
       {
+        // 13 Dis 2026 (Afiq): Ashes of the Veyr — Flagship RPG Taktikal & Sastera Melayu (Remaja 12–17 thn).
+        // PK2 game 14, dijual berasingan RM14.90 (di luar Pakej Lengkap 12 Game RM50).
+        id: 'ashes-of-the-veyr', name: 'Ashes of the Veyr', path: '/app/ashes-of-the-veyr/', img: '/img/ashes-of-the-veyr.jpg',
+        subject: 'Taktik & Sastera Melayu', age: '12 hingga 17 tahun', price: 14.9, pakej: false,
+        hargaLabel: 'RM14.90 (Berasingan)',
+        notice: '⚔️ Edisi Flagship Remaja (12–17 thn) · Dijual berasingan RM14.90 (di luar Pakej RM50). Dwibahasa BM & EN.',
+        desc: 'RPG taktikal berasaskan grid dengan 15 pertempuran, 3 sinematik, peribahasa Melayu & KOMSAS, teka-teki risikan lapangan, serta kawalan mudah alih & desktop. Dwibahasa BM & English.',
+        free: 'Prolog & Bab 1 (3 pertempuran, ~67 minit demo)',
+        lic: { store: 'ashes_veyr_lesen', pk2: 14 },
+      },
+      {
         // Percuma sepenuhnya: tiada `lic`, jadi launcher terus anggap versi penuh dan tidak minta kod
         id: 'lembah-embun', name: 'Lembah Embun', path: '/app/lembah-embun/', img: '/img/lembah-embun.jpg',
         subject: 'Santai dan Jawi', age: 'Semua umur', price: 0, pakej: false,
@@ -164,8 +175,8 @@
       id: 'semua', name: 'Pakej Semua 12 Game', price: 50,
       games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
       bonusGames: ['street-venture'],
-      excludedGames: [],
-      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk game baharu selepas 13 Disember 2026.',
+      excludedGames: ['ashes-of-the-veyr'],
+      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk Ashes of the Veyr (dijual berasingan RM14.90) & game baharu selepas 13 Disember 2026.',
     },
     PAKEJ_TEMA: [
       { id: 'tadika', name: 'Pakej Tadika', age: '4 hingga 6 tahun', price: 19.9,
@@ -189,14 +200,14 @@
         price: 50,
         games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
         bonusGames: ['street-venture'],
-        excludedGames: [],
+        excludedGames: ['ashes-of-the-veyr'],
         startsAt: '2026-10-26T00:00:00+08:00',
         points: [
           '1 kod lesen buka kesemua 12 game berbayar: Kenal Jawi, Kenal ABC, Wira Matematik, Hikayat Sungai Ilmu, Wonder Island, Kembara Malaysia Kita, Boss Gerai, Ember Code, Nakhoda Jawi, Robot Rumble, Robot Rumble 3D & Bengkel Pecahan Taman Sekata',
           'Bonus percuma: Street Venture turut terbuka automatik bersama lesen Boss Gerai (+ 4 game percuma selamanya)',
           'Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D hanyalah percuma untuk sementara waktu sahaja',
           'Kod yang sama boleh dipakai di sehingga 5 peranti sekeluarga — bayar sekali, tiada langganan, tiada iklan, 100% offline',
-          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk permainan baharu selepas tarikh ini)',
+          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk Ashes of the Veyr RM14.90 yang dijual berasingan & permainan baharu selepas tarikh ini)',
         ],
       },
     },

@@ -14,6 +14,7 @@
     { id: 'kenal-jawi', name: 'Kenal Jawi', nameEn: 'Kenal Jawi', nameJawi: 'كنل جاوي', path: '/app/kenal-jawi/', img: '/img/kenal-jawi.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'jawi', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'Jawi DBP', subjEn: 'Malay Jawi', subjJawi: 'جاوي د.ب.ڤ', free: false, price: 'RM9.90', priceNum: 9.9, trial: '17 huruf pertama percuma', trialCard: '🎁 Demo percuma: 17 huruf pertama', trialEn: '🎁 Free demo: first 17 letters', trialJawi: '🎁 ديمو ڤرچوما: 17 حروف ڤرتام', size: '4 MB', inBundle: true, desc: 'Kenal 37 huruf Jawi DBP sambil bermain, lengkap dengan suara sebutan yang jelas dan 8 permainan mini interaktif.', descEn: 'Learn all 37 DBP Malay Jawi letters through play, with clear voice pronunciation and 8 interactive mini-games.', descJawi: 'كنل 37 حروف جاوي د.ب.ڤ سمبيل برماءين، لڠكڤ دڠن سوارا سبوتن يڠ جلس دان 8 ڤرماءينن ميني اينتركتيف.' },
     { id: 'wira-matematik', name: 'Wira Matematik', nameEn: 'Math Hero (Wira Matematik)', nameJawi: 'ويرا ماتماتيك', path: '/app/wira-matematik/', img: '/img/wira-matematik.jpg?v=paid1', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 5–10', ageEn: 'Ages 5–10', ageJawi: 'عمور 5–10', subject: 'Matematik KSSR', subjEn: 'KSSR Maths', subjJawi: 'ماتماتيك', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Dunia 1 hingga 5 percuma', trialCard: '🎁 Demo percuma: Dunia 1–5', trialEn: '🎁 Free demo: Worlds 1–5', trialJawi: '🎁 ديمو ڤرچوما: دنيا 1–5', size: '8 MB', inBundle: true, desc: 'RPG Matematik 14 dunia & 42 pertempuran: tambah, tolak, darab, bahagi, wang, masa, pecahan, ukuran dan data. Dwibahasa BM & English.', descEn: 'Math RPG with 14 worlds & 42 battles: addition, subtraction, multiplication, division, money, time, fractions & data. Bilingual BM & EN.', descJawi: 'ار.ڤي.جي ماتماتيك 14 دنيا دان 42 ڤرتمڤورن: تمبه، تولق، ضرب، بهاڬي، واڠ، ماس، ڤچهن دان داتا.' },
     { id: 'taman-sekata', name: 'Bengkel Pecahan Taman Sekata', nameEn: 'Taman Sekata Fractions Workshop', nameJawi: 'بڠكيل ڤچهن تامن سكات', path: '/app/taman-sekata/', img: '/img/taman-sekata.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Pecahan KSSR', subjEn: 'KSSR Fractions', subjJawi: 'ڤچهن KSSR', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 (Kuih Raya) & Kotak Pasir Bebas percuma', trialCard: '🎁 Demo percuma: Bab 1 & Kotak Pasir', trialEn: '🎁 Free demo: Ch. 1 & Sandbox', trialJawi: '🎁 ديمو ڤرچوما: باب 1 دان كوتق ڤاسير', size: '3 MB', inBundle: true, desc: 'Bengkel pecahan interaktif KSSR Tahun 1–6 berlatar Malam Raya kampung: potong kuih lapis, bina jambatan, gear tembaga, air sirap & sepanduk batik bersama Kancil-Bot dan papan PBD. Dwibahasa BM & English.', descEn: 'Handcrafted KSSR Years 1–6 fractions workshop set in a festive kampung: slice kuih lapis, build bridges, mesh brass gears, pour sirap & scale batik banners with Kancil-Bot and PBD mastery dashboard. Bilingual BM & EN.', descJawi: 'بڠكيل ڤچهن اينتركتيف KSSR تاهون 1–6 برلاتر مالم راي كمڤوڠ: ڤوتوڠ كويه لاڤيس، بينا جمبتن، ڬيار تمباڬ، اءير سيرڤ دان سڤندوق باتيك برسام كنچيل-بوت.' },
+    { id: 'ashes-of-the-veyr', name: 'Ashes of the Veyr', nameEn: 'Ashes of the Veyr', nameJawi: 'ابو ۏير (Ashes of the Veyr)', path: '/app/ashes-of-the-veyr/', img: '/img/ashes-of-the-veyr.jpg', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['10-14'], ageText: 'Umur 12–17', ageEn: 'Ages 12–17', ageJawi: 'عمور 12–17', subject: 'Taktik & Sastera', subjEn: 'Tactical RPG', subjJawi: 'تكتيك دان سسترا', free: false, price: 'RM14.90', priceNum: 14.9, trial: 'Prolog & Bab 1 (3 pertempuran, ~67 minit demo) percuma', trialCard: '🎁 Demo percuma: Bab 0–1 (~67 min)', trialEn: '🎁 Free demo: Ch. 0–1 (~67 min)', trialJawi: '🎁 ديمو ڤرچوما: باب 0–1 (~67 مينيت)', size: '11 MB', inBundle: false, notice: '⚔️ Dijual berasingan RM14.90 (di luar Pakej RM50) · Dwibahasa BM & EN.', noticeEn: '⚔️ Sold separately RM14.90 (outside RM50 Pack) · Bilingual BM & EN.', noticeJawi: '⚔️ دجوال براسيڠن RM14.90 (د لوار ڤاكيج RM50) · دويبهاس BM دان EN.', desc: 'RPG taktikal berasaskan grid untuk remaja (12–17 thn): 15 pertempuran strategik, 3 sinematik, peribahasa Melayu & KOMSAS, teka-teki risikan lapangan serta kawalan penuh mudah alih & desktop. Dwibahasa BM & English.', descEn: 'Grid-based tactical RPG for teens (ages 12–17): 15 strategic battles, 3 cinematics, Malay literary proverbs (KOMSAS), field deduction cases, and full mobile & desktop support. Bilingual BM & English.', descJawi: 'ار.ڤي.جي تكتيكل براساسكن ڬريد اونتوق رماج (12–17 تاهون): 15 ڤرتمڤورن ستراتيڬيك، 3 سينماتيك، ڤريبهاس ملايو دان تيك-تيكي ريسيقن لاڤڠن.' },
     { id: 'kenal-abc', name: 'Kenal ABC', nameEn: 'Kenal ABC Phonics', nameJawi: 'كنل ABC', path: '/app/kenal-abc/', img: '/img/kenal-abc.jpg?v=live2', fallback: '/shared/icons/icon-192.png', cat: 'bahasa', ages: ['4-6'], ageText: 'Umur 4–6', ageEn: 'Ages 4–6', ageJawi: 'عمور 4–6', subject: 'ABC & Fonik', subjEn: 'ABC & Phonics', subjJawi: 'ABC دان فونيك', free: false, price: 'RM5', priceNum: 5, trial: 'Huruf A hingga Q percuma', trialCard: '🎁 Demo percuma: Huruf A–Q', trialEn: '🎁 Free demo: Letters A–Q', trialJawi: '🎁 ديمو ڤرچوما: حروف A–Q', size: '4 MB', inBundle: true, desc: 'Asas huruf A hingga Z dengan bunyi fonik, gambar berwarna, latihan suku kata KV+KV dan eja perkataan.', descEn: 'A to Z letter foundations with phonics sounds, colorful visuals, syllable blending (KV+KV), and spelling practice.', descJawi: 'اساس حروف A هيڠڬ Z دڠن بوڽي فونيك، ڬمبر برورنا، لاتيهن سوكو كات دان ايجاءن ڤركاتاءن.' },
     { id: 'boss-gerai', name: 'Boss Gerai', nameEn: 'Boss Gerai (Stall Boss)', nameJawi: 'بوس ڬراي', path: '/app/boss-gerai/', img: '/img/boss-gerai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'math', ages: ['4-6', '7-9', '10-14'], ageText: 'Umur 6–12', ageEn: 'Ages 6–12', ageJawi: 'عمور 6–12', subject: 'Duit & Niaga', subjEn: 'Money & Shop', subjJawi: 'دويت دان نياڬ', free: false, price: 'RM9.90', priceNum: 9.9, trial: '3 lokasi Kuala Lumpur percuma', trialCard: '🎁 Demo percuma: 3 lokasi KL', trialEn: '🎁 Free demo: 3 KL locations', trialJawi: '🎁 ديمو ڤرچوما: 3 لوكاسي KL', size: '6 MB', inBundle: true, desc: 'Buka gerai di 10 pasar malam Malaysia: gabung bahan, masak 60 menu warisan dan kira baki duit pembeli dengan tepat. Lesen ini turut membuka Street Venture!', descEn: 'Run a stall across 10 Malaysian night markets: combine ingredients, cook 60 heritage dishes, and calculate exact Ringgit change. Unlocks Street Venture free!', descJawi: 'بوك ڬراي د 10 ڤاسر مالم مليسيا: ماسق 60 مينو واريثن دان كيرا باقي دويت ڤمبلي دڠن تڤت.' },
     { id: 'ember-code', name: 'Ember Code', nameEn: 'Ember Code', nameJawi: 'ايمبر كود', path: '/app/ember-code/', img: '/img/ember-code.jpg', fallback: '/shared/icons/icon-192.png', cat: 'koding', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Koding Python', subjEn: 'Python Coding', subjJawi: 'كوديڠ ڤايثون', free: false, price: 'RM9.90', priceNum: 9.9, trial: 'Bab 1 (peta 1–3) percuma', trialCard: '🎁 Demo percuma: 3 peta awal', trialEn: '🎁 Free demo: first 3 maps', trialJawi: '🎁 ديمو ڤرچوما: 3 ڤتا اول', size: '5 MB', inBundle: true, desc: 'Tower defence sambil belajar kod: susun arahan JIKA, ULANG & SASAR supaya menara berfikir sendiri, kemudian lihat padanan kod Python sebenar. 15 peta.', descEn: 'Tower defense meets real coding: program IF, LOOP & TARGET logic for smart towers, then see the real Python equivalent across 15 maps.', descJawi: 'بلاجر كوديڠ سمبيل برماءين: سوسون ارهن جك، اولڠ دان ساسر، كمودين ليهت كود ڤايثون سبنر.' },
@@ -36,7 +37,8 @@
     jawi:    { label: 'Pakej Jawi Lengkap (2 Game: Kenal Jawi + Nakhoda Jawi)', amount: 19.9 },
     sekolah: { label: 'Pakej Sekolah Rendah (4 Game + Bonus Street Venture)', amount: 29.9 },
     stem:    { label: 'Pakej STEM & Koding (3 Game + Bonus Street Venture)', amount: 19.9 },
-    robot3d: { label: 'Gabungan Robot Rumble 2D + 3D', amount: 19.9 }
+    robot3d: { label: 'Gabungan Robot Rumble 2D + 3D', amount: 19.9 },
+    veyr:    { label: 'Ashes of the Veyr — RPG Taktikal & Sastera Melayu (Remaja 12–17 thn, jualan berasingan)', amount: 14.9 }
   };
 
   const INQUIRY_TOPICS = {
@@ -49,11 +51,11 @@
   if (window.DSI18n) {
     window.DSI18n.register({
       'brand.tagline': { ms: 'Santai Asah Ilmu · Laman Cilik', en: 'Playful Learning · Kids Portal', jawi: 'سنتاي اسه علمو · لامن چيليق' },
-      'header.pill': { ms: '✨ 17 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 17 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 17 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
+      'header.pill': { ms: '✨ 18 Game Belajar · 0 Iklan · 100% Offline', en: '✨ 18 Learning Games · 0 Ads · 100% Offline', jawi: '✨ 18 ڬيم بلاجر · 0 ايكلن · 100% لوار تالين' },
       'header.kidmode': { ms: '🛡️ Mod Anak', en: '🛡️ Kids Mode', jawi: '🛡️ مود انق' },
       'header.parent': { ms: '🔒 Ibu Bapa', en: '🔒 Parents', jawi: '🔒 ايبو باڤ' },
       'arcade.title': { ms: 'Pilih Permainan & Jom Santai Asah Ilmu!', en: 'Pick a Game & Play to Learn!', jawi: 'ڤيليه ڤرماءينن دان جوم سنتاي اسه علمو!' },
-      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 17 Malaysian kids learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
+      'arcade.sub': { ms: 'Laman cilik mengasah kemahiran anak & remaja — paparan sebenar dalam game, 0 iklan & boleh main 100% offline.', en: 'Real live in-game previews · 18 Malaysian kids & teens learning games · zero ads & 100% offline-ready.', jawi: 'لامن چيليق مڠاسه كماهيرن انق دان رماج — ڤاڤرن سبنر دالم ڬيم، 0 ايكلن دان بوليه ماءين 100% لوار تالين.' },
       'cat.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
       'cat.jawi': { ms: 'Jawi', en: 'Jawi', jawi: 'جاوي' },
       'cat.math': { ms: 'Matematik', en: 'Maths', jawi: 'ماتماتيك' },
@@ -65,13 +67,13 @@
       'age.all': { ms: 'Semua', en: 'All', jawi: 'سموا' },
       'age.4_6': { ms: '4–6 Thn', en: '4–6 Yrs', jawi: '4–6 تاهون' },
       'age.7_9': { ms: '7–9 Thn', en: '7–9 Yrs', jawi: '7–9 تاهون' },
-      'age.10_14': { ms: '10–14 Thn', en: '10–14 Yrs', jawi: '10–14 تاهون' },
-      'search.placeholder': { ms: 'Cari game: Jawi, Pecahan, Sifir, Sains, Robot...', en: 'Search games: Jawi, Fractions, Maths, Science, Robot...', jawi: 'چاري ڬيم: جاوي، ڤچهن، سيفير، ساءينس، روبوت...' },
+      'age.10_14': { ms: '10–17 Thn', en: '10–17 Yrs', jawi: '10–17 تاهون' },
+      'search.placeholder': { ms: 'Cari game: Jawi, Pecahan, Sifir, Sains, Robot, RPG...', en: 'Search games: Jawi, Fractions, Maths, Science, Robot, RPG...', jawi: 'چاري ڬيم: جاوي، ڤچهن، سيفير، ساءينس، روبوت، RPG...' },
       'empty.msg': { ms: 'Tiada permainan padan dengan tapisan anda buat masa ini.', en: 'No games match your filter right now.', jawi: 'تياد ڤرماءينن ڤادن دڠن تاڤيسن اندا بوات ماس اين.' },
-      'empty.reset': { ms: 'Tunjukkan semua 17 permainan', en: 'Show all 17 games', jawi: 'تونجوقكن سموا 17 ڤرماءينن' },
+      'empty.reset': { ms: 'Tunjukkan semua 18 permainan', en: 'Show all 18 games', jawi: 'تونجوقكن سموا 18 ڤرماءينن' },
       'parent.pill': { ms: '🔒 RUANG IBU BAPA · SOKONG PEMBANGUNAN DUNIA S.A.I', en: '🔒 PARENTS ZONE · SUPPORT DUNIA S.A.I', jawi: '🔒 رواڠ ايبو باڤ · سوكوڠ ڤمباڠونن دنيا S.A.I' },
       'parent.heading': { ms: 'Sokong & Dapatkan Lesen Keluarga — Bayar Sekali, Main Tanpa Iklan', en: 'Support & Unlock Family License — Pay Once, Play Ad-Free', jawi: 'سوكوڠ دان داڤتكن ليسين كلوارڬ — باير سكالي، ماءين تنڤا ايكلن' },
-      'parent.sub': { ms: 'Semua 17 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 17 games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 17 ڬيم بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
+      'parent.sub': { ms: 'Semua 18 game boleh dicuba percuma dahulu. Jika anak seronok dan ibu bapa ingin buka versi penuh, pilih pakej di bawah, imbas QR DuitNow dan terus klik WhatsApp — mesej siap terisi automatik!', en: 'Try all 18 games free first. If your child loves them, pick a bundle below, scan DuitNow QR and tap WhatsApp — your message is pre-filled automatically!', jawi: 'سموا 18 ڬيم بوليه دچوبا ڤرچوما دهولو. ڤيليه ڤاكيج د باوه، ايمبس كود QR DuitNow دان كليك WhatsApp.' },
       'trust.1.t': { ms: '100% Offline', en: '100% Offline', jawi: '100% لوار تالين' },
       'trust.1.s': { ms: 'Main tanpa Wi-Fi / data', en: 'Play without Wi-Fi or data', jawi: 'ماءين تنڤا Wi-Fi اتاو داتا' },
       'trust.2.t': { ms: 'Tiada Iklan · 0 Akaun', en: 'Zero Ads · 0 Accounts', jawi: 'تياد ايكلن · 0 اكاءون' },
@@ -541,11 +543,15 @@
           itemLine = `${picked.length} game pilihan (${names.join(', ')}) — ${formatRM(baseAmount)}`;
         }
         if (customNudge) {
-          customNudge.hidden = baseAmount < 40;
-          if (baseAmount >= 40) {
+          const bundleEligibleAmount = picked
+            .filter(cb => cb.getAttribute('data-outside-bundle') !== 'true')
+            .reduce((sum, cb) => sum + parseFloat(cb.getAttribute('data-game-price') || '0'), 0);
+          const hasOutside = picked.some(cb => cb.getAttribute('data-outside-bundle') === 'true');
+          customNudge.hidden = bundleEligibleAmount < 40;
+          if (bundleEligibleAmount >= 40) {
             const msgEl = document.getElementById('nudge-copy');
             if (msgEl) {
-              msgEl.innerHTML = `💡 Pilihan anda sudah berjumlah <b>${formatRM(baseAmount)}</b> — ambil <b>Pakej Lengkap RM50</b> (RM10/peranti untuk 5 peranti) untuk buka kesemua 12 game berbayar termasuk Robot Rumble 3D &amp; Bengkel Pecahan Taman Sekata + bonus Street Venture!`;
+              msgEl.innerHTML = `💡 Pilihan game dalam katalog Pakej RM50 anda sudah berjumlah <b>${formatRM(bundleEligibleAmount)}</b> — ambil <b>Pakej Lengkap RM50</b> (RM10/peranti untuk 5 peranti) untuk buka kesemua 12 game berbayar termasuk Robot Rumble 3D &amp; Bengkel Pecahan Taman Sekata + bonus Street Venture!${hasOutside ? ' <i>(Nota: Ashes of the Veyr RM14.90 dijual berasingan.)</i>' : ''}`;
             }
           }
         }
@@ -679,7 +685,7 @@
                 ? 'Included in RM50 Bundle · or 2D + 3D RM19.90'
                 : g.inBundle
                   ? 'Included in RM50 Bundle'
-                  : 'Sold separately';
+                  : 'Sold separately (outside RM50 Bundle)';
         } else if (lang === 'jawi') {
           const jawiStatus = g.free
             ? 'ڤرچوما سلاماڽ'
@@ -687,7 +693,9 @@
               ? 'بونوس ڤرچوما دڠن بوس ڬراي دان ڤاكيج RM50'
               : g.id === 'robot-rumble-3d'
                 ? 'ترماسوق ڤاكيج RM50 · اتاو 2D + 3D RM19.90'
-                : 'ترماسوق ڤاكيج RM50';
+                : g.inBundle
+                  ? 'ترماسوق ڤاكيج RM50'
+                  : 'دجوال براسيڠن (د لوار ڤاكيج RM50)';
           gmBundle.innerHTML = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">${jawiStatus}</bdi>`;
         } else {
           gmBundle.textContent = g.free
@@ -698,7 +706,7 @@
                 ? 'Termasuk Pakej RM50 · atau 2D + 3D RM19.90'
                 : g.inBundle
                   ? 'Termasuk Pakej RM50'
-                  : 'Dijual berasingan';
+                  : 'Dijual berasingan (di luar Pakej RM50)';
         }
       }
       if (gmPlay) {
@@ -732,6 +740,8 @@
         if (g) {
           if (g.id === 'robot-rumble-3d') {
             selectedPlan = 'robot3d';
+          } else if (g.id === 'ashes-of-the-veyr') {
+            selectedPlan = 'veyr';
           } else {
             selectedPlan = 'custom';
             customCbs.forEach(cb => {
@@ -801,16 +811,16 @@
 
       let labelTxt = `✅ Termasuk kesemua ${paid.length} game berbayar (termasuk Robot Rumble 3D &amp; Taman Sekata):`;
       let bonusTxt = `🎁 Bonus percuma: ${bonusNames} (terbuka automatik dengan lesen Boss Gerai) + 4 game percuma selamanya.`;
-      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Tidak termasuk game baharu selepas 13 Disember 2026.`;
+      let noteTxt = `⚠️ Peringatan: Bilik (Room) <b>Robot Rumble 3D</b> percuma untuk sementara waktu sahaja. Tidak termasuk <b>Ashes of the Veyr</b> (dijual berasingan RM14.90) &amp; game baharu selepas 13 Disember 2026.`;
 
       if (lang === 'en') {
         labelTxt = `✅ Includes all ${paid.length} paid games (including Robot Rumble 3D &amp; Taman Sekata):`;
         bonusTxt = `🎁 Free bonus: ${bonusNames} (unlocked automatically with Boss Gerai licence) + 4 forever-free games.`;
-        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. Excludes new releases after 13 December 2026.`;
+        noteTxt = `⚠️ Note: <b>Robot Rumble 3D</b> multiplayer Rooms are free for a limited time only. Excludes <b>Ashes of the Veyr</b> (sold separately RM14.90) &amp; new releases after 13 December 2026.`;
       } else if (lang === 'jawi') {
         labelTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">✅ ترماسوق كسموا ${paid.length} ڬيم برباير (ترماسوق روبوت رمبل 3D دان تامن سكات):</bdi>`;
         bonusTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">🎁 بونوس ڤرچوما: ${bonusNames} (تربوك اوتوماتيك دڠن ليسين بوس ڬراي) + 4 ڬيم ڤرچوما سلاماڽ.</bdi>`;
-        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. تيدق ترماسوق ڬيم بهارو سلڤس 13 ديسيمبر 2026.</bdi>`;
+        noteTxt = `<bdi dir="rtl" lang="ms-Arab" class="ds-jawi-txt">⚠️ ڤريڠتن: بيليق (Room) روبوت رمبل 3D ڤرچوما اونتوق سمنتارا سهاج. تيدق ترماسوق Ashes of the Veyr (RM14.90 براسيڠن) دان ڬيم بهارو سلڤس 13 ديسيمبر 2026.</bdi>`;
       }
 
       rmBox.innerHTML =
