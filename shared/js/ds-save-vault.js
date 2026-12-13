@@ -127,6 +127,8 @@
         k.startsWith('ds_meta_') ||
         k === 'ds_lang_prefs_v1' ||
         k === 'ds_child_name' ||
+        k === 'ds_anak' ||
+        k === 'ds_last_game' ||
         k === 'dunia_sai_nama' ||
         k === 'sekata_ecd_v2' ||
         k === 'ashes_of_the_veyr_save_slot_0' ||

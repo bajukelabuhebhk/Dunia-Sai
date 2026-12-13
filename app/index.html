@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pelancar Apps — 18 Game DUNIA S.A.I (Santai Asah Ilmu)</title>
-<meta name="description" content="Semua 18 game belajar DUNIA S.A.I (Santai Asah Ilmu) dalam satu apps. Cuba percuma, bayar sekali, simpan untuk main 100% tanpa internet.">
+<title>Pelancar Apps — Profil Umur Adaptif · DUNIA S.A.I (Santai Asah Ilmu)</title>
+<meta name="description" content="Pelancar Apps DUNIA S.A.I (Santai Asah Ilmu) dengan Profil Umur Adaptif (Zon Cilik 4–6, Teroka 7–9, Wira 10–14 &amp; Zon Remaja), 1-Tap Sambung Main, simpan offline ikut pek umur &amp; Mod Bilik Darjah Guru.">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,14 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=27">
+<link rel="stylesheet" href="/styles.css?v=29">
 <style>
+  /* ---------- Base Launcher Shell ---------- */
+  [hidden] { display: none !important; }
   .launcher-panel {
     background: rgba(255, 255, 255, 0.96);
     border: 3px solid #7dd3fc;
     border-radius: 24px;
-    padding: clamp(16px, 2.6vw, 22px);
-    box-shadow: 0 12px 28px rgba(10, 22, 66, 0.25);
+    padding: clamp(14px, 2.4vw, 22px);
+    box-shadow: 0 12px 28px rgba(10, 22, 66, 0.22);
     margin: 14px 0 14px;
   }
   .launcher-top-row {
@@ -31,19 +33,80 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  .anak { margin-top: 12px; }
-  .anak-box {
-    background: #f8fafc;
-    border: 2px solid #e2e8f0;
+  .kelas-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+    padding: 10px 15px;
     border-radius: 16px;
-    padding: 12px 14px;
+    background: linear-gradient(135deg, #0f766e, #0f8b8d);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13.5px;
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
   }
-  .anak form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-  .anak form[hidden] { display: none; }
-  .anak input {
-    flex: 1 1 170px;
+  .kelas-banner[hidden] { display: none; }
+  .kelas-banner a { color: #fef08a; text-decoration: underline; font-size: 12.5px; }
+
+  /* ---------- Profiles & 15-Second Onboarding ---------- */
+  .anak { margin-top: 12px; }
+  .onboard-box {
+    background: linear-gradient(145deg, #f0fdfa 0%, #fffbeb 100%);
+    border: 2.5px solid #5eead4;
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .onboard-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .avatar-row, .zone-pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .avatar-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .avatar-btn[aria-pressed="true"] {
+    border-color: #0f8b8d;
+    background: #ccfbf1;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.2);
+  }
+  .zone-pick-btn {
+    flex: 1 1 130px;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 13px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    cursor: pointer;
+    font: 800 12.5px/1.25 var(--font-sans);
+  }
+  .zone-pick-btn small { display: block; font-weight: 700; color: #64748b; font-size: 11px; margin-top: 2px; }
+  .zone-pick-btn[aria-pressed="true"] {
+    border-color: #0f8b8d;
+    background: #ecfdf5;
+    box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.16);
+  }
+  .anak input, .anak select {
     min-height: 42px;
     padding: 8px 12px;
     border: 2px solid #cbd5e1;
@@ -52,9 +115,11 @@
     color: var(--ink);
     background: #ffffff;
   }
+  .anak form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .anak form[hidden] { display: none; }
   .cip { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
   .cip button {
-    min-height: 36px;
+    min-height: 38px;
     padding: 5px 13px;
     border-radius: 999px;
     border: 2px solid #cbd5e1;
@@ -62,21 +127,113 @@
     color: var(--ink);
     font: 800 13px var(--font-sans);
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .cip button.aktif { background: #0f8b8d; border-color: #0a6e70; color: #ffffff; }
   .cip button.kecil { border-style: dashed; color: #0a6e70; }
+  .cip .ztag {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    font-weight: 800;
+  }
+  .cip button.aktif .ztag { background: rgba(255, 255, 255, 0.24); color: #fff; }
   .urus { display: grid; gap: 8px; margin-top: 10px; }
-  .urus .baris-nama { display: flex; gap: 8px; }
-  .urus .baris-nama button { min-width: 42px; border: 0; border-radius: 11px; background: #ffe4e6; cursor: pointer; font-size: 16px; }
+  .urus .baris-nama { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .urus .baris-nama input { flex: 1 1 130px; }
+  .urus .baris-nama button { min-width: 40px; min-height: 40px; border: 0; border-radius: 11px; background: #ffe4e6; cursor: pointer; font-size: 16px; }
   .anak .nanti { background: none; border: 0; color: var(--muted); font: 700 12.5px var(--font-sans); cursor: pointer; text-decoration: underline; margin-top: 6px; padding: 0; }
-  .tiada-net { display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: #fef3c7; border: 2px solid #f59e0b; color: #78350f; font-weight: 800; font-size: 13px; }
-  .tiada-net.tunjuk { display: block; }
-  .pasang-ios { display: none; margin: 12px 0 0; padding: 11px 14px; border-radius: 14px; background: #fffbeb; border: 2px solid #fbbf24; color: #78350f; font-size: 13px; font-weight: 700; }
-  .pasang-ios.tunjuk { display: block; }
-  .l-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+  /* ---------- 1-Tap "Sambung Main" Hero Card ---------- */
+  .resume-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, #fffbeb 0%, #ecfeff 100%);
+    border: 3px solid #fbbf24;
+    border-radius: 22px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+    box-shadow: 0 12px 26px rgba(10, 22, 66, 0.22);
+    flex-wrap: wrap;
+  }
+  .resume-card[hidden] { display: none; }
+  .resume-thumb {
+    width: 116px;
+    height: 92px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 2.5px solid #fff;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+    flex: 0 0 auto;
+  }
+  .resume-body { flex: 1 1 200px; min-width: 0; }
+  .resume-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin-bottom: 4px;
+  }
+  .resume-title {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2.5vw, 24px);
+    color: #0f172a;
+    margin: 0 0 3px;
+    line-height: 1.15;
+  }
+  .resume-sub { margin: 0; font-size: 13px; color: #475569; font-weight: 700; }
+  .resume-cta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* ---------- Age Zone Switcher + Sub-Filters ---------- */
+  .zone-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  @media (max-width: 760px) { .zone-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .zone-tab {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 16px;
+    border: 2.5px solid #93c5fd;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1e293b;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(10, 22, 66, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .zone-tab small { font-family: var(--font-sans); font-size: 10.5px; font-weight: 800; color: #64748b; margin-top: 2px; }
+  .zone-tab[aria-pressed="true"] {
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+    border-color: #d97706;
+    color: #1e293b;
+    transform: translateY(-1px);
+  }
+  .zone-tab[aria-pressed="true"] small { color: #78350f; }
+
+  .l-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .l-filter-row[hidden] { display: none; }
   .l-pill {
     min-height: 38px;
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: 999px;
     border: 2.5px solid #7dd3fc;
     background: rgba(255, 255, 255, 0.96);
@@ -85,13 +242,195 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgba(10, 22, 66, 0.25);
+    box-shadow: 0 3px 0 rgba(10, 22, 66, 0.22);
   }
-  .l-pill[aria-pressed="true"] {
-    background: #fbbf24;
-    border-color: #d97706;
+  .l-pill[aria-pressed="true"] { background: #fbbf24; border-color: #d97706; color: #1e293b; }
+  .wira-search {
+    margin-left: auto;
+    min-height: 38px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 2px solid #6366f1;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    font: 700 13px var(--font-sans);
+    min-width: 210px;
+  }
+  .wira-search[hidden] { display: none; }
+  .wira-search::placeholder { color: #94a3b8; }
+
+  /* ---------- Zone Progress / Passport Bar ---------- */
+  .zone-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.93);
+    border: 2px solid #bfdbfe;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 800;
     color: #1e293b;
   }
+  .zone-strip[hidden] { display: none; }
+  .meter-track {
+    width: 150px;
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .meter-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); border-radius: 999px; transition: width 0.25s; }
+
+  /* ---------- ADAPTIVE AGE-ZONE VISUAL MODES ---------- */
+  /* ZON 1: CILIK (4-6 Thn) — Giant touch targets >= 2cm, audio-first, 2 huge cards/row */
+  body[data-zone="cilik"] .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 640px) {
+    body[data-zone="cilik"] .game-grid { grid-template-columns: 1fr; }
+  }
+  body[data-zone="cilik"] .game-card {
+    padding: 14px;
+    border-width: 4px;
+    border-radius: 26px;
+  }
+  body[data-zone="cilik"] .card-banner h3 { font-size: 21px; }
+  body[data-zone="cilik"] .card-trial-txt { font-size: 14.5px; }
+  body[data-zone="cilik"] .card-actions .btn-play-3d {
+    min-height: 60px;
+    font-size: 21px;
+    border-radius: 18px;
+  }
+  body[data-zone="cilik"] .resume-card .btn-play-3d {
+    min-height: 58px;
+    font-size: 20px;
+    padding-inline: 24px;
+  }
+  .btn-speak {
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2.5px solid #38bdf8;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 20px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  body[data-zone="cilik"] .btn-speak { min-width: 60px; min-height: 60px; font-size: 24px; }
+
+  /* ZON 3: WIRA (10-14 Thn) — Sleek Dark-Indigo Modern Mastery Theme (Not Babyish!) */
+  body[data-zone="wira"] {
+    background: radial-gradient(circle at 18% 0%, #1e1b4b 0%, #0f172a 55%, #090d1a 100%) !important;
+  }
+  body[data-zone="wira"] .launcher-panel,
+  body[data-zone="wira"] .zone-strip,
+  body[data-zone="wira"] .offline-packs-card {
+    background: rgba(15, 23, 42, 0.92);
+    border-color: #4f46e5;
+    color: #f1f5f9;
+  }
+  body[data-zone="wira"] .launcher-panel h1,
+  body[data-zone="wira"] .offline-packs-card strong { color: #ffffff !important; }
+  body[data-zone="wira"] .launcher-panel p,
+  body[data-zone="wira"] .offline-packs-card .hint-txt { color: #cbd5e1 !important; }
+  body[data-zone="wira"] .offline-packs-card .pack-btn { background: #1e293b; border-color: #475569; color: #f8fafc; }
+  body[data-zone="wira"] .offline-packs-card .pack-btn small { color: #cbd5e1; }
+  body[data-zone="wira"] .offline-packs-card .pack-btn.is-done { background: #064e3b; border-color: #34d399; color: #d1fae5; }
+  body[data-zone="wira"] .onboard-box { color: #0f172a; }
+  body[data-zone="wira"] .resume-card {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f2937 100%);
+    border-color: #38bdf8;
+    color: #f8fafc;
+  }
+  body[data-zone="wira"] .resume-title { color: #ffffff; }
+  body[data-zone="wira"] .resume-sub { color: #cbd5e1; }
+  body[data-zone="wira"] .zone-tab {
+    background: rgba(30, 41, 59, 0.92);
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  body[data-zone="wira"] .zone-tab small { color: #94a3b8; }
+  body[data-zone="wira"] .zone-tab[aria-pressed="true"] {
+    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    border-color: #818cf8;
+    color: #ffffff;
+  }
+  body[data-zone="wira"] .zone-tab[aria-pressed="true"] small { color: #e0f2fe; }
+  body[data-zone="wira"] .l-pill {
+    background: rgba(30, 41, 59, 0.92);
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+  body[data-zone="wira"] .l-pill[aria-pressed="true"] {
+    background: #38bdf8;
+    border-color: #0284c7;
+    color: #0f172a;
+  }
+  body[data-zone="wira"] .meter-track { background: #334155; }
+
+  /* ZON REMAJA BANNER inside /app/ */
+  .remaja-callout {
+    background: linear-gradient(135deg, #111622, #1e2436);
+    border: 2px solid rgba(230, 173, 79, 0.5);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    color: #f1efe9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .remaja-callout[hidden] { display: none; }
+
+  /* ---------- Age-Pack Offline Downloader (Rural-Friendly) ---------- */
+  .offline-packs-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2.5px solid #93c5fd;
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin: 16px 0 14px;
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 760px) { .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pack-btn {
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+    font: 800 12.5px/1.3 var(--font-sans);
+  }
+  .pack-btn:hover:not([disabled]) { border-color: #0f8b8d; background: #ecfdf5; }
+  .pack-btn[disabled] { opacity: 0.78; cursor: default; }
+  .pack-btn small { display: block; font-weight: 700; color: #475569; font-size: 11px; margin-top: 3px; }
+  .pack-btn.is-done { border-color: #86efac; background: #dcfce7; color: #166534; }
+  .pack-progress-wrap { margin-top: 10px; }
+  .pack-progress-wrap[hidden] { display: none; }
+  .pack-bar { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+  .pack-bar > div { height: 100%; background: linear-gradient(90deg, #0f8b8d, #38bdf8); transition: width 0.2s; }
+
+  /* ---------- Offline Buttons & Status ---------- */
+  .tiada-net { display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: #fef3c7; border: 2px solid #f59e0b; color: #78350f; font-weight: 800; font-size: 13px; }
+  .tiada-net.tunjuk { display: block; }
+  .pasang-ios { display: none; margin: 12px 0 0; padding: 11px 14px; border-radius: 14px; background: #fffbeb; border: 2px solid #fbbf24; color: #78350f; font-size: 13px; font-weight: 700; }
+  .pasang-ios.tunjuk { display: block; }
   .offline-btn {
     border: 1.5px solid #cbd5e1;
     background: #f8fafc;
@@ -101,13 +440,27 @@
     font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
-    text-align: left;
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .offline-btn[disabled] { color: #15803d; background: #dcfce7; border-color: #86efac; cursor: default; }
+
+  /* ---------- Parent Gate & Licence Zone ---------- */
+  .parent-gate-bar {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2.5px dashed #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .parent-gate-bar[hidden] { display: none; }
   .lesen textarea {
     width: 100%;
     min-height: 82px;
@@ -126,13 +479,97 @@
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     gap: 16px;
-    margin-top: 20px;
+    margin-top: 18px;
   }
+  .launcher-parent-cards[hidden] { display: none; }
   @media (max-width: 860px) { .launcher-parent-cards { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { #mainTv .tv-penuh { display: none; } }
+  @media (max-width: 520px) { #mainTv .tv-penuh, #openKelasBtn .tv-penuh { display: none; } }
+
+  /* ---------- Modals (Netflix-Kids Profile Picker, Parent Gate, Classroom QR) ---------- */
+  .l-modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+  }
+  .l-modal-bg[hidden] { display: none; }
+  .l-modal-card {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    border: 3px solid #7dd3fc;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .l-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .who-tile {
+    padding: 16px 10px;
+    border-radius: 20px;
+    border: 3px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--font-display);
+    color: #0f172a;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .who-tile:hover { transform: translateY(-2px); border-color: #0f8b8d; background: #f0fdfa; }
+  .who-tile.active { border-color: #0f8b8d; background: #ccfbf1; }
+  .who-tile .who-ava { font-size: 46px; display: block; line-height: 1.1; margin-bottom: 6px; }
+  .who-tile .who-nm { font-size: 16px; font-weight: 700; display: block; }
+  .who-tile .who-zn { font-family: var(--font-sans); font-size: 11px; font-weight: 800; color: #0f766e; }
+
+  .kelas-qr-preview {
+    width: 220px;
+    height: 220px;
+    margin: 12px auto;
+    padding: 10px;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+  }
+  .kelas-qr-preview svg { width: 100%; height: 100%; display: block; }
+  .kelas-url-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: 700 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    word-break: break-all;
+    color: #0f172a;
+  }
 </style>
 </head>
-<body>
+<body data-zone="semua">
 <header class="site-header">
   <div class="wrap nav-row">
     <a class="brand-link" href="/" aria-label="DUNIA S.A.I — Santai Asah Ilmu">
@@ -149,48 +586,114 @@
           <span class="c-gap"></span>
           <span class="c6">S</span><span class="c-dot">.</span><span class="c1">A</span><span class="c-dot">.</span><span class="c5">I</span>
         </span>
-        <span class="brand-tagline">Pelancar Apps · Santai Asah Ilmu</span>
+        <span class="brand-tagline">Pelancar Apps · Profil Umur Adaptif</span>
       </span>
     </a>
 
     <div class="nav-actions">
+      <button class="btn-kid-mode" id="openWhoBtn" type="button" hidden title="Tukar profil anak">👥 Profil</button>
+      <button class="btn-kid-mode" id="openKelasBtn" type="button" title="Jana pautan &amp; kod QR Mod Bilik Darjah untuk guru">🏫 <span class="tv-penuh">Mod </span>Kelas</button>
       <button class="btn-kid-mode" id="mainTv" type="button" title="Paparkan game di TV atau monitor">📺 <span class="tv-penuh">Main di </span>TV</button>
       <button class="btn-parent-lock" id="pasang" type="button" hidden>📲 Pasang Apps</button>
-      <a class="btn-parent-lock" href="/#ibu-bapa">🔒 Pakej RM50</a>
+      <a class="btn-parent-lock" id="hdrBuyLink" href="/#ibu-bapa">🔒 Pakej RM50</a>
     </div>
   </div>
 </header>
 
-<main class="wrap" style="padding-bottom:36px">
+<main class="wrap" style="padding-bottom:44px">
+  <div class="kelas-banner" id="kelasBanner" hidden role="status">
+    <span id="kelasBannerText">🏫 Mod Bilik Darjah Aktif · Bebas iklan &amp; tanpa menu jualan</span>
+    <a href="/app/">Keluar Mod Kelas →</a>
+  </div>
   <div class="tiada-net" id="tiadaNet">📶 Tiada internet. Game yang sudah disimpan masih boleh dimainkan.</div>
   <div class="pasang-ios" id="pasangIos">📲 <b>Pasang DUNIA S.A.I di skrin utama:</b> tekan butang <b>Kongsi (↑)</b> di Safari, kemudian pilih <b>Add to Home Screen</b> supaya kemajuan anak dilindungi daripada pembersihan 7 hari Safari.</div>
 
+  <!-- Adaptive Family Profile Header -->
   <section class="launcher-panel">
     <div class="launcher-top-row">
       <div>
-        <h1 id="haiTajuk" style="font-size:clamp(21px,2.8vw,28px);line-height:1.18">Jom main dan belajar!</h1>
-        <p style="margin:3px 0 0;color:var(--ink-soft);font-size:13.5px">Pilih satu game. 4 game percuma sepenuhnya, dan semua game lain ada bab demo percuma.</p>
+        <h1 id="haiTajuk" style="font-size:clamp(21px,2.8vw,28px);line-height:1.18;margin:0">Jom santai asah ilmu!</h1>
+        <p id="haiSub" style="margin:3px 0 0;color:var(--ink-soft);font-size:13.5px">Antara muka berubah mengikut zon umur anak. 4 game percuma selamanya, semua game lain ada demo percuma.</p>
       </div>
-      <button class="btn btn-teal btn-sm" id="simpanSemua" type="button">📥 Simpan semua offline</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-outline btn-sm" id="speakGreetBtn" type="button" hidden aria-label="Dengar sapaan">🔊 Dengar</button>
+        <button class="btn btn-teal btn-sm" id="togglePacksBtn" type="button">📥 Pek Offline</button>
+      </div>
     </div>
-    <div id="simpanSemuaNota" style="margin-top:6px;font-size:12px;font-weight:700;color:var(--teal-dark)"></div>
     <div class="anak" id="anak"></div>
   </section>
 
-  <!-- Quick Filter Pills -->
-  <div class="l-filter-row" role="group" aria-label="Tapis pelancar">
-    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">⭐ Laman Cilik (17)</button>
-    <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
-    <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma (4)</button>
-    <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
-    <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Matematik, Sains &amp; STEM</button>
-    <button type="button" class="l-pill" data-lfilter="remaja" aria-pressed="false">⚔️ Zon Remaja (12–17)</button>
+  <!-- 1-Tap "Sambung Main" Hero Card -->
+  <section class="resume-card" id="resumeSlot" hidden aria-label="Sambung permainan terakhir"></section>
+
+  <!-- Age-Zone Tabs (Adaptive UI Modes) -->
+  <div class="zone-tabs" id="zoneTabs" role="group" aria-label="Pilih zon umur">
+    <button type="button" class="zone-tab" data-zone-tab="cilik" aria-pressed="false">🌱 Cilik<small>Umur 4–6 Thn</small></button>
+    <button type="button" class="zone-tab" data-zone-tab="teroka" aria-pressed="false">🧭 Teroka<small>Umur 7–9 Thn</small></button>
+    <button type="button" class="zone-tab" data-zone-tab="wira" aria-pressed="false">🚀 Wira<small>Umur 10–14 Thn</small></button>
+    <button type="button" class="zone-tab" data-zone-tab="semua" aria-pressed="true">⭐ Semua<small>17 Laman Cilik</small></button>
+    <button type="button" class="zone-tab" data-zone-tab="remaja" aria-pressed="false">⚔️ Remaja<small>Umur 12–17 Thn</small></button>
   </div>
 
-  <!-- Real Game Cartridges -->
+  <!-- Remaja Mature Callout (shown in Remaja tab) -->
+  <div class="remaja-callout" id="remajaCallout" hidden>
+    <div>
+      <strong style="color:#f7c96e;font-size:15px">⚔️ Zon Remaja (12–17 Tahun · Sgield Studio)</strong>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:2px">Halaman matang khas untuk <i>Ashes of the Veyr</i> (tanpa antara muka kanak-kanak · dijual berasingan RM14.90).</div>
+    </div>
+    <a class="btn btn-teen-gold btn-sm" href="/remaja/">Buka Halaman Zon Remaja (/remaja/) →</a>
+  </div>
+
+  <!-- Subject Sub-Filter Pills (Auto-hidden in Zon Cilik 4–6 so toddlers aren't overwhelmed!) -->
+  <div class="l-filter-row" id="subFilterRow" role="group" aria-label="Tapis subjek">
+    <button type="button" class="l-pill" data-lfilter="all" aria-pressed="true">✨ Semua Zon Ini</button>
+    <button type="button" class="l-pill" data-lfilter="unlocked" aria-pressed="false">🔓 Boleh Main Penuh</button>
+    <button type="button" class="l-pill" data-lfilter="free" aria-pressed="false">🎁 Percuma</button>
+    <button type="button" class="l-pill" data-lfilter="jawi" aria-pressed="false">🌙 Jawi &amp; Bahasa</button>
+    <button type="button" class="l-pill" data-lfilter="math" aria-pressed="false">🔢 Matematik &amp; Duit</button>
+    <button type="button" class="l-pill" data-lfilter="stem" aria-pressed="false">🚀 Sains, Koding &amp; STEM</button>
+    <input type="search" class="wira-search" id="wiraSearch" hidden placeholder="🔍 Cari: Python, Robot, Pecahan..." aria-label="Cari permainan">
+  </div>
+
+  <!-- Zone Passport / Mastery Progress Bar (Teroka & Wira) -->
+  <div class="zone-strip" id="zoneStrip" hidden>
+    <span id="zoneStripText">🧭 Pasport Ilmu</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="meter-track"><div class="meter-fill" id="zoneMeterFill" style="width:0%"></div></div>
+      <span id="zoneMeterPct" style="font-size:12px">0%</span>
+    </div>
+  </div>
+
+  <!-- Adaptive Game Cartridges Grid -->
   <div class="game-grid" id="senarai"></div>
 
-  <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Private Feedback -->
+  <!-- Smart Rural-Friendly Offline Age-Pack Downloader -->
+  <section class="offline-packs-card" id="offlinePacksCard" hidden aria-label="Muat turun luar talian ikut pek umur">
+    <div class="launcher-top-row">
+      <div>
+        <strong style="font-size:15px">📥 Simpan Offline Ikut Pek Umur (Mesra Pedalaman &amp; Jimat Data)</strong>
+        <p class="hint-txt" style="margin:2px 0 0;font-size:12.5px;color:#475569">Muat turun hanya permainan mengikut umur anak anda supaya lebih pantas dan jimat ruang storan.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="clearOfflineBtn" type="button">🗑️ Kosongkan Cache</button>
+    </div>
+    <div class="pack-grid" id="packGrid"></div>
+    <div class="pack-progress-wrap" id="packProgressWrap" hidden>
+      <div id="packProgressText" style="font-size:12.5px;font-weight:800"></div>
+      <div class="pack-bar"><div id="packProgressBar" style="width:0%"></div></div>
+    </div>
+    <div id="simpanSemuaNota" style="margin-top:8px;font-size:12px;font-weight:700;color:#0f766e"></div>
+  </section>
+
+  <!-- Age-Aware Parent Gate Bar (Protects Licence & Purchase when child profile is active) -->
+  <div class="parent-gate-bar" id="parentGateBar" hidden>
+    <div>
+      <strong style="font-size:15px;color:#0f172a">🔒 Ruang Ibu Bapa &amp; Guru (Kod Lesen · Pakej RM50 · Mod Kelas)</strong>
+      <div style="font-size:12.5px;color:#475569;margin-top:2px" id="parentGateHint">Dikunci untuk keselamatan anak. Klik butang di kanan untuk membuka.</div>
+    </div>
+    <button type="button" class="btn btn-teal btn-sm" id="unlockParentBtn">🔓 Buka Ruang Ibu Bapa</button>
+  </div>
+
+  <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Classroom QR + Private Feedback -->
   <section class="launcher-parent-cards" id="lesen">
     <div class="order-card lesen">
       <span class="parent-pill">🔑 UNTUK IBU BAPA · 1 TAMPAL</span>
@@ -203,6 +706,14 @@
         <a href="/#ibu-bapa" style="font-size:13px;font-weight:800">Belum ada kod? Bayar QR DuitNow →</a>
       </div>
       <div class="mesej" id="mesej" role="status" aria-live="polite"></div>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1.5px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+        <div>
+          <strong style="font-size:14px;display:block">🏫 Untuk Guru &amp; Bilik Darjah</strong>
+          <span style="font-size:12.5px;color:var(--ink-soft)">Jana pautan &amp; kod QR offline terus ke zon umur / subjek tanpa menu jualan.</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="openKelasBtn2" type="button">🏫 Jana Kod QR Kelas</button>
+      </div>
     </div>
 
     <div class="order-card" id="beli" style="display:flex;flex-direction:column;gap:12px">
@@ -227,155 +738,754 @@
   </section>
 </main>
 
-<nav class="bottom-dock" aria-label="Navigasi pantas">
+<nav class="bottom-dock" id="bottomDock" aria-label="Navigasi pantas">
   <div class="bottom-dock-inner">
     <a href="/"><span class="dock-ico" aria-hidden="true">🏠</span>Utama</a>
     <a href="/app/" class="active"><span class="dock-ico" aria-hidden="true">📖</span>Pelancar</a>
-    <a href="/#pakej"><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
-    <a href="#lesen"><span class="dock-ico" aria-hidden="true">🔑</span>Lesen</a>
+    <a href="/#pakej" id="dockPakej"><span class="dock-ico" aria-hidden="true">🎁</span>Pakej</a>
+    <a href="#lesen" id="dockLesen"><span class="dock-ico" aria-hidden="true">🔑</span>Lesen</a>
   </div>
 </nav>
 
+<!-- MODAL 1: "Netflix Kids" Family Profile Picker -->
+<div class="l-modal-bg" id="whoModal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+  <div class="l-modal-card" style="text-align:center">
+    <button type="button" class="l-modal-close" id="closeWhoBtn" aria-label="Tutup">×</button>
+    <span class="parent-pill">👨‍👩‍👧‍👦 PROFIL KELUARGA · SIFAR AKAUN</span>
+    <h2 id="whoTitle" style="font-family:var(--font-display);font-size:24px;margin:8px 0 4px">Siapa mahu main sekarang?</h2>
+    <p style="margin:0;font-size:13px;color:#475569">Ketik gambar avatar kamu — susun atur dan permainan akan bertukar ikut umur!</p>
+    <div class="who-grid" id="whoGrid"></div>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-outline btn-sm" id="whoAddBtn">＋ Tambah Anak Baharu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Age-Aware Parent Gate -->
+<div class="l-modal-bg" id="lGateModal" hidden role="dialog" aria-modal="true" aria-labelledby="lGateTitle">
+  <div class="l-modal-card" style="width:min(400px,100%);text-align:center">
+    <button type="button" class="l-modal-close" id="lGateClose" aria-label="Tutup">×</button>
+    <span class="parent-pill">🔒 PINTU KESELAMATAN IBU BAPA</span>
+    <h2 id="lGateTitle" style="font-family:var(--font-display);font-size:22px;margin:8px 0 4px">Pengesahan Dewasa</h2>
+    <p id="lGateDesc" style="margin:0 0 10px;font-size:13px;color:#475569"></p>
+    <div id="lGateQ" style="font-family:var(--font-display);font-size:26px;font-weight:700;color:#0f766e;background:#f0fdfa;border:2px solid #99f6e4;border-radius:14px;padding:10px;margin-bottom:12px"></div>
+    <form id="lGateForm">
+      <input type="text" inputmode="numeric" id="lGateIn" autocomplete="off" placeholder="Taip jawapan nombor" style="width:100%;min-height:46px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:12px;font:800 18px var(--font-sans);text-align:center">
+      <div id="lGateErr" style="color:#be123c;font-size:12.5px;font-weight:800;min-height:1.4em;margin:6px 0"></div>
+      <button type="submit" class="btn btn-teal" style="width:100%">🔓 Buka Ruang Ibu Bapa</button>
+    </form>
+    <button type="button" id="lGateSwitchMath" hidden style="background:none;border:0;color:#64748b;font:700 12px var(--font-sans);text-decoration:underline;cursor:pointer;margin-top:8px">Lupa PIN? Guna pengiraan dewasa</button>
+    <p style="margin:10px 0 0;font-size:11.5px;color:#64748b">Tip untuk anak 9–12 thn: Ibu bapa boleh tetapkan PIN 4-digit peribadi di <a href="/#ibu-bapa"><b>Ruang Ibu Bapa (/)</b></a>.</p>
+  </div>
+</div>
+
+<!-- MODAL 3: Teacher Classroom Mode QR & URL Generator (100% Offline ISO 18004 QR) -->
+<div class="l-modal-bg" id="kelasModal" hidden role="dialog" aria-modal="true" aria-labelledby="kelasTitle">
+  <div class="l-modal-card">
+    <button type="button" class="l-modal-close" id="closeKelasBtn" aria-label="Tutup">×</button>
+    <span class="parent-pill">🏫 MOD BILIK DARJAH · UNTUK GURU &amp; TADIKA</span>
+    <h2 id="kelasTitle" style="font-family:var(--font-display);font-size:22px;margin:8px 0 4px">Pautan Pantas &amp; Kod QR Bilik Darjah</h2>
+    <p style="margin:0 0 12px;font-size:13px;color:#475569">Paparkan kod QR ini pada papan putih — murid terus masuk ke zon umur &amp; subjek yang tepat tanpa menu jualan atau pakej. Dijana 100% luar talian.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <label for="kelasZon" style="display:block;font-size:12px;font-weight:800;margin-bottom:4px">Zon Umur</label>
+        <select id="kelasZon" style="width:100%;min-height:40px;padding:6px 10px;border:2px solid #cbd5e1;border-radius:10px;font:700 13px var(--font-sans)">
+          <option value="cilik">🌱 Cilik (4–6 Thn)</option>
+          <option value="teroka" selected>🧭 Teroka (7–9 Thn)</option>
+          <option value="wira">🚀 Wira (10–14 Thn)</option>
+          <option value="semua">⭐ Semua Laman Cilik</option>
+        </select>
+      </div>
+      <div>
+        <label for="kelasSubj" style="display:block;font-size:12px;font-weight:800;margin-bottom:4px">Subjek</label>
+        <select id="kelasSubj" style="width:100%;min-height:40px;padding:6px 10px;border:2px solid #cbd5e1;border-radius:10px;font:700 13px var(--font-sans)">
+          <option value="">✨ Semua Subjek</option>
+          <option value="jawi">🌙 Jawi &amp; Bahasa</option>
+          <option value="math">🔢 Matematik &amp; Duit</option>
+          <option value="stem">🚀 Sains, Koding &amp; STEM</option>
+          <option value="free">🎁 Game Percuma Sahaja</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px">
+      <label for="kelasGame" style="display:block;font-size:12px;font-weight:800;margin-bottom:4px">Atau buka 1 game tertentu terus (pilihan)</label>
+      <select id="kelasGame" style="width:100%;min-height:40px;padding:6px 10px;border:2px solid #cbd5e1;border-radius:10px;font:700 13px var(--font-sans)">
+        <option value="">📖 Buka Pelancar Zon Bilik Darjah</option>
+      </select>
+    </div>
+
+    <div class="kelas-qr-preview" id="kelasQrPreview" aria-label="Pratonton kod QR Bilik Darjah"></div>
+    <div class="kelas-url-box" id="kelasUrlBox"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button type="button" class="btn btn-teal btn-sm" id="copyKelasUrl">📋 Salin Pautan</button>
+      <button type="button" class="btn btn-outline btn-sm" id="dlKelasQr">📥 Muat Turun QR (.svg)</button>
+      <a class="btn btn-outline btn-sm" id="testKelasLink" href="/app/?zon=teroka&mod=kelas">👁️ Uji Mod Kelas</a>
+    </div>
+    <div id="kelasMsg" style="font-size:12.5px;font-weight:800;color:#15803d;margin-top:6px;min-height:1.2em"></div>
+  </div>
+</div>
+
 <script src="/shared/js/config.js?v=29"></script>
 <script src="/shared/js/jejak.js" defer></script>
-<script src="/shared/js/anak.js"></script>
+<script src="/shared/js/anak.js?v=29"></script>
 <script src="/shared/js/lesen-lib.js?v=29"></script>
 <script src="/shared/js/lesen.js"></script>
+<script src="/shared/js/qr-svg.js?v=29"></script>
 <script src="/shared/js/maklum-balas.js"></script>
 <script src="/shared/js/main-tv.js"></script>
-<script src="/shared/js/ds-save-vault.js?v=28"></script>
+<script src="/shared/js/ds-save-vault.js?v=29"></script>
 <script>
 (() => {
+  'use strict';
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const mb = (n) => Math.max(1, Math.round(n / 1048576)) + ' MB';
   const FRAMES = {
     'kenal-jawi': 'gold', 'kenal-abc': 'pink', 'wira-matematik': 'blue', 'hikayat-sungai': 'teal',
     'wonder-island': 'pink', 'kembara-malaysia': 'orange', 'boss-gerai': 'orange', 'street-venture': 'orange',
     'ember-code': 'purple', 'nakhoda-jawi': 'gold', 'robot-rumble': 'purple', 'robot-rumble-3d': 'blue',
-    'taman-sekata': 'gold', 'ashes-of-the-veyr': 'purple', 'lembah-embun': 'mint', 'awanara': 'mint', 'misi-selamat-ubat': 'teal',
-    'skuad-penjaga-sungai': 'blue'
+    'taman-sekata': 'gold', 'ashes-of-the-veyr': 'purple', 'lembah-embun': 'mint', 'awanara': 'mint',
+    'misi-selamat-ubat': 'teal', 'skuad-penjaga-sungai': 'blue'
   };
+  const PIN_KEY = 'ds_parent_pin_v1';
+
+  const params = new URLSearchParams(location.search);
+  const urlZon = (params.get('zon') || '').toLowerCase();
+  const urlSubj = (params.get('subjek') || '').toLowerCase();
+  const classroomMode = params.get('mod') === 'kelas' || params.get('kelas') === '1';
+  const hasDirectLesen = Boolean(params.get('lesen')) || location.hash === '#lesen';
 
   let list = null;
   const saved = {};
   const progress = {};
-  let activeFilter = 'all';
+  let activeZone = ['cilik', 'teroka', 'wira', 'semua', 'remaja'].includes(urlZon) ? urlZon : 'semua';
+  let activeFilter = ['all', 'unlocked', 'free', 'jawi', 'math', 'stem'].includes(urlSubj) ? urlSubj : 'all';
+  let searchQ = '';
+  let parentUnlocked = hasDirectLesen;
+  let urus = false;
+  let onboardAvatar = DSAnak.AVATARS[0].icon;
+  let onboardZone = 'cilik';
+  let activePackJob = null;
 
-  $('bukaMaklumBalas').addEventListener('click', () => DSMaklumBalas.buka());
-  $('mainTv').addEventListener('click', () => DSMainTV.buka());
-
-  const filterBtns = [...document.querySelectorAll('[data-lfilter]')];
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeFilter = btn.getAttribute('data-lfilter') || 'all';
-      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      render();
-    });
-  });
-
-  function render() {
-    $('senarai').innerHTML = DS.GAMES.map((g) => {
-      const full = DSLesen.isFull(g);
-      const isFree = !g.lic || g.price === 0;
-      const unlocked = isFree || full;
-      const isRemaja = (g.portal || 'cilik') === 'remaja';
-      const subj = (g.subject || '').toLowerCase();
-      const isJawi = !isRemaja && /jawi|membaca|english|geografi/.test(subj);
-      const isStem = !isRemaja && /matematik|sains|koding|robotik|duit/.test(subj);
-      const show =
-        (activeFilter === 'all' && !isRemaja) ||
-        (activeFilter === 'remaja' && isRemaja) ||
-        (activeFilter === 'unlocked' && unlocked) ||
-        (activeFilter === 'free' && isFree) ||
-        (activeFilter === 'jawi' && isJawi) ||
-        (activeFilter === 'stem' && isStem);
-
-      const total = list && list.games[g.id] ? Object.keys(list.games[g.id].files).length : 0;
-      const have = saved[g.id] || 0;
-      const p = progress[g.id];
-      let off = '';
-      if (total) {
-        if (p && !p.final) off = `<button class="offline-btn" type="button" disabled>📥 Menyimpan ${Math.floor(100 * p.done / p.total)}%</button>`;
-        else if (have >= total) off = `<button class="offline-btn" type="button" disabled>✓ Sedia Offline</button>`;
-        else off = `<button class="offline-btn" type="button" data-simpan="${g.id}">📥 Simpan offline (${mb(list.games[g.id].bytes)})</button>`;
-      }
-
-      const badge = isFree ? 'PERCUMA' : full ? '✓ PENUH' : 'DEMO';
-      const statusTxt = isFree ? '✨ 100% Percuma Selamanya' : full ? '✅ Versi penuh aktif' : `🎁 Demo: ${esc(g.free)}`;
-
-      return `<article class="game-card" data-frame="${FRAMES[g.id] || 'gold'}" ${show ? '' : 'hidden'}>
-        <div class="card-banner">
-          <h3>${esc(g.name)}</h3>
-          <span class="card-badge-price ${unlocked ? 'is-free' : ''}">${badge}</span>
-        </div>
-        <a class="card-screen" href="${g.path}"><img src="${g.img}" alt="Paparan dalam game ${esc(g.name)}" loading="lazy" width="945" height="750"></a>
-        <div class="card-meta-row">
-          <div class="meta-pills"><span class="pill-age">${esc(g.age)}</span><span class="pill-subj">${esc(g.subject)}</span></div>
-          ${off}
-        </div>
-        <div class="card-trial-txt">${statusTxt}</div>
-        ${g.notice ? `<div class="card-room-notice">${esc(g.notice)}</div>` : ''}
-        <div class="card-actions"><a class="btn btn-play-3d" href="${g.path}">${unlocked ? '▶ MAIN!' : '▶ MAIN DEMO!'}</a></div>
-      </article>`;
-    }).join('');
+  /* ---------- Malay Speech Synthesis Helper (Audio-First for Zon Cilik 4-6) ---------- */
+  function speakBM(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text || ''));
+      u.lang = 'ms-MY';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* graceful no-op */ }
   }
 
-  /* ---------- Children's names (DSAnak) ---------- */
-  let urus = false;
+  /* ---------- Zone Membership Helper ---------- */
+  function inZone(g, z) {
+    const isRemaja = (g.portal || 'cilik') === 'remaja';
+    if (z === 'remaja') return isRemaja;
+    if (isRemaja) return false;
+    if (z === 'semua') return true;
+    return Array.isArray(g.zones) && g.zones.includes(z);
+  }
+
+  function matchSubFilter(g, f) {
+    const full = DSLesen.isFull(g);
+    const isFree = !g.lic || g.price === 0;
+    const subj = (g.subject || '').toLowerCase();
+    if (f === 'all') return true;
+    if (f === 'unlocked') return isFree || full;
+    if (f === 'free') return isFree;
+    if (f === 'jawi') return /jawi|membaca|english|geografi/.test(subj);
+    if (f === 'math') return /matematik|pecahan|duit/.test(subj);
+    if (f === 'stem') return /sains|koding|robotik|kitar|kesihatan/.test(subj);
+    return true;
+  }
+
+  /* ---------- Classroom Mode Enforcement ---------- */
+  function applyClassroomMode() {
+    if (!classroomMode) return;
+    const zLabel = DSAnak.ZONES[activeZone] ? DSAnak.ZONES[activeZone].label : 'Laman Cilik';
+    $('kelasBannerText').textContent = `🏫 Mod Bilik Darjah Aktif · ${zLabel}${activeFilter !== 'all' ? ' · Subjek: ' + activeFilter.toUpperCase() : ''} · Bebas iklan & tanpa menu jualan`;
+    $('kelasBanner').hidden = false;
+    $('hdrBuyLink').hidden = true;
+    $('openKelasBtn').hidden = true;
+    $('parentGateBar').hidden = true;
+    $('lesen').hidden = true;
+    $('dockPakej').hidden = true;
+    $('dockLesen').hidden = true;
+  }
+
+  /* ---------- Age-Aware Parent Gate ---------- */
+  let expectedGateAns = '';
+  let gateOnOk = null;
+  function getSavedPin() { try { return localStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } }
+
+  function syncParentVisibility() {
+    if (classroomMode) {
+      $('parentGateBar').hidden = true;
+      $('lesen').hidden = true;
+      return;
+    }
+    const prof = DSAnak.getActiveProfile();
+    const shouldGate = !parentUnlocked && Boolean(prof) && ['cilik', 'teroka', 'wira'].includes(activeZone);
+    $('parentGateBar').hidden = !shouldGate;
+    $('lesen').hidden = shouldGate;
+    if (shouldGate) {
+      const hasPin = Boolean(getSavedPin());
+      $('parentGateHint').textContent = hasPin
+        ? 'Dilindungi PIN 4-digit Ibu Bapa. Klik untuk masukkan kod lesen atau lihat pakej.'
+        : activeZone === 'cilik'
+          ? 'Dilindungi soalan darab dewasa. Klik untuk masukkan kod lesen atau lihat pakej.'
+          : 'Dilindungi pengiraan 2-langkah dewasa (Zon Teroka/Wira). Klik untuk buka.';
+    }
+  }
+
+  function openGate(onOk, forceMath) {
+    gateOnOk = onOk;
+    const pin = getSavedPin();
+    const usePin = Boolean(pin) && !forceMath;
+    if (usePin) {
+      expectedGateAns = pin;
+      $('lGateDesc').textContent = 'Masukkan PIN 4-digit Ibu Bapa anda:';
+      $('lGateQ').textContent = '🔑 PIN 4-Digit';
+      $('lGateIn').type = 'password';
+      $('lGateIn').placeholder = '••••';
+      $('lGateSwitchMath').hidden = false;
+    } else if (activeZone === 'cilik') {
+      const a = 6 + Math.floor(Math.random() * 4);
+      const b = 4 + Math.floor(Math.random() * 6);
+      expectedGateAns = String(a * b);
+      $('lGateDesc').textContent = 'Jawab soalan darab ini untuk membuka Ruang Ibu Bapa:';
+      $('lGateQ').textContent = `${a} × ${b} = ?`;
+      $('lGateIn').type = 'text';
+      $('lGateIn').placeholder = 'Taip jawapan nombor';
+      $('lGateSwitchMath').hidden = true;
+    } else {
+      const a = 6 + Math.floor(Math.random() * 4);
+      const b = 4 + Math.floor(Math.random() * 6);
+      const c = 11 + Math.floor(Math.random() * 14);
+      const add = Math.random() >= 0.4;
+      expectedGateAns = String(add ? (a * b + c) : (a * b - c));
+      $('lGateDesc').textContent = 'Selesaikan pengiraan dua langkah ini untuk membuka Ruang Ibu Bapa:';
+      $('lGateQ').textContent = `(${a} × ${b}) ${add ? '+' : '−'} ${c} = ?`;
+      $('lGateIn').type = 'text';
+      $('lGateIn').placeholder = 'Taip jawapan nombor';
+      $('lGateSwitchMath').hidden = true;
+    }
+    $('lGateIn').value = '';
+    $('lGateErr').textContent = '';
+    $('lGateModal').hidden = false;
+    $('lGateIn').focus();
+  }
+
+  $('unlockParentBtn').addEventListener('click', () => {
+    openGate(() => {
+      parentUnlocked = true;
+      syncParentVisibility();
+      $('lesen').scrollIntoView({ behavior: 'smooth' });
+    }, false);
+  });
+  $('lGateClose').addEventListener('click', () => { $('lGateModal').hidden = true; });
+  $('lGateModal').addEventListener('click', (e) => { if (e.target === $('lGateModal')) $('lGateModal').hidden = true; });
+  $('lGateSwitchMath').addEventListener('click', () => openGate(gateOnOk, true));
+  $('lGateForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if ($('lGateIn').value.trim() === expectedGateAns) {
+      $('lGateModal').hidden = true;
+      if (typeof gateOnOk === 'function') gateOnOk();
+    } else {
+      $('lGateErr').textContent = 'Jawapan tidak tepat. Sila cuba lagi.';
+    }
+  });
+  $('dockLesen').addEventListener('click', (e) => {
+    if (!$('lesen').hidden) return;
+    e.preventDefault();
+    $('unlockParentBtn').click();
+  });
+
+  /* ---------- 1-Tap "Sambung Main" Renderer ---------- */
+  function renderResume() {
+    const slot = $('resumeSlot');
+    const last = DSAnak.getLastGame();
+    const g = last && DS.game(last.id);
+    if (!g || (classroomMode && !inZone(g, activeZone))) {
+      slot.hidden = true;
+      slot.innerHTML = '';
+      return;
+    }
+    const prof = DSAnak.getActiveProfile();
+    const full = DSLesen.isFull(g);
+    const isFree = !g.lic || g.price === 0;
+    const who = prof ? `${prof.avatar} ${prof.name}` : 'kamu';
+    const speakBtn = activeZone === 'cilik'
+      ? `<button type="button" class="btn-speak" data-speak="Jom sambung main ${esc(g.name)}!" aria-label="Dengar tajuk">🔊</button>`
+      : '';
+    slot.hidden = false;
+    slot.innerHTML =
+      `<img class="resume-thumb" src="${g.img}" alt="Paparan ${esc(g.name)}" width="116" height="92">` +
+      `<div class="resume-body">` +
+        `<span class="resume-eyebrow">⚡ 1-SENTUH SAMBUNG MAIN</span>` +
+        `<h2 class="resume-title">${esc(g.name)}</h2>` +
+        `<p class="resume-sub">Terakhir dimainkan oleh ${esc(who)} · ${isFree ? '✨ Percuma' : full ? '✅ Versi Penuh' : '🎁 Demo: ' + esc(g.free)}</p>` +
+      `</div>` +
+      `<div class="resume-cta">` +
+        speakBtn +
+        `<a class="btn btn-play-3d" href="${g.path}" data-play-id="${g.id}">▶ SAMBUNG MAIN!</a>` +
+      `</div>`;
+  }
+
+  /* ---------- Main Adaptive Renderer ---------- */
+  function render() {
+    document.body.setAttribute('data-zone', activeZone);
+    document.querySelectorAll('[data-zone-tab]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-zone-tab') === activeZone));
+    });
+    document.querySelectorAll('[data-lfilter]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lfilter') === activeFilter));
+    });
+
+    const isCilik = activeZone === 'cilik';
+    const isWira = activeZone === 'wira';
+    const isRemaja = activeZone === 'remaja';
+
+    $('remajaCallout').hidden = !isRemaja;
+    $('subFilterRow').hidden = isCilik || isRemaja;
+    $('wiraSearch').hidden = !isWira;
+    $('speakGreetBtn').hidden = !isCilik;
+
+    const prof = DSAnak.getActiveProfile();
+    const zInfo = DSAnak.ZONES[activeZone];
+    $('haiTajuk').textContent = prof
+      ? `${prof.avatar} Hai ${prof.name}! Jom santai asah ilmu!`
+      : (isRemaja ? '⚔️ Zon Remaja (12–17 Tahun)' : 'Jom santai asah ilmu!');
+    $('haiSub').textContent = isRemaja
+      ? 'Edisi matang untuk remaja 12–17 tahun · Dwibahasa BM & EN · 100% offline.'
+      : (zInfo ? `${zInfo.icon} ${zInfo.label} — ${zInfo.desc}` : 'Pilih zon umur untuk susun atur terbaik.');
+
+    // Filter games in current zone
+    const zoneGames = DS.GAMES.filter((g) => inZone(g, activeZone));
+    const q = isWira ? searchQ.trim().toLowerCase() : '';
+    const visible = zoneGames.filter((g) => {
+      if (!isCilik && !isRemaja && !matchSubFilter(g, activeFilter)) return false;
+      if (q) {
+        const hay = `${g.name} ${g.subject} ${g.desc} ${g.age}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    // Zone Passport / Mastery Strip (Teroka & Wira)
+    if (activeZone === 'teroka' || activeZone === 'wira') {
+      const unlockedCount = zoneGames.filter((g) => !g.lic || g.price === 0 || DSLesen.isFull(g)).length;
+      const offlineReady = list
+        ? zoneGames.filter((g) => list.games[g.id] && (saved[g.id] || 0) >= Object.keys(list.games[g.id].files).length).length
+        : 0;
+      const pct = zoneGames.length ? Math.round((unlockedCount / zoneGames.length) * 100) : 0;
+      $('zoneStrip').hidden = false;
+      $('zoneStripText').textContent = activeZone === 'teroka'
+        ? `🧭 Pasport Ilmu Zon Teroka · ${unlockedCount}/${zoneGames.length} sedia penuh · ${offlineReady} sedia offline`
+        : `🚀 Penguasaan Zon Wira · ${unlockedCount}/${zoneGames.length} terbuka · ${offlineReady}/${zoneGames.length} sedia offline`;
+      $('zoneMeterFill').style.width = `${pct}%`;
+      $('zoneMeterPct').textContent = `${pct}%`;
+    } else {
+      $('zoneStrip').hidden = true;
+    }
+
+    $('senarai').innerHTML = visible.length
+      ? visible.map((g) => {
+          const full = DSLesen.isFull(g);
+          const isFree = !g.lic || g.price === 0;
+          const unlocked = isFree || full;
+          const total = list && list.games[g.id] ? Object.keys(list.games[g.id].files).length : 0;
+          const have = saved[g.id] || 0;
+          const p = progress[g.id];
+          let off = '';
+          if (total && !isCilik) {
+            if (p && !p.final) off = `<button class="offline-btn" type="button" disabled>📥 ${Math.floor(100 * p.done / p.total)}%</button>`;
+            else if (have >= total) off = `<button class="offline-btn" type="button" disabled>✓ Offline</button>`;
+            else off = `<button class="offline-btn" type="button" data-simpan="${g.id}">📥 ${mb(list.games[g.id].bytes)}</button>`;
+          }
+          const badge = isFree ? 'PERCUMA' : full ? '✓ PENUH' : 'DEMO';
+          const statusTxt = isFree ? '✨ 100% Percuma Selamanya' : full ? '✅ Versi penuh aktif' : `🎁 Demo: ${esc(g.free)}`;
+          const speakBtn = isCilik
+            ? `<button type="button" class="btn-speak" data-speak="Ini permainan ${esc(g.name)}. ${esc(g.subject)}." aria-label="Dengar ${esc(g.name)}">🔊</button>`
+            : '';
+
+          return `<article class="game-card" data-frame="${FRAMES[g.id] || 'gold'}">
+            <div class="card-banner">
+              <h3>${esc(g.name)}</h3>
+              <span class="card-badge-price ${unlocked ? 'is-free' : ''}">${badge}</span>
+            </div>
+            <a class="card-screen" href="${g.path}" data-play-id="${g.id}"><img src="${g.img}" alt="Paparan dalam game ${esc(g.name)}" loading="lazy" width="945" height="750"></a>
+            <div class="card-meta-row">
+              <div class="meta-pills"><span class="pill-age">${esc(g.age)}</span><span class="pill-subj">${esc(g.subject)}</span></div>
+              ${off}
+            </div>
+            <div class="card-trial-txt">${statusTxt}</div>
+            ${g.notice && !isCilik ? `<div class="card-room-notice">${esc(g.notice)}</div>` : ''}
+            <div class="card-actions">
+              ${speakBtn}
+              <a class="btn btn-play-3d" href="${g.path}" data-play-id="${g.id}">${unlocked ? '▶ MAIN!' : '▶ MAIN DEMO!'}</a>
+            </div>
+          </article>`;
+        }).join('')
+      : `<div class="order-card" style="grid-column:1/-1;text-align:center"><p style="margin:0 0 10px;font-weight:800">Tiada permainan padan dengan tapisan ini.</p><button type="button" class="btn btn-outline btn-sm" id="resetSubFilter">Tunjuk semua dalam zon ini</button></div>`;
+
+    const resetBtn = $('resetSubFilter');
+    if (resetBtn) {
+      resetBtn.onclick = () => { activeFilter = 'all'; searchQ = ''; $('wiraSearch').value = ''; render(); };
+    }
+
+    renderResume();
+    renderOfflinePacks();
+    syncParentVisibility();
+    applyClassroomMode();
+  }
+
+  /* ---------- Family Multi-Profile UI (DSAnak v2) ---------- */
   function renderAnak() {
     const d = DSAnak.read();
     const box = $('anak');
-    $('haiTajuk').textContent = d.active ? `Hai ${d.active}! 👋 Jom santai asah ilmu!` : 'Jom santai asah ilmu!';
+    $('openWhoBtn').hidden = classroomMode || d.names.length === 0;
+
+    if (classroomMode) {
+      box.innerHTML = '';
+      return;
+    }
+
     if (!d.names.length) {
       let nanti = false;
       try { nanti = sessionStorage.getItem('ds_anak_nanti') === '1'; } catch (e) {}
-      box.innerHTML = nanti
-        ? `<div class="cip"><button class="kecil" type="button" data-anak-tambah>👋 Tulis nama anak</button></div>`
-        : `<div class="anak-box">
-            <b>👋 Siapa nama anak?</b><br><span style="color:var(--muted);font-size:12.5px">Nama akan keluar di muka depan game dan dalam sijil. Disimpan dalam peranti ini sahaja.</span>
-            <form data-anak-form><label class="skip" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Contoh: Aisyah" autocomplete="off"><button class="btn btn-teal btn-sm">Simpan</button></form>
-            <button class="nanti" type="button" data-anak-nanti>Nanti dulu</button>
-          </div>`;
+      if (nanti) {
+        box.innerHTML = `<div class="cip"><button class="kecil" type="button" data-anak-tambah>✨ Cipta Profil Anak (15 saat)</button></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="onboard-box">
+        <b>👋 Sediakan Profil Anak (15 saat — 100% dalam peranti, sifar akaun)</b>
+        <div class="onboard-grid">
+          <form data-anak-form style="margin-top:0">
+            <label class="skip" for="anakBaru">Nama panggilan anak</label>
+            <input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Nama panggilan cth: Aisyah" autocomplete="off" style="flex:1 1 180px">
+            <button class="btn btn-teal btn-sm" type="submit">✨ Mula Belajar!</button>
+          </form>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#0f766e;margin-bottom:5px">1. Pilih avatar haiwan:</div>
+            <div class="avatar-row">${DSAnak.AVATARS.map((a) => `<button type="button" class="avatar-btn" data-pick-ava="${a.icon}" aria-pressed="${a.icon === onboardAvatar}" title="${a.label}">${a.icon}</button>`).join('')}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#0f766e;margin-bottom:5px">2. Pilih Zon Umur (ubah rupa pelancar secara automatik):</div>
+            <div class="zone-pick-row">${Object.values(DSAnak.ZONES).map((z) => `<button type="button" class="zone-pick-btn" data-pick-zone="${z.id}" aria-pressed="${z.id === onboardZone}">${z.icon} ${z.label}<small>${z.desc}</small></button>`).join('')}</div>
+          </div>
+        </div>
+        <button class="nanti" type="button" data-anak-nanti>Nanti dulu — lihat semua game dahulu</button>
+      </div>`;
       return;
     }
+
     box.innerHTML = `<div class="cip">
-        ${d.names.map((n) => `<button type="button" class="${n === d.active ? 'aktif' : ''}" data-anak-pilih="${esc(n)}" aria-pressed="${n === d.active}">${n === d.active ? '⭐ ' : ''}${esc(n)}</button>`).join('')}
+        ${d.names.map((n) => {
+          const p = d.profiles[n] || { avatar: '🦌', zone: 'semua' };
+          const zShort = DSAnak.ZONES[p.zone] ? DSAnak.ZONES[p.zone].short : '4–14 Thn';
+          return `<button type="button" class="${n === d.active ? 'aktif' : ''}" data-anak-pilih="${esc(n)}" aria-pressed="${n === d.active}">${p.avatar} ${esc(n)} <span class="ztag">${zShort}</span></button>`;
+        }).join('')}
+        ${d.names.length >= 2 ? `<button type="button" class="kecil" data-open-who>👥 Tukar Profil</button>` : ''}
         <button type="button" class="kecil" data-anak-tambah>＋ Tambah anak</button>
-        <button type="button" class="kecil" data-anak-urus>${urus ? 'Siap' : '✏️ Ubah'}</button>
+        <button type="button" class="kecil" data-anak-urus>${urus ? '✓ Siap' : '✏️ Urus'}</button>
       </div>
-      ${urus ? `<div class="urus">${d.names.map((n, i) => `<div class="baris-nama"><label class="skip" for="un${i}">Nama</label><input id="un${i}" data-anak-asal="${esc(n)}" value="${esc(n)}" maxlength="${DSAnak.MAX}"><button type="button" data-anak-buang="${esc(n)}" aria-label="Padam ${esc(n)}">🗑</button></div>`).join('')}</div>` : ''}
-      <form data-anak-form hidden><label class="skip" for="anakBaru">Nama anak</label><input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Nama anak" autocomplete="off"><button class="btn btn-teal btn-sm">Tambah</button></form>`;
+      ${urus ? `<div class="urus">${d.names.map((n, i) => {
+        const p = d.profiles[n] || { avatar: '🦌', zone: 'semua' };
+        return `<div class="baris-nama">
+          <select data-prof-ava="${esc(n)}" aria-label="Avatar ${esc(n)}" style="width:66px;padding:6px">${DSAnak.AVATARS.map((a) => `<option value="${a.icon}"${a.icon === p.avatar ? ' selected' : ''}>${a.icon}</option>`).join('')}</select>
+          <input id="un${i}" data-anak-asal="${esc(n)}" value="${esc(n)}" maxlength="${DSAnak.MAX}" aria-label="Nama ${esc(n)}">
+          <select data-prof-zone="${esc(n)}" aria-label="Zon ${esc(n)}">${Object.values(DSAnak.ZONES).map((z) => `<option value="${z.id}"${z.id === p.zone ? ' selected' : ''}>${z.icon} ${z.label}</option>`).join('')}</select>
+          <button type="button" data-anak-buang="${esc(n)}" aria-label="Padam ${esc(n)}">🗑</button>
+        </div>`;
+      }).join('')}</div>` : ''}
+      <form data-anak-form hidden>
+        <select id="addAva" aria-label="Avatar anak baharu" style="width:68px;padding:6px">${DSAnak.AVATARS.map((a) => `<option value="${a.icon}">${a.icon}</option>`).join('')}</select>
+        <input id="anakBaru" maxlength="${DSAnak.MAX}" placeholder="Nama anak" autocomplete="off" style="flex:1 1 130px">
+        <select id="addZone" aria-label="Zon umur">${Object.values(DSAnak.ZONES).map((z) => `<option value="${z.id}"${z.id === 'teroka' ? ' selected' : ''}>${z.icon} ${z.label}</option>`).join('')}</select>
+        <button class="btn btn-teal btn-sm" type="submit">Tambah</button>
+      </form>`;
   }
+
+  function applyProfileZone() {
+    if (urlZon) return; // URL parameter overrides profile zone (e.g. teacher link)
+    const p = DSAnak.getActiveProfile();
+    if (p && p.zone) activeZone = p.zone;
+    activeFilter = 'all';
+  }
+
+  function openWhoModal() {
+    const d = DSAnak.read();
+    $('whoGrid').innerHTML = d.names.map((n) => {
+      const p = d.profiles[n] || { avatar: '🦌', zone: 'semua' };
+      const zLbl = DSAnak.ZONES[p.zone] ? DSAnak.ZONES[p.zone].label : 'Semua';
+      return `<button type="button" class="who-tile ${n === d.active ? 'active' : ''}" data-who-pick="${esc(n)}">
+        <span class="who-ava">${p.avatar}</span>
+        <span class="who-nm">${esc(n)}</span>
+        <span class="who-zn">${esc(zLbl)}</span>
+      </button>`;
+    }).join('');
+    $('whoModal').hidden = false;
+  }
+
   $('anak').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.dataset.anakPilih) { DSAnak.choose(t.dataset.anakPilih); renderAnak(); }
-    else if ('anakTambah' in t.dataset) {
+    if (t.dataset.pickAva) {
+      onboardAvatar = t.dataset.pickAva;
+      $('anak').querySelectorAll('[data-pick-ava]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pickAva === onboardAvatar)));
+      return;
+    }
+    if (t.dataset.pickZone) {
+      onboardZone = t.dataset.pickZone;
+      $('anak').querySelectorAll('[data-pick-zone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pickZone === onboardZone)));
+      return;
+    }
+    if ('openWho' in t.dataset) { openWhoModal(); return; }
+    if (t.dataset.anakPilih) {
+      DSAnak.choose(t.dataset.anakPilih);
+      applyProfileZone();
+      renderAnak();
+      render();
+      if (activeZone === 'cilik') speakBM(`Hai ${t.dataset.anakPilih}! Jom main dan belajar!`);
+    } else if ('anakTambah' in t.dataset) {
       try { sessionStorage.removeItem('ds_anak_nanti'); } catch (er) {}
-      if (!DSAnak.read().names.length) { renderAnak(); $('anakBaru').focus(); return; }
-      const f = $('anak').querySelector('[data-anak-form]'); f.hidden = false; $('anakBaru').focus();
-    } else if ('anakUrus' in t.dataset) { urus = !urus; renderAnak(); }
-    else if (t.dataset.anakBuang) { if (confirm(`Padam nama ${t.dataset.anakBuang}?`)) { DSAnak.remove(t.dataset.anakBuang); renderAnak(); } }
-    else if ('anakNanti' in t.dataset) { try { sessionStorage.setItem('ds_anak_nanti', '1'); } catch (er) {} renderAnak(); }
+      if (!DSAnak.read().names.length) { renderAnak(); if ($('anakBaru')) $('anakBaru').focus(); return; }
+      const f = $('anak').querySelector('[data-anak-form]');
+      if (f) { f.hidden = false; $('anakBaru').focus(); }
+    } else if ('anakUrus' in t.dataset) {
+      urus = !urus;
+      renderAnak();
+    } else if (t.dataset.anakBuang) {
+      if (confirm(`Padam profil ${t.dataset.anakBuang}?`)) {
+        DSAnak.remove(t.dataset.anakBuang);
+        applyProfileZone();
+        renderAnak();
+        render();
+      }
+    } else if ('anakNanti' in t.dataset) {
+      try { sessionStorage.setItem('ds_anak_nanti', '1'); } catch (er) {}
+      renderAnak();
+    }
   });
+
   $('anak').addEventListener('submit', (e) => {
     e.preventDefault();
-    if ($('anakBaru').value.trim()) { DSAnak.add($('anakBaru').value); urus = false; renderAnak(); }
+    const nm = $('anakBaru') ? $('anakBaru').value.trim() : '';
+    if (!nm) return;
+    const ava = $('addAva') ? $('addAva').value : onboardAvatar;
+    const zn = $('addZone') ? $('addZone').value : onboardZone;
+    DSAnak.add(nm, { avatar: ava, zone: zn });
+    urus = false;
+    activeZone = zn;
+    activeFilter = 'all';
+    renderAnak();
+    render();
+    if (activeZone === 'cilik') speakBM(`Hai ${nm}! Selamat datang ke Dunia Sai!`);
   });
-  $('anak').addEventListener('change', (e) => {
-    const i = e.target.closest('[data-anak-asal]');
-    if (i) { DSAnak.rename(i.dataset.anakAsal, i.value); renderAnak(); }
-  });
-  DSAnak.adoptExisting();
-  const namaLink = new URLSearchParams(location.search).get('nama');
-  if (namaLink) {
-    DSAnak.add(namaLink);
-    if (!new URLSearchParams(location.search).get('lesen')) history.replaceState(null, '', location.pathname);
-  }
-  renderAnak();
 
-  /* ---------- Licence (DSLesen) ---------- */
+  $('anak').addEventListener('change', (e) => {
+    const inp = e.target.closest('[data-anak-asal]');
+    if (inp) { DSAnak.rename(inp.dataset.anakAsal, inp.value); renderAnak(); render(); return; }
+    const avaSel = e.target.closest('[data-prof-ava]');
+    if (avaSel) { DSAnak.updateProfile(avaSel.dataset.profAva, { avatar: avaSel.value }); renderAnak(); render(); return; }
+    const znSel = e.target.closest('[data-prof-zone]');
+    if (znSel) {
+      DSAnak.updateProfile(znSel.dataset.profZone, { zone: znSel.value });
+      applyProfileZone();
+      renderAnak();
+      render();
+    }
+  });
+
+  $('openWhoBtn').addEventListener('click', openWhoModal);
+  $('closeWhoBtn').addEventListener('click', () => { $('whoModal').hidden = true; });
+  $('whoModal').addEventListener('click', (e) => { if (e.target === $('whoModal')) $('whoModal').hidden = true; });
+  $('whoGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-who-pick]');
+    if (!b) return;
+    DSAnak.choose(b.dataset.whoPick);
+    $('whoModal').hidden = true;
+    applyProfileZone();
+    renderAnak();
+    render();
+    if (activeZone === 'cilik') speakBM(`Hai ${b.dataset.whoPick}! Jom main!`);
+  });
+  $('whoAddBtn').addEventListener('click', () => {
+    $('whoModal').hidden = true;
+    const f = $('anak').querySelector('[data-anak-form]');
+    if (f) { f.hidden = false; $('anakBaru').focus(); }
+  });
+
+  /* ---------- Zone Tabs, Filters, Search & Play Recording ---------- */
+  document.querySelectorAll('[data-zone-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeZone = btn.getAttribute('data-zone-tab') || 'semua';
+      activeFilter = 'all';
+      render();
+    });
+  });
+  document.querySelectorAll('[data-lfilter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-lfilter') || 'all';
+      render();
+    });
+  });
+  $('wiraSearch').addEventListener('input', () => { searchQ = $('wiraSearch').value; render(); });
+  $('speakGreetBtn').addEventListener('click', () => speakBM($('haiTajuk').textContent));
+
+  document.addEventListener('click', (e) => {
+    const sp = e.target.closest('[data-speak]');
+    if (sp) { speakBM(sp.getAttribute('data-speak')); return; }
+    const pl = e.target.closest('[data-play-id]');
+    if (pl) { DSAnak.recordPlay(pl.getAttribute('data-play-id')); }
+  });
+
+  /* ---------- Smart Rural-Friendly Offline Age-Pack Downloader ---------- */
+  const OFFLINE_PACKS = [
+    { id: 'cilik',  label: '🌱 Pek Cilik (4–6 Thn)',    zone: 'cilik' },
+    { id: 'teroka', label: '🧭 Pek Teroka (7–9 Thn)',   zone: 'teroka' },
+    { id: 'wira',   label: '🚀 Pek Wira (10–14 Thn)',   zone: 'wira' },
+    { id: 'semua',  label: '📦 Semua Laman Cilik (17)', zone: 'semua' },
+  ];
+
+  function packStats(zone) {
+    const games = DS.GAMES.filter((g) => inZone(g, zone));
+    let bytes = 0, totalFiles = 0, savedFiles = 0;
+    games.forEach((g) => {
+      const info = list && list.games[g.id];
+      if (!info) return;
+      const cnt = Object.keys(info.files).length;
+      bytes += info.bytes;
+      totalFiles += cnt;
+      savedFiles += Math.min(cnt, saved[g.id] || 0);
+    });
+    return { games, bytes, totalFiles, savedFiles, ready: totalFiles > 0 && savedFiles >= totalFiles };
+  }
+
+  function renderOfflinePacks() {
+    if (!list) return;
+    $('packGrid').innerHTML = OFFLINE_PACKS.map((pk) => {
+      const st = packStats(pk.zone);
+      const done = st.ready;
+      return `<button type="button" class="pack-btn ${done ? 'is-done' : ''}" data-save-pack="${pk.zone}" ${done ? 'disabled' : ''}>
+        ${pk.label}
+        <small>${done ? '✓ Sedia Offline' : `${st.games.length} game · ${mb(st.bytes)}`}</small>
+      </button>`;
+    }).join('');
+    if (activePackJob) {
+      const st = packStats(activePackJob);
+      const pct = st.totalFiles ? Math.min(100, Math.round((st.savedFiles / st.totalFiles) * 100)) : 0;
+      $('packProgressWrap').hidden = false;
+      $('packProgressText').textContent = st.ready
+        ? `✅ Pek ${activePackJob.toUpperCase()} selesai disimpan offline (${st.savedFiles} fail)!`
+        : `📥 Menyimpan Pek ${activePackJob.toUpperCase()}… ${pct}% (${st.savedFiles}/${st.totalFiles} fail)`;
+      $('packProgressBar').style.width = `${pct}%`;
+      if (st.ready) activePackJob = null;
+    }
+  }
+
+  $('togglePacksBtn').addEventListener('click', () => {
+    $('offlinePacksCard').hidden = !$('offlinePacksCard').hidden;
+    if (!$('offlinePacksCard').hidden) {
+      renderOfflinePacks();
+      $('offlinePacksCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+  $('packGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-save-pack]');
+    if (!b || !list) return;
+    const z = b.dataset.savePack;
+    activePackJob = z;
+    const games = DS.GAMES.filter((g) => inZone(g, z));
+    for (const g of games) {
+      if (list.games[g.id] && (saved[g.id] || 0) < Object.keys(list.games[g.id].files).length) askSave(g.id);
+    }
+    renderOfflinePacks();
+  });
+  $('clearOfflineBtn').addEventListener('click', async () => {
+    if (!('caches' in window)) return;
+    if (!confirm('Kosongkan cache fail offline permainan? Kod lesen & kemajuan anak TIDAK akan dipadam.')) return;
+    await caches.delete('ds-games');
+    Object.keys(saved).forEach((k) => { saved[k] = 0; });
+    activePackJob = null;
+    $('packProgressWrap').hidden = true;
+    $('simpanSemuaNota').textContent = '✓ Cache permainan dikosongkan. Anda boleh muat turun semula bila-bila masa.';
+    render();
+  });
+
+  /* ---------- Teacher Classroom Mode QR & URL Generator ---------- */
+  function populateKelasGames() {
+    const sel = $('kelasGame');
+    DS.GAMES.filter((g) => (g.portal || 'cilik') === 'cilik').forEach((g) => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = `🎮 ${g.name} (${g.age})`;
+      sel.appendChild(opt);
+    });
+  }
+  function buildKelasUrl() {
+    const origin = location.origin.startsWith('http') ? location.origin : 'https://dunia-sai.pages.dev';
+    const gid = $('kelasGame').value;
+    if (gid) return `${origin}/app/${gid}/?mod=kelas`;
+    const z = $('kelasZon').value || 'teroka';
+    const s = $('kelasSubj').value;
+    return `${origin}/app/?zon=${encodeURIComponent(z)}${s ? '&subjek=' + encodeURIComponent(s) : ''}&mod=kelas`;
+  }
+  let latestQrSvg = '';
+  function updateKelasQr() {
+    const url = buildKelasUrl();
+    $('kelasUrlBox').textContent = url;
+    $('testKelasLink').href = url;
+    if (window.DSQR) {
+      latestQrSvg = window.DSQR.toSvg(url, { quiet: 3, fg: '#0f172a', bg: '#ffffff' });
+      $('kelasQrPreview').innerHTML = latestQrSvg;
+    }
+  }
+  function openKelasModal() {
+    updateKelasQr();
+    $('kelasMsg').textContent = '';
+    $('kelasModal').hidden = false;
+  }
+  $('openKelasBtn').addEventListener('click', openKelasModal);
+  $('openKelasBtn2').addEventListener('click', openKelasModal);
+  $('closeKelasBtn').addEventListener('click', () => { $('kelasModal').hidden = true; });
+  $('kelasModal').addEventListener('click', (e) => { if (e.target === $('kelasModal')) $('kelasModal').hidden = true; });
+  $('kelasZon').addEventListener('change', () => { $('kelasGame').value = ''; updateKelasQr(); });
+  $('kelasSubj').addEventListener('change', () => { $('kelasGame').value = ''; updateKelasQr(); });
+  $('kelasGame').addEventListener('change', updateKelasQr);
+  $('copyKelasUrl').addEventListener('click', () => {
+    const url = $('kelasUrlBox').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => { $('kelasMsg').textContent = '✓ Pautan Mod Bilik Darjah disalin!'; }).catch(() => {});
+    }
+  });
+  $('dlKelasQr').addEventListener('click', () => {
+    if (!latestQrSvg) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([latestQrSvg], { type: 'image/svg+xml' }));
+    a.download = `QR-Bilik-Darjah-DUNIA-SAI-${$('kelasGame').value || $('kelasZon').value}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('kelasMsg').textContent = '✓ Fail QR SVG sedia cetak dimuat turun!';
+  });
+
+  /* ---------- Licence Activation (DSLesen) ---------- */
+  $('bukaMaklumBalas').addEventListener('click', () => DSMaklumBalas.buka());
+  $('mainTv').addEventListener('click', () => DSMainTV.buka());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      $('whoModal').hidden = true;
+      $('lGateModal').hidden = true;
+      $('kelasModal').hidden = true;
+    }
+  });
+
   const reasons = {
     signature: 'Kod ini tidak sah. Semak semula huruf dan nombor, atau tampal seluruh mesej WhatsApp.',
     blocked: 'Kod ini telah dibatalkan. Sila hubungi kami di WhatsApp.',
@@ -396,8 +1506,7 @@
       $('kod').value = '';
       const allTouched = r.unlocked.concat(r.already);
       if (allTouched.length && allTouched.every((g) => (g.portal || 'cilik') === 'remaja')) {
-        activeFilter = 'remaja';
-        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-lfilter') === 'remaja')));
+        activeZone = 'remaja';
       }
       render();
     } else {
@@ -406,19 +1515,12 @@
     }
   }
   $('aktif').onclick = () => activate($('kod').value);
-  const fromLink = new URLSearchParams(location.search).get('lesen');
-  if (fromLink) {
-    $('kod').value = fromLink;
-    activate(fromLink);
-    history.replaceState(null, '', location.pathname + '#lesen');
-    $('lesen').scrollIntoView();
-  }
 
-  /* ---------- Prices ---------- */
+  /* ---------- Prices Panel ---------- */
   const P = DS.PAKEJ;
   $('pakejNama').textContent = P.name;
   $('pakejHarga').innerHTML = `${DS.rm(P.price)} <s style="font-size:15px;color:var(--muted)">${DS.rm(DS.pakejWorth(P))}</s>`;
-  $('pakejNota').textContent = '1 kod lesen keluarga (5 peranti) sekali bayar — buka kesemua 12 game berbayar (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata) + bonus Street Venture (+ 4 game percuma selamanya).';
+  $('pakejNota').textContent = '1 kod lesen keluarga (5 peranti) sekali bayar — buka kesemua 12 game berbayar Laman Cilik (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata) + bonus Street Venture (+ 4 game percuma selamanya).';
   const paidGames = DS.pakejGames(P);
   const bonusGames = DS.pakejBonusGames ? DS.pakejBonusGames(P) : [];
   $('pakejButiran').innerHTML =
@@ -458,10 +1560,6 @@
     const b = e.target.closest('[data-simpan]');
     if (b) askSave(b.dataset.simpan);
   });
-  $('simpanSemua').onclick = () => {
-    if (!list) return;
-    for (const g of DS.GAMES) if (list.games[g.id] && (saved[g.id] || 0) < Object.keys(list.games[g.id].files).length) askSave(g.id);
-  };
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
@@ -489,10 +1587,34 @@
   addEventListener('online', net); addEventListener('offline', net); net();
   addEventListener('pageshow', () => countSaved().then(render));
 
+  /* ---------- Boot Sequence ---------- */
+  populateKelasGames();
+  DSAnak.adoptExisting();
+  const namaLink = params.get('nama');
+  if (namaLink) {
+    DSAnak.add(namaLink, { zone: urlZon && DSAnak.ZONES[urlZon] ? urlZon : undefined });
+    if (!params.get('lesen') && !classroomMode) history.replaceState(null, '', location.pathname);
+  }
+  if (!urlZon) applyProfileZone();
+  renderAnak();
   render();
+
+  const fromLink = params.get('lesen');
+  if (fromLink) {
+    parentUnlocked = true;
+    syncParentVisibility();
+    $('kod').value = fromLink;
+    activate(fromLink);
+    history.replaceState(null, '', location.pathname + '#lesen');
+    $('lesen').scrollIntoView();
+  }
+
   loadList().then(countSaved).then(() => {
     render();
-    if (list) $('simpanSemua').textContent = `📥 Simpan semua offline (${mb(Object.values(list.games).reduce((n, g) => n + g.bytes, 0))})`;
+    if (list) {
+      const cilikBytes = packStats('semua').bytes;
+      $('togglePacksBtn').textContent = `📥 Pek Offline (${mb(cilikBytes)})`;
+    }
   });
 })();
 </script>

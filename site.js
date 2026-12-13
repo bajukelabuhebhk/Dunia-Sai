@@ -364,9 +364,11 @@
       } else {
         const a = 6 + Math.floor(Math.random() * 4); // 6..9
         const b = 4 + Math.floor(Math.random() * 6); // 4..9
-        expectedGateAnswer = String(a * b);
-        if (gateDesc) gateDesc.textContent = 'Pintu Keselamatan Ibu Bapa — jawab soalan darab ini untuk membuka kawalan dewasa:';
-        if (gateQuestion) gateQuestion.textContent = `${a} × ${b} = ?`;
+        const c = 11 + Math.floor(Math.random() * 14); // 11..24
+        const add = Math.random() >= 0.4;
+        expectedGateAnswer = String(add ? (a * b + c) : (a * b - c));
+        if (gateDesc) gateDesc.textContent = 'Pintu Keselamatan Ibu Bapa — selesaikan pengiraan dua langkah ini (atau tetapkan PIN 4-digit untuk anak 9–12 thn):';
+        if (gateQuestion) gateQuestion.textContent = `(${a} × ${b}) ${add ? '+' : '−'} ${c} = ?`;
         if (gateInput) { gateInput.placeholder = 'Taip jawapan nombor'; gateInput.type = 'text'; }
         if (gateModeSwitch) gateModeSwitch.hidden = true;
       }
