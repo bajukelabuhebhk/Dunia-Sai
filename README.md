@@ -18,12 +18,12 @@ Satu ekosistem web & PWA (tanpa *build step*) untuk semua permainan pendidikan M
 ## Katalog Semasa (Single Source of Truth)
 
 <!-- CATALOG:START -->
-_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `e7e2ffe725`)._
+_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `999cb96012`)._
 
 - **Jumlah Katalog Ekosistem:** **19 permainan** (18 di *Laman Cilik* `/` + 1 di *Zon Remaja* `/remaja/`).
 - **Pakej Lengkap Laman Cilik:** **Pakej Semua 12 Game · RM50** (nilai asal RM129, 5 peranti sekeluarga, + bonus *Street Venture* + 4 game percuma selamanya).
 - **Kapasiti Slot `PK2` (32-bit):** Slot aktif sehingga `#15` (**17 slot kosong `#16–#32`** sedia untuk game baharu).
-- **Jumlah Saiz Aset Diterbitkan:** 118.7 MB (teras 2.8 MB + 19 folder permainan).
+- **Jumlah Saiz Aset Diterbitkan:** 119.2 MB (teras 2.9 MB + 19 folder permainan).
 
 > ⚠️ **Amaran Saiz Fail (> 15 MiB, had keras Cloudflare 25 MiB):** `app/wonder-island/index.html` (19.99 MiB).
 
@@ -44,7 +44,7 @@ _Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node too
 | **Bengkel Pecahan Taman Sekata** (`taman-sekata`) | Laman Cilik (`/`) | 7 hingga 12 tahun | #13 | RM9.90 | Pakej RM50 | Bab 1 (Kuih Raya) & Kotak Pasir Bebas | 2.4 MB (42 fail) |
 | **Kotak Cilik S.A.I** (`kotak-cilik`) | Laman Cilik (`/`) | 4 hingga 6 tahun | #15 | RM29.90 (Hab 11 Game · Berasingan) | Berasingan | 3 game penuh percuma (Pecut Kata, Tanglung Ingatan, Kampung Budi) | 6.6 MB (471 fail) |
 | **Ashes of the Veyr** (`ashes-of-the-veyr`) | Zon Remaja (`/remaja/`) | 12 hingga 17 tahun | #14 | RM14.90 (Berasingan · Zon Remaja) | Berasingan | Prolog & Bab 1 (3 pertempuran, ~67 minit demo) | 21.9 MB (85 fail) |
-| **Lembah Embun** (`lembah-embun`) | Laman Cilik (`/`) | Semua umur | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 2.3 MB (4 fail) |
+| **Lembah Embun** (`lembah-embun`) | Laman Cilik (`/`) | Semua umur | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 2.7 MB (1 fail) |
 | **AWANARA — The Living Isle** (`awanara`) | Laman Cilik (`/`) | Semua umur | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 7.2 MB (3 fail) |
 | **Misi Selamat Ubat** (`misi-selamat-ubat`) | Laman Cilik (`/`) | 9 hingga 12 tahun | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 3.5 MB (24 fail) |
 | **Skuad Penjaga Sungai** (`skuad-penjaga-sungai`) | Laman Cilik (`/`) | 7 hingga 12 tahun | Percuma | Percuma | Percuma Selamanya | Percuma sepenuhnya | 5.0 MB (48 fail) |
