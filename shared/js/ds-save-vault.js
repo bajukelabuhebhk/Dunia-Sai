@@ -134,6 +134,9 @@
         k === 'sekata_ecd_v2' ||
         k === 'ashes_of_the_veyr_save_slot_0' ||
         k === 'ashes_veyr_lang' ||
+        k === 'lembah_embun_v1' ||
+        k === 'lembah_lang' ||
+        k === 'lembah_rank_mine_v1' ||
         k.endsWith('_licence') ||
         k.endsWith('_lesen')
       )
