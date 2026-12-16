@@ -158,7 +158,7 @@
         subject: 'Taktik & Sastera Melayu', age: '12 hingga 17 tahun', price: 14.9, pakej: false,
         hargaLabel: 'RM14.90 (Berasingan · Zon Remaja)',
         notice: '⚔️ Edisi Flagship Remaja (12–17 thn) di /remaja/ · Dijual berasingan RM14.90 (di luar Pakej Laman Cilik RM50). Dwibahasa BM & EN.',
-        desc: 'RPG taktikal berasaskan grid dengan 15 pertempuran, 3 sinematik, peribahasa Melayu & KOMSAS, teka-teki risikan lapangan, serta kawalan mudah alih & desktop. Dwibahasa BM & English.',
+        desc: 'RPG taktikal berasaskan grid dengan 15 pertempuran, 3 sinematik HD Veo, VFX tempur lukisan tangan, Buku Strategi & kod rahsia, peribahasa Melayu KOMSAS serta kawalan mudah alih & desktop. Dwibahasa BM & English.',
         free: 'Prolog & Bab 1 (3 pertempuran, ~67 minit demo)',
         lic: { store: 'ashes_veyr_lesen', pk2: 14 },
       },

@@ -1,9 +1,9 @@
 {
- "version": "999cb96012",
+ "version": "48ba4eaf86",
  "core": {
   "files": {
    "/app/": "573acbf25939",
-   "/catalog.json": "3287e895fedd",
+   "/catalog.json": "84fdb59bab52",
    "/favicon.svg": "9f53ca60c22d",
    "/img/ashes-of-the-veyr.jpg": "768324166cb7",
    "/img/awanara.jpg": "2e406ffbba05",
@@ -25,13 +25,13 @@
    "/img/taman-sekata.jpg": "d0a2603ee94f",
    "/img/wira-matematik.jpg": "24d646e27207",
    "/img/wonder-island.jpg": "1ae683e5f7e8",
-   "/": "489223a113bd",
+   "/": "783e1c2efb21",
    "/llms.txt": "d7652e64ec36",
    "/manifest.json": "662ff8223ea3",
    "/polisi/": "e231aa5c0a0b",
    "/privasi/": "2f92bb6874cd",
    "/promo/template": "e415c4adc67e",
-   "/remaja/": "fd9411c9e601",
+   "/remaja/": "31d590146f4f",
    "/robots.txt": "8351142a003c",
    "/shared/css/ds-kids-ui.css": "5a7d93524730",
    "/shared/css/dunia.css": "7af9451f39ae",
@@ -42,7 +42,7 @@
    "/shared/icons/maskable-512.png": "78d51897dd77",
    "/shared/js/anak.js": "6c6dca9c8a5c",
    "/shared/js/balik.js": "3278d83c84b4",
-   "/shared/js/config.js": "93a851719cab",
+   "/shared/js/config.js": "02fe844c62b1",
    "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
    "/shared/js/ds-save-vault.js": "182eac2f0057",
@@ -55,11 +55,11 @@
    "/shared/js/qr-svg.js": "855ccfa557dd",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "d065421f20b9",
+   "/site.js": "c61eae730e8e",
    "/sitemap.xml": "f26a8c992f75",
    "/styles.css": "a482acd8073a"
   },
-  "bytes": 3054680
+  "bytes": 3055264
  },
  "games": {
   "ashes-of-the-veyr": {
@@ -80,11 +80,11 @@
     "/app/ashes-of-the-veyr/assets/backdrops/bg_ch3_belltower.webp": "620bb673ac5b",
     "/app/ashes-of-the-veyr/assets/backdrops/bg_ch4_sunken_archive.webp": "f19218ca27f3",
     "/app/ashes-of-the-veyr/assets/backdrops/bg_ch5_crown_of_glass.webp": "3622d229b5a3",
-    "/app/ashes-of-the-veyr/assets/cutscenes/boss_malakor_cinematic.mp4": "ad52a947330d",
-    "/app/ashes-of-the-veyr/assets/cutscenes/ending_cinematic.mp4": "d10fb855ec35",
-    "/app/ashes-of-the-veyr/assets/cutscenes/opening_cinematic.mp4": "ac0e56a6a52b",
-    "/app/ashes-of-the-veyr/assets/index-CEaeiC-m.css": "aa4f62a2b9c9",
-    "/app/ashes-of-the-veyr/assets/index-D9qQ4OA7.js": "54d35e2f3d43",
+    "/app/ashes-of-the-veyr/assets/cutscenes/boss_malakor_cinematic.mp4": "58a8bf8553d8",
+    "/app/ashes-of-the-veyr/assets/cutscenes/ending_cinematic.mp4": "2f101689fa8a",
+    "/app/ashes-of-the-veyr/assets/cutscenes/opening_cinematic.mp4": "a6de00369260",
+    "/app/ashes-of-the-veyr/assets/index-C46RltnD.js": "6b0ce83ff8e7",
+    "/app/ashes-of-the-veyr/assets/index-Dewi_7Yk.css": "3989658c3fe5",
     "/app/ashes-of-the-veyr/assets/items/item_ash_salve.webp": "35a8ef46ac27",
     "/app/ashes-of-the-veyr/assets/items/item_breaching_charge.webp": "9839821c1b8a",
     "/app/ashes-of-the-veyr/assets/items/item_iron_brine_vial.webp": "5ff42d02fbc4",
@@ -148,9 +148,14 @@
     "/app/ashes-of-the-veyr/assets/tokens/orin.webp": "09e1f0dc6f1c",
     "/app/ashes-of-the-veyr/assets/tokens/regent_malakor.webp": "1d75f6edfa73",
     "/app/ashes-of-the-veyr/assets/tokens/sera.webp": "f190c5e8f3cf",
-    "/app/ashes-of-the-veyr/": "649379aed51e"
+    "/app/ashes-of-the-veyr/assets/vfx/vfx_bulwark_crest.webp": "4abed65483f6",
+    "/app/ashes-of-the-veyr/assets/vfx/vfx_cinder_blast.webp": "5bbb8c74314e",
+    "/app/ashes-of-the-veyr/assets/vfx/vfx_resonance_burst.webp": "1e8e933395e8",
+    "/app/ashes-of-the-veyr/assets/vfx/vfx_steel_cleave.webp": "961dc8fb16ec",
+    "/app/ashes-of-the-veyr/": "b6a164708b1c",
+    "/app/ashes-of-the-veyr/strategy-guide": "f302f4c8af84"
    },
-   "bytes": 22939494
+   "bytes": 36081523
   },
   "awanara": {
    "files": {

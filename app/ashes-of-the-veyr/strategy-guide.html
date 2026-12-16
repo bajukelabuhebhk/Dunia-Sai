@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashes of the Veyr — Official Collector's Strategy Guide &amp; Secret Compendium</title>
+  <style>
+    :root {
+      --desk-bg: #111318;
+      --paper: #f6eedc;
+      --paper-alt: #ece0c4;
+      --ink: #221c15;
+      --ink-muted: #5b4d3c;
+      --brass: #9e6b21;
+      --brass-dark: #6c4610;
+      --crimson: #7f2424;
+      --teal: #1b6567;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1f242f 0%, var(--desk-bg) 65%);
+      color: var(--ink);
+      line-height: 1.52;
+      padding: 28px 14px 64px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
+    .toolbar {
+      max-width: 1060px;
+      margin: 0 auto 18px;
+      background: #1a1d24;
+      border: 1px solid #c69244;
+      color: #f3e4c3;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    }
+    .toolbar nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar a {
+      color: #f5d896;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border: 1px solid rgba(245,216,150,0.28);
+      border-radius: 4px;
+    }
+    .toolbar a:hover { background: rgba(245,216,150,0.14); }
+    .print-btn {
+      background: linear-gradient(135deg, #d79c3f, #9c681c);
+      color: #16110a;
+      border: none;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .book-sheet {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 3px double var(--brass);
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      overflow: hidden;
+    }
+    .cover {
+      background: linear-gradient(160deg, #1b1713 0%, #2b1d12 55%, #171a22 100%);
+      color: #f4e6ca;
+      padding: 36px 32px 32px;
+      border-bottom: 5px solid var(--brass);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border: 1px solid #d4a65a;
+      color: #f3c879;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cover h1 {
+      font-size: 2.35rem;
+      line-height: 1.1;
+      color: #ffe3a8;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      margin-bottom: 10px;
+    }
+    .cover p { color: #d8ccb8; font-size: 1rem; margin-bottom: 14px; }
+    .cover-art {
+      position: relative;
+      border: 2px solid #c69244;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d0f13;
+    }
+    .cover-art img.hero-key { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .cover-crest {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(15, 16, 20, 0.92);
+      border-top: 1px solid #8a6427;
+      font-size: 0.82rem;
+      color: #e9d9ba;
+    }
+    .cover-crest img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
+    .chapter {
+      padding: 28px 30px;
+      border-bottom: 2px dashed rgba(108, 70, 16, 0.35);
+    }
+    .chapter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid var(--brass);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .chapter-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+    .chapter-banner h2 {
+      font-size: 1.55rem;
+      color: #1c150e;
+    }
+    .chapter-backdrop {
+      width: 140px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--brass);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .parchment-card {
+      background: var(--paper-alt);
+      border: 1px solid rgba(108, 70, 16, 0.45);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .formula-box {
+      background: #231c15;
+      color: #ffe3a8;
+      padding: 12px 16px;
+      border-left: 5px solid #d79c3f;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .retro-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      background: #faf4e6;
+    }
+    .retro-table th {
+      background: #2c2219;
+      color: #f6dcb0;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #59442b;
+    }
+    .retro-table td {
+      padding: 6px 8px;
+      border: 1px solid rgba(108, 70, 16, 0.25);
+      vertical-align: top;
+    }
+    .showcase-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vfx-tile {
+      background: #171920;
+      color: #f0e4ce;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--brass);
+    }
+    .vfx-tile img { width: 64px; height: 64px; object-fit: contain; }
+    .tiles-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tile-chip {
+      background: #211c17;
+      color: #eadbc0;
+      padding: 6px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+    .tile-chip img { width: 42px; height: 42px; border-radius: 4px; display: block; margin: 0 auto 4px; }
+    .hero-dossier { margin-bottom: 18px; }
+    .dossier-top { display: grid; grid-template-columns: 165px 1fr; gap: 16px; align-items: start; }
+    .sprite-pedestal {
+      background: radial-gradient(circle at bottom, #30261b 0%, #171514 75%);
+      border: 2px solid var(--brass);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+    .sprite-pedestal img { width: 140px; height: 185px; object-fit: contain; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .portrait-medallion { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brass); }
+    .stamp {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stamp-gold {
+      display: inline-block;
+      background: var(--brass-dark);
+      color: #fff3d6;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+    .subtitle-italic { font-style: italic; color: var(--ink-muted); font-size: 0.9rem; }
+    .callout-passive { background: #e1ece8; border-left: 4px solid var(--teal); padding: 6px 9px; font-size: 0.86rem; margin-bottom: 6px; }
+    .callout-flaw { background: #f3e0dc; border-left: 4px solid var(--crimson); padding: 6px 9px; font-size: 0.84rem; margin-bottom: 8px; }
+    .skills-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+    .skill-entry { background: #faf4e6; border: 1px solid rgba(108,70,16,0.35); border-radius: 5px; padding: 9px; font-size: 0.83rem; }
+    .skill-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; border-bottom: 1px solid rgba(108,70,16,0.2); padding-bottom: 3px; }
+    .tag-brass { color: var(--brass-dark); font-size: 0.74rem; }
+    .r2-line { color: var(--teal); margin-top: 3px; }
+    .build-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+    .build-sprite { width: 72px; height: 84px; object-fit: contain; background: #1d1a16; border-radius: 6px; padding: 4px; border: 1px solid var(--brass); }
+    .gear-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .gear-chip {
+      display: inline-flex; align-items: center; gap: 6px; background: #faf4e6;
+      border: 1px solid rgba(108,70,16,0.4); border-radius: 4px; padding: 3px 8px; font-size: 0.78rem;
+    }
+    .gear-chip img { width: 22px; height: 22px; border-radius: 3px; }
+    .body-copy { font-size: 0.88rem; margin-bottom: 7px; }
+    .insight-box { background: #fff9ec; border-left: 4px solid var(--brass); padding: 6px 9px; font-size: 0.84rem; }
+    .catalog-item {
+      display: flex; gap: 10px; align-items: center; background: #faf4e6;
+      border: 1px solid rgba(108,70,16,0.35); border-radius: 5px; padding: 8px; margin-bottom: 8px;
+    }
+    .catalog-item img { width: 44px; height: 44px; border-radius: 5px; border: 1px solid var(--brass); flex-shrink: 0; }
+    .cat-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.9rem; }
+    .source-pill { background: #e8dac0; color: #543710; padding: 1px 6px; border-radius: 3px; font-size: 0.73rem; }
+    .bestiary-card {
+      display: flex; gap: 10px; align-items: center; background: #faf4e6;
+      border: 1px solid rgba(108,70,16,0.4); border-radius: 6px; padding: 10px;
+    }
+    .boss-border { border: 2px solid var(--crimson); background: #fff5ef; }
+    .bestiary-visuals { position: relative; width: 88px; flex-shrink: 0; text-align: center; background: #1a1815; border-radius: 5px; padding: 6px; }
+    .enemy-sprite { width: 72px; height: 78px; object-fit: contain; }
+    .enemy-face { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #d4a65a; position: absolute; right: 4px; top: 4px; object-fit: cover; }
+    .statline { margin: 4px 0; color: #3d3123; }
+    .trait-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .trait-boss { background: var(--crimson); color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; }
+    .trait-warn { background: #b5651d; color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; }
+    .trait-info { background: #495462; color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; }
+    .small-muted { color: var(--ink-muted); font-size: 0.83rem; }
+    .dispatch-answer { background: #faf4e6; border: 1px solid rgba(108,70,16,0.4); border-radius: 5px; padding: 10px; margin-bottom: 10px; }
+    .answer-line { color: var(--teal); margin: 4px 0; }
+    .literary-note { font-size: 0.84rem; color: #4a3f31; }
+    .cipher-pill { background: #1e1913; color: #ffd982; padding: 3px 9px; border-radius: 4px; font-weight: 700; font-family: monospace; font-size: 0.94rem; border: 1px solid var(--brass); }
+    .map-showcase { width: 100%; max-height: 300px; object-fit: cover; border-radius: 6px; border: 2px solid var(--brass); margin-bottom: 12px; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    @media (max-width: 820px) {
+      .cover, .grid-2, .grid-3, .dossier-top, .showcase-row { grid-template-columns: 1fr; }
+      .tiles-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .book-sheet { border: none; box-shadow: none; max-width: 100%; }
+      .chapter { page-break-before: always; border-bottom: none; }
+      .chapter:first-of-type { page-break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <nav>
+      <a href="#ch1">I. Mechanics &amp; VFX</a>
+      <a href="#ch2">II. Heroes &amp; Skills</a>
+      <a href="#ch3">III. Optimal Builds</a>
+      <a href="#ch4">IV. Gear &amp; Relics</a>
+      <a href="#ch5">V. Bestiary &amp; Bosses</a>
+      <a href="#ch6">VI. Route &amp; Pantun</a>
+      <a href="#ch7">VII. Cheats &amp; Secrets</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF Book</button>
+  </div>
+
+  <main class="book-sheet">
+    <!-- COVER PLATE -->
+    <section class="cover">
+      <div>
+        <div class="cover-badge">Official Illustrated Collector&rsquo;s Strategy Book &bull; En / Bm Companion</div>
+        <h1>ASHES OF THE VEYR:<br/>THE COURSER&rsquo;S COMPENDIUM</h1>
+        <p>Complete tactical math tables, full Lv 1&ndash;6 courier stat progression, S-tier endgame equipment builds, full relic &amp; supply catalogue, boss pattern breakdowns, all 3 Pantun cipher solutions, and verified Quartermaster secret cheats.</p>
+        <p class="mono" style="color:#f0c774;font-size:0.84rem;">Chapters 0&ndash;5 &bull; Encounters E01&ndash;E12 &amp; V01&ndash;V03 &bull; 100% Engine-Synced Tables</p>
+      </div>
+      <div class="cover-art">
+        <img class="hero-key" src="./assets/art/title_hero.webp" alt="Ashes of the Veyr Key Art" />
+        <div class="cover-crest">
+          <img src="./assets/art/crown_relic.webp" alt="Crown Crest" />
+          <span>Authorized Field Manual of the Concord Caravan Couriers &mdash; Printed for Veteran Commanders &amp; Master Tacticians.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER I -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter I</div>
+          <h2>Tactical Mechanics, Facing Math &amp; VFX Atlas</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch0_salt_gate.webp" alt="Salt Gate Backdrop" />
+      </div>
+
+      <div class="formula-box mono">
+        FinalDamage = round( ATK &times; SkillMult &times; FacingMult &times; (1 + Spotter&rsquo;sEye + Harmonic + Exposed &minus; CoverPenalty) )
+      </div>
+
+      <div class="grid-2">
+        <div class="parchment-card avoid-break">
+          <h3>Positional Facing &amp; Modifiers</h3>
+          <table class="retro-table">
+            <thead><tr><th>Vector / Condition</th><th>Multiplier</th><th>Guard &amp; Damage Interaction</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Front Arc</strong></td><td class="mono">1.00&times;</td><td>Strips Guard cleanly first; 0% passive bypass.</td></tr>
+              <tr><td><strong>Flank Arc</strong></td><td class="mono">1.25&times;</td><td>+25% total burst output.</td></tr>
+              <tr><td><strong>Rear Arc</strong></td><td class="mono">1.40&times;</td><td><strong>+50% Guard Bypass</strong> straight through armor to HP! (Global bypass cap = <strong>85%</strong>).</td></tr>
+              <tr><td><strong>Spotter&rsquo;s Eye (Orin)</strong></td><td class="mono">+15%</td><td>Active whenever any ally is adjacent to the target.</td></tr>
+              <tr><td><strong>Harmonic / Exposed</strong></td><td class="mono">+15% / +25%</td><td>Granted by Tuning Fork heals / when target Guard hits 0.</td></tr>
+              <tr><td><strong>Partial Cover</strong></td><td class="mono">&minus;15%</td><td>Ranged penalty; deleted entirely by Cinderglass Lens.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="parchment-card avoid-break">
+          <h3>Knockback Physics &amp; Caravan Morale</h3>
+          <table class="retro-table">
+            <thead><tr><th>Collision / System</th><th>Exact Game Value</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Wall / Brazier / Pillar Hit</strong></td><td class="mono">+10 Dmg + 1T Stun (Brazier inflicts Burn!)</td></tr>
+              <tr><td><strong>Unit or Cover Collision</strong></td><td class="mono">+8 Dmg + Stun (damages blocker too)</td></tr>
+              <tr><td><strong>Salt Chasm Ring-Out</strong></td><td class="mono">Instant KO (Bosses take 18 Dmg instead)</td></tr>
+              <tr><td><strong>Relic + Skill Push Stacks</strong></td><td class="mono">+5 Warden&rsquo;s Clapper + +3 Shield Bash R2</td></tr>
+              <tr><td><strong>High Morale (&ge; 75)</strong></td><td>All couriers regenerate <strong>+1 Guard per turn</strong>.</td></tr>
+              <tr><td><strong>Low Morale (&le; 30)</strong></td><td>Couriers suffer <strong>&minus;1 SPD in Round 1</strong>.</td></tr>
+              <tr><td><strong>50% Shop Trade-In</strong></td><td>Upgrading rebates 50% of previous weapon/armor cost.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px;">Combat VFX Visual Identification Key</h3>
+      <div class="showcase-row avoid-break">
+        <div class="vfx-tile"><img src="./assets/vfx/vfx_steel_cleave.webp" alt="Steel Cleave" /><h4>Steel Cleave</h4><p class="small-muted" style="color:#c9bfb0">Melee arcs, Pike &amp; Dirks</p></div>
+        <div class="vfx-tile"><img src="./assets/vfx/vfx_cinder_blast.webp" alt="Cinder Blast" /><h4>Cinder Blast</h4><p class="small-muted" style="color:#c9bfb0">Salt Mortar &amp; Charges</p></div>
+        <div class="vfx-tile"><img src="./assets/vfx/vfx_resonance_burst.webp" alt="Resonance Burst" /><h4>Resonance Burst</h4><p class="small-muted" style="color:#c9bfb0">Lyra Heals &amp; Harmonics</p></div>
+        <div class="vfx-tile"><img src="./assets/vfx/vfx_bulwark_crest.webp" alt="Bulwark Crest" /><h4>Bulwark Crest</h4><p class="small-muted" style="color:#c9bfb0">Braces &amp; Guard Auras</p></div>
+      </div>
+
+      <div class="tiles-strip avoid-break">
+        <div class="tile-chip"><img src="./assets/tiles/tile_plain_a.webp" alt="Plain A" /><span>Salt Flat</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_plain_b.webp" alt="Plain B" /><span>Cracked Crust</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_cover.webp" alt="Cover" /><span>Barricade (-15%)</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_wall.webp" alt="Wall" /><span>Stone (+10 Pin)</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_brazier.webp" alt="Brazier" /><span>Brazier (Burn)</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_chasm.webp" alt="Chasm" /><span>Abyss (KO)</span></div>
+        <div class="tile-chip"><img src="./assets/tiles/tile_resonance_pillar.webp" alt="Pillar" /><span>Pillar (+6 Bos)</span></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER II -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter II</div>
+          <h2>Courier Dossiers, Stat Growth (Lv 1&ndash;6) &amp; Skills</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch1_ashfall_crossing.webp" alt="Ashfall Crossing" />
+      </div>
+      
+            <article class="parchment-card avoid-break hero-dossier">
+              <div class="dossier-top">
+                <div class="sprite-pedestal">
+                  <img src="./assets/sprites/kaelen.webp" alt="Kaelen Vance full-body sprite" />
+                </div>
+                <div class="dossier-meta">
+                  <div class="meta-bar">
+                    <div>
+                      <span class="stamp">Vanguard</span>
+                      <h3>Kaelen Vance</h3>
+                      <p class="subtitle-italic">Disgraced Concord Pike-Captain</p>
+                    </div>
+                    <img class="portrait-medallion" src="./assets/portraits/kaelen_neutral.webp" alt="Kaelen Vance portrait" />
+                  </div>
+                  <div class="callout-passive">
+                    <strong>Passive &mdash; Vigil:</strong> Strikes adjacent enemies (0.75× ATK) when they move away.
+                  </div>
+                  <div class="callout-flaw">
+                    <strong>Tactical Flaw / Counter-Note:</strong> Carries a ledger of fallen subordinates; torn between old oaths and the living squad.
+                  </div>
+                  <table class="retro-table">
+                    <thead>
+                      <tr><th>Level / Gear</th><th>HP</th><th>Guard</th><th>ATK</th><th>MOV</th><th>SPD</th></tr>
+                    </thead>
+                    <tbody><tr><td class='mono'>Lv 1 (T1)</td><td class='mono'>38</td><td class='mono'>14</td><td class='mono'>10</td><td class='mono'>4</td><td class='mono'>4</td></tr><tr><td class='mono'>Lv 2 (T2)</td><td class='mono'>44</td><td class='mono'>21</td><td class='mono'>15</td><td class='mono'>4</td><td class='mono'>4</td></tr><tr><td class='mono'>Lv 3 (T3)</td><td class='mono'>50</td><td class='mono'>28</td><td class='mono'>20</td><td class='mono'>4</td><td class='mono'>4</td></tr><tr><td class='mono'>Lv 4 (T4)</td><td class='mono'>56</td><td class='mono'>35</td><td class='mono'>25</td><td class='mono'>4</td><td class='mono'>4</td></tr><tr><td class='mono'>Lv 5 (T4)</td><td class='mono'>62</td><td class='mono'>38</td><td class='mono'>27</td><td class='mono'>4</td><td class='mono'>4</td></tr><tr><td class='mono'>Lv 6 (T5)</td><td class='mono'>68</td><td class='mono'>45</td><td class='mono'>33</td><td class='mono'>4</td><td class='mono'>4</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Pike Thrust</strong>
+                    <span class="mono tag-brass">Range 1–2 &bull; CD 0T &bull; Mult 1&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 1.0× ATK piercing strike at Range 1–2.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1.15× ATK strike at Range 1–2; strips +3 Guard.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Shield Bash</strong>
+                    <span class="mono tag-brass">Range 1–1 &bull; CD 1T &bull; Mult 0.9&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 0.9× ATK + Push 1. Stuns target on wall or unit impact.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 0.9× ATK + Push 2 (+3 bonus impact). Stuns on collision.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Bulwark Stance</strong>
+                    <span class="mono tag-brass">Range 0–0 &bull; CD 2T &bull; Mult 0&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> +8 Guard and intercepts the next attack targeting adjacent allies.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> +12 Guard and intercepts incoming attacks on adjacent allies.</p>
+                </div>
+                </div>
+            </article>
+            
+            <article class="parchment-card avoid-break hero-dossier">
+              <div class="dossier-top">
+                <div class="sprite-pedestal">
+                  <img src="./assets/sprites/sera.webp" alt="Sera Kestrel full-body sprite" />
+                </div>
+                <div class="dossier-meta">
+                  <div class="meta-bar">
+                    <div>
+                      <span class="stamp">Skirmisher</span>
+                      <h3>Sera Kestrel</h3>
+                      <p class="subtitle-italic">Salt-Smuggler &amp; Saboteur</p>
+                    </div>
+                    <img class="portrait-medallion" src="./assets/portraits/sera_neutral.webp" alt="Sera Kestrel portrait" />
+                  </div>
+                  <div class="callout-passive">
+                    <strong>Passive &mdash; Slipstream:</strong> Gains +2 free movement immediately after exposing or defeating a foe.
+                  </div>
+                  <div class="callout-flaw">
+                    <strong>Tactical Flaw / Counter-Note:</strong> Masks guilt beneath transactional cynicism and quick knives.
+                  </div>
+                  <table class="retro-table">
+                    <thead>
+                      <tr><th>Level / Gear</th><th>HP</th><th>Guard</th><th>ATK</th><th>MOV</th><th>SPD</th></tr>
+                    </thead>
+                    <tbody><tr><td class='mono'>Lv 1 (T1)</td><td class='mono'>28</td><td class='mono'>8</td><td class='mono'>13</td><td class='mono'>5</td><td class='mono'>7</td></tr><tr><td class='mono'>Lv 2 (T2)</td><td class='mono'>32</td><td class='mono'>14</td><td class='mono'>19</td><td class='mono'>5</td><td class='mono'>7</td></tr><tr><td class='mono'>Lv 3 (T3)</td><td class='mono'>36</td><td class='mono'>20</td><td class='mono'>25</td><td class='mono'>5</td><td class='mono'>7</td></tr><tr><td class='mono'>Lv 4 (T4)</td><td class='mono'>40</td><td class='mono'>26</td><td class='mono'>31</td><td class='mono'>5</td><td class='mono'>7</td></tr><tr><td class='mono'>Lv 5 (T4)</td><td class='mono'>44</td><td class='mono'>28</td><td class='mono'>34</td><td class='mono'>5</td><td class='mono'>7</td></tr><tr><td class='mono'>Lv 6 (T5)</td><td class='mono'>48</td><td class='mono'>34</td><td class='mono'>41</td><td class='mono'>5</td><td class='mono'>7</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Twin Dirks</strong>
+                    <span class="mono tag-brass">Range 1–1 &bull; CD 0T &bull; Mult 1.1&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 1.1× ATK melee strike; ignores 25% of target Guard.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1.25× ATK melee strike; ignores 40% of target Guard.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Hook &amp; Vault</strong>
+                    <span class="mono tag-brass">Range 2–3 &bull; CD 2T &bull; Mult 0.25&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> Range 2–3: click an enemy to pull them 2 tiles, or click an empty tile behind a foe to vault behind them.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1t Cooldown: Pull 2 tiles (0.4× ATK) or vault to rear tile.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Smoke Caltrops</strong>
+                    <span class="mono tag-brass">Range 1–3 &bull; CD 2T &bull; Mult 0&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> Range 1–3: lays a 3-tile caltrop strip that breaks cover, slows (-2 MOV), and deals 4 dmg on entry.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 3-tile caltrop strip + applies Bleed (4/t for 2t).</p>
+                </div>
+                </div>
+            </article>
+            
+            <article class="parchment-card avoid-break hero-dossier">
+              <div class="dossier-top">
+                <div class="sprite-pedestal">
+                  <img src="./assets/sprites/orin.webp" alt="Orin Thorne full-body sprite" />
+                </div>
+                <div class="dossier-meta">
+                  <div class="meta-bar">
+                    <div>
+                      <span class="stamp">Artillerist</span>
+                      <h3>Orin Thorne</h3>
+                      <p class="subtitle-italic">Ex-Conclave Siege-Alchemist</p>
+                    </div>
+                    <img class="portrait-medallion" src="./assets/portraits/orin_neutral.webp" alt="Orin Thorne portrait" />
+                  </div>
+                  <div class="callout-passive">
+                    <strong>Passive &mdash; Spotter&#x27;s Eye:</strong> Deals +15% damage whenever an ally stands adjacent to the target.
+                  </div>
+                  <div class="callout-flaw">
+                    <strong>Tactical Flaw / Counter-Note:</strong> Terminal ash-lung and dry bureaucratic wit; haunted by his Crown schematics.
+                  </div>
+                  <table class="retro-table">
+                    <thead>
+                      <tr><th>Level / Gear</th><th>HP</th><th>Guard</th><th>ATK</th><th>MOV</th><th>SPD</th></tr>
+                    </thead>
+                    <tbody><tr><td class='mono'>Lv 1 (T1)</td><td class='mono'>24</td><td class='mono'>6</td><td class='mono'>14</td><td class='mono'>3</td><td class='mono'>5</td></tr><tr><td class='mono'>Lv 2 (T2)</td><td class='mono'>28</td><td class='mono'>11</td><td class='mono'>20</td><td class='mono'>3</td><td class='mono'>5</td></tr><tr><td class='mono'>Lv 3 (T3)</td><td class='mono'>32</td><td class='mono'>16</td><td class='mono'>26</td><td class='mono'>3</td><td class='mono'>5</td></tr><tr><td class='mono'>Lv 4 (T4)</td><td class='mono'>36</td><td class='mono'>21</td><td class='mono'>32</td><td class='mono'>3</td><td class='mono'>5</td></tr><tr><td class='mono'>Lv 5 (T4)</td><td class='mono'>40</td><td class='mono'>22</td><td class='mono'>35</td><td class='mono'>3</td><td class='mono'>5</td></tr><tr><td class='mono'>Lv 6 (T5)</td><td class='mono'>44</td><td class='mono'>27</td><td class='mono'>42</td><td class='mono'>3</td><td class='mono'>5</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Salt Mortar</strong>
+                    <span class="mono tag-brass">Range 3–6 &bull; CD 1T &bull; Mult 1.2&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 1.2× ATK in a 2×2 AoE (Range 3–6); shatters cover &amp; braziers.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1.35× ATK 2×2 AoE; shatters cover and inflicts Burn (4/t).</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Concussion Shell</strong>
+                    <span class="mono tag-brass">Range 2–5 &bull; CD 1T &bull; Mult 0.8&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 0.8× ATK (Range 2–5) + Radial Push 1 outward around target tile.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 0.95× ATK + Radial Push 1 + strips 4 Guard.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Glass Lance</strong>
+                    <span class="mono tag-brass">Range 1–4 &bull; CD 2T &bull; Mult 1.4&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 1.4× ATK piercing cardinal beam across up to 4 tiles.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1.6× ATK piercing 4-tile beam; ignores 30% Guard.</p>
+                </div>
+                </div>
+            </article>
+            
+            <article class="parchment-card avoid-break hero-dossier">
+              <div class="dossier-top">
+                <div class="sprite-pedestal">
+                  <img src="./assets/sprites/lyra.webp" alt="Lyra Moss full-body sprite" />
+                </div>
+                <div class="dossier-meta">
+                  <div class="meta-bar">
+                    <div>
+                      <span class="stamp">Mender</span>
+                      <h3>Lyra Moss</h3>
+                      <p class="subtitle-italic">Bell-Keeper Apprentice &amp; Chirurgeon</p>
+                    </div>
+                    <img class="portrait-medallion" src="./assets/portraits/lyra_neutral.webp" alt="Lyra Moss portrait" />
+                  </div>
+                  <div class="callout-passive">
+                    <strong>Passive &mdash; Echo:</strong> Restoring an ally grants Lyra +4 Guard.
+                  </div>
+                  <div class="callout-flaw">
+                    <strong>Tactical Flaw / Counter-Note:</strong> Hears the salt-glass sing; struggles to balance mercy against resonance.
+                  </div>
+                  <table class="retro-table">
+                    <thead>
+                      <tr><th>Level / Gear</th><th>HP</th><th>Guard</th><th>ATK</th><th>MOV</th><th>SPD</th></tr>
+                    </thead>
+                    <tbody><tr><td class='mono'>Lv 1 (T1)</td><td class='mono'>26</td><td class='mono'>10</td><td class='mono'>9</td><td class='mono'>4</td><td class='mono'>6</td></tr><tr><td class='mono'>Lv 2 (T2)</td><td class='mono'>30</td><td class='mono'>16</td><td class='mono'>14</td><td class='mono'>4</td><td class='mono'>6</td></tr><tr><td class='mono'>Lv 3 (T3)</td><td class='mono'>34</td><td class='mono'>22</td><td class='mono'>19</td><td class='mono'>4</td><td class='mono'>6</td></tr><tr><td class='mono'>Lv 4 (T4)</td><td class='mono'>38</td><td class='mono'>28</td><td class='mono'>24</td><td class='mono'>4</td><td class='mono'>6</td></tr><tr><td class='mono'>Lv 5 (T4)</td><td class='mono'>42</td><td class='mono'>30</td><td class='mono'>26</td><td class='mono'>4</td><td class='mono'>6</td></tr><tr><td class='mono'>Lv 6 (T5)</td><td class='mono'>46</td><td class='mono'>36</td><td class='mono'>32</td><td class='mono'>4</td><td class='mono'>6</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="skills-list">
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Harmonic Bolt</strong>
+                    <span class="mono tag-brass">Range 1–4 &bull; CD 0T &bull; Mult 0.9&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> 0.9× ATK acoustic lance (Range 1–4); strips +4 extra Guard.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> 1.05× ATK acoustic lance (Range 1–4); strips +7 extra Guard.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Tuning Mend</strong>
+                    <span class="mono tag-brass">Range 1–4 &bull; CD 0T &bull; Mult 0&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> Range 1–4: heals ally 10–20 HP (scales with level) and cleanses Burn/Bleed.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> Heals +5 extra HP, grants +4 Guard, and cleanses Burn/Bleed.</p>
+                </div>
+                
+                <div class="skill-entry">
+                  <div class="skill-head">
+                    <strong>Resonance Swap</strong>
+                    <span class="mono tag-brass">Range 1–5 &bull; CD 2T &bull; Mult 0&times;</span>
+                  </div>
+                  <p><strong>Rank 1:</strong> Range 1–5: swaps positions with an ally and grants them +6 Guard.</p>
+                  <p class="r2-line"><strong>Rank 2 (Bond 2+):</strong> Swaps with ally, grants +10 Guard, and +15% ATK on next strike.</p>
+                </div>
+                </div>
+            </article>
+            
+    </section>
+
+    <!-- CHAPTER III -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter III</div>
+          <h2>Character Optimization &amp; S-Tier Endgame Builds</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch2_marrow_road.webp" alt="Marrow Road" />
+      </div>
+      <div class="formula-box">
+        <strong>Squad Golden Loop:</strong> Kaelen pins adjacent &amp; strips Guard &rarr; Lyra heals (+15% Harmonic via Tuning Fork) &rarr; Orin bombs cluster (+15% Spotter&rsquo;s Eye + Break Cover) &rarr; Sera Vaults into Rear (<strong>85% capped Guard Bypass</strong> + Shadowstep exit).
+      </div>
+      <div class="grid-2">
+            <article class="parchment-card avoid-break">
+              <div class="build-head">
+                <img class="build-sprite" src="./assets/sprites/kaelen.webp" alt="Kaelen Vance" />
+                <div>
+                  <span class="stamp-gold">S-TIER ANCHORMAN</span>
+                  <h4>Kaelen Vance: Grand Pin-Wall &amp; Collision Tank</h4>
+                  <p class="mono small-note">Guard Rig T5 -&gt; Weapon T4 &bull; Bond Rank 2 Priority (Unlock 2-Tile Push)</p>
+                </div>
+              </div>
+              <div class="gear-strip">
+                <div class="gear-chip"><img src="./assets/items/relic_wardens_clapper.webp" alt="" /><span><strong>BiS Relic:</strong> Warden&#x27;s Clapper</span></div>
+                <div class="gear-chip"><img src="./assets/items/relic_malakors_signet.webp" alt="" /><span><strong>Alt Relic:</strong> Malakor&#x27;s Signet</span></div>
+                <div class="gear-chip"><img src="./assets/items/item_iron_brine_vial.webp" alt="" /><span><strong>Satchel:</strong> Iron-Brine Vial</span></div>
+              </div>
+              <p class="body-copy"><strong>Optimal Rotation:</strong> Open with <em>Pike Thrust</em> on armored frontliners (-3 bonus Guard break at R2) or angle <em>Shield Bash R2</em> to shove targets 2 tiles into a Wall, Brazier, Resonance Pillar, or Chasm. Keep Kaelen orthogonally adjacent to Sera/Orin to trigger passive <em>Vigilance</em> free hits (0.75&times; ATK).</p>
+              <p class="insight-box"><strong>Why It Dominates:</strong> At Bond 2 + Warden’s Clapper, every obstacle collision adds +10 Wall/Pillar + 5 Clapper + 3 R2 Bash = <strong>+18 flat bonus damage</strong> plus an instant Stun turn-skip!</p>
+            </article>
+            
+            <article class="parchment-card avoid-break">
+              <div class="build-head">
+                <img class="build-sprite" src="./assets/sprites/sera.webp" alt="Sera Kestrel" />
+                <div>
+                  <span class="stamp-gold">S-TIER HYPER-CARRY</span>
+                  <h4>Sera Kestrel: Phantom Chain-Breaker Assassin</h4>
+                  <p class="mono small-note">Weapon T5 First -&gt; Guard Rig T4 &bull; Bond Rank 2 Priority (40% Dirks Bypass)</p>
+                </div>
+              </div>
+              <div class="gear-strip">
+                <div class="gear-chip"><img src="./assets/items/relic_dredger_chain.webp" alt="" /><span><strong>BiS Relic:</strong> Dredger Chain</span></div>
+                <div class="gear-chip"><img src="./assets/items/relic_couriers_lead_coin.webp" alt="" /><span><strong>Alt Relic:</strong> Courier&#x27;s Lead Coin</span></div>
+                <div class="gear-chip"><img src="./assets/items/item_smoke_canister.webp" alt="" /><span><strong>Satchel:</strong> Smoke Canister</span></div>
+              </div>
+              <p class="body-copy"><strong>Optimal Rotation:</strong> Use <em>Hook &amp; Vault</em> by clicking the empty tile directly behind an enemy, immediately placing Sera into their <strong>Rear Arc (1.40&times; + 50% Guard Bypass)</strong>. Follow with <em>Twin Dirks R2</em> (40% Bypass &rarr; hits the 85% engine cap) and Dredger Chain (-4 bonus Guard strip) to force a Guard Break and proc <em>Shadowstep</em> (+2 free tiles to retreat!).</p>
+              <p class="insight-box"><strong>Why It Dominates:</strong> Hitting the 85% Guard Bypass cap melts 36-Guard Templars, Archive Constructs, and Regent Malakor without wasting 2–3 turns chipping armor.</p>
+            </article>
+            
+            <article class="parchment-card avoid-break">
+              <div class="build-head">
+                <img class="build-sprite" src="./assets/sprites/orin.webp" alt="Orin Thorne" />
+                <div>
+                  <span class="stamp-gold">S-TIER SIEGE BREAK</span>
+                  <h4>Orin Thorne: Harmonic Siege Bombardier</h4>
+                  <p class="mono small-note">Weapon T5 First (+3 ATK Ch 5 w/ Schematics) &bull; Bond Rank 2 (Wider Mortar / Faster CD)</p>
+                </div>
+              </div>
+              <div class="gear-strip">
+                <div class="gear-chip"><img src="./assets/items/relic_cinderglass_lens.webp" alt="" /><span><strong>BiS Relic:</strong> Cinder-Glass Lens</span></div>
+                <div class="gear-chip"><img src="./assets/items/relic_wardens_clapper.webp" alt="" /><span><strong>Alt Relic:</strong> Warden&#x27;s Clapper</span></div>
+                <div class="gear-chip"><img src="./assets/items/item_breaching_charge.webp" alt="" /><span><strong>Satchel:</strong> Breaching Charge</span></div>
+              </div>
+              <p class="body-copy"><strong>Optimal Rotation:</strong> Position Orin cleanly at Range 3–4 behind Cover. <em>Cinderglass Lens</em> completely deletes the -15% Partial Cover ranged penalty. Wait until Kaelen or Sera locks beside a cluster so <em>Spotter’s Eye (+15%)</em> triggers across Orin’s 2&times;2 <em>Salt Mortar</em> blast, applying Burn while shattering enemy Cover barricades.</p>
+              <p class="insight-box"><strong>Why It Dominates:</strong> Preserve <strong>Thorne’s Schematics</strong> in Chapter 4 for +3 permanent ATK in Chapter 5; paired with Harmonic (+15%) + Spotter (+15%) + Exposed (+25%), Mortar clears half the board.</p>
+            </article>
+            
+            <article class="parchment-card avoid-break">
+              <div class="build-head">
+                <img class="build-sprite" src="./assets/sprites/lyra.webp" alt="Lyra Moss" />
+                <div>
+                  <span class="stamp-gold">A+ IMMORTAL BATTERY</span>
+                  <h4>Lyra Moss: Harmonic Injector &amp; Anchor</h4>
+                  <p class="mono small-note">Balanced Weapon T4 / Guard Rig T4 &bull; Bond Rank 2 (Upgraded Mend &amp; Ward)</p>
+                </div>
+              </div>
+              <div class="gear-strip">
+                <div class="gear-chip"><img src="./assets/items/relic_archive_tuning_fork.webp" alt="" /><span><strong>BiS Relic:</strong> Archive Tuning Fork</span></div>
+                <div class="gear-chip"><img src="./assets/items/relic_broken_ledger_page.webp" alt="" /><span><strong>Alt Relic:</strong> Broken Ledger Page</span></div>
+                <div class="gear-chip"><img src="./assets/items/item_ash_salve.webp" alt="" /><span><strong>Satchel:</strong> Ash-Salve</span></div>
+              </div>
+              <p class="body-copy"><strong>Optimal Rotation:</strong> Shadow the frontline 2–3 tiles back so <em>Sacred Echo</em> grants Lyra +4 Guard automatically on every heal. Equip <em>Archive Tuning Fork</em> so every <em>Mend Resonance</em> or <em>Resonant Ward</em> primes the healed ally with a <strong>+15% Harmonic</strong> damage multiplier before their burst turn.</p>
+              <p class="insight-box"><strong>Why It Dominates:</strong> Zero-death consistency: Lyra keeps Morale high (&ge;75 grants +1 passive Guard/turn to all allies) while acting as a multiplicative +15% offensive buffer.</p>
+            </article>
+            </div>
+    </section>
+
+    <!-- CHAPTER IV -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter IV</div>
+          <h2>Forge Upgrade Tiers, Relics &amp; Caravan Supplies</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch4_sunken_archive.webp" alt="Sunken Archive" />
+      </div>
+
+      <div class="parchment-card avoid-break" style="margin-bottom:16px;">
+        <h3>Quartermaster Weapon &amp; Guard Rig Progression (50% Trade-In Active)</h3>
+        <table class="retro-table">
+          <thead><tr><th>Tier</th><th>Chapter</th><th>Weapon Bonus</th><th>Armor Bonus</th><th>Weapon Price</th><th>Armor Price</th><th>Lore Material</th></tr></thead>
+          <tbody><tr><td class='mono'>Tier 1</td><td class='mono'>Ch 0</td><td class='mono'>+0 ATK</td><td class='mono'>+0 GRD</td><td class='mono'>0m</td><td class='mono'>0m</td><td>Salt-scarred Concord iron &amp; oiled leather</td></tr><tr><td class='mono'>Tier 2</td><td class='mono'>Ch 1</td><td class='mono'>+3 ATK</td><td class='mono'>+4 GRD</td><td class='mono'>55m</td><td class='mono'>45m</td><td>Tempered Ash-Steel &amp; riveted plates</td></tr><tr><td class='mono'>Tier 3</td><td class='mono'>Ch 3</td><td class='mono'>+6 ATK</td><td class='mono'>+8 GRD</td><td class='mono'>95m (after -27m rebate)</td><td class='mono'>80m (after -23m rebate)</td><td>Conclave Forged Brass &amp; cinder-weave</td></tr><tr><td class='mono'>Tier 4</td><td class='mono'>Ch 4</td><td class='mono'>+9 ATK</td><td class='mono'>+12 GRD</td><td class='mono'>135m (after -47m rebate)</td><td class='mono'>115m (after -40m rebate)</td><td>Sunken Archive Glass-Alloy</td></tr><tr><td class='mono'>Tier 5</td><td class='mono'>Ch 5</td><td class='mono'>+13 ATK</td><td class='mono'>+16 GRD</td><td class='mono'>175m (after -67m rebate)</td><td class='mono'>150m (after -58m rebate)</td><td>Veyr Crown-Forged Reliquary Gear</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="parchment-card avoid-break">
+          <h3>Ancient Relics (8 Complete)</h3>
+          
+            <div class="catalog-item">
+              <img src="./assets/items/relic_couriers_lead_coin.webp" alt="Courier&#x27;s Lead Coin" />
+              <div>
+                <div class="cat-title"><strong>Courier&#x27;s Lead Coin</strong> <span class="mono source-pill">Ch 1 Vault Chest (E02)</span></div>
+                <p>+1 Speed; immune to the first enemy Push effect each battle.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_cinderglass_lens.webp" alt="Cinder-Glass Lens" />
+              <div>
+                <div class="cat-title"><strong>Cinder-Glass Lens</strong> <span class="mono source-pill">Ch 2 Vignette (V01)</span></div>
+                <p>Ranged attacks ignore partial cover penalties.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_wardens_clapper.webp" alt="Warden&#x27;s Clapper" />
+              <div>
+                <div class="cat-title"><strong>Warden&#x27;s Clapper</strong> <span class="mono source-pill">Ch 3 Boss (E08)</span></div>
+                <p>Knockbacks inflict +5 bonus wall and unit collision damage.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_salt_drinker_flask.webp" alt="Salt-Drinker Flask" />
+              <div>
+                <div class="cat-title"><strong>Salt-Drinker Flask</strong> <span class="mono source-pill">Ch 3 Vignette (V02)</span></div>
+                <p>Recover 6 Guard whenever an adjacent enemy is defeated.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_archive_tuning_fork.webp" alt="Archive Tuning Fork" />
+              <div>
+                <div class="cat-title"><strong>Archive Tuning Fork</strong> <span class="mono source-pill">Ch 4 Vault Chest (E09)</span></div>
+                <p>Healing skills grant +15% damage on the target’s next attack.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_dredger_chain.webp" alt="Dredger Chain" />
+              <div>
+                <div class="cat-title"><strong>Dredger Chain</strong> <span class="mono source-pill">Ch 4 Vignette (V03)</span></div>
+                <p>Rear attacks strip +4 additional Guard before overflow.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_malakors_signet.webp" alt="Malakor&#x27;s Signet" />
+              <div>
+                <div class="cat-title"><strong>Malakor&#x27;s Signet</strong> <span class="mono source-pill">Ch 5 Spire (E11)</span></div>
+                <p>Start every battle with +10 bonus Guard (-1 Max HP).</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/relic_broken_ledger_page.webp" alt="Broken Ledger Page" />
+              <div>
+                <div class="cat-title"><strong>Broken Ledger Page</strong> <span class="mono source-pill">Honor Fallen Oath (Ch 1)</span></div>
+                <p>Once per battle, survive a lethal hit at 1 HP.</p>
+              </div>
+            </div>
+            
+        </div>
+        <div class="parchment-card avoid-break">
+          <h3>Caravan Rations &amp; Tactical Satchel</h3>
+          
+        <div class="catalog-item">
+          <img src="./assets/items/item_ration_pack.webp" alt="Caravan Ration Pack" />
+          <div>
+            <div class="cat-title"><strong>Caravan Ration Pack</strong> <span class="mono source-pill">20 Marks &bull; Route Fuel</span></div>
+            <p>Consumed on overland travel nodes. Crossing with 0 Rations triggers Starvation (-15 Morale and -15% HP at battle start). Maintain 2–3 in reserve.</p>
+          </div>
+        </div>
+        
+            <div class="catalog-item">
+              <img src="./assets/items/item_ash_salve.webp" alt="Ash-Salve" />
+              <div>
+                <div class="cat-title"><strong>Ash-Salve</strong> <span class="mono source-pill">35 Marks &bull; Cap 3</span></div>
+                <p>Restores 18 HP and cleanses Burn or Bleed on self or adjacent ally.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/item_iron_brine_vial.webp" alt="Iron-Brine Vial" />
+              <div>
+                <div class="cat-title"><strong>Iron-Brine Vial</strong> <span class="mono source-pill">30 Marks &bull; Cap 3 &bull; FREE HALF-ACTION</span></div>
+                <p>Free half-action: restores +14 Guard immediately without spending your turn action.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/item_breaching_charge.webp" alt="Breaching Charge" />
+              <div>
+                <div class="cat-title"><strong>Breaching Charge</strong> <span class="mono source-pill">50 Marks &bull; Cap 2</span></div>
+                <p>Range 3 throw: deals 14 AoE damage and destroys walls, cover, braziers, or pillars.</p>
+              </div>
+            </div>
+            
+            <div class="catalog-item">
+              <img src="./assets/items/item_smoke_canister.webp" alt="Smoke Canister" />
+              <div>
+                <div class="cat-title"><strong>Smoke Canister</strong> <span class="mono source-pill">40 Marks &bull; Cap 2</span></div>
+                <p>Range 3 throw: creates a 2×2 line-of-sight blocking smoke cloud for 2 turns.</p>
+              </div>
+            </div>
+            
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER V -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter V</div>
+          <h2>Adversary Bestiary &amp; Boss Encounter Diagrams</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch3_belltower.webp" alt="Belltower" />
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_raider.webp" alt="Ash Raider" />
+                <img class="enemy-face" src="./assets/portraits/enemy_raider.webp" alt="Ash Raider portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Skirmisher</span>
+                <h4>Ash Raider</h4>
+                <p class="mono statline">HP 22 &bull; GRD 4 &bull; ATK 7 &bull; MOV 4 &bull; SPD 5 &bull; RNG 1–1</p>
+                <div class="trait-row"><span class="trait-info">Standard Threat</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_archer.webp" alt="Salt Archer" />
+                <img class="enemy-face" src="./assets/portraits/enemy_archer.webp" alt="Salt Archer portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Marksman</span>
+                <h4>Salt Archer</h4>
+                <p class="mono statline">HP 18 &bull; GRD 0 &bull; ATK 8 &bull; MOV 3 &bull; SPD 6 &bull; RNG 2–5</p>
+                <div class="trait-row"><span class='trait-info'>Ranged</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_hound.webp" alt="Ash Hound" />
+                <img class="enemy-face" src="./assets/portraits/enemy_hound.webp" alt="Ash Hound portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Stalker</span>
+                <h4>Ash Hound</h4>
+                <p class="mono statline">HP 16 &bull; GRD 0 &bull; ATK 9 &bull; MOV 5 &bull; SPD 7 &bull; RNG 1–1</p>
+                <div class="trait-row"><span class="trait-info">Standard Threat</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_alchemist.webp" alt="Cinder Pyromancer" />
+                <img class="enemy-face" src="./assets/portraits/enemy_alchemist.webp" alt="Cinder Pyromancer portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Alchemist</span>
+                <h4>Cinder Pyromancer</h4>
+                <p class="mono statline">HP 20 &bull; GRD 4 &bull; ATK 10 &bull; MOV 3 &bull; SPD 6 &bull; RNG 2–4</p>
+                <div class="trait-row"><span class='trait-warn'>Inflicts Burn</span><span class='trait-info'>Ranged</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_brute.webp" alt="Alkali Brute" />
+                <img class="enemy-face" src="./assets/portraits/enemy_brute.webp" alt="Alkali Brute portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Juggernaut</span>
+                <h4>Alkali Brute</h4>
+                <p class="mono statline">HP 42 &bull; GRD 14 &bull; ATK 11 &bull; MOV 3 &bull; SPD 3 &bull; RNG 1–1</p>
+                <div class="trait-row"><span class='trait-warn'>Push 1</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_conclave.webp" alt="Conclave Templar" />
+                <img class="enemy-face" src="./assets/portraits/enemy_conclave.webp" alt="Conclave Templar portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Sentinel</span>
+                <h4>Conclave Templar</h4>
+                <p class="mono statline">HP 38 &bull; GRD 16 &bull; ATK 13 &bull; MOV 4 &bull; SPD 4 &bull; RNG 1–1</p>
+                <div class="trait-row"><span class="trait-info">Standard Threat</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card  avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/enemy_construct.webp" alt="Archive Construct" />
+                <img class="enemy-face" src="./assets/portraits/enemy_construct.webp" alt="Archive Construct portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Automaton</span>
+                <h4>Archive Construct</h4>
+                <p class="mono statline">HP 54 &bull; GRD 22 &bull; ATK 15 &bull; MOV 3 &bull; SPD 4 &bull; RNG 1–1</p>
+                <div class="trait-row"><span class='trait-warn'>Push 1</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card boss-border avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/bell_warden.webp" alt="The Bell-Warden" />
+                <img class="enemy-face" src="./assets/portraits/bell_warden.webp" alt="The Bell-Warden portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">Chapter Boss</span>
+                <h4>The Bell-Warden</h4>
+                <p class="mono statline">HP 78 &bull; GRD 24 &bull; ATK 15 &bull; MOV 3 &bull; SPD 5 &bull; RNG 1–2</p>
+                <div class="trait-row"><span class='trait-boss'>BOSS</span><span class='trait-warn'>Push 2</span></div>
+              </div>
+            </div>
+            
+            <div class="bestiary-card boss-border avoid-break">
+              <div class="bestiary-visuals">
+                <img class="enemy-sprite" src="./assets/sprites/regent_malakor.webp" alt="Regent Malakor" />
+                <img class="enemy-face" src="./assets/portraits/regent_malakor.webp" alt="Regent Malakor portrait" />
+              </div>
+              <div class="bestiary-stats">
+                <span class="stamp">High Archon</span>
+                <h4>Regent Malakor</h4>
+                <p class="mono statline">HP 115 &bull; GRD 36 &bull; ATK 19 &bull; MOV 4 &bull; SPD 6 &bull; RNG 1–3</p>
+                <div class="trait-row"><span class='trait-boss'>BOSS</span><span class='trait-warn'>Push 1</span><span class='trait-info'>Ranged</span></div>
+              </div>
+            </div>
+            </div>
+
+      <div class="grid-2 avoid-break">
+        <div class="parchment-card boss-border">
+          <h3>Chapter 3 Boss Strategy: The Bell-Warden (E08)</h3>
+          <p class="body-copy"><strong>Profile:</strong> 78 HP / 24 Guard / 15 ATK / Range 1 / <strong>Push 2 Ring Shockwave</strong>.</p>
+          <p class="body-copy">Never park heroes with a Wall or Salt Chasm immediately behind them. Anchor Kaelen with <em>Courier&rsquo;s Lead Coin</em> (immune to first knockback) while Sera circles behind pillars. Shove the Warden into pillars for +10 collision bursts, then claim <strong>Warden&rsquo;s Clapper</strong>.</p>
+        </div>
+        <div class="parchment-card boss-border">
+          <h3>Final Boss Strategy: Regent Malakor (E12)</h3>
+          <p class="body-copy"><strong>Profile:</strong> 115 HP / 36 Guard / 19 ATK / Range 1&ndash;3 / AoE Pierce + Push 1.</p>
+          <p class="body-copy">Malakor regenerates <strong>+6 Guard every turn per standing Resonance Pillar</strong>! Bring 2 Breaching Charges (14 AoE structure damage) + Orin&rsquo;s Mortar to demolish pillars in Turns 1&ndash;2, then burst straight through his armor with Sera&rsquo;s 85% Rear Guard-Bypass combo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER VI -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter VI</div>
+          <h2>Campaign Walkthrough, Choices &amp; Pantun Ciphers</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/backdrops/bg_ch5_crown_of_glass.webp" alt="Crown of Glass" />
+      </div>
+
+      <img class="map-showcase" src="./assets/art/world_map.webp" alt="Overland Campaign Route" />
+
+      <div class="parchment-card avoid-break" style="margin-bottom:14px;">
+        <h3>Critical Story Choices &amp; Permanent Unlocks</h3>
+        <ul style="padding-left:20px;font-size:0.88rem;">
+          <li><strong>Chapter 1 Vault Oath:</strong> Select <em>Keep Courier Oath</em> to unlock the lifesaving <strong>Broken Ledger Page</strong> relic (+1 lethal death save at 1 HP) and the highest epilogue honor ending.</li>
+          <li><strong>Chapter 2 Conclave Leverage (&ge; 2):</strong> Solving Dispatch 1 &amp; 2 + interrogating the Conclave Scout makes <strong>E06 enemies start with 0 Guard and Exposed!</strong></li>
+          <li><strong>Chapter 4 Thorne&rsquo;s Schematics:</strong> Choosing <em>Preserve Schematics</em> permanently grants Orin <strong>+3 ATK throughout Chapter 5</strong> (Burning gives +20 Morale instead).</li>
+        </ul>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="parchment-card avoid-break">
+          <h3>Pantun &amp; Dispatch Investigation Keys</h3>
+          
+            <div class="dispatch-answer avoid-break">
+              <h4>Chapter 1: The Ashfall Salt Manifest <span class="mono source-pill">+1 Conclave Leverage • +40 Marks • +5 Morale</span></h4>
+              <p class="small-muted">Sera recovered a charred Tollhouse weight slip beside a smuggler’s four-line verse inside the courier pouch. Cross-check the cargo math against the poem’s hidden meaning.</p>
+              <p class="answer-line"><strong>Verified Solution:</strong> 100 kg of hidden bronze vault cargo (260 kg actual vs. 4 × 40 = 160 kg declared) matches the Pantun’s maksud.</p>
+              <p class="literary-note"><em>Deduction / Literary Key:</em> Spot on. 4 × 40 kg only accounts for 160 kg—leaving 100 kg of unlisted iron and salt-glass core matching &quot;muatan berat&quot; and &quot;bara tersembunyi.&quot;</p>
+            </div>
+            
+            <div class="dispatch-answer avoid-break">
+              <h4>Chapter 2: The Marrow Road Outrider Cipher <span class="mono source-pill">+2 Conclave Leverage (Unlocks E06 Bypass!) • Lyra Bond +1</span></h4>
+              <p class="small-muted">At Caravan Wayside (N08), two scarred riders claim to carry safe-route orders through the Belltower gate. One is a loyal basin scout; the other is a Conclave ambush decoy.</p>
+              <p class="answer-line"><strong>Verified Solution:</strong> Rider B is the Conclave decoy (18 miles in 1 hr on foot is impossible, broken rhyme); follow Rider A’s Maksud to the South Gate at bell one.</p>
+              <p class="literary-note"><em>Deduction / Literary Key:</em> Sharp eyes! Rider B’s travel claim defies human walking speed and his verse lacks true a-b-a-b cadence. Rider A’s maksud gives us the real Belltower south-gate watchword!</p>
+            </div>
+            
+            <div class="dispatch-answer avoid-break">
+              <h4>Chapter 3: Regent Malakor’s Ration Decree <span class="mono source-pill">+1 Conclave Leverage • +20 Caravan Survivors • +10 Morale</span></h4>
+              <p class="small-muted">Posted inside the Belltower nave, Regent Malakor’s brass decree boasts of &quot;nearly equal water sharing&quot; between the High Plateau and the Sunken Basin.</p>
+              <p class="answer-line"><strong>Verified Solution:</strong> Per-capita math exposes a 7.5× gap: 3.0 crates per Plateau noble vs. 0.4 crates per Basin worker—confirming the Gurindam’s warning.</p>
+              <p class="literary-note"><em>Deduction / Literary Key:</em> Exactly. 600 ÷ 200 = 3.0 crates each, whereas 400 ÷ 1,000 = 0.4. Presenting unscaled totals is classic propaganda—and showing these figures to the garrison breaks their loyalty.</p>
+            </div>
+            
+        </div>
+        <div class="parchment-card avoid-break">
+          <h3>Encounter Ledger (E01&ndash;E12 &amp; V01&ndash;V03)</h3>
+          <table class="retro-table">
+            <thead><tr><th>ID</th><th>Ch</th><th>Encounter</th><th>Rec</th><th>Marks</th><th>Drop</th></tr></thead>
+            <tbody><tr><td class='mono'>E01</td><td class='mono'>Ch 0</td><td><strong>Ambush at Tollhouse Seven</strong><br/><span class='small-muted'>Prologue — The Salt Gate</span></td><td class='mono'>Lv 1 / T1</td><td class='mono'>80m</td><td>&mdash;</td></tr><tr><td class='mono'>E02</td><td class='mono'>Ch 1</td><td><strong>Ashfall Span</strong><br/><span class='small-muted'>Chapter 1 — Ashfall Crossing</span></td><td class='mono'>Lv 1 / T1</td><td class='mono'>100m</td><td>Courier's Lead Coin</td></tr><tr><td class='mono'>E03</td><td class='mono'>Ch 1</td><td><strong>The Burning Granary Vault</strong><br/><span class='small-muted'>Chapter 1 Climax — Demo Finale</span></td><td class='mono'>Lv 2 / T2</td><td class='mono'>140m</td><td>&mdash;</td></tr><tr><td class='mono'>E04</td><td class='mono'>Ch 2</td><td><strong>Marrow Canyon Ambush</strong><br/><span class='small-muted'>Chapter 2 — The Marrow Road</span></td><td class='mono'>Lv 2 / T2</td><td class='mono'>160m</td><td>&mdash;</td></tr><tr><td class='mono'>V01</td><td class='mono'>Ch 2 (Opt)</td><td><strong>Salt-Glass Smuggler Cache</strong><br/><span class='small-muted'>Optional Vignette — Marrow Detour</span></td><td class='mono'>Lv 3 / T2</td><td class='mono'>160m</td><td>Cinder-Glass Lens</td></tr><tr><td class='mono'>E05</td><td class='mono'>Ch 2</td><td><strong>The Salt Barricade</strong><br/><span class='small-muted'>Chapter 2 — Marrow Road Exit</span></td><td class='mono'>Lv 3 / T2</td><td class='mono'>190m</td><td>&mdash;</td></tr><tr><td class='mono'>E06</td><td class='mono'>Ch 3</td><td><strong>Checkpoint Infiltration</strong><br/><span class='small-muted'>Chapter 3 — Belltower of Cinders</span></td><td class='mono'>Lv 3 / T2</td><td class='mono'>210m</td><td>&mdash;</td></tr><tr><td class='mono'>V02</td><td class='mono'>Ch 3 (Opt)</td><td><strong>Foundry Ash Cistern</strong><br/><span class='small-muted'>Optional Vignette — Foundry Cellars</span></td><td class='mono'>Lv 4 / T3</td><td class='mono'>200m</td><td>Salt-Drinker Flask</td></tr><tr><td class='mono'>E07</td><td class='mono'>Ch 3</td><td><strong>Courtyard Siege</strong><br/><span class='small-muted'>Chapter 3 — Outer Bell-Ward</span></td><td class='mono'>Lv 4 / T3</td><td class='mono'>230m</td><td>&mdash;</td></tr><tr><td class='mono'>E08</td><td class='mono'>Ch 3</td><td><strong>Toll of the Bell-Warden</strong><br/><span class='small-muted'>Chapter 3 Boss — Belltower Nave</span></td><td class='mono'>Lv 4 / T3</td><td class='mono'>280m</td><td>Warden's Clapper</td></tr><tr><td class='mono'>E09</td><td class='mono'>Ch 4</td><td><strong>Subterranean Glass Vaults</strong><br/><span class='small-muted'>Chapter 4 — The Sunken Archive</span></td><td class='mono'>Lv 5 / T4</td><td class='mono'>300m</td><td>Archive Tuning Fork</td></tr><tr><td class='mono'>V03</td><td class='mono'>Ch 4 (Opt)</td><td><strong>Flooded Astrolabe Rotunda</strong><br/><span class='small-muted'>Optional Vignette — Deep Vault</span></td><td class='mono'>Lv 5 / T4</td><td class='mono'>240m</td><td>Dredger Chain</td></tr><tr><td class='mono'>E10</td><td class='mono'>Ch 4</td><td><strong>Hall of Glass Constructs</strong><br/><span class='small-muted'>Chapter 4 — Archive Core</span></td><td class='mono'>Lv 5 / T4</td><td class='mono'>340m</td><td>&mdash;</td></tr><tr><td class='mono'>E11</td><td class='mono'>Ch 5</td><td><strong>Ascent of the Glass Spire</strong><br/><span class='small-muted'>Chapter 5 — Crown of Glass</span></td><td class='mono'>Lv 6 / T5</td><td class='mono'>400m</td><td>Malakor's Signet</td></tr><tr><td class='mono'>E12</td><td class='mono'>Ch 5</td><td><strong>Crown of Glass — Regent Malakor</strong><br/><span class='small-muted'>Final Battle — Summit Altar</span></td><td class='mono'>Lv 6 / T5</td><td class='mono'>500m</td><td>&mdash;</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="parchment-card avoid-break">
+        <h3>Malay Proverb (Peribahasa) Stealth-Learning Matrix</h3>
+        <table class="retro-table">
+          <thead><tr><th>Peribahasa &amp; Gloss</th><th>In-Game Tactical Trigger</th><th>KOMSAS Literary Lesson</th></tr></thead>
+          <tbody><tr><td><strong>Sediakan payung sebelum hujan</strong><br/><span class='small-muted'>"Prepare an umbrella before the rain falls."</span></td><td>Maintain Ration reserves and Guard drill buffs before crossing into high-risk boss encounters.</td><td>Nilai: Berwaspada &amp; perancangan teliti (Foresight and disciplined preparation before crisis).</td></tr><tr><td><strong>Ukur baju di badan sendiri</strong><br/><span class='small-muted'>"Measure the coat against your own frame."</span></td><td>Estimate exact damage thresholds, Guard budgets, and 50% gear trade-in costs accurately before committing.</td><td>Nilai: Rasional &amp; kebijaksanaan (Proportion, realistic self-assessment, and sound budgeting).</td></tr><tr><td><strong>Seperti api dalam sekam</strong><br/><span class='small-muted'>"Like fire smoldering unseen inside rice husks."</span></td><td>Quiet deception or hidden sabotage concealed beneath ordinary appearances—exposed by inspecting evidence.</td><td>Perumpamaan: Ancaman atau muslihat tersembunyi yang membakar dari dalam secara senyap.</td></tr><tr><td><strong>Biar putih tulang, jangan putih mata</strong><br/><span class='small-muted'>"Better white bones in death than white eyes of shame."</span></td><td>Stand fast on sworn honor (`oath_kept`) or hold the line at 1 HP with the Broken Ledger Page.</td><td>Tema Hikayat Klasik: Maruah, amanah, dan keberanian mempertahankan prinsip berbanding kehinaan.</td></tr><tr><td><strong>Raja adil raja disembah, raja zalim raja disanggah</strong><br/><span class='small-muted'>"A just ruler is honored; a tyrannical ruler is opposed."</span></td><td>Why the courier squad defies Regent Malakor’s Crown decree—echoing the Hang Tuah / Hang Jebat justice tension.</td><td>Persoalan Keadilan Pemerintahan (Sulalatus Salatin / Hikayat Hang Tuah): Taat setia bersyaratkan keadilan.</td></tr><tr><td><strong>Berat sama dipikul, ringan sama dijinjing</strong><br/><span class='small-muted'>"Heavy burdens are shouldered together; light ones carried side by side."</span></td><td>Squad synergy: Bulwark intercepts, Tuning Mend heals, and Spotter’s Eye flanking bonuses.</td><td>Nilai: Semangat bermasyarakat &amp; kerjasama (Collective solidarity across the caravan).</td></tr><tr><td><strong>Sesal dahulu pendapatan, sesal kemudian tidak berguna</strong><br/><span class='small-muted'>"Forethought brings profit; regret afterward serves nothing."</span></td><td>Using Free Turn Rewind like a scientist—testing a move, spotting a higher-multiplier flank/slam, and optimizing.</td><td>Pengajaran: Mengutamakan pertimbangan akal dan semakan sebelum bertindak muktamad.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER VII -->
+    <section class="chapter" id="ch7">
+      <div class="chapter-banner">
+        <div>
+          <div class="chapter-kicker">Chapter VII</div>
+          <h2>Official Cheat Ciphers &amp; Veteran Exploits</h2>
+        </div>
+        <img class="chapter-backdrop" src="./assets/art/camp_scene.webp" alt="Caravan Camp" />
+      </div>
+
+      <div class="parchment-card avoid-break" style="margin-bottom:14px;">
+        <h3>How to Redeem Secret Quartermaster Ciphers</h3>
+        <p class="body-copy">Open the <strong>Official Strategy Book</strong> button on the Title Screen or press <strong>Guide</strong> in the top HUD bar (works even mid-battle!). Switch to tab <strong>7. Cheats &amp; Secrets</strong>, enter any cipher below, or click <strong>Activate</strong> directly. <em>Note: Full Edition PK2 cryptographic licence verification for Chapters 2&ndash;5 (E04+) cannot be bypassed by cheats.</em></p>
+        <table class="retro-table">
+          <thead><tr><th>Cipher Code</th><th>Scope</th><th>Codename</th><th>Exact Effect (EN / BM)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code class="cipher-pill">SALT-GOLD</code></td>
+              <td class="mono">Campaign</td>
+              <td><strong>Quartermaster’s Mint</strong><br/><span class="small-muted">Tempaan Mark Kuartermaster</span></td>
+              <td>Grants +500 Marks immediately to upgrade weapons, guard rigs, and supplies.<br/><span class="small-muted">Menambah +500 Mark serta-merta untuk naik taraf senjata, perisai, dan bekalan.</span></td>
+            </tr>
+            
+            <tr>
+              <td><code class="cipher-pill">ASH-FEAST</code></td>
+              <td class="mono">Campaign</td>
+              <td><strong>Caravan Cornucopia</strong><br/><span class="small-muted">Bekalan Penuh Kafilah</span></td>
+              <td>Grants +10 Caravan Rations and fills every Battle Satchel item to max capacity.<br/><span class="small-muted">Menambah +10 Pek Catuan dan memenuhkan semua stok item Beg Taktikal.</span></td>
+            </tr>
+            
+            <tr>
+              <td><code class="cipher-pill">VEYR-OATH</code></td>
+              <td class="mono">Campaign</td>
+              <td><strong>Sworn Fellowship</strong><br/><span class="small-muted">Sumpah Setia Skuad</span></td>
+              <td>Sets Caravan Morale to 100 (+1 passive Guard/turn) and raises all 4 Bonds to 3 (unlocks Rank 2 skills).<br/><span class="small-muted">Menetapkan Moral ke 100 (+1 Perisai pasif/giliran) dan menaikkan semua Ikatan ke 3 (buka R2).</span></td>
+            </tr>
+            
+            <tr>
+              <td><code class="cipher-pill">CROWN-VAULT</code></td>
+              <td class="mono">Campaign</td>
+              <td><strong>Master Reliquary Key</strong><br/><span class="small-muted">Kunci Bilik Kebal Relik</span></td>
+              <td>Unlocks all 8 Relics in your Squad Loadout vault immediately.<br/><span class="small-muted">Membuka kesemua 8 Relik dalam kelengkapan skuad anda serta-merta.</span></td>
+            </tr>
+            
+            <tr>
+              <td><code class="cipher-pill">MAX-FORGE</code></td>
+              <td class="mono">Campaign</td>
+              <td><strong>Crown-Forged Paragon</strong><br/><span class="small-muted">Tempaan Puncak Mahkota</span></td>
+              <td>Raises Party Level to 6 and forges Tier 5 Weapons &amp; Guard Rigs for all 4 couriers.<br/><span class="small-muted">Menaikkan Tahap Skuad ke Lv 6 dan menempa Senjata serta Perisai Tahap 5 untuk semua wira.</span></td>
+            </tr>
+            
+            <tr>
+              <td><code class="cipher-pill">CHRONO-BELL</code></td>
+              <td class="mono">Battle / Camp</td>
+              <td><strong>Bell-Keeper’s Sanctuary</strong><br/><span class="small-muted">Gema Pemulihan Penjaga Loceng</span></td>
+              <td>In battle: full HP &amp; Guard, clears cooldowns/debuffs, +3 Turn Rewinds. On map: +20% Guard Camp Drill.<br/><span class="small-muted">Dalam pertempuran: pulih penuh HP &amp; Perisai, kosongkan tunggu/debuff, +3 Undur. Di peta: Latihan Kem +20%.</span></td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+
+      <div class="parchment-card avoid-break">
+        <h3>Legal Pro Exploits &amp; Speedrun Tricks</h3>
+        <ul style="padding-left:20px;font-size:0.88rem;">
+          <li><strong>Zero-Risk Rewind Telemetry Farming:</strong> You begin every battle with 2 Turn Rewinds (5 with <code>CHRONO-BELL</code>). Test dangerous pushes or AoE placements; rewinding and dealing more total damage raises your Mastery score!</li>
+          <li><strong>Abyssal Chasm Bowling:</strong> On Ashfall Bridge (E02) and Bell-Tower (E08), one <code>Shield Bash</code> toward any blue Chasm tile skips massive HP+Guard pools immediately.</li>
+          <li><strong>No-Waste Tier Upgrades:</strong> Because shops always credit 50% of your equipped tier price, upgrade weapons at Chapter 1/2 instead of hoarding unused Marks.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
