@@ -134,3 +134,10 @@ test('Ed25519 offline token sign & verify enforces signature, deviceId, and expi
   assert.equal(constantTimeEqual('abc123', 'abc124'), false);
   assert.equal(constantTimeEqual('abc', 'abcd'), false);
 });
+
+test('servers/lesen-core/nacl-esm.js has zero Node require() calls (Cloudflare Pages esbuild safe)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../servers/lesen-core/nacl-esm.js', import.meta.url), 'utf8');
+  assert.equal(src.includes('require("crypto")'), false);
+  assert.equal(src.includes("require('crypto')"), false);
+});
