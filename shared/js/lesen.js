@@ -1,14 +1,18 @@
 /*
  * One paste unlocks every game a code is good for.
- * Each game still checks its own licence when it opens; this file only checks the code the same way
- * the game would and saves it under that game's localStorage key. Needs lesen-lib.js and config.js.
+ * Supports BOTH modern Cloudflare D1 short codes (DS-... via DSCloud offline Ed25519 tokens)
+ * and legacy offline PK2-/v1 codes. Needs ds-cloud-license.js (optional), lesen-lib.js, and config.js.
  */
 (function (global) {
   const DS = global.DS;
 
-  // The licence text in a paste (the code alone, or a whole WhatsApp message)
+  // The licence text in a paste (DS-... short code, PK2-, v1, or whole WhatsApp message)
   function pick(text) {
-    return global.KJL2.find(text) || global.KJL.extract(text) || String(text || '').trim();
+    if (global.DSCloud) {
+      const ds = global.DSCloud.extractCode(text);
+      if (ds) return ds;
+    }
+    return (global.KJL2 && global.KJL2.find(text)) || (global.KJL && global.KJL.extract(text)) || String(text || '').trim();
   }
 
   // Same rules as the game's own checkLicence()
@@ -16,7 +20,7 @@
     const L = game.lic;
     if (!L) return { ok: false, reason: 'other-game' };  // free game, no code
     try {
-      const pk2 = global.KJL2.find(text);
+      const pk2 = global.KJL2 && global.KJL2.find(text);
       if (pk2) {
         if (!L.pk2) return { ok: false, reason: 'not-in-bundle' };
         return global.KJL2.verify(pk2, L.pk2, DS.LICENCE_KEYS, [], global.nacl);
@@ -31,14 +35,15 @@
   function read(key) { try { return global.localStorage.getItem(key); } catch (e) { return null; } }
   function write(key, v) { try { global.localStorage.setItem(key, v); return true; } catch (e) { return false; } }
 
-  // Is this game's full version open on this device?
+  // Is this game's full version open on this device? (Cloud Ed25519 offline token OR legacy PK2/v1)
   function isFull(game) {
-    if (!game.lic) return true;  // free game
+    if (!game || !game.lic) return true;  // free game
+    if (global.DSCloud && game.lic.pk2 && global.DSCloud.hasGame(game.lic.pk2)) return true;
     const t = read(game.lic.store);
     return !!t && checkFor(game, t).ok;
   }
 
-  // Returns { unlocked: [game], already: [game], reason } ; reason is set when the code opened nothing
+  // Synchronous legacy PK2/v1 activation
   function activate(text) {
     const code = pick(text);
     const out = { unlocked: [], already: [], reason: null };
@@ -58,5 +63,27 @@
     return out;
   }
 
-  global.DSLesen = { pick, checkFor, isFull, activate };
+  // Unified async activation: handles DS-... short codes via Cloudflare D1 + falls back to PK2-/v1
+  async function activateAsync(text) {
+    const dsCode = global.DSCloud && global.DSCloud.extractCode(text);
+    if (dsCode) {
+      const before = new Set(DS.GAMES.filter((g) => g.lic && isFull(g)).map((g) => g.id));
+      const res = await global.DSCloud.activateCode(dsCode);
+      if (!res.ok) {
+        return { unlocked: [], already: [], reason: res.error || 'error', message: res.message, cloud: res };
+      }
+      const gamesSet = new Set(res.games || []);
+      const unlocked = [];
+      const already = [];
+      for (const g of DS.GAMES) {
+        if (!g.lic || !g.lic.pk2 || !gamesSet.has(g.lic.pk2)) continue;
+        if (before.has(g.id)) already.push(g);
+        else unlocked.push(g);
+      }
+      return { unlocked, already, reason: null, cloud: res };
+    }
+    return activate(text);
+  }
+
+  global.DSLesen = { pick, checkFor, isFull, activate, activateAsync };
 })(typeof window !== 'undefined' ? window : globalThis);

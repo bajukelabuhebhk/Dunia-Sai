@@ -65,7 +65,7 @@
 }
 @media(prefers-reduced-motion:reduce){.soil-drip.on{animation:none}.strip{transition:none}}
 @media(max-height:500px){.lab-cv{max-width:min(520px,95vh)}}
-</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head>
+</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script></head>
 <body>
 <style>
 /* Layout: a handheld-console RPG. HUD and quest line on top, a 4:3 world view with overlays (dialogue, lab, battle), then a D-pad and action button. Single jungle-dusk look on purpose. */
@@ -2509,7 +2509,7 @@ var KJL2=(function(){
   const LIC_KEY = 'hikayat_licence';
   let licence = null, full = false;
   const checkLicence = s => { try { const b=KJL2.find(s);return b?KJL2.verify(b,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(s,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl); } catch (e) { return { ok: false, reason: 'error' }; } };
-  { let s = null; try { s = localStorage.getItem(LIC_KEY); } catch (e) {} if (s) { const r = checkLicence(s); if (r.ok) { licence = r; full = true; } } }
+  { const c = window.DSCloud && window.DSCloud.getGameInfo(PRODUCT); if (c) { licence = c; full = true; } else { let s = null; try { s = localStorage.getItem(LIC_KEY); } catch (e) {} if (s) { const r = checkLicence(s); if (r.ok) { licence = r; full = true; } } } }
   const LT = {
     ms: { lockBtn: '🔒 Versi penuh', licBtn: '👨‍👩‍👧 Lesen', demoTag: 'Versi percubaan · Bab 1 percuma',
       demoDoneT: 'Tamat Bab 1! 🎉', demoDone: 'Syabas! Kamu berjaya menyeberang sungai dan menewaskan Lintah Lumpur. Kisah ini bersambung dalam versi penuh.',
@@ -2580,7 +2580,8 @@ var KJL2=(function(){
       <div class="lic-buy"><p class="lic-hint">${esc(lT().noLic)}</p></div>`);
     const inp = $('lic'), msg = $('lcMsg');
     $('lcBack').onclick = leaveLic;
-    const tryIt = () => {
+    const tryIt = async () => {
+      if (window.DSCloud && window.DSCloud.extractCode(inp.value)) { msg.className = 'lic-msg'; msg.textContent = '⏳ Mengaktifkan kod...'; const cr = await window.DSCloud.activateCode(inp.value); const ci = cr.ok && window.DSCloud.getGameInfo(PRODUCT); if (ci) { licence = ci; full = true; SFX.win(); msg.className = 'lic-msg good'; msg.textContent = lT().ok; hud(); setTimeout(leaveLic, 1400); } else { SFX.bad(); msg.className = 'lic-msg bad'; msg.textContent = (cr && cr.message) || licMsg({ reason: 'not-in-bundle' }); } return; }
       let r = checkLicence(inp.value);
       // A parent may paste the whole WhatsApp message: pick out the licence line
       if (!r.ok && (r.reason === 'format' || r.reason === 'length')) { const m = KJL.extract(inp.value); if (m) r = checkLicence(m); }

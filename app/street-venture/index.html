@@ -1182,7 +1182,7 @@ a.wa{display:flex;justify-content:center;align-items:center;min-height:48px;bord
 }
 </style>
 <script>/* TABLET-FIT: tinggi skrin sebenar */(function(){var r=document.documentElement;function f(){var v=window.visualViewport,h=Math.round(v&&v.scale===1?v.height:window.innerHeight);if(h>0)r.style.setProperty("--bg-vh",h+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,250)});if(window.visualViewport)visualViewport.addEventListener("resize",f)})();</script>
-<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script><style id="ds-prestasi">/* Dunia Sai: prestasi (2 Nov 2026): kesan kabur/bayang berat dimatikan supaya game lebih laju; rupa hampir sama. Pasang semula jika game diganti. */*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script><style id="ds-prestasi">/* Dunia Sai: prestasi (2 Nov 2026): kesan kabur/bayang berat dimatikan supaya game lebih laju; rupa hampir sama. Pasang semula jika game diganti. */*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 </head>
 <body>
 <div class="app" id="app" data-phase="order" data-cook="grill">
@@ -1402,7 +1402,7 @@ const G=(function(){
  const DEMO_LEVELS=3;
  const LIC={GAME:8,KEYS:{2:"QVgEegZrfviPeApvWbbbkzk3xI6ZKX0zKd2wEfy9pS0="},BLOCKED:[],STORE:'boss_gerai_lesen',full:false,info:null};
  function checkLicence(t){try{const b=KJL2.find(t);if(!b)return {ok:false,reason:KJL2.normalize(t)?'format':'empty'};return KJL2.verify(b,LIC.GAME,LIC.KEYS,LIC.BLOCKED,nacl);}catch(e){return {ok:false,reason:'error'};}}
- try{const t=localStorage.getItem(LIC.STORE);if(t){const r=checkLicence(t);if(r.ok){LIC.full=true;LIC.info=r;}}}catch(e){}
+ try{const ci0=window.DSCloud&&window.DSCloud.getGameInfo(LIC.GAME);if(ci0){LIC.full=true;LIC.info=ci0;}else{const t=localStorage.getItem(LIC.STORE);if(t){const r=checkLicence(t);if(r.ok){LIC.full=true;LIC.info=r;}}}}catch(e){}
  const isLocked=lvl=>lvl>DEMO_LEVELS&&!LIC.full;
  const LMSG={empty:'Sila tampal lesen anda dahulu.',format:'Lesen tidak lengkap. Pastikan anda menyalin semuanya, dari PK2- hingga huruf terakhir.',
   length:'Lesen tidak lengkap. Pastikan anda menyalin semuanya, dari PK2- hingga huruf terakhir.',unknown:'Lesen ini untuk versi lain. Sila dapatkan versi game yang terkini.',
@@ -1422,7 +1422,7 @@ const G=(function(){
    <textarea class="lic" id="licIn" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>
    <div class="modal-actions"><button class="action main" id="licGo">🔑 Aktifkan</button><button class="action sub" onclick="G.closePanel()">↶ Kembali</button></div><div class="licmsg" id="licMsg" aria-live="polite"></div>
    <div class="buy">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div>`);
-  const go=()=>{const r=checkLicence($('licIn').value),out=$('licMsg');
+  const go=async()=>{const raw=$('licIn').value,out=$('licMsg');if(window.DSCloud&&window.DSCloud.extractCode(raw)){out.className='licmsg';out.textContent='⏳ Mengaktifkan kod...';const cr=await window.DSCloud.activateCode(raw);const ci=cr.ok&&window.DSCloud.getGameInfo(LIC.GAME);if(ci){LIC.full=true;LIC.info=ci;sfx('win');celebrate('🎉 VERSI PENUH','10','Semua lokasi dibuka!');out.className='licmsg good';out.textContent='🎉 Berjaya! Semua 10 lokasi sudah dibuka.';setTimeout(()=>{if(modalType==='licence'){if(state.running)hideModal();else renderStart();}},1600);}else{sfx('wrong');out.className='licmsg bad';out.textContent=(cr&&cr.message)||LMSG['not-in-bundle']||LMSG.signature;}return;}const r=checkLicence(raw);
    if(r.ok){LIC.full=true;LIC.info=r;try{localStorage.setItem(LIC.STORE,r.text);}catch(e){}sfx('win');celebrate('🎉 VERSI PENUH','10','Semua lokasi dibuka!');out.className='licmsg good';out.textContent='🎉 Berjaya! Semua 10 lokasi sudah dibuka.';
     setTimeout(()=>{if(modalType==='licence'){if(state.running)hideModal();else renderStart();}},1600);}
    else{sfx('wrong');out.className='licmsg bad';out.textContent=LMSG[r.reason]||LMSG.signature;}};

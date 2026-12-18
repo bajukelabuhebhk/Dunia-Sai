@@ -2003,3 +2003,297 @@ body.kids-lock-mode .bottom-dock-inner {
 }
 .btn-teen-gold:hover { background: linear-gradient(135deg, #fde09e, #e6ad4f); }
 body.kids-lock-mode .teen-portal-bridge { display: none !important; }
+
+/* ---------- Live Founders Counter, Promo Banners & Sangga-Style Instant DuitNow QR Checkout ---------- */
+.promo-live-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 780px) {
+  .promo-live-strip { grid-template-columns: 1fr; }
+}
+.promo-live-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.38;
+  border: 2px solid #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: #78350f;
+}
+.promo-live-pill.is-holiday {
+  border-color: #0ea5e9;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  color: #0c4a6e;
+}
+.promo-live-pill.is-soldout {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+.promo-live-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.promo-live-pill.is-holiday .promo-live-count { background: #0284c7; }
+.promo-live-pill.is-soldout .promo-live-count { background: #475569; }
+
+.plan-tag-promo {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.plan-tag-combo {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.plan-opt.is-holiday-pass {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfeff 100%);
+  border: 2px solid #38bdf8;
+}
+.plan-opt.is-super-combo {
+  background: linear-gradient(135deg, #faf5ff 0%, #fffbeb 100%);
+  border: 2px solid #c084fc;
+}
+
+/* Instant Unique-Sen DuitNow QR Flow */
+.ds-qr-summary {
+  background: #fff5f8;
+  border: 1.5px solid #fbcfe8;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.ds-qr-summary-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 3px;
+}
+.ds-qr-summary-meta {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.ds-qr-start-btn {
+  width: 100%;
+  min-height: 52px;
+  font-size: 15px;
+  line-height: 1.3;
+  padding: 11px 16px;
+  border-radius: 15px;
+  white-space: normal;
+  text-align: center;
+}
+.qr-wa-card .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.28;
+}
+.ds-qr-subnote {
+  margin: 7px 0 12px;
+  text-align: center;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ds-qr-recip {
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  color: #065f46;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.ds-qr-amt-box {
+  background: #fefce8;
+  border: 2px solid #facc15;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.ds-qr-amt-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #854d0e;
+}
+.ds-qr-amt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+.ds-qr-amt-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: #854d0e;
+  line-height: 1.1;
+}
+.ds-qr-guide {
+  margin: 8px 0 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.ds-qr-claim-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #f3d0dc;
+}
+.ds-qr-claim-form label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ds-qr-claim-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1.5px solid #e2d4b8;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.ds-qr-msg {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.42;
+}
+.ds-qr-msg[hidden] { display: none; }
+.ds-qr-msg.is-err { background: #ffe4e6; border: 1.5px solid #fda4af; color: #9f1239; }
+.ds-qr-msg.is-warn { background: #fef3c7; border: 1.5px solid #fcd34d; color: #92400e; }
+.ds-qr-msg.is-ok { background: #d1fae5; border: 1.5px solid #6ee7b7; color: #065f46; }
+
+.ds-qr-success-card {
+  background: #ecfdf5;
+  border: 2px solid #34d399;
+  border-radius: 18px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+.ds-qr-success-card h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: #065f46;
+  margin: 0 0 6px;
+}
+.ds-qr-code-pill {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #6ee7b7;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 6px 0;
+  word-break: break-all;
+}
+.wa-secondary-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #e2d4b8;
+}
+.wa-secondary-details summary {
+  cursor: pointer;
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #166534;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+.wa-secondary-details summary::-webkit-details-marker { display: none; }
+
+/* Active Cloud License List in /app/#lesen */
+.ds-cloud-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+.ds-cloud-lic-card {
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 12.8px;
+  color: #065f46;
+}
+.ds-cloud-lic-card.is-prov {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+.ds-cloud-lic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ds-cloud-lic-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  background: #ffffff;
+  padding: 2px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}

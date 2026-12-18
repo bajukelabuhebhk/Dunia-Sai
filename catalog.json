@@ -14,6 +14,8 @@
     "nameMs": "Pakej Semua 12 Game",
     "nameEn": "All 12 Paid Games Bundle",
     "priceRM": 50,
+    "regularPriceRM": 80,
+    "foundersLimit": 49,
     "worthRM": 129,
     "savingsRM": 79,
     "currency": "RM",
@@ -47,6 +49,34 @@
     "totalCatalogCount": 19,
     "teenPortalPath": "/remaja/"
   },
+  "holidayPass": {
+    "id": "pas_cuti",
+    "priceRM": 10,
+    "deviceLimit": 1,
+    "promoDurationDays": 7,
+    "regularDurationDays": 2,
+    "promoEndsAt": "2027-01-10T23:59:59+08:00"
+  },
+  "superCombos": [
+    {
+      "id": "kombo_cilik",
+      "nameMs": "Kombo Cilik Lengkap (12 Game + Kotak Cilik 11-in-1)",
+      "nameEn": "Complete Kids Combo (12 Games + Kotak Cilik 11-in-1)",
+      "foundersPriceRM": 69,
+      "regularPriceRM": 99,
+      "worthRM": 158.9,
+      "deviceLimit": 5
+    },
+    {
+      "id": "kombo_keluarga",
+      "nameMs": "Kombo Sekeluarga Penuh (SEMUA 15 Game: 4–17 Thn)",
+      "nameEn": "All-Family Complete Combo (ALL 15 Games: Ages 4–17)",
+      "foundersPriceRM": 79,
+      "regularPriceRM": 109,
+      "worthRM": 173.8,
+      "deviceLimit": 5
+    }
+  ],
   "ageFilters": [
     {
       "id": "all",
@@ -107,15 +137,16 @@
     },
     {
       "id": "sekolah",
-      "nameMs": "Pakej Sekolah Rendah",
-      "nameEn": "Primary School Pack",
-      "age": "7–10 tahun",
-      "priceRM": 29.9,
-      "worthRM": 44.6,
-      "leadMs": "Matematik, Sains KSSR, Geografi Malaysia dan kira duit (+ bonus Street Venture).",
-      "leadEn": "KSSR Maths, Science, Malaysian Geography & money math (+ Street Venture bonus).",
+      "nameMs": "Kombo Teras Sekolah Rendah KSSR",
+      "nameEn": "Primary School KSSR Core Pack",
+      "age": "7–12 tahun",
+      "priceRM": 34.9,
+      "worthRM": 54.5,
+      "leadMs": "Matematik, Pecahan KSSR, Sains, Geografi Malaysia & Duit (+ bonus Street Venture).",
+      "leadEn": "KSSR Maths, Fractions, Science, Malaysian Geography & money math (+ Street Venture bonus).",
       "games": [
         "wira-matematik",
+        "taman-sekata",
         "hikayat-sungai",
         "kembara-malaysia",
         "boss-gerai"
@@ -123,16 +154,17 @@
     },
     {
       "id": "stem",
-      "nameMs": "Pakej STEM",
-      "nameEn": "STEM & Coding Pack",
+      "nameMs": "Kombo STEM, Koding & Robotik 2D+3D",
+      "nameEn": "STEM, Coding & 2D+3D Robotics Pack",
       "age": "8–14 tahun",
-      "priceRM": 19.9,
-      "worthRM": 29.7,
-      "leadMs": "Koding Python, robotik fizik dan keusahawanan (+ bonus Street Venture).",
-      "leadEn": "Python coding logic, robotics physics and entrepreneurship (+ Street Venture bonus).",
+      "priceRM": 29.9,
+      "worthRM": 39.7,
+      "leadMs": "Koding Python, Robotik 2D + 3D dan keusahawanan (+ bonus Street Venture).",
+      "leadEn": "Python coding logic, 2D + 3D robotics physics and entrepreneurship (+ Street Venture bonus).",
       "games": [
         "ember-code",
         "robot-rumble",
+        "robot-rumble-3d",
         "boss-gerai"
       ]
     }

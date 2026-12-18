@@ -132,7 +132,7 @@ button{touch-action:manipulation}
   .nav button{min-height:46px}
   .gameframe canvas{max-height:calc(100dvh - 370px);width:auto;max-width:100%;margin:0 auto;background:#052b4e}
 }
-</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head><body>
+</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script></head><body>
 <header class="topbar"><div class="topinner"><div class="brand"><div class="brandbadge">🧭</div><div>KEMBARA MALAYSIA KITA <small>EDISI PENGEMBARA • 16 DESTINASI</small></div></div><div class="headstats"><span class="headchip">🛂 <b id="stampStat">0</b>/16</span><span class="headchip">🪙 <b id="coinStat">0</b></span><span class="headchip">⭐ <b id="starStat">0</b></span><span class="headchip">🌟 LV <b id="levelStat">1</b></span><button class="headchip" onclick="openShop()" aria-label="Buka Kedai Warisan">🛍️ Kedai</button><button class="headchip" id="bgmBtn" onclick="toggleBgm()" aria-label="Mainkan atau hentikan lagu rakyat" aria-pressed="false">🎵 Muzik</button><button class="headchip" onclick="speakCurrent()" aria-label="Baca kandungan dalam Bahasa Melayu">🔊 Baca</button><button class="headchip" onclick="openSettings()" aria-label="Tetapan">⚙️</button></div></div></header>
 <div class="app"><nav class="nav" aria-label="Menu permainan"><button data-tab="home" class="sel" onclick="go('home')">🏡 Utama</button><button data-tab="map" onclick="go('map')">🗺️ Jelajah</button><button data-tab="arcade" onclick="go('arcade')">🎮 Arked</button><button data-tab="challenge" onclick="go('challenge')">🏆 Cabaran</button><button data-tab="passport" onclick="go('passport')">🛂 Pasport</button><button data-tab="wildlife" onclick="go('wildlife')">🐾 Haiwan</button><button data-tab="certificate" onclick="go('certificate')">🎓 Sijil</button><button class="round" onclick="openShop()">🛍️ Kedai Warisan</button></nav>
 <section class="section active" id="screen-home"><div class="hero"><div class="heroimg" id="heroImg"></div><div class="herocopy"><span class="eyebrow">🇲🇾 MISI DUTA CILIK MALAYSIA</span><h1>Jom <em>Jelajah</em><br>Malaysia!</h1><p>Temui 16 destinasi, main cabaran sebenar, kenal bendera dan budaya, serta kumpul cop dan hadiah. Semua di hujung jari!</p><div class="buttons"><button class="pill" onclick="go('map')">🗺️ Mula Jelajah ➜</button><button class="pill secondary" onclick="go('arcade')">🎮 Main Permainan Mini</button><button class="pill secondary" onclick="openShop()">🛍️ Kedai Warisan</button></div></div></div>
@@ -933,7 +933,7 @@ var KJL2=(function(){
   var licence=null,full=false;
   // PK2- bundle licences list the games they open (KJL2); Kembara is game 6. Old single-game licences use KJL.
   function checkLicence(t){try{var b=KJL2.find(t);return b?KJL2.verify(b,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(t,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl)}catch(e){return {ok:false,reason:'error'}}}
-  try{var saved=localStorage.getItem(LIC_KEY);if(saved){var r0=checkLicence(saved);if(r0.ok){licence=r0;full=true}}}catch(e){}
+  try{var ci0=window.DSCloud&&window.DSCloud.getGameInfo(PRODUCT);if(ci0){licence=ci0;full=true}else{var saved=localStorage.getItem(LIC_KEY);if(saved){var r0=checkLicence(saved);if(r0.ok){licence=r0;full=true}}}}catch(e){}
   function isLocked(id){return !full&&FREE.indexOf(id)<0}
   window.kmIsLocked=isLocked;
 
@@ -969,7 +969,7 @@ var KJL2=(function(){
       '<button type="button" class="pill green" id="licGo" style="min-height:48px">🔑 Aktifkan</button><div class="lic-msg" id="licMsg" aria-live="polite"></div>'+
       '<div class="lic-buy"><span>Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</span></div></div>');
     var inp=$('licInput'),out=$('licMsg');
-    function tryIt(){var r=checkLicence(inp.value);
+    async function tryIt(){if(window.DSCloud&&window.DSCloud.extractCode(inp.value)){out.className='lic-msg';out.textContent='⏳ Mengaktifkan kod...';var cr=await window.DSCloud.activateCode(inp.value);var ci=cr.ok&&window.DSCloud.getGameInfo(PRODUCT);if(ci){licence=ci;full=true;sfx();out.className='lic-msg good';out.textContent='🎉 Berjaya! Semua 16 destinasi sudah dibuka.';refresh();setTimeout(function(){closeModal();go('map')},1600)}else{sfx(false);out.className='lic-msg bad';out.textContent=(cr&&cr.message)||licMsg({reason:'not-in-bundle'})}return}var r=checkLicence(inp.value);
       // A parent may paste the whole WhatsApp message: pick out the licence
       if(!r.ok&&(r.reason==='format'||r.reason==='length')){var m=KJL.extract(inp.value);if(m)r=checkLicence(m)}
       if(r.ok){licence=r;full=true;try{localStorage.setItem(LIC_KEY,r.text)}catch(e){}sfx();out.className='lic-msg good';out.textContent='🎉 Berjaya! Semua 16 destinasi sudah dibuka.';refresh();setTimeout(function(){closeModal();go('map')},1600)}

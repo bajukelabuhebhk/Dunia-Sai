@@ -10,3 +10,6 @@ node_modules
 functions
 pantau-app
 servers
+docs
+tests
+.superpowers

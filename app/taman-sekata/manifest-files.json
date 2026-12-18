@@ -1,7 +1,7 @@
 {
  "id": "taman-sekata",
- "version": "cf9a16d3b4",
- "bytes": 2538023,
+ "version": "446f121ed7",
+ "bytes": 2539126,
  "fileCount": 42,
  "files": {
   "/app/taman-sekata/assets/a01-971119.jpg": "971119b6766f",
@@ -45,6 +45,6 @@
   "/app/taman-sekata/assets/a39-5c23bc.png": "5c23bcbc5cf7",
   "/app/taman-sekata/assets/a40-68796d.png": "68796d9f5945",
   "/app/taman-sekata/assets/a41-27910d.png": "27910d765b68",
-  "/app/taman-sekata/": "818e69b0b69c"
+  "/app/taman-sekata/": "67ed82a702e3"
  }
 }

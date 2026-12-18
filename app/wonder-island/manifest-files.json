@@ -1,10 +1,10 @@
 {
  "id": "wonder-island",
- "version": "07989ab420",
- "bytes": 20967180,
+ "version": "2027b9bc04",
+ "bytes": 20967842,
  "fileCount": 2,
  "files": {
-  "/app/wonder-island/": "3a2a1ff62f69",
+  "/app/wonder-island/": "2876614404c3",
   "/app/wonder-island/ruang.js": "4afe3f64daa7"
  }
 }

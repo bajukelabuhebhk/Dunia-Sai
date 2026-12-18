@@ -198,25 +198,52 @@
     // Signing key number -> Ed25519 public key, the same one inside every game. It can check codes, not make them.
     LICENCE_KEYS: { 2: 'QVgEegZrfviPeApvWbbbkzk3xI6ZKX0zKd2wEfy9pS0=' },
 
-    // Pakej (2 Nov 2026, Afiq). Setiap pakej = satu kod PK2- dengan nombor game di `pk2` di atas.
-    // Penjana lesen (/mnt/project-files/game/penjana-lesen-dunia-sai.html) ada senarai yang sama: ubah kedua-dua tempat.
-    // Game percuma (tiada `lic`) tidak masuk mana-mana pakej.
+    // Pakej & Harga Semasa (diselaras dengan Cloudflare Pages D1 /api/lesen/catalog).
+    // Harga Pengasas RM50 terhad kepada 49 slot pertama -> automatik RM80 selepas habis.
+    // Pas Cuti Sekolah RM10 = 7 hari penuh sehingga 10 Jan 2027, automatik kembali 48 jam selepas cuti.
+    FOUNDERS_LIMIT: 49,
+    SCHOOL_HOLIDAY_PROMO_END: '2027-01-10T23:59:59+08:00',
     PAKEJ: {
-      id: 'semua', name: 'Pakej Semua 12 Game', price: 50,
+      id: 'semua', name: 'Pakej Semua 12 Game', price: 50, regularPrice: 80, foundersLimit: 49,
       games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
       bonusGames: ['street-venture'],
       excludedGames: ['ashes-of-the-veyr', 'kotak-cilik'],
-      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja. Tidak termasuk Kotak Cilik S.A.I (hab 11 game prasekolah RM29.90), Ashes of the Veyr (RM14.90) & game baharu selepas 13 Disember 2026.',
+      note: '1 kod lesen buka kesemua 12 game berbayar Dunia S.A.I termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus percuma Street Venture (berkongsi lesen Boss Gerai) + 4 game percuma selamanya. Harga Pengasas RM50 terhad 49 slot pertama (harga biasa RM80 selepas habis). Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D percuma untuk sementara waktu sahaja.',
     },
+    PAS_CUTI: {
+      id: 'pas_cuti',
+      name: 'Pas Promo Cuti Sekolah 7 Hari (Semua 12 Game)',
+      regularName: 'Pas Kilat 48 Jam (Semua 12 Game)',
+      price: 10,
+      maxDevices: 1,
+      promoDurationDays: 7,
+      regularDurationDays: 2,
+      promoEndsAt: '2027-01-10T23:59:59+08:00',
+      games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
+    },
+    COMBOS: [
+      {
+        id: 'kombo_cilik', name: 'Kombo Cilik Lengkap (12 Game + Kotak Cilik 11-in-1)',
+        price: 69, regularPrice: 99, worth: 158.9,
+        games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata', 'kotak-cilik'],
+        lead: 'Kesemua 12 game Laman Cilik + Hab 11 permainan prasekolah Kotak Cilik S.A.I (5 peranti sekeluarga).',
+      },
+      {
+        id: 'kombo_keluarga', name: 'Kombo Sekeluarga Penuh (SEMUA 15 Game: 4–17 Thn)',
+        price: 79, regularPrice: 109, worth: 173.8,
+        games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata', 'kotak-cilik', 'ashes-of-the-veyr'],
+        lead: 'Kesemua 12 game Laman Cilik + Kotak Cilik 11-in-1 + Ashes of the Veyr Zon Remaja (5 peranti sekeluarga).',
+      },
+    ],
     PAKEJ_TEMA: [
-      { id: 'tadika', name: 'Pakej Tadika', age: '4 hingga 6 tahun', price: 19.9,
+      { id: 'tadika', name: 'Kombo Prasekolah & Jawi Asas', age: '4 hingga 6 tahun', price: 19.9,
         games: ['kenal-jawi', 'kenal-abc', 'wonder-island'], lead: 'Jawi, ABC dan English untuk anak prasekolah.' },
-      { id: 'jawi', name: 'Pakej Jawi', age: '4 hingga 12 tahun', price: 19.9,
-        games: ['kenal-jawi', 'nakhoda-jawi'], lead: 'Dari kenal huruf hingga 14 kaedah ejaan Jawi.' },
-      { id: 'sekolah', name: 'Pakej Sekolah Rendah', age: '7 hingga 10 tahun', price: 29.9,
-        games: ['wira-matematik', 'hikayat-sungai', 'kembara-malaysia', 'boss-gerai'], lead: 'Matematik, Sains, Geografi dan kira duit.' },
-      { id: 'stem', name: 'Pakej STEM', age: '8 hingga 14 tahun', price: 19.9,
-        games: ['ember-code', 'robot-rumble', 'boss-gerai'], lead: 'Koding, robotik dan niaga.' },
+      { id: 'jawi', name: 'Kombo Jawi Lengkap DBP', age: '4 hingga 12 tahun', price: 19.9,
+        games: ['kenal-jawi', 'nakhoda-jawi'], lead: 'Dari kenal 37 huruf hingga 14 kaedah ejaan Jawi DBP.' },
+      { id: 'sekolah', name: 'Kombo Teras Sekolah Rendah KSSR', age: '7 hingga 12 tahun', price: 34.9,
+        games: ['wira-matematik', 'taman-sekata', 'hikayat-sungai', 'kembara-malaysia', 'boss-gerai'], lead: 'Matematik, Pecahan KSSR, Sains, Geografi dan kira duit (+ bonus Street Venture).' },
+      { id: 'stem', name: 'Kombo STEM, Koding & Robotik 2D+3D', age: '8 hingga 14 tahun', price: 29.9,
+        games: ['ember-code', 'robot-rumble', 'robot-rumble-3d', 'boss-gerai'], lead: 'Koding Python, Robotik 2D + 3D dan keusahawanan (+ bonus Street Venture).' },
     ],
 
     // Promo campaigns, each live at /promo/<slug>. Dates are Malaysia time (+08:00).
@@ -224,20 +251,21 @@
     PROMOS: {
       // Slug lama dikekalkan supaya pautan iklan lama masih berfungsi; kini Pakej Semua 12 Game.
       'pakej-5-game': {
-        title: 'Pakej Semua 12 Game',
+        title: 'Pakej Semua 12 Game (Harga Pengasas RM50)',
         heading: 'Pakej Semua 12 Game',
-        lead: 'Jawi, ABC, Matematik, Pecahan, Sains, English, Geografi, Duit, Koding & Robotik 2D+3D dalam satu apps. 12 game berbayar termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + bonus Street Venture, satu kod, RM50 sahaja.',
+        lead: 'Jawi, ABC, Matematik, Pecahan, Sains, English, Geografi, Duit, Koding & Robotik 2D+3D dalam satu apps. Harga Pengasas RM50 terhad 49 slot pertama (harga biasa RM80 selepas habis) — aktif serta-merta melalui DuitNow QR!',
         price: 50,
+        regularPrice: 80,
         games: ['kenal-jawi', 'kenal-abc', 'wira-matematik', 'hikayat-sungai', 'wonder-island', 'kembara-malaysia', 'boss-gerai', 'ember-code', 'nakhoda-jawi', 'robot-rumble', 'robot-rumble-3d', 'taman-sekata'],
         bonusGames: ['street-venture'],
         excludedGames: ['ashes-of-the-veyr', 'kotak-cilik'],
         startsAt: '2026-10-26T00:00:00+08:00',
         points: [
+          'Harga Pengasas RM50 terhad kepada 49 pembeli pertama sahaja (harga kembali kepada RM80 selepas slot habis)',
           '1 kod lesen buka kesemua 12 game berbayar: Kenal Jawi, Kenal ABC, Wira Matematik, Hikayat Sungai Ilmu, Wonder Island, Kembara Malaysia Kita, Boss Gerai, Ember Code, Nakhoda Jawi, Robot Rumble, Robot Rumble 3D & Bengkel Pecahan Taman Sekata',
           'Bonus percuma: Street Venture turut terbuka automatik bersama lesen Boss Gerai (+ 4 game percuma selamanya)',
+          'Aktifkan sekali guna internet melalui DuitNow QR Serta-merta, kemudian main 100% offline di sehingga 5 peranti sekeluarga',
           'Peringatan: Bilik berbilang pemain (Room) Robot Rumble 3D hanyalah percuma untuk sementara waktu sahaja',
-          'Kod yang sama boleh dipakai di sehingga 5 peranti sekeluarga — bayar sekali, tiada langganan, tiada iklan, 100% offline',
-          'Merangkumi katalog semasa setakat 13 Disember 2026 (tidak termasuk Kotak Cilik S.A.I 11-dalam-1 RM29.90, Ashes of the Veyr RM14.90 & permainan baharu selepas tarikh ini)',
         ],
       },
     },

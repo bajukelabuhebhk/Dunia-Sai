@@ -1,7 +1,7 @@
 {
  "id": "wira-matematik",
- "version": "fe1d0cceb0",
- "bytes": 7881139,
+ "version": "73c5aed73b",
+ "bytes": 7881825,
  "fileCount": 260,
  "files": {
   "/app/wira-matematik/assets/raksasa/01-gergasi-merah.webp": "d53bd4c81934",
@@ -245,7 +245,7 @@
   "/app/wira-matematik/css/wm-monitor-r3.css": "14b1a9899df3",
   "/app/wira-matematik/data/bank-1019.js": "8863691e5e9a",
   "/app/wira-matematik/data/wm-monitor-r4-dummy.js": "0aaa8d7e2419",
-  "/app/wira-matematik/": "10f3d6078818",
+  "/app/wira-matematik/": "b70540decd55",
   "/app/wira-matematik/js/cos-anim-v2.js": "8f62d5f14363",
   "/app/wira-matematik/js/ux-v5.js": "ce8c7674b392",
   "/app/wira-matematik/js/visual-v3.js": "575f4405e5cc",

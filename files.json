@@ -1,9 +1,9 @@
 {
- "version": "2168c75d30",
+ "version": "9d666293ac",
  "core": {
   "files": {
-   "/app/": "573acbf25939",
-   "/catalog.json": "84fdb59bab52",
+   "/app/": "e2718fb319cd",
+   "/catalog.json": "8ee6009525c1",
    "/favicon.svg": "9f53ca60c22d",
    "/img/ashes-of-the-veyr.jpg": "768324166cb7",
    "/img/awanara.jpg": "2e406ffbba05",
@@ -25,13 +25,13 @@
    "/img/taman-sekata.jpg": "d0a2603ee94f",
    "/img/wira-matematik.jpg": "24d646e27207",
    "/img/wonder-island.jpg": "1ae683e5f7e8",
-   "/": "783e1c2efb21",
+   "/": "e55b3d60fcd6",
    "/llms.txt": "d7652e64ec36",
    "/manifest.json": "662ff8223ea3",
    "/polisi/": "e231aa5c0a0b",
    "/privasi/": "2f92bb6874cd",
-   "/promo/template": "e415c4adc67e",
-   "/remaja/": "31d590146f4f",
+   "/promo/template": "a6c423348168",
+   "/remaja/": "72281b9ad2f6",
    "/robots.txt": "8351142a003c",
    "/shared/css/ds-kids-ui.css": "5a7d93524730",
    "/shared/css/dunia.css": "7af9451f39ae",
@@ -42,24 +42,25 @@
    "/shared/icons/maskable-512.png": "78d51897dd77",
    "/shared/js/anak.js": "6c6dca9c8a5c",
    "/shared/js/balik.js": "3278d83c84b4",
-   "/shared/js/config.js": "02fe844c62b1",
+   "/shared/js/config.js": "9476e6741f97",
+   "/shared/js/ds-cloud-license.js": "60341ca8584a",
    "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
    "/shared/js/ds-save-vault.js": "182eac2f0057",
    "/shared/js/jejak.js": "993517d588a5",
    "/shared/js/lesen-lib.js": "d3a80d35f901",
-   "/shared/js/lesen.js": "c8d02311c45b",
+   "/shared/js/lesen.js": "eac3a2d9ec15",
    "/shared/js/main-tv.js": "2375fd8ca23c",
    "/shared/js/maklum-balas.js": "87d261af59ac",
    "/shared/js/migrate-bridge.js": "2f88003ad43b",
    "/shared/js/qr-svg.js": "855ccfa557dd",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "c61eae730e8e",
+   "/site.js": "19d0ada1baf9",
    "/sitemap.xml": "f26a8c992f75",
-   "/styles.css": "a482acd8073a"
+   "/styles.css": "dc271bb0193b"
   },
-  "bytes": 3055264
+  "bytes": 3168355
  },
  "games": {
   "ashes-of-the-veyr": {
@@ -83,7 +84,7 @@
     "/app/ashes-of-the-veyr/assets/cutscenes/boss_malakor_cinematic.mp4": "58a8bf8553d8",
     "/app/ashes-of-the-veyr/assets/cutscenes/ending_cinematic.mp4": "2f101689fa8a",
     "/app/ashes-of-the-veyr/assets/cutscenes/opening_cinematic.mp4": "a6de00369260",
-    "/app/ashes-of-the-veyr/assets/index-BrLwa47F.js": "b7ab3a00727b",
+    "/app/ashes-of-the-veyr/assets/index-C7JonM-a.js": "352ce10dd26c",
     "/app/ashes-of-the-veyr/assets/index-DBTbe7q3.css": "6985eff69643",
     "/app/ashes-of-the-veyr/assets/items/item_ash_salve.webp": "35a8ef46ac27",
     "/app/ashes-of-the-veyr/assets/items/item_breaching_charge.webp": "9839821c1b8a",
@@ -152,30 +153,30 @@
     "/app/ashes-of-the-veyr/assets/vfx/vfx_cinder_blast.webp": "5bbb8c74314e",
     "/app/ashes-of-the-veyr/assets/vfx/vfx_resonance_burst.webp": "1e8e933395e8",
     "/app/ashes-of-the-veyr/assets/vfx/vfx_steel_cleave.webp": "961dc8fb16ec",
-    "/app/ashes-of-the-veyr/": "46d5aff1ed2f",
+    "/app/ashes-of-the-veyr/": "fb86f3deb6ad",
     "/app/ashes-of-the-veyr/strategy-guide": "f302f4c8af84"
    },
-   "bytes": 36096100
+   "bytes": 36097038
   },
   "awanara": {
    "files": {
-    "/app/awanara/": "a621f9fc83ef",
+    "/app/awanara/": "1bac6ca47b77",
     "/app/awanara/muzik/langit-cloudrest.mp3": "834393102bee",
     "/app/awanara/muzik/nafas-bulan.mp3": "c529766da82f"
    },
-   "bytes": 7589534
+   "bytes": 7589588
   },
   "boss-gerai": {
    "files": {
-    "/app/boss-gerai/": "19cd1cb34be8"
+    "/app/boss-gerai/": "0bb9160a69f6"
    },
-   "bytes": 3637934
+   "bytes": 3638635
   },
   "ember-code": {
    "files": {
-    "/app/ember-code/": "0a4a6ed407ec"
+    "/app/ember-code/": "11a6ad031526"
    },
-   "bytes": 1961149
+   "bytes": 1961796
   },
   "hikayat-sungai": {
    "files": {
@@ -330,7 +331,7 @@
     "/app/hikayat-sungai/audio/hs-97.mp3": "2a60ccfe4331",
     "/app/hikayat-sungai/audio/hs-98.mp3": "fe9ed2e138ae",
     "/app/hikayat-sungai/audio/hs-99.mp3": "685316cf7628",
-    "/app/hikayat-sungai/": "f3126084bf9f",
+    "/app/hikayat-sungai/": "7ce3f75dc255",
     "/app/hikayat-sungai/peta/peta-kering.webp": "634371b6646f",
     "/app/hikayat-sungai/peta/peta-penuh.webp": "e62f4c78c6df",
     "/app/hikayat-sungai/watak/adik-l.webp": "7f312600af8d",
@@ -341,7 +342,7 @@
     "/app/hikayat-sungai/watak/lintah.webp": "475c2150aad8",
     "/app/hikayat-sungai/watak/timah.webp": "2216b3ab92c7"
    },
-   "bytes": 7691660
+   "bytes": 7692368
   },
   "kembara-malaysia": {
    "files": {
@@ -388,9 +389,9 @@
     "/app/kembara-malaysia/audio/kembara/skrin-sijil.mp3": "f5837c839c4e",
     "/app/kembara-malaysia/audio/kembara/skrin-utama-tamat.mp3": "8750dc761ea0",
     "/app/kembara-malaysia/audio/kembara/skrin-utama.mp3": "c3b3d5cc6fd8",
-    "/app/kembara-malaysia/": "f517e339c4c5"
+    "/app/kembara-malaysia/": "82f70b2ccd63"
    },
-   "bytes": 6116946
+   "bytes": 6117636
   },
   "kenal-abc": {
    "files": {
@@ -673,15 +674,15 @@
     "/app/kenal-abc/gambar/yak.webp": "6d05d889b4b8",
     "/app/kenal-abc/gambar/yoyo.webp": "8f479f8e57c9",
     "/app/kenal-abc/gambar/zeppelin.webp": "8de9472f220b",
-    "/app/kenal-abc/": "7a219ceb70f9"
+    "/app/kenal-abc/": "ab5a0ba5efba"
    },
-   "bytes": 3734132
+   "bytes": 3734814
   },
   "kenal-jawi": {
    "files": {
-    "/app/kenal-jawi/": "6a05f40e6dbd"
+    "/app/kenal-jawi/": "c8fa4c17957a"
    },
-   "bytes": 3437644
+   "bytes": 3438367
   },
   "kotak-cilik": {
    "files": {
@@ -701,7 +702,7 @@
     "/app/kotak-cilik/games/boling-kira-kampung/assets/item-hand.webp": "5aa093fdbfa9",
     "/app/kotak-cilik/games/boling-kira-kampung/assets/item-orange.webp": "166f8afdc263",
     "/app/kotak-cilik/games/boling-kira-kampung/assets/item-strawberry.webp": "cb31177ff5f9",
-    "/app/kotak-cilik/games/boling-kira-kampung/": "c10228af4145",
+    "/app/kotak-cilik/games/boling-kira-kampung/": "f9527571199e",
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/bg-angkasa.webp": "eab25fe0cd1c",
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/bg-bilik.webp": "26d22b130ed5",
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/bg-ho-dapur.webp": "aaa5ea223fb5",
@@ -768,7 +769,7 @@
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/ho-spek.webp": "2f4963739814",
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/ho-sudu.webp": "a88e8dbeb13d",
     "/app/kotak-cilik/games/detektif-helang-cilik/assets/ho-topi.webp": "26baaefe051a",
-    "/app/kotak-cilik/games/detektif-helang-cilik/": "75acbce73728",
+    "/app/kotak-cilik/games/detektif-helang-cilik/": "a84dddbd1a84",
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/bg-bukit-hill.webp": "bce2b4915ab6",
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/bg-scroll-world.webp": "4de89dcc419c",
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/fx-arrow.webp": "38ac50772d86",
@@ -807,7 +808,7 @@
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/veh-royal.webp": "73632c77dee0",
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/veh-truck.webp": "20f92622000f",
     "/app/kotak-cilik/games/ekspedisi-jip-bijak/assets/veh-van.webp": "2fa71d919a03",
-    "/app/kotak-cilik/games/ekspedisi-jip-bijak/": "256633b003a9",
+    "/app/kotak-cilik/games/ekspedisi-jip-bijak/": "bfaaf5e57c61",
     "/app/kotak-cilik/games/kampung-budi-kancil/assets/act-angry.webp": "3e34eb0be973",
     "/app/kotak-cilik/games/kampung-budi-kancil/assets/act-blame.webp": "ea0208fc5bc6",
     "/app/kotak-cilik/games/kampung-budi-kancil/assets/act-breath.webp": "4d8ee30ca0ce",
@@ -887,7 +888,7 @@
     "/app/kotak-cilik/games/kebun-sains-si-oren/assets/pet-butterfly.webp": "4f35e973cea8",
     "/app/kotak-cilik/games/kebun-sains-si-oren/assets/pet-firefly.webp": "816c55a917a9",
     "/app/kotak-cilik/games/kebun-sains-si-oren/assets/pet-ladybug.webp": "a769456422cd",
-    "/app/kotak-cilik/games/kebun-sains-si-oren/": "3165898297ce",
+    "/app/kotak-cilik/games/kebun-sains-si-oren/": "9cb9319f6b2a",
     "/app/kotak-cilik/games/pecut-kata-kancil/assets/bg-garage.webp": "0f04db0b6c16",
     "/app/kotak-cilik/games/pecut-kata-kancil/assets/bg-kampung.webp": "a72b9f23aa24",
     "/app/kotak-cilik/games/pecut-kata-kancil/assets/kart-garage-emerald.webp": "5ea9add56bb4",
@@ -969,7 +970,7 @@
     "/app/kotak-cilik/games/perisai-wira-cilik/assets/ms-zebra.webp": "7792efb54825",
     "/app/kotak-cilik/games/perisai-wira-cilik/assets/prop-badgecoin.webp": "3f5bf912481f",
     "/app/kotak-cilik/games/perisai-wira-cilik/assets/prop-beacon.webp": "7132ba2cd9ab",
-    "/app/kotak-cilik/games/perisai-wira-cilik/": "54df9ad49e8d",
+    "/app/kotak-cilik/games/perisai-wira-cilik/": "95ae28463d11",
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/bg-island.webp": "c21418eb7691",
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/chest-closed.webp": "38f077838cc0",
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/chest-open.webp": "f86a508fcc42",
@@ -982,7 +983,7 @@
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/toy-rainbow.webp": "14957443d4f1",
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/toy-turtle.webp": "51aa1c8d2448",
     "/app/kotak-cilik/games/pulau-huruf-kapten/assets/toy-wau.webp": "45a2645db623",
-    "/app/kotak-cilik/games/pulau-huruf-kapten/": "d963a1712187",
+    "/app/kotak-cilik/games/pulau-huruf-kapten/": "ee6d799c6be7",
     "/app/kotak-cilik/games/rali-logik-kancil/assets/bg-tennis-3p.webp": "3bca0d686ce4",
     "/app/kotak-cilik/games/rali-logik-kancil/assets/bg-tennis-court.webp": "2ce07422a4d7",
     "/app/kotak-cilik/games/rali-logik-kancil/assets/harimau-rival.webp": "a04766384436",
@@ -1046,7 +1047,7 @@
     "/app/kotak-cilik/games/rali-logik-kancil/assets/racket-durian.webp": "0af930476b5b",
     "/app/kotak-cilik/games/rali-logik-kancil/assets/racket-ocean.webp": "3c247b14b2f2",
     "/app/kotak-cilik/games/rali-logik-kancil/assets/racket-star.webp": "db2bbbb2aaa2",
-    "/app/kotak-cilik/games/rali-logik-kancil/": "eacfefa9ae00",
+    "/app/kotak-cilik/games/rali-logik-kancil/": "e8283a1dea48",
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/bg-sky-world.webp": "42ed1e70d792",
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/fx-jetboost.webp": "d22457310622",
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/ic-ambulance.webp": "4149adb5061b",
@@ -1117,7 +1118,7 @@
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/prop-runway.webp": "3d55c197d364",
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/prop-skyring.webp": "3156bc3b1a70",
     "/app/kotak-cilik/games/sayap-awan-ilmu/assets/prop-skystar.webp": "7bb13e22a48e",
-    "/app/kotak-cilik/games/sayap-awan-ilmu/": "a6d7627a0452",
+    "/app/kotak-cilik/games/sayap-awan-ilmu/": "40f36c47eead",
     "/app/kotak-cilik/games/tanglung-ingatan/assets/bg-starlight-kampung.webp": "fdf16dbab854",
     "/app/kotak-cilik/games/tanglung-ingatan/assets/card-apple.webp": "a93fabebd14d",
     "/app/kotak-cilik/games/tanglung-ingatan/assets/card-ball.webp": "f5b56566f4e2",
@@ -1137,7 +1138,7 @@
     "/app/kotak-cilik/games/tanglung-ingatan/assets/pad-moon.webp": "45e86bb52683",
     "/app/kotak-cilik/games/tanglung-ingatan/assets/pad-star.webp": "9cde0847850b",
     "/app/kotak-cilik/games/tanglung-ingatan/": "764372fefa24",
-    "/app/kotak-cilik/": "d6a5abf8b5c6",
+    "/app/kotak-cilik/": "acbf27c523f3",
     "/app/kotak-cilik/shared/assets/ui-coin.webp": "30b98f307dbd",
     "/app/kotak-cilik/shared/assets/ui-flask.webp": "95a2bdd1a28f",
     "/app/kotak-cilik/shared/assets/ui-gear.webp": "b0d556fa70f7",
@@ -1154,16 +1155,16 @@
     "/app/kotak-cilik/shared/ds-meta-progress.js": "aa42f8a10baa",
     "/app/kotak-cilik/shared/ds-parent-gate.js": "91b7759a3b20",
     "/app/kotak-cilik/shared/ds-save-vault.js": "1c7346415814",
-    "/app/kotak-cilik/shared/kc-licence.js": "ab32fafedd55",
+    "/app/kotak-cilik/shared/kc-licence.js": "6670f713fd75",
     "/app/kotak-cilik/shared/storage-guard.js": "de4051fac431"
    },
-   "bytes": 6934543
+   "bytes": 6936934
   },
   "lembah-embun": {
    "files": {
-    "/app/lembah-embun/": "58812a865d4e"
+    "/app/lembah-embun/": "a8cf8f5628d2"
    },
-   "bytes": 2799741
+   "bytes": 2799795
   },
   "misi-selamat-ubat": {
    "files": {
@@ -1188,11 +1189,11 @@
     "/app/misi-selamat-ubat/gambar/remaja-p.webp": "f8f123a1f116",
     "/app/misi-selamat-ubat/gambar/remaja.webp": "4f6846b9b0a1",
     "/app/misi-selamat-ubat/gambar/sofa.webp": "6623c7bb42e9",
-    "/app/misi-selamat-ubat/": "1f0a3e40fcf6",
+    "/app/misi-selamat-ubat/": "5d1c3d6bf82d",
     "/app/misi-selamat-ubat/muzik-main.mp3": "48a5169b3c15",
     "/app/misi-selamat-ubat/muzik-menu.mp3": "71c8aed2721a"
    },
-   "bytes": 3667436
+   "bytes": 3667490
   },
   "nakhoda-jawi": {
    "files": {
@@ -1429,9 +1430,9 @@
     "/app/nakhoda-jawi/audio/suara/z-1.mp3": "882baebeebc0",
     "/app/nakhoda-jawi/audio/suara/z-2.mp3": "290a3c565bc0",
     "/app/nakhoda-jawi/audio/suara/z-3.mp3": "d5957a8ec41a",
-    "/app/nakhoda-jawi/": "a4c6a1e3206d"
+    "/app/nakhoda-jawi/": "2a1936b783b8"
    },
-   "bytes": 6471685
+   "bytes": 6472398
   },
   "robot-rumble": {
    "files": {
@@ -1560,15 +1561,15 @@
     "/app/robot-rumble/audio/suara/win_m8.mp3": "5ed77de694ff",
     "/app/robot-rumble/audio/suara/win_m9.mp3": "1bd25403147f",
     "/app/robot-rumble/audio/suara/win_title.mp3": "d6ac57a097bc",
-    "/app/robot-rumble/": "aa0968c9e67a"
+    "/app/robot-rumble/": "2b449fda2288"
    },
-   "bytes": 6603943
+   "bytes": 6604704
   },
   "robot-rumble-3d": {
    "files": {
-    "/app/robot-rumble-3d/": "18672bc08763"
+    "/app/robot-rumble-3d/": "3f0b5c8e265c"
    },
-   "bytes": 974868
+   "bytes": 975608
   },
   "skuad-penjaga-sungai": {
    "files": {
@@ -1617,17 +1618,17 @@
     "/app/skuad-penjaga-sungai/gambar/w-p-semangat.webp": "68d7e91c67ae",
     "/app/skuad-penjaga-sungai/gambar/w-p-semangat2.webp": "02950f45d943",
     "/app/skuad-penjaga-sungai/gambar/w-p-tunjuk.webp": "4d38d964244c",
-    "/app/skuad-penjaga-sungai/": "b1a0cdffb72d",
+    "/app/skuad-penjaga-sungai/": "670482b5c874",
     "/app/skuad-penjaga-sungai/muzik-main.mp3": "dedc41c4f803",
     "/app/skuad-penjaga-sungai/muzik-menu.mp3": "bded3096f3a5"
    },
-   "bytes": 5190760
+   "bytes": 5190814
   },
   "street-venture": {
    "files": {
-    "/app/street-venture/": "3605a6e52d8e"
+    "/app/street-venture/": "d17f0dae7094"
    },
-   "bytes": 751434
+   "bytes": 752248
   },
   "taman-sekata": {
    "files": {
@@ -1672,9 +1673,9 @@
     "/app/taman-sekata/assets/a39-5c23bc.png": "5c23bcbc5cf7",
     "/app/taman-sekata/assets/a40-68796d.png": "68796d9f5945",
     "/app/taman-sekata/assets/a41-27910d.png": "27910d765b68",
-    "/app/taman-sekata/": "818e69b0b69c"
+    "/app/taman-sekata/": "67ed82a702e3"
    },
-   "bytes": 2538023
+   "bytes": 2539126
   },
   "wira-matematik": {
    "files": {
@@ -1919,7 +1920,7 @@
     "/app/wira-matematik/css/wm-monitor-r3.css": "14b1a9899df3",
     "/app/wira-matematik/data/bank-1019.js": "8863691e5e9a",
     "/app/wira-matematik/data/wm-monitor-r4-dummy.js": "0aaa8d7e2419",
-    "/app/wira-matematik/": "10f3d6078818",
+    "/app/wira-matematik/": "b70540decd55",
     "/app/wira-matematik/js/cos-anim-v2.js": "8f62d5f14363",
     "/app/wira-matematik/js/ux-v5.js": "ce8c7674b392",
     "/app/wira-matematik/js/visual-v3.js": "575f4405e5cc",
@@ -1939,14 +1940,14 @@
     "/app/wira-matematik/misi/raksasa.js": "993870fab6a7",
     "/app/wira-matematik/misi/style.css": "e7ff4d3c0179"
    },
-   "bytes": 7881139
+   "bytes": 7881825
   },
   "wonder-island": {
    "files": {
-    "/app/wonder-island/": "3a2a1ff62f69",
+    "/app/wonder-island/": "2876614404c3",
     "/app/wonder-island/ruang.js": "4afe3f64daa7"
    },
-   "bytes": 20967180
+   "bytes": 20967842
   }
  }
 }
