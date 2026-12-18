@@ -1,5 +1,5 @@
 {
- "version": "9d666293ac",
+ "version": "4c2ede6b52",
  "core": {
   "files": {
    "/app/": "e2718fb319cd",
@@ -8,7 +8,7 @@
    "/img/ashes-of-the-veyr.jpg": "768324166cb7",
    "/img/awanara.jpg": "2e406ffbba05",
    "/img/boss-gerai.jpg": "39fc8ecf1403",
-   "/img/duitnow-qr.png": "63399f669e84",
+   "/img/duitnow-qr.png": "e747602beb9b",
    "/img/ember-code.jpg": "e3a6a1ea7053",
    "/img/hikayat-sungai.jpg": "db166a578539",
    "/img/kembara-malaysia.jpg": "0943df0e480c",
@@ -25,13 +25,13 @@
    "/img/taman-sekata.jpg": "d0a2603ee94f",
    "/img/wira-matematik.jpg": "24d646e27207",
    "/img/wonder-island.jpg": "1ae683e5f7e8",
-   "/": "e55b3d60fcd6",
+   "/": "7acd5c5a8857",
    "/llms.txt": "d7652e64ec36",
    "/manifest.json": "662ff8223ea3",
    "/polisi/": "e231aa5c0a0b",
    "/privasi/": "2f92bb6874cd",
-   "/promo/template": "a6c423348168",
-   "/remaja/": "72281b9ad2f6",
+   "/promo/template": "b810e237ea3a",
+   "/remaja/": "6a0b750a548a",
    "/robots.txt": "8351142a003c",
    "/shared/css/ds-kids-ui.css": "5a7d93524730",
    "/shared/css/dunia.css": "7af9451f39ae",
@@ -56,11 +56,11 @@
    "/shared/js/qr-svg.js": "855ccfa557dd",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "19d0ada1baf9",
+   "/site.js": "ec8911ce0ffc",
    "/sitemap.xml": "f26a8c992f75",
    "/styles.css": "dc271bb0193b"
   },
-  "bytes": 3168355
+  "bytes": 3192775
  },
  "games": {
   "ashes-of-the-veyr": {

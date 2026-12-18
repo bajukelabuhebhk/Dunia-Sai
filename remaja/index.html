@@ -354,7 +354,7 @@ a { color: var(--gold-bright); }
   border-radius: 12px;
   flex: 0 0 auto;
 }
-.qr-img-wrap img { display: block; width: 136px; height: 136px; object-fit: contain; }
+.qr-img-wrap img { display: block; width: 152px; height: auto; object-fit: contain; }
 
 .input-row {
   display: grid;
@@ -695,13 +695,13 @@ textarea.code-in {
         </summary>
         <div class="qr-box">
           <div class="qr-img-wrap">
-            <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I / Sgield Studio" width="136" height="136">
+            <img src="/img/duitnow-qr.png?v=maybank1" alt="Kod QR DuitNow Maybank rasmi DUNIA S.A.I / Sgield Studio" width="152" height="206">
           </div>
           <div>
             <strong style="display:block;font-size:14.5px;color:#fff;margin-bottom:4px" data-i18n="qr.title">Langkah 1: Imbas DuitNow QR (RM14.90)</strong>
             <p style="margin:0 0 10px;font-size:12.8px;color:var(--ink-soft)" data-i18n="qr.desc">Guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png" data-i18n="qr.save">📥 Simpan QR</a>
+              <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png?v=maybank1" download="DuitNow-QR-Maybank-Ashes-of-the-Veyr.png" data-i18n="qr.save">📥 Simpan QR</a>
               <button type="button" class="btn btn-ghost btn-sm" id="openQrZoom" data-i18n="qr.zoom">🔍 Besarkan QR</button>
             </div>
           </div>
@@ -782,8 +782,8 @@ textarea.code-in {
     <span class="eyebrow" style="margin-bottom:4px">🇲🇾 DUITNOW QR RASMI</span>
     <h3 id="qrModalTitle" style="font-family:var(--font-serif);margin:6px 0 2px;font-size:20px">Ashes of the Veyr · RM14.90</h3>
     <p style="margin:0;font-size:12.5px;color:var(--ink-soft)">Imbas guna mana-mana aplikasi bank / e-dompet Malaysia</p>
-    <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow bersaiz besar untuk Ashes of the Veyr RM14.90">
-    <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png">📥 Simpan QR ke Galeri</a>
+    <img src="/img/duitnow-qr.png?v=maybank1" alt="Kod QR DuitNow Maybank bersaiz besar untuk Ashes of the Veyr RM14.90" width="260" height="352" style="height:auto">
+    <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png?v=maybank1" download="DuitNow-QR-Maybank-Ashes-of-the-Veyr.png">📥 Simpan QR ke Galeri</a>
   </div>
 </div>
 
@@ -1133,12 +1133,12 @@ textarea.code-in {
         `</div>` +
       `</div>` +
       `<div class="qr-box" style="margin:8px 0">` +
-        `<div class="qr-img-wrap"><img src="/img/duitnow-qr.png" alt="DuitNow QR rasmi" width="136" height="136"></div>` +
+        `<div class="qr-img-wrap"><img src="/img/duitnow-qr.png?v=maybank1" alt="DuitNow QR Maybank rasmi" width="152" height="206"></div>` +
         `<div style="font-size:12.5px;color:var(--ink-soft)">` +
           `<strong style="color:#fff;display:block;margin-bottom:4px">Panduan 1 Telefon:</strong>` +
           `Simpan QR → buka MAE/TNG/bank → pilih <i>Scan from Gallery</i> → bayar amaun tepat <b>RM ${escH(amt)}</b>.` +
           `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">` +
-            `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png">📥 Simpan QR</a>` +
+            `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png?v=maybank1" download="DuitNow-QR-Maybank-Ashes-of-the-Veyr.png">📥 Simpan QR</a>` +
             `<button type="button" class="btn btn-ghost btn-sm" id="rQrPayCancel">← Batal</button>` +
           `</div>` +
         `</div>` +

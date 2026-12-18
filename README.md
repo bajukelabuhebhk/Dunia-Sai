@@ -18,7 +18,7 @@ Satu ekosistem web & PWA (tanpa *build step*) untuk semua permainan pendidikan M
 ## Katalog Semasa (Single Source of Truth)
 
 <!-- CATALOG:START -->
-_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `9d666293ac`)._
+_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `4c2ede6b52`)._
 
 - **Jumlah Katalog Ekosistem:** **19 permainan** (18 di *Laman Cilik* `/` + 1 di *Zon Remaja* `/remaja/`).
 - **Pakej Lengkap Laman Cilik:** **Pakej Semua 12 Game · RM50** (nilai asal RM129, 5 peranti sekeluarga, + bonus *Street Venture* + 4 game percuma selamanya).
