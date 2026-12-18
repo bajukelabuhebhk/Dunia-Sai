@@ -1,5 +1,5 @@
 {
- "version": "48ba4eaf86",
+ "version": "2168c75d30",
  "core": {
   "files": {
    "/app/": "573acbf25939",
@@ -83,8 +83,8 @@
     "/app/ashes-of-the-veyr/assets/cutscenes/boss_malakor_cinematic.mp4": "58a8bf8553d8",
     "/app/ashes-of-the-veyr/assets/cutscenes/ending_cinematic.mp4": "2f101689fa8a",
     "/app/ashes-of-the-veyr/assets/cutscenes/opening_cinematic.mp4": "a6de00369260",
-    "/app/ashes-of-the-veyr/assets/index-C46RltnD.js": "6b0ce83ff8e7",
-    "/app/ashes-of-the-veyr/assets/index-Dewi_7Yk.css": "3989658c3fe5",
+    "/app/ashes-of-the-veyr/assets/index-BrLwa47F.js": "b7ab3a00727b",
+    "/app/ashes-of-the-veyr/assets/index-DBTbe7q3.css": "6985eff69643",
     "/app/ashes-of-the-veyr/assets/items/item_ash_salve.webp": "35a8ef46ac27",
     "/app/ashes-of-the-veyr/assets/items/item_breaching_charge.webp": "9839821c1b8a",
     "/app/ashes-of-the-veyr/assets/items/item_iron_brine_vial.webp": "5ff42d02fbc4",
@@ -152,10 +152,10 @@
     "/app/ashes-of-the-veyr/assets/vfx/vfx_cinder_blast.webp": "5bbb8c74314e",
     "/app/ashes-of-the-veyr/assets/vfx/vfx_resonance_burst.webp": "1e8e933395e8",
     "/app/ashes-of-the-veyr/assets/vfx/vfx_steel_cleave.webp": "961dc8fb16ec",
-    "/app/ashes-of-the-veyr/": "b6a164708b1c",
+    "/app/ashes-of-the-veyr/": "46d5aff1ed2f",
     "/app/ashes-of-the-veyr/strategy-guide": "f302f4c8af84"
    },
-   "bytes": 36081523
+   "bytes": 36096100
   },
   "awanara": {
    "files": {
