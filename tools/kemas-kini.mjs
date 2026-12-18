@@ -18,7 +18,8 @@ import vm from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MARK = '<!-- dunia-sai -->';
-const SNIPPET = `${MARK}<link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script>`;
+const OLD_SNIPPET = `${MARK}<link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script>`;
+const SNIPPET = `${MARK}<link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script>`;
 const WARN_BYTES = 15 * 1024 * 1024;       // 15 MiB early warning threshold
 const HARD_LIMIT_BYTES = 24.5 * 1024 * 1024; // Cloudflare Pages 25 MiB hard ceiling safety stop
 
@@ -69,16 +70,22 @@ function loadPortalState() {
   return { DS: ctx.DS, KJL2: ctx.KJL2, catalog };
 }
 
-// 1. Home button in each game
+// 1. Home button + Cloud/Offline license engine in each game
 const games = readdirSync(join(ROOT, 'app')).filter((d) => existsSync(join(ROOT, 'app', d, 'index.html'))).sort();
 for (const id of games) {
   const file = join(ROOT, 'app', id, 'index.html');
   const html = readFileSync(file, 'utf8');
+  if (html.includes(SNIPPET)) continue;
+  if (html.includes(OLD_SNIPPET)) {
+    writeFileSync(file, html.replace(OLD_SNIPPET, SNIPPET));
+    console.log(`↑ enjin lesen cloud/offline ditambah: app/${id}/`);
+    continue;
+  }
   if (html.includes(MARK)) continue;
   const at = html.search(/<\/head>/i);
   if (at < 0) throw new Error(`app/${id}/index.html has no </head>`);
   writeFileSync(file, html.slice(0, at) + SNIPPET + html.slice(at));
-  console.log(`+ butang 🏠 ditambah: app/${id}/`);
+  console.log(`+ butang 🏠 & enjin lesen ditambah: app/${id}/`);
 }
 
 // 2. Single Source of Truth validation (config.js <-> catalog.json <-> lesen-lib.js <-> disk)
