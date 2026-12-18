@@ -1,5 +1,5 @@
 {
- "version": "4c2ede6b52",
+ "version": "b30f3e7c39",
  "core": {
   "files": {
    "/app/": "e2718fb319cd",
@@ -58,9 +58,10 @@
    "/shared/js/storage-guard.js": "bab9c13607b8",
    "/site.js": "ec8911ce0ffc",
    "/sitemap.xml": "f26a8c992f75",
-   "/styles.css": "dc271bb0193b"
+   "/styles.css": "dc271bb0193b",
+   "/visual-novels/teaser-bekal-kuih-aina": "af297ef9ac40"
   },
-  "bytes": 3192775
+  "bytes": 4356557
  },
  "games": {
   "ashes-of-the-veyr": {
