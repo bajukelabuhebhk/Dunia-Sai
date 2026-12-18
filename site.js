@@ -765,7 +765,7 @@
         });
       }
       const newBtn = document.getElementById('qr-suc-new');
-      if (newBtn) newBtn.addEventListener('click', () => showQrReadyView(true));
+      if (newBtn) newBtn.addEventListener('click', () => { showQrReadyView(true); updateOrderHub(); });
 
       const chkBtn = document.getElementById('qr-suc-check');
       if (chkBtn && orderId && window.DSCloud) {
@@ -775,9 +775,13 @@
           try {
             const st = await window.DSCloud.checkQrStatus(orderId);
             if (st.status === 'approved' && st.code) {
-              window.DSCloud.saveQrDraft('main', null);
-              await window.DSCloud.activateCode(st.code);
-              renderQrSuccess(st.code, false, null, st.planName || planName);
+              const act = await window.DSCloud.activateCode(st.code);
+              if (act && act.ok) {
+                window.DSCloud.saveQrDraft('main', null);
+                renderQrSuccess(st.code, false, null, st.planName || planName);
+              } else {
+                setQrMsg((act && act.message) || 'Bayaran disahkan, namun gagal menyegerak token pada peranti ini. Cuba tampal kod di /app/#lesen.', 'is-warn');
+              }
               return;
             }
             if (st.status === 'rejected') {
@@ -797,6 +801,56 @@
       }
     }
 
+    function renderQrPendingVerify(draft) {
+      if (qrReadyView) qrReadyView.hidden = true;
+      if (qrPayView) qrPayView.hidden = true;
+      if (!qrSuccessView || !draft) return;
+      qrSuccessView.hidden = false;
+      setQrMsg('', '');
+      qrSuccessView.innerHTML =
+        `<div class="ds-qr-success-card" style="background:#fffbeb;border-color:#facc15">` +
+          `<h4 style="color:#92400e">⏳ Bukti Bayaran Diterima · #${escHtml(draft.orderId)}</h4>` +
+          `<p style="margin:0 0 10px;font-size:12.8px;color:#78350f;line-height:1.45">Maklumat bayaran <b>RM ${escHtml(draft.amountFormatted || '')}</b> (${escHtml(draft.planName || draft.planId)}) sedang disemak oleh admin. Sebaik disahkan, tekan <b>Semak Status</b> di bawah untuk mengaktifkan kod lesen anda secara automatik.</p>` +
+          `<div style="display:grid;gap:8px">` +
+            `<button type="button" class="btn btn-play-3d" id="qr-pend-check">🔄 Semak Status Pengesahan</button>` +
+            `<button type="button" class="btn btn-outline btn-sm" id="qr-pend-new">← Tukar Pelan / Pesanan Baharu</button>` +
+          `</div>` +
+        `</div>`;
+
+      const chkBtn = document.getElementById('qr-pend-check');
+      if (chkBtn && window.DSCloud) {
+        chkBtn.addEventListener('click', async () => {
+          chkBtn.disabled = true;
+          setQrMsg('Menyemak status pengesahan dengan pelayan...', 'is-warn');
+          try {
+            const st = await window.DSCloud.checkQrStatus(draft.orderId);
+            if (st.status === 'approved' && st.code) {
+              const act = await window.DSCloud.activateCode(st.code);
+              if (act && act.ok) {
+                window.DSCloud.saveQrDraft('main', null);
+                renderQrSuccess(st.code, false, null, st.planName || draft.planName);
+              } else {
+                setQrMsg((act && act.message) || 'Bayaran disahkan, namun gagal mengaktifkan kod pada peranti ini.', 'is-warn');
+              }
+              return;
+            }
+            if (st.status === 'rejected') {
+              showQrReadyView(true);
+              setQrMsg(`Pesanan #${draft.orderId} tidak dapat disahkan kerana tiada kemasukan bayaran ditemui.`, 'is-err');
+              return;
+            }
+            setQrMsg('Masih menunggu semakan admin. Cuba tekan Semak Status semula sebentar lagi.', 'is-warn');
+          } catch (_) {
+            setQrMsg('Tiada sambungan ke pelayan buat masa ini.', 'is-warn');
+          } finally {
+            chkBtn.disabled = false;
+          }
+        });
+      }
+      const newBtn = document.getElementById('qr-pend-new');
+      if (newBtn) newBtn.addEventListener('click', () => { showQrReadyView(true); updateOrderHub(); });
+    }
+
     function renderQrPayView(draft) {
       if (!qrPayView || !draft) return;
       if (qrReadyView) qrReadyView.hidden = true;
@@ -804,8 +858,9 @@
       qrPayView.hidden = false;
       setQrMsg('', '');
 
-      if (draft.status === 'pending_verify' && draft.code) {
-        renderQrSuccess(draft.code, true, draft.orderId, draft.planName);
+      if (draft.status === 'pending_verify') {
+        if (draft.code) renderQrSuccess(draft.code, true, draft.orderId, draft.planName);
+        else renderQrPendingVerify(draft);
         return;
       }
 
@@ -893,8 +948,8 @@
             if (payerInp) payerInp.focus();
             return;
           }
-          if (ref.length < 2) {
-            setQrMsg('Sila masukkan No. Rujukan Resit atau masa bayaran (cth: MAE 839201).', 'is-err');
+          if (ref.length < 3) {
+            setQrMsg('Sila masukkan No. Rujukan Resit atau masa bayaran (sekurang-kurangnya 3 aksara, cth: MAE 839201).', 'is-err');
             if (refInp) refInp.focus();
             return;
           }
@@ -908,11 +963,15 @@
               paymentRef: ref
             });
             draft.status = 'pending_verify';
-            draft.code = res.code;
+            draft.code = res.code || null;
             draft.payerName = payer;
             draft.paymentRef = ref;
             window.DSCloud.saveQrDraft('main', draft);
-            renderQrSuccess(res.code, true, draft.orderId, draft.planName);
+            if (res.optimistic && res.code) {
+              renderQrSuccess(res.code, true, draft.orderId, draft.planName);
+            } else {
+              renderQrPendingVerify(draft);
+            }
           } catch (err) {
             setQrMsg(err.message || 'Gagal mengesahkan bayaran. Sila cuba lagi atau hubungi WhatsApp 011-3786 5789.', 'is-err');
             claimBtn.disabled = false;
@@ -961,9 +1020,15 @@
         if (customNudge) {
           const bundlePrice = liveCatalog.foundersActive ? 50 : 80;
           const bundleThreshold = liveCatalog.foundersActive ? 40 : 65;
+          const hasSlot11InBundle = custom.slots.includes(11);
           const bundleEligibleAmount = custom.picked
             .filter(cb => cb.getAttribute('data-outside-bundle') !== 'true')
-            .reduce((sum, cb) => sum + parseFloat(cb.getAttribute('data-game-price') || '0'), 0);
+            .reduce((sum, cb) => {
+              const slot = Number(cb.getAttribute('data-slot'));
+              const price = parseFloat(cb.getAttribute('data-game-price') || '0');
+              if (slot === 12 && hasSlot11InBundle) return sum + Math.max(0, price - 9.9);
+              return sum + price;
+            }, 0);
           customNudge.hidden = bundleEligibleAmount < bundleThreshold;
           if (bundleEligibleAmount >= bundleThreshold) {
             const msgEl = document.getElementById('nudge-copy');
@@ -988,7 +1053,7 @@
       if (qrReadyView && !activePayVisible && !activeSucVisible) {
         qrReadyView.hidden = isInquiryOnly;
       }
-      if (!activePayVisible) {
+      if (!activePayVisible && !activeSucVisible) {
         if (qrAmountBadge) qrAmountBadge.textContent = isInquiryOnly ? 'Pertanyaan Percuma' : amountLabel;
         if (qrZoomAmount) qrZoomAmount.textContent = isInquiryOnly ? 'QR DuitNow DUNIA S.A.I' : `Jumlah pilihan anda: ${amountLabel}`;
       }
@@ -1059,7 +1124,7 @@
             orderId: order.orderId,
             planId: order.planId,
             planName: order.planName,
-            amountSen: order.amountSen,
+            uniqueSen: order.uniqueSen,
             amountFormatted: order.amountFormatted,
             recipientName: order.recipientName,
             bankName: order.bankName,
@@ -1070,6 +1135,19 @@
           window.DSCloud.saveQrDraft('main', draft);
           renderQrPayView(draft);
         } catch (err) {
+          if (err && (err.code === 'FOUNDERS_SOLD_OUT' || err.status === 409)) {
+            window.DSCloud.fetchCatalog().then(cat => {
+              if (!cat) return;
+              liveCatalog = Object.assign(liveCatalog, {
+                foundersActive: Boolean(cat.foundersActive),
+                foundersSold: Number(cat.foundersSold || 0),
+                foundersRemaining: Number(cat.foundersRemaining || 0),
+                foundersLimit: Number(cat.foundersLimit || 49),
+                schoolHolidayPromo: Boolean(cat.schoolHolidayPromo)
+              });
+              applyLiveCatalogUI();
+            }).catch(() => {});
+          }
           setQrMsg(err.message || 'Gagal menghubungi pelayan DuitNow QR. Anda masih boleh bayar & hantar resit melalui WhatsApp di bawah.', 'is-err');
           if (waSecondaryDetails) waSecondaryDetails.open = true;
           updateOrderHub();
@@ -1294,7 +1372,7 @@
     });
 
     function escHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
     function gameLabelFor(g, lang) {

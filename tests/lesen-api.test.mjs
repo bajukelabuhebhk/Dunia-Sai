@@ -279,3 +279,77 @@ test('RM10 pas_cuti issues 7-day deferred timer during holiday and 48h after 10 
   const diffDays2 = (Date.parse(act2.json.license.expiresAt) - Date.parse('2027-01-11T09:00:00+08:00')) / 86400000;
   assert.ok(Math.abs(diffDays2 - 2) < 0.01);
 });
+
+test('Hardening: tightened admin CORS, holiday cutoff on late approval, non-optimistic deferred timer & NaN/affCode safety', async () => {
+  const { env } = makeEnv(Date.parse('2027-01-10T22:00:00+08:00'));
+
+  // 1. Admin CORS allows Origin: null (file://) and https://dunia-sai.pages.dev, rejects https://evil.example
+  const rNull = await onRequest({
+    request: new Request('https://dunia-sai.pages.dev/api/lesen/admin/list', {
+      method: 'OPTIONS',
+      headers: { Origin: 'null' },
+    }),
+    env,
+  });
+  assert.equal(rNull.headers.get('Access-Control-Allow-Origin'), 'null');
+
+  const rEvil = await onRequest({
+    request: new Request('https://dunia-sai.pages.dev/api/lesen/admin/list', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://evil.example' },
+    }),
+    env,
+  });
+  assert.equal(rEvil.headers.get('Access-Control-Allow-Origin'), null);
+
+  // 2. pas_cuti created on 10 Jan 2027 (holiday promo = 7 days), claimed on 10 Jan, approved on 11 Jan -> keeps 7 days!
+  const ord1 = await callApi(env, 'POST', 'qr/create', {
+    planId: 'pas_cuti',
+    deviceId: 'dev-cutoff-01',
+    tipSen: 'not-a-number',
+    affCode: 'USTAZAH_AINA',
+  });
+  assert.equal(ord1.status, 200);
+  assert.equal(ord1.json.tipSen, 0);
+
+  const cl1 = await callApi(env, 'POST', 'qr/claim', {
+    orderId: ord1.json.orderId,
+    deviceId: 'dev-cutoff-01',
+    payerName: 'Puan Aina',
+    paymentRef: 'MAE 100100',
+  });
+  assert.equal(cl1.status, 200);
+  assert.equal(cl1.json.optimistic, true);
+
+  // Second order on same device while 1st is pending -> optimistic: false
+  const ord2 = await callApi(env, 'POST', 'qr/create', {
+    planId: 'pas_cuti',
+    deviceId: 'dev-cutoff-01',
+    affCode: 'USTAZAH_AINA',
+  });
+  const cl2 = await callApi(env, 'POST', 'qr/claim', {
+    orderId: ord2.json.orderId,
+    deviceId: 'dev-cutoff-01',
+    payerName: 'Puan Aina',
+    paymentRef: 'MAE 100200',
+  });
+  assert.equal(cl2.status, 200);
+  assert.equal(cl2.json.optimistic, false);
+  assert.equal(cl2.json.code, undefined);
+
+  // Advance clock past holiday cutoff to 11 Jan 2027 10:00 and approve both
+  env.__NOW_MS = Date.parse('2027-01-11T10:00:00+08:00');
+  const ap1 = await callApi(env, 'POST', 'admin/qr-approve', { orderId: ord1.json.orderId }, { 'X-Admin-Key': env.DS_ADMIN_KEY });
+  assert.equal(ap1.status, 200);
+  const diffDays1 = (Date.parse(ap1.json.expiresAt) - Date.parse('2027-01-10T22:00:00+08:00')) / 86400000;
+  assert.ok(Math.abs(diffDays1 - 7) < 0.05, `Expected 7 days from holiday order, got ${diffDays1}`);
+
+  // Non-optimistic pas_cuti approved after cutoff must preserve deferred startOnActivate (expiresAt === null until first /activate)
+  const ap2 = await callApi(env, 'POST', 'admin/qr-approve', { orderId: ord2.json.orderId }, { 'X-Admin-Key': env.DS_ADMIN_KEY });
+  assert.equal(ap2.status, 200);
+  assert.equal(ap2.json.expiresAt, null);
+
+  // Confirm affCode with underscore preserved cleanly in admin/list
+  const list = await callApi(env, 'GET', 'admin/list', null, { 'X-Admin-Key': env.DS_ADMIN_KEY });
+  assert.ok(list.json.affiliates.some((a) => a.affCode === 'USTAZAH_AINA'));
+});

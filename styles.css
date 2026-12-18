@@ -2108,8 +2108,17 @@ body.kids-lock-mode .teen-portal-bridge { display: none !important; }
 .ds-qr-start-btn {
   width: 100%;
   min-height: 52px;
-  font-size: 15.5px;
+  font-size: 15px;
+  line-height: 1.3;
+  padding: 11px 16px;
   border-radius: 15px;
+  white-space: normal;
+  text-align: center;
+}
+.qr-wa-card .btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.28;
 }
 .ds-qr-subnote {
   margin: 7px 0 12px;

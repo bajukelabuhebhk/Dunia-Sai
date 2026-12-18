@@ -49,5 +49,15 @@ test('All 15 paid games inject ds-cloud-license.js and wire DSCloud offline veri
       code.includes('activateCode'),
       `${g.id}: missing DSCloud.activateCode in-game DS-... activation hook`,
     );
+
+    // Script execution order check: single-file HTML games must load ds-cloud-license.js BEFORE first DSCloud.getGameInfo call
+    if (!g.bundleDir && !g.html) {
+      const scriptIdx = html.indexOf('/shared/js/ds-cloud-license.js');
+      const hookIdx = html.indexOf('DSCloud.getGameInfo');
+      assert.ok(
+        scriptIdx >= 0 && hookIdx > scriptIdx,
+        `${g.id}: /shared/js/ds-cloud-license.js (idx ${scriptIdx}) MUST appear BEFORE DSCloud.getGameInfo (idx ${hookIdx})`,
+      );
+    }
   }
 });

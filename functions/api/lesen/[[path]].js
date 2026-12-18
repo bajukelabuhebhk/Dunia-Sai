@@ -120,10 +120,10 @@ function isAllowedOrigin(origin) {
 function corsHeaders(request, subPath) {
   const origin = request.headers.get('Origin') || '';
   const openCors =
-    subPath.startsWith('admin/') ||
     subPath === 'health' ||
     subPath === 'catalog' ||
     subPath === 'public-key';
+  const isAdmin = subPath.startsWith('admin/');
   const headers = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Key',
@@ -132,6 +132,8 @@ function corsHeaders(request, subPath) {
   };
   if (openCors) {
     headers['Access-Control-Allow-Origin'] = '*';
+  } else if (isAdmin && (origin === 'null' || isAllowedOrigin(origin))) {
+    headers['Access-Control-Allow-Origin'] = origin;
   } else if (isAllowedOrigin(origin)) {
     headers['Access-Control-Allow-Origin'] = origin;
   }
@@ -167,7 +169,7 @@ function parseJsonSafe(raw, fallback) {
 }
 
 function cleanAffCode(raw) {
-  const s = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const s = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
   return s.length >= 2 ? s : null;
 }
 
@@ -418,7 +420,8 @@ export async function onRequest({ request, env }) {
       const deviceId = String(body?.deviceId || '').trim().slice(0, 80);
       const deviceLabel = String(body?.deviceLabel || '').trim().slice(0, 120);
       const affCode = cleanAffCode(body?.affCode);
-      const tipSenRaw = Math.max(0, Math.min(50000, Math.round(Number(body?.tipSen || 0))));
+      const rawTipNum = Number(body?.tipSen || 0);
+      const tipSenRaw = Number.isFinite(rawTipNum) ? Math.max(0, Math.min(50000, Math.round(rawTipNum))) : 0;
       // Only accept clean ringgit voluntary tips (0, 1000, 2000, or custom multiple of 100)
       const tipSen = Math.floor(tipSenRaw / 100) * 100;
 
@@ -439,7 +442,7 @@ export async function onRequest({ request, env }) {
             subPath,
             {
               error: 'FOUNDERS_SOLD_OUT',
-              message: 'Maaf, kesemua 49 slot Harga Pengasas RM50 telah habis. Sila muat semula untuk harga biasa RM80.',
+              message: 'Maaf, kesemua 49 slot Harga Pengasas telah habis. Harga telah dikemas kini kepada harga biasa — sila tekan semula untuk meneruskan.',
               foundersRemaining: 0,
             },
             409,
@@ -701,8 +704,8 @@ export async function onRequest({ request, env }) {
       const deviceId = String(body?.deviceId || '').trim().slice(0, 80);
       const deviceLabel = String(body?.deviceLabel || '').trim().slice(0, 120);
 
-      if (!code || !deviceId) {
-        return jsonResponse(request, subPath, { error: 'INVALID_REQUEST', message: 'Kod lesen dan deviceId diperlukan.' }, 400);
+      if (!code || !deviceId || deviceId.length < 8) {
+        return jsonResponse(request, subPath, { error: 'INVALID_REQUEST', message: 'Kod lesen dan ID peranti sah diperlukan.' }, 400);
       }
       if (!env.DS_SIGN_KEY) {
         return jsonResponse(request, subPath, { error: 'SIGNING_KEY_MISSING', message: 'Kunci tandatangan pelayan belum ditetapkan.' }, 503);
@@ -862,10 +865,14 @@ export async function onRequest({ request, env }) {
         }
         if (!plan) return jsonResponse(request, subPath, { error: 'UNKNOWN_PLAN', message: 'Pelan tidak sah.' }, 400);
 
-        const priceSen = body?.priceSen !== undefined && body?.priceSen !== null && body?.priceSen !== ''
-          ? Math.max(0, Math.round(Number(body.priceSen)))
+        const parsedPrice = Number(body?.priceSen);
+        const priceSen = body?.priceSen !== undefined && body?.priceSen !== null && body?.priceSen !== '' && Number.isFinite(parsedPrice)
+          ? Math.max(0, Math.round(parsedPrice))
           : plan.priceSen;
-        const maxDevices = body?.maxDevices ? Math.max(1, Math.min(50, Math.round(Number(body.maxDevices)))) : plan.maxDevices;
+        const parsedDev = Number(body?.maxDevices);
+        const maxDevices = body?.maxDevices !== undefined && body?.maxDevices !== null && body?.maxDevices !== '' && Number.isFinite(parsedDev)
+          ? Math.max(1, Math.min(50, Math.round(parsedDev)))
+          : plan.maxDevices;
         const durationDays = body?.durationDays !== undefined ? body.durationDays : plan.durationDays;
         const startOnActivate = body?.startOnActivate !== undefined ? Boolean(body.startOnActivate) : Boolean(plan.startOnActivate);
 
@@ -900,12 +907,13 @@ export async function onRequest({ request, env }) {
 
         const foundersSold = await countFoundersSold(env.DB);
         const games = parseJsonSafe(order.games_json, []);
-        const plan = getPlan(order.plan_id, { foundersSold, nowMs }) || resolveCustomPlan(games);
+        const orderTimeMs = order.created_at ? Date.parse(order.created_at) : nowMs;
+        const plan = getPlan(order.plan_id, { foundersSold, nowMs: Number.isFinite(orderTimeMs) ? orderTimeMs : nowMs }) || resolveCustomPlan(games);
         const fullMaxDevices = plan ? Number(plan.maxDevices || 5) : 5;
         const nowIso = new Date(nowMs).toISOString();
 
         let fullExpiresAt = null;
-        if (plan && typeof plan.durationDays === 'number') {
+        if (plan && typeof plan.durationDays === 'number' && (order.license_code || !plan.startOnActivate)) {
           const baseStartMs = order.claimed_at ? Date.parse(order.claimed_at) : nowMs;
           const fullExpMs = Math.max(
             baseStartMs + plan.durationDays * 86400000,

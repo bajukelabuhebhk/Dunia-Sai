@@ -1,5 +1,5 @@
 {
- "version": "872e6f35d8",
+ "version": "9d666293ac",
  "core": {
   "files": {
    "/app/": "e2718fb319cd",
@@ -31,7 +31,7 @@
    "/polisi/": "e231aa5c0a0b",
    "/privasi/": "2f92bb6874cd",
    "/promo/template": "a6c423348168",
-   "/remaja/": "e7a577e3e6e0",
+   "/remaja/": "72281b9ad2f6",
    "/robots.txt": "8351142a003c",
    "/shared/css/ds-kids-ui.css": "5a7d93524730",
    "/shared/css/dunia.css": "7af9451f39ae",
@@ -43,7 +43,7 @@
    "/shared/js/anak.js": "6c6dca9c8a5c",
    "/shared/js/balik.js": "3278d83c84b4",
    "/shared/js/config.js": "9476e6741f97",
-   "/shared/js/ds-cloud-license.js": "f4e3e33beba3",
+   "/shared/js/ds-cloud-license.js": "60341ca8584a",
    "/shared/js/ds-i18n.js": "85a899cdbea8",
    "/shared/js/ds-meta-progress.js": "6419b27dc185",
    "/shared/js/ds-save-vault.js": "182eac2f0057",
@@ -56,11 +56,11 @@
    "/shared/js/qr-svg.js": "855ccfa557dd",
    "/shared/js/ruang-ibubapa.js": "d83a0a76181d",
    "/shared/js/storage-guard.js": "bab9c13607b8",
-   "/site.js": "a60bdc45b0a1",
+   "/site.js": "19d0ada1baf9",
    "/sitemap.xml": "f26a8c992f75",
-   "/styles.css": "33c0b152a627"
+   "/styles.css": "dc271bb0193b"
   },
-  "bytes": 3160588
+  "bytes": 3168355
  },
  "games": {
   "ashes-of-the-veyr": {
@@ -1567,9 +1567,9 @@
   },
   "robot-rumble-3d": {
    "files": {
-    "/app/robot-rumble-3d/": "399f3214127e"
+    "/app/robot-rumble-3d/": "3f0b5c8e265c"
    },
-   "bytes": 975607
+   "bytes": 975608
   },
   "skuad-penjaga-sungai": {
    "files": {

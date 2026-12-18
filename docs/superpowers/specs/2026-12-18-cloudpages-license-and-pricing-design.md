@@ -1,6 +1,6 @@
 # Reka Bentuk Sistem Lesen Cloudflare Pages D1 & Struktur Pakej DUNIA S.A.I
 
-**Tarikh:** 18 Disember 2026  
+**Tarikh:** 18 Disember 2026
 **Projek:** `dunia-sai.pages.dev` (`Dunia-Sai-repo`) + Konsol Admin Peribadi (`penjana-lesen-dunia-sai-v3.html`)
 
 ---

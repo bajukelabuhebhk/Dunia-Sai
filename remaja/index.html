@@ -499,6 +499,7 @@ textarea.code-in {
   cursor: pointer;
 }
 .r-qr-flow { margin: 14px 0; }
+.r-qr-flow .btn { white-space: normal; text-align: center; line-height: 1.3; }
 .r-qr-recip {
   background: rgba(52, 211, 153, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.35);
@@ -1031,10 +1032,15 @@ textarea.code-in {
         try {
           const st = await window.DSCloud.checkQrStatus(orderId);
           if (st.status === 'approved' && st.code) {
-            window.DSCloud.saveQrDraft('remaja', null);
-            await window.DSCloud.activateCode(st.code);
-            renderRQrSuccess(st.code, false, null);
-            renderLang();
+            const act = await window.DSCloud.activateCode(st.code);
+            if (act && act.ok) {
+              window.DSCloud.saveQrDraft('remaja', null);
+              renderRQrSuccess(st.code, false, null);
+              renderLang();
+            } else {
+              $('rQrMsg').className = 'msg-status err';
+              $('rQrMsg').textContent = (act && act.message) || 'Bayaran disahkan, namun gagal mengaktifkan kod pada peranti ini.';
+            }
             return;
           }
           if (st.status === 'rejected') {
@@ -1057,10 +1063,60 @@ textarea.code-in {
     }
   }
 
+  function renderRQrPending(draft) {
+    $('rQrReadyView').hidden = true;
+    $('rQrPayView').hidden = true;
+    $('rQrSucView').hidden = false;
+    $('rQrMsg').textContent = '';
+    $('rQrSucView').innerHTML =
+      `<div class="r-qr-success" style="background:rgba(230,173,79,0.12);border-color:var(--gold)">` +
+        `<strong style="display:block;font-size:15.5px;color:var(--gold-bright)">⏳ ${lang === 'en' ? 'Payment Received — Awaiting Admin Approval' : 'Bukti Bayaran Diterima — Menunggu Pengesahan Admin'} (#${escH(draft.orderId)})</strong>` +
+        `<p style="margin:6px 0 10px;font-size:12.8px;color:var(--ink-soft)">${lang === 'en'
+          ? `Your payment proof of RM ${escH(draft.amountFormatted || '14.90')} has been recorded. Once admin confirms, tap Check Status below to unlock Ashes of the Veyr automatically.`
+          : `Maklumat bayaran RM ${escH(draft.amountFormatted || '14.90')} telah direkodkan. Sebaik admin sahkan dalam 1 klik, tekan Semak Status di bawah untuk aktifkan Ashes of the Veyr secara automatik.`}</p>` +
+        `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
+          `<button type="button" class="btn btn-gold btn-sm" id="rQrPendCheck">🔄 ${lang === 'en' ? 'Check Status' : 'Semak Status Pengesahan'}</button>` +
+          `<button type="button" class="btn btn-ghost btn-sm" id="rQrPendNew">← ${lang === 'en' ? 'New Order' : 'Pesanan Baharu'}</button>` +
+        `</div>` +
+      `</div>`;
+    $('rQrPendCheck').addEventListener('click', async () => {
+      const b = $('rQrPendCheck');
+      b.disabled = true;
+      try {
+        const st = await window.DSCloud.checkQrStatus(draft.orderId);
+        if (st.status === 'approved' && st.code) {
+          const act = await window.DSCloud.activateCode(st.code);
+          if (act && act.ok) {
+            window.DSCloud.saveQrDraft('remaja', null);
+            renderRQrSuccess(st.code, false, null);
+            renderLang();
+          } else {
+            $('rQrMsg').className = 'msg-status err';
+            $('rQrMsg').textContent = (act && act.message) || 'Bayaran disahkan, namun gagal mengaktifkan kod pada peranti ini.';
+          }
+          return;
+        }
+        if (st.status === 'rejected') {
+          showRQrReady(true);
+          $('rQrMsg').className = 'msg-status err';
+          $('rQrMsg').textContent = `Pesanan #${draft.orderId} ditolak kerana tiada kemasukan bayaran ditemui.`;
+          return;
+        }
+        $('rQrMsg').className = 'msg-status ok';
+        $('rQrMsg').textContent = 'Masih menunggu semakan admin. Cuba tekan Semak Status semula sebentar lagi.';
+      } catch (_) {
+        $('rQrMsg').className = 'msg-status err';
+        $('rQrMsg').textContent = 'Tiada sambungan ke pelayan buat masa ini.';
+      } finally { b.disabled = false; }
+    });
+    $('rQrPendNew').addEventListener('click', () => showRQrReady(true));
+  }
+
   function renderRQrPay(draft) {
     if (!draft) return;
-    if (draft.status === 'pending_verify' && draft.code) {
-      renderRQrSuccess(draft.code, true, draft.orderId);
+    if (draft.status === 'pending_verify') {
+      if (draft.code) renderRQrSuccess(draft.code, true, draft.orderId);
+      else renderRQrPending(draft);
       return;
     }
     $('rQrReadyView').hidden = true;
@@ -1107,16 +1163,20 @@ textarea.code-in {
       const payer = (pIn.value || '').trim();
       const ref = (rIn.value || '').trim();
       if (payer.length < 2) { $('rQrMsg').className = 'msg-status err'; $('rQrMsg').textContent = 'Sila masukkan Nama Pembayar.'; pIn.focus(); return; }
-      if (ref.length < 2) { $('rQrMsg').className = 'msg-status err'; $('rQrMsg').textContent = 'Sila masukkan No. Rujukan Resit atau masa bayaran.'; rIn.focus(); return; }
+      if (ref.length < 3) { $('rQrMsg').className = 'msg-status err'; $('rQrMsg').textContent = 'Sila masukkan No. Rujukan Resit atau masa bayaran (min. 3 aksara).'; rIn.focus(); return; }
       const cb = $('rQrClaimBtn');
       cb.disabled = true;
       cb.textContent = '⏳ Mengaktifkan akses...';
       try {
         const res = await window.DSCloud.claimQrOrder({ orderId: draft.orderId, payerName: payer, paymentRef: ref });
         draft.status = 'pending_verify';
-        draft.code = res.code;
+        draft.code = res.code || null;
         window.DSCloud.saveQrDraft('remaja', draft);
-        renderRQrSuccess(res.code, true, draft.orderId);
+        if (res.optimistic && res.code) {
+          renderRQrSuccess(res.code, true, draft.orderId);
+        } else {
+          renderRQrPending(draft);
+        }
         renderLang();
       } catch (err) {
         $('rQrMsg').className = 'msg-status err';
@@ -1141,7 +1201,7 @@ textarea.code-in {
           orderId: order.orderId,
           planId: order.planId,
           planName: order.planName,
-          amountSen: order.amountSen,
+          uniqueSen: order.uniqueSen,
           amountFormatted: order.amountFormatted,
           recipientName: order.recipientName,
           bankName: order.bankName,

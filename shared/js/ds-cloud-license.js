@@ -115,7 +115,7 @@
       var payload = JSON.parse(utf8Decode(b64ToBytes(parts[1])));
       if (!payload || !Array.isArray(payload.games)) return { ok: false, reason: 'payload' };
       var devId = opts.deviceId || getDeviceId();
-      if (payload.dev && payload.dev !== devId) return { ok: false, reason: 'device-mismatch' };
+      if (!payload.dev || payload.dev !== devId) return { ok: false, reason: 'device-mismatch' };
       var nowSec = typeof opts.nowSec === 'number' ? opts.nowSec : Math.floor(Date.now() / 1000);
       if (typeof payload.exp === 'number' && nowSec > payload.exp) return { ok: false, reason: 'expired', payload: payload };
       return { ok: true, payload: payload };

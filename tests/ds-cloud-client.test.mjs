@@ -105,11 +105,17 @@ test('DSCloud verifies offline tokens synchronously, rejects expired & wrong-dev
     { v: 1, sub: 'DS-VEYR-GGGG-HHHH', plan: 'ashes_veyr', name: 'Ashes of the Veyr', dev: 'dev-other-phone-9999', games: [14], maxDev: 5, prov: false, iat: nowSec, exp: null },
     kp.secretKey,
   );
+  const tokNoDevAshes = signOfflineToken(
+    { v: 1, sub: 'DS-VEYR-NODEV-0001', plan: 'ashes_veyr', name: 'Ashes of the Veyr', games: [14], maxDev: 5, prov: false, iat: nowSec, exp: null },
+    kp.secretKey,
+  );
 
   ctx.DSCloud.storeToken(tokPakej);
   ctx.DSCloud.storeToken(tokKotak);
   ctx.DSCloud.storeToken(tokExpiredAshes);
   ctx.DSCloud.storeToken(tokStolenAshes);
+  assert.equal(ctx.DSCloud.verifyToken(tokNoDevAshes).reason, 'device-mismatch');
+  ctx.DSCloud.storeToken(tokNoDevAshes);
 
   // Synchronous offline checks (ZERO network!)
   assert.equal(ctx.DSCloud.hasGame(1), true);
