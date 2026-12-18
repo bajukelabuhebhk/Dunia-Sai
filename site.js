@@ -32,16 +32,94 @@
     { id: 'skuad-penjaga-sungai', name: 'Skuad Penjaga Sungai', nameEn: 'River Guardians Squad', nameJawi: 'سكواد ڤنجاڬ سوڠاي', path: '/app/skuad-penjaga-sungai/', img: '/img/skuad-penjaga-sungai.jpg', fallback: '/shared/icons/icon-192.png', cat: 'sains', ages: ['7-9', '10-14'], ageText: 'Umur 7–12', ageEn: 'Ages 7–12', ageJawi: 'عمور 7–12', subject: 'Alam Sekitar', subjEn: 'Environment', subjJawi: 'عالم سكيتر', free: true, price: 'Percuma Selamanya', priceNum: 0, trial: '100% Percuma penuh', trialCard: '✨ 100% Percuma Selamanya!', trialEn: '✨ 100% Free Forever!', trialJawi: '✨ 100% ڤرچوما سلاماڽ!', size: '5 MB', inBundle: true, desc: 'Asingkan sisa kitar semula sebelum jatuh ke sungai dan cuci penapis air berlapis merentas 15 peta dari hulu kampung ke hutan bakau.', descEn: 'Sort recyclable waste before it enters the river and backwash layered water filters across 15 maps from kampung streams to mangrove forests.', descJawi: 'اسيڠكن سيسا كيتر سمولا سبلوم جاتوه ك سوڠاي دان چوچي ڤناڤيس اءير مرنتس 15 ڤتا.' }
   ];
 
-  const PLANS = {
-    semua:   { label: 'Pakej Lengkap Semua 12 Game (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata + Bonus Street Venture)', amount: 50 },
-    kotakcilik: { label: 'Kotak Cilik S.A.I — Hab 11 Permainan Prasekolah (4–6 thn, jualan berasingan · Slot PK2 #15)', amount: 29.9 },
-    tadika:  { label: 'Pakej Tadika (3 Game: Kenal Jawi, Kenal ABC, Wonder Island)', amount: 19.9 },
-    jawi:    { label: 'Pakej Jawi Lengkap (2 Game: Kenal Jawi + Nakhoda Jawi)', amount: 19.9 },
-    sekolah: { label: 'Pakej Sekolah Rendah (4 Game + Bonus Street Venture)', amount: 29.9 },
-    stem:    { label: 'Pakej STEM & Koding (3 Game + Bonus Street Venture)', amount: 19.9 },
-    robot3d: { label: 'Gabungan Robot Rumble 2D + 3D', amount: 19.9 },
-    veyr:    { label: 'Ashes of the Veyr — RPG Taktikal & Sastera Melayu (Remaja 12–17 thn, jualan berasingan)', amount: 14.9 }
+  const SCHOOL_HOLIDAY_END_MS = Date.parse('2027-01-10T23:59:59+08:00');
+  let liveCatalog = {
+    foundersActive: true,
+    foundersSold: 0,
+    foundersRemaining: 49,
+    foundersLimit: 49,
+    schoolHolidayPromo: Date.now() <= SCHOOL_HOLIDAY_END_MS,
+    recipientName: 'MOHAMMAD AFIQ BIN KHAIRUDIN',
+    bankName: 'Maybank (DuitNow QR)'
   };
+
+  function getPlanMeta(key) {
+    const f = liveCatalog.foundersActive;
+    const hol = liveCatalog.schoolHolidayPromo;
+    const map = {
+      semua: {
+        apiId: f ? 'pakej_semua_founders' : 'pakej_semua_std',
+        label: f
+          ? 'Pakej Lengkap Semua 12 Game — Harga Pengasas (termasuk Robot Rumble 3D & Taman Sekata + Bonus Street Venture)'
+          : 'Pakej Lengkap Semua 12 Game (termasuk Robot Rumble 3D & Taman Sekata + Bonus Street Venture)',
+        amount: f ? 50 : 80,
+        meta: '5 peranti sekeluarga · Sekali bayar kekal · Aktif serta-merta & 100% offline'
+      },
+      kombo_cilik: {
+        apiId: f ? 'kombo_cilik_founders' : 'kombo_cilik_std',
+        label: 'Kombo Cilik Lengkap (12 Game Laman Cilik + Kotak Cilik S.A.I 11-dalam-1)',
+        amount: f ? 69 : 99,
+        meta: '5 peranti sekeluarga · 12 Game + Hab 11 Game Prasekolah · Kekal'
+      },
+      kombo_keluarga: {
+        apiId: f ? 'kombo_keluarga_founders' : 'kombo_keluarga_std',
+        label: 'Kombo Sekeluarga Penuh (SEMUA 15 Game: 12 Game Cilik + Kotak Cilik 11-in-1 + Ashes of the Veyr)',
+        amount: f ? 79 : 109,
+        meta: '5 peranti sekeluarga · Semua 15 Game (4–17 Thn) · Kekal'
+      },
+      pas_cuti: {
+        apiId: 'pas_cuti',
+        label: hol ? 'Pas Promo Cuti Sekolah 7 Hari (Semua 12 Game Laman Cilik)' : 'Pas Kilat 48 Jam (Semua 12 Game Laman Cilik)',
+        amount: 10,
+        meta: hol
+          ? '1 peranti · 7 hari penuh (Promo Cuti Sekolah hingga 10 Jan 2027) · Mula saat aktif'
+          : '1 peranti · 48 jam (2 hari) penuh · Mula saat kod diaktifkan'
+      },
+      kotakcilik: {
+        apiId: 'kotak_cilik',
+        label: 'Kotak Cilik S.A.I — Hab 11 Permainan Prasekolah (4–6 thn)',
+        amount: 29.9,
+        meta: '5 peranti sekeluarga · 11 Game Prasekolah (BM/EN + Jawi DBP) · Kekal'
+      },
+      tadika: {
+        apiId: 'pakej_tadika',
+        label: 'Kombo Prasekolah & Jawi Asas (3 Game: Kenal Jawi, Kenal ABC, Wonder Island)',
+        amount: 19.9,
+        meta: '5 peranti sekeluarga · 3 Game Prasekolah (4–7 Thn) · Kekal'
+      },
+      jawi: {
+        apiId: 'pakej_jawi',
+        label: 'Kombo Jawi Lengkap DBP (2 Game: Kenal Jawi + Nakhoda Jawi)',
+        amount: 19.9,
+        meta: '5 peranti sekeluarga · 2 Game Jawi DBP (4–12 Thn) · Kekal'
+      },
+      sekolah: {
+        apiId: 'pakej_rendah',
+        label: 'Kombo Teras Sekolah Rendah KSSR (5 Game: Wira Matematik, Taman Sekata, Hikayat Sungai, Kembara Malaysia & Boss Gerai + Street Venture)',
+        amount: 34.9,
+        meta: '5 peranti sekeluarga · 5 Game Teras KSSR + Bonus Street Venture · Kekal'
+      },
+      stem: {
+        apiId: 'pakej_stem',
+        label: 'Kombo STEM, Koding & Robotik 2D+3D (4 Game: Ember Code, Robot Rumble 2D + 3D & Boss Gerai + Street Venture)',
+        amount: 29.9,
+        meta: '5 peranti sekeluarga · 4 Game STEM & Robotik 2D+3D · Kekal'
+      },
+      robot3d: {
+        apiId: 'rr_combo',
+        label: 'Gabungan Robot Rumble 2D + 3D',
+        amount: 19.9,
+        meta: '5 peranti sekeluarga · 25 misi 2D + 18 misi 3D · Kekal'
+      },
+      veyr: {
+        apiId: 'ashes_veyr',
+        label: 'Ashes of the Veyr — RPG Taktikal & Sastera Melayu (Remaja 12–17 thn)',
+        amount: 14.9,
+        meta: '5 peranti sekeluarga · Edisi Penuh 5 Bab Remaja · Kekal'
+      }
+    };
+    return map[key] || map.semua;
+  }
 
   const INQUIRY_TOPICS = {
     cadangan: 'Saya ingin tanya cadangan game yang paling sesuai untuk umur anak saya.',
@@ -100,9 +178,9 @@
       'ctrl.vault.export': { ms: '📥 Muat Turun Sandaran (.json)', en: '📥 Download Backup (.json)', jawi: '📥 موات تورون سندرن (.json)' },
       'ctrl.vault.import': { ms: '📂 Pulihkan Fail', en: '📂 Restore File', jawi: '📂 ڤوليهكن فايل' },
       'ctrl.vault.status': { ms: 'Data disimpan setempat pada peranti ini sahaja.', en: 'Data stays stored locally on this device only.', jawi: 'داتا دسيمڤن ستمڤت ڤد ڤرنتي اين سهاج.' },
-      'step1.title': { ms: 'Pilih lesen permainan atau pertanyaan anda', en: 'Choose your game bundle or inquiry', jawi: 'ڤيليه ليسين ڤرماءينن اتاو ڤرتاڽاءن اندا' },
-      'step2.pill': { ms: '🇲🇾 LANGKAH 2 · IMBAS DUITNOW QR', en: '🇲🇾 STEP 2 · SCAN DUITNOW QR', jawi: '🇲🇾 لڠكه 2 · ايمبس DUITNOW QR' },
-      'step2.caption': { ms: 'Imbas guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.', en: 'Scan with MAE, CIMB OCTO, TNG eWallet, Bank Islam, or any Malaysian bank app.', jawi: 'ايمبس ڬونا MAE، CIMB OCTO، TNG eWallet اتاو مان-مان اڤليكاسي بڠك مليسيا.' },
+      'step1.title': { ms: 'Pilih pakej lesen, kombo atau pas cuti anda', en: 'Choose your license pack, combo or holiday pass', jawi: 'ڤيليه ڤاكيج ليسين، كومبو اتاو ڤس چوتي اندا' },
+      'step2.pill': { ms: '🇲🇾 LANGKAH 2 · BAYAR DUITNOW QR', en: '🇲🇾 STEP 2 · PAY VIA DUITNOW QR', jawi: '🇲🇾 لڠكه 2 · باير DUITNOW QR' },
+      'step2.caption': { ms: 'Tekan butang di atas untuk jana amaun unik sen supaya akses terbuka automatik sebaik anda selesai membayar.', en: 'Tap the button above to generate a unique sen amount so full access unlocks automatically right after payment.', jawi: 'تكن بوتڠ د اتس اونتوق جانا اماون اونيك سين سوڤايا اكسيس تربوك اوتوماتيك سلڤس باير.' },
       'step2.save': { ms: '📥 Simpan QR', en: '📥 Save QR', jawi: '📥 سيمڤن QR' },
       'step2.zoom': { ms: '🔍 Besarkan QR', en: '🔍 Enlarge QR', jawi: '🔍 بسركن QR' },
       'step3.label': { ms: 'LANGKAH 3 · MESEJ WHATSAPP SIAP TERISI', en: 'STEP 3 · PRE-FILLED WHATSAPP MESSAGE', jawi: 'لڠكه 3 · ميسيج WHATSAPP سياڤ ترايسي' },
@@ -497,7 +575,7 @@
       });
     }
 
-    // ---------- 4. Smart Parent DuitNow QR + Voluntary Support Tip + 1-Click WhatsApp Hub ----------
+    // ---------- 4. Live Founders Counter + Sangga-Style Instant DuitNow QR Unique-Sen + WhatsApp Hub ----------
     const planBtns = [...document.querySelectorAll('[data-plan-id]')];
     const customBox = document.getElementById('custom-games-box');
     const inquiryBox = document.getElementById('inquiry-topics-box');
@@ -512,6 +590,14 @@
     const childAgeInput = document.getElementById('child-age');
     const qrAmountBadge = document.getElementById('qr-amount-badge');
     const qrZoomAmount = document.getElementById('qr-zoom-amount');
+    const qrSelectedTitle = document.getElementById('qr-selected-title');
+    const qrSelectedMeta = document.getElementById('qr-selected-meta');
+    const qrReadyView = document.getElementById('qr-ready-view');
+    const qrPayView = document.getElementById('qr-pay-view');
+    const qrSuccessView = document.getElementById('qr-success-view');
+    const qrStartBtn = document.getElementById('qr-start-btn');
+    const qrStatusMsg = document.getElementById('qr-status-msg');
+    const waSecondaryDetails = document.getElementById('wa-secondary-details');
     const waPreviewText = document.getElementById('wa-preview-text');
     const waSendBtn = document.getElementById('wa-send-btn');
     const waCopyBtn = document.getElementById('wa-copy-btn');
@@ -520,6 +606,321 @@
     let selectedPayStatus = 'sudah';
     let selectedInqTopic = 'cadangan';
     let selectedTipRM = 0;
+
+    // Persist affiliate ?ref=<code> across visits for 20% promoter attribution
+    let savedAffCode = '';
+    try {
+      const refParam = new URLSearchParams(location.search).get('ref');
+      if (refParam && /^[A-Za-z0-9_-]{2,24}$/.test(refParam.trim())) {
+        savedAffCode = refParam.trim().toUpperCase();
+        localStorage.setItem('ds_aff_ref', savedAffCode);
+      } else {
+        savedAffCode = localStorage.getItem('ds_aff_ref') || '';
+      }
+    } catch (_) {}
+
+    function setQrMsg(text, cls) {
+      if (!qrStatusMsg) return;
+      if (!text) {
+        qrStatusMsg.hidden = true;
+        qrStatusMsg.className = 'ds-qr-msg';
+        qrStatusMsg.textContent = '';
+        return;
+      }
+      qrStatusMsg.hidden = false;
+      qrStatusMsg.className = 'ds-qr-msg ' + (cls || 'is-warn');
+      qrStatusMsg.textContent = text;
+    }
+
+    function calcCustomSelection() {
+      const picked = customCbs.filter(cb => cb.checked);
+      const slots = picked.map(cb => Number(cb.getAttribute('data-slot'))).filter(Boolean);
+      const hasSlot11 = slots.includes(11);
+      const hasSlot12 = slots.includes(12);
+      const baseAmount = picked.reduce((sum, cb) => {
+        const slot = Number(cb.getAttribute('data-slot'));
+        const price = parseFloat(cb.getAttribute('data-game-price') || '0');
+        // Avoid double-charging Robot Rumble 2D (RM9.90) when Robot Rumble 2D+3D (RM19.90) is also checked
+        if (slot === 12 && hasSlot11) return sum + Math.max(0, price - 9.9);
+        return sum + price;
+      }, 0);
+      return {
+        picked,
+        slots: hasSlot12 && !hasSlot11 ? [...slots, 11] : slots,
+        baseAmount: Math.round(baseAmount * 100) / 100
+      };
+    }
+
+    function applyLiveCatalogUI() {
+      const f = liveCatalog.foundersActive;
+      const rem = liveCatalog.foundersRemaining;
+      const lim = liveCatalog.foundersLimit || 49;
+      const hol = liveCatalog.schoolHolidayPromo;
+
+      const fPill = document.getElementById('founders-live-pill');
+      const fText = document.getElementById('founders-live-text');
+      const fCount = document.getElementById('founders-live-count');
+      if (fPill && fText && fCount) {
+        fPill.classList.toggle('is-soldout', !f);
+        if (f) {
+          fText.innerHTML = `🔥 <b>Harga Pengasas RM50</b> (terhad ${lim} pembeli pertama — harga biasa <b>RM80</b> selepas slot habis)`;
+          fCount.textContent = `Baki ${rem}/${lim} Slot`;
+        } else {
+          fText.innerHTML = '🏆 <b>Harga Semasa RM80</b> — Kesemua 12 Game Laman Cilik (+ bonus Street Venture · 5 peranti)';
+          fCount.textContent = 'Kuota Pengasas Penuh';
+        }
+      }
+
+      const hText = document.getElementById('holiday-live-text');
+      const hBadge = document.getElementById('holiday-live-badge');
+      if (hText && hBadge) {
+        if (hol) {
+          hText.innerHTML = '🎉 <b>Promo Cuti Sekolah:</b> Pas RM10 kini <b>7 Hari Penuh</b> (asal 48 jam selepas 10 Jan 2027)';
+          hBadge.textContent = 'RM10 · 7 Hari';
+        } else {
+          hText.innerHTML = '⚡ <b>Pas Kilat 48 Jam (RM10):</b> Cuba kesemua 12 game penuh di 1 peranti selama 2 hari!';
+          hBadge.textContent = 'RM10 · 48 Jam';
+        }
+      }
+
+      const sTag = document.getElementById('plan-semua-tag');
+      const sPrice = document.getElementById('plan-semua-price');
+      if (sTag) sTag.textContent = f
+        ? `🔥 HARGA PENGASAS · BAKI ${rem}/${lim} SLOT (SELEPAS INI RM80)`
+        : '🏆 PALING POPULAR · JIMAT RM49 (NILAI ASAL RM129)';
+      if (sPrice) sPrice.innerHTML = f ? '<s>RM80</s>RM50' : '<s>RM129</s>RM80';
+
+      const cTag = document.getElementById('plan-cilik-tag');
+      const cPrice = document.getElementById('plan-cilik-price');
+      if (cTag) cTag.textContent = f
+        ? '🌟 KOMBO BERBALOI · JIMAT RM89.90 (HARGA BIASA RM99)'
+        : '🌟 KOMBO BERBALOI · JIMAT RM59.90';
+      if (cPrice) cPrice.innerHTML = f ? '<s>RM99</s>RM69' : '<s>RM158.90</s>RM99';
+
+      const kTag = document.getElementById('plan-keluarga-tag');
+      const kPrice = document.getElementById('plan-keluarga-price');
+      if (kTag) kTag.textContent = f
+        ? '👑 SEMUA EKOSISTEM 4–17 THN · JIMAT RM94.80 (HARGA BIASA RM109)'
+        : '👑 SEMUA EKOSISTEM 4–17 THN · JIMAT RM64.80';
+      if (kPrice) kPrice.innerHTML = f ? '<s>RM109</s>RM79' : '<s>RM173.80</s>RM109';
+
+      const pTag = document.getElementById('plan-cuti-tag');
+      const pTitle = document.getElementById('plan-cuti-title');
+      const pDesc = document.getElementById('plan-cuti-desc');
+      if (pTag) pTag.textContent = hol ? '🎉 PROMO CUTI SEKOLAH · 7 HARI PENUH (ASAL 48 JAM)' : '⚡ CUBA PANTAS · 48 JAM (2 HARI)';
+      if (pTitle) pTitle.textContent = hol ? '⚡ Pas Promo Cuti Sekolah 7 Hari (Semua 12 Game)' : '⚡ Pas Kilat 48 Jam (Semua 12 Game)';
+      if (pDesc) pDesc.innerHTML = hol
+        ? 'Cuba kesemua 12 game penuh Laman Cilik sepanjang <b>1 minggu (7 hari)</b> di 1 peranti · tempoh bermula saat kod diaktifkan (kembali 48 jam selepas 10 Jan 2027).'
+        : 'Cuba kesemua 12 game penuh Laman Cilik selama <b>48 jam (2 hari)</b> di 1 peranti · tempoh bermula saat kod diaktifkan.';
+
+      if (switchBundleBtn) switchBundleBtn.textContent = f ? 'Tukar ke Pakej Lengkap RM50' : 'Tukar ke Pakej Lengkap RM80';
+      updateOrderHub();
+    }
+
+    function showQrReadyView(clearDraft) {
+      if (clearDraft && window.DSCloud) window.DSCloud.saveQrDraft('main', null);
+      if (qrPayView) qrPayView.hidden = true;
+      if (qrSuccessView) qrSuccessView.hidden = true;
+      if (qrReadyView) qrReadyView.hidden = selectedPlan === 'tanya';
+      setQrMsg('', '');
+    }
+
+    function renderQrSuccess(code, isProvisional, orderId, planName) {
+      if (qrReadyView) qrReadyView.hidden = true;
+      if (qrPayView) qrPayView.hidden = true;
+      if (!qrSuccessView) return;
+      qrSuccessView.hidden = false;
+      setQrMsg('', '');
+      const statusCopy = isProvisional
+        ? 'Akses serta-merta (24 jam ehsan) sudah aktif pada peranti ini sementara resit QR anda disemak oleh admin. Sebaik disahkan, lesen anda dinaik taraf kepada akses penuh kekal (5 peranti) secara automatik!'
+        : 'Bayaran anda telah disahkan oleh admin dan akses penuh anda kini aktif sepenuhnya (100% offline selepas ini)!';
+      qrSuccessView.innerHTML =
+        `<div class="ds-qr-success-card">` +
+          `<h4>🎉 Akses Penuh Telah Dibuka!</h4>` +
+          `<p style="margin:0 0 8px;font-size:12.8px;color:#065f46;line-height:1.45">${statusCopy}</p>` +
+          `<div style="font-size:12.5px;color:#065f46;font-weight:700">${escHtml(planName || '')}</div>` +
+          `<div class="ds-qr-code-pill" id="qr-suc-code">${escHtml(code)}</div>` +
+          `<p style="margin:2px 0 10px;font-size:11.8px;color:#065f46">Simpan kod pendek di atas untuk digunakan pada peranti keluarga lain di <b>/app/#lesen</b>.</p>` +
+          `<div style="display:grid;gap:8px">` +
+            `<a class="btn btn-play-3d" href="/app/">▶ Buka Pelancar &amp; Main Sekarang (/app/) →</a>` +
+            `<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">` +
+              `<button type="button" class="btn btn-outline btn-sm" id="qr-suc-copy">📋 Salin Kod</button>` +
+              (isProvisional && orderId
+                ? `<button type="button" class="btn btn-outline btn-sm" id="qr-suc-check">🔄 Semak Status</button>`
+                : `<button type="button" class="btn btn-outline btn-sm" id="qr-suc-new">← Beli Pelan Lain</button>`) +
+            `</div>` +
+            (isProvisional && orderId ? `<button type="button" class="btn btn-outline btn-sm" id="qr-suc-new">← Buat Pesanan Baharu</button>` : '') +
+          `</div>` +
+        `</div>`;
+
+      const cpBtn = document.getElementById('qr-suc-copy');
+      if (cpBtn) {
+        cpBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(() => {
+              cpBtn.textContent = '✓ Kod Disalin!';
+              setTimeout(() => { cpBtn.textContent = '📋 Salin Kod'; }, 1600);
+            }).catch(() => {});
+          }
+        });
+      }
+      const newBtn = document.getElementById('qr-suc-new');
+      if (newBtn) newBtn.addEventListener('click', () => showQrReadyView(true));
+
+      const chkBtn = document.getElementById('qr-suc-check');
+      if (chkBtn && orderId && window.DSCloud) {
+        chkBtn.addEventListener('click', async () => {
+          chkBtn.disabled = true;
+          setQrMsg('Menyemak status pengesahan dengan pelayan...', 'is-warn');
+          try {
+            const st = await window.DSCloud.checkQrStatus(orderId);
+            if (st.status === 'approved' && st.code) {
+              window.DSCloud.saveQrDraft('main', null);
+              await window.DSCloud.activateCode(st.code);
+              renderQrSuccess(st.code, false, null, st.planName || planName);
+              return;
+            }
+            if (st.status === 'rejected') {
+              window.DSCloud.saveQrDraft('main', null);
+              window.DSCloud.removeCodeLocal(code);
+              showQrReadyView(true);
+              setQrMsg(`Pesanan #${orderId} tidak dapat disahkan kerana tiada kemasukan bayaran ditemui.`, 'is-err');
+              return;
+            }
+            setQrMsg('Masih menunggu semakan admin. Permainan kekal terbuka sementara waktu — anda boleh terus main!', 'is-ok');
+          } catch (_) {
+            setQrMsg('Tiada sambungan ke pelayan buat masa ini.', 'is-warn');
+          } finally {
+            chkBtn.disabled = false;
+          }
+        });
+      }
+    }
+
+    function renderQrPayView(draft) {
+      if (!qrPayView || !draft) return;
+      if (qrReadyView) qrReadyView.hidden = true;
+      if (qrSuccessView) qrSuccessView.hidden = true;
+      qrPayView.hidden = false;
+      setQrMsg('', '');
+
+      if (draft.status === 'pending_verify' && draft.code) {
+        renderQrSuccess(draft.code, true, draft.orderId, draft.planName);
+        return;
+      }
+
+      const amt = draft.amountFormatted || '0.00';
+      const recip = draft.recipientName || liveCatalog.recipientName;
+      const bank = draft.bankName || liveCatalog.bankName;
+      const defaultPayer = draft.payerName || (parentNameInput ? parentNameInput.value.trim() : '');
+
+      if (qrAmountBadge) qrAmountBadge.textContent = `RM ${amt}`;
+      if (qrZoomAmount) qrZoomAmount.textContent = `Amaun tepat untuk dibayar: RM ${amt}`;
+
+      qrPayView.innerHTML =
+        `<div class="ds-qr-recip">Penerima Sah: ${escHtml(recip)} · ${escHtml(bank)}</div>` +
+        `<div class="ds-qr-amt-box">` +
+          `<span class="ds-qr-amt-label">AMAUN TEPAT UNTUK DIBAYAR (NO. RUJUKAN #${escHtml(draft.orderId)})</span>` +
+          `<div class="ds-qr-amt-row">` +
+            `<span class="ds-qr-amt-val">RM ${escHtml(amt)}</span>` +
+            `<button type="button" class="btn btn-outline btn-sm" id="qr-copy-amt-btn">📋 Salin ${escHtml(amt)}</button>` +
+          `</div>` +
+          `<div style="font-size:11.8px;color:#854d0e;font-weight:700;margin-top:3px">${escHtml(draft.planName || draft.planId)}</div>` +
+        `</div>` +
+        `<div class="qr-frame" style="padding:10px;margin-bottom:8px">` +
+          `<img src="/img/duitnow-qr.png" alt="DuitNow QR rasmi DUNIA S.A.I" width="220" height="220" style="width:min(195px,100%)">` +
+        `</div>` +
+        `<div class="qr-btn-row" style="margin-bottom:8px">` +
+          `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>` +
+          `<button type="button" class="btn btn-outline btn-sm" id="qr-pay-zoom-btn">🔍 Besarkan QR</button>` +
+        `</div>` +
+        `<div class="ds-qr-guide"><b>Panduan 1 Telefon:</b> Tekan <i>Simpan QR</i> → buka MAE / TNG / CIMB / bank anda → pilih <i>Scan from Gallery</i> → masukkan amaun tepat termasuk sen (<b>RM ${escHtml(amt)}</b>) supaya sistem mengecam bayaran anda.</div>` +
+        `<div class="ds-qr-claim-form">` +
+          `<label>Nama Pembayar / Nama pada Resit<input type="text" id="qr-payer-name" placeholder="cth: Siti Aminah" autocomplete="name" value="${escHtml(defaultPayer)}"></label>` +
+          `<label>No. Rujukan Resit / Masa Bayaran<input type="text" id="qr-payment-ref" placeholder="cth: MAE 839201 / 9:15 mlm" autocomplete="off" value="${escHtml(draft.paymentRef || '')}"></label>` +
+          `<button type="button" class="btn btn-play-3d" id="qr-claim-btn" style="width:100%;min-height:48px">✅ Saya Sudah Bayar RM ${escHtml(amt)} — Aktifkan Sekarang</button>` +
+          `<button type="button" class="btn btn-outline btn-sm" id="qr-change-plan-btn">← Tukar Pelan / Batal Pesanan</button>` +
+        `</div>`;
+
+      const copyAmtBtn = document.getElementById('qr-copy-amt-btn');
+      if (copyAmtBtn) {
+        copyAmtBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(amt).then(() => {
+              copyAmtBtn.textContent = `✓ ${amt} Disalin`;
+              setTimeout(() => { copyAmtBtn.textContent = `📋 Salin ${amt}`; }, 1600);
+            }).catch(() => {});
+          }
+        });
+      }
+      const payZoomBtn = document.getElementById('qr-pay-zoom-btn');
+      if (payZoomBtn) {
+        payZoomBtn.addEventListener('click', () => {
+          const qb = document.getElementById('qr-modal-backdrop');
+          if (qb) qb.hidden = false;
+        });
+      }
+      const changeBtn = document.getElementById('qr-change-plan-btn');
+      if (changeBtn) {
+        changeBtn.addEventListener('click', () => {
+          showQrReadyView(true);
+          updateOrderHub();
+        });
+      }
+
+      const payerInp = document.getElementById('qr-payer-name');
+      const refInp = document.getElementById('qr-payment-ref');
+      if (payerInp) {
+        payerInp.addEventListener('input', () => {
+          draft.payerName = payerInp.value;
+          if (window.DSCloud) window.DSCloud.saveQrDraft('main', draft);
+        });
+      }
+      if (refInp) {
+        refInp.addEventListener('input', () => {
+          draft.paymentRef = refInp.value;
+          if (window.DSCloud) window.DSCloud.saveQrDraft('main', draft);
+        });
+      }
+
+      const claimBtn = document.getElementById('qr-claim-btn');
+      if (claimBtn && window.DSCloud) {
+        claimBtn.addEventListener('click', async () => {
+          const payer = (payerInp ? payerInp.value : '').trim();
+          const ref = (refInp ? refInp.value : '').trim();
+          if (payer.length < 2) {
+            setQrMsg('Sila masukkan Nama Pembayar (sekurang-kurangnya 2 aksara).', 'is-err');
+            if (payerInp) payerInp.focus();
+            return;
+          }
+          if (ref.length < 2) {
+            setQrMsg('Sila masukkan No. Rujukan Resit atau masa bayaran (cth: MAE 839201).', 'is-err');
+            if (refInp) refInp.focus();
+            return;
+          }
+          claimBtn.disabled = true;
+          claimBtn.textContent = '⏳ Mengaktifkan akses anda...';
+          setQrMsg('', '');
+          try {
+            const res = await window.DSCloud.claimQrOrder({
+              orderId: draft.orderId,
+              payerName: payer,
+              paymentRef: ref
+            });
+            draft.status = 'pending_verify';
+            draft.code = res.code;
+            draft.payerName = payer;
+            draft.paymentRef = ref;
+            window.DSCloud.saveQrDraft('main', draft);
+            renderQrSuccess(res.code, true, draft.orderId, draft.planName);
+          } catch (err) {
+            setQrMsg(err.message || 'Gagal mengesahkan bayaran. Sila cuba lagi atau hubungi WhatsApp 011-3786 5789.', 'is-err');
+            claimBtn.disabled = false;
+            claimBtn.textContent = `✅ Saya Sudah Bayar RM ${amt} — Aktifkan Sekarang`;
+          }
+        });
+      }
+    }
 
     function updateOrderHub() {
       planBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan-id') === selectedPlan)));
@@ -531,49 +932,75 @@
       if (customBox) customBox.hidden = selectedPlan !== 'custom';
       if (inquiryBox) inquiryBox.hidden = !isInquiryOnly;
       if (tipBox) tipBox.hidden = isInquiryOnly;
+      if (waSecondaryDetails && isInquiryOnly) waSecondaryDetails.open = true;
 
       const pName = parentNameInput ? parentNameInput.value.trim() : '';
       const cAge = childAgeInput ? childAgeInput.value.trim() : '';
 
       let baseAmount = 0;
-      let amountLabel = 'RM50';
+      let amountLabel = liveCatalog.foundersActive ? 'RM50' : 'RM80';
       let itemLine = '';
+      let summaryTitle = '';
+      let summaryMeta = '';
 
       if (selectedPlan === 'custom') {
-        const picked = customCbs.filter(cb => cb.checked);
-        baseAmount = picked.reduce((sum, cb) => sum + parseFloat(cb.getAttribute('data-game-price') || '0'), 0);
-        const names = picked.map(cb => cb.getAttribute('data-game-name'));
-        if (picked.length === 0) {
+        const custom = calcCustomSelection();
+        baseAmount = custom.baseAmount;
+        const names = custom.picked.map(cb => cb.getAttribute('data-game-name'));
+        if (custom.picked.length === 0) {
           amountLabel = selectedTipRM > 0 ? formatRM(selectedTipRM) : 'Pilih Game';
           itemLine = 'game pilihan berasingan (saya ingin senaraikan game yang sesuai)';
+          summaryTitle = 'Pilih sekurang-kurangnya 1 game di sebelah kiri';
+          summaryMeta = 'Tandakan game yang dimahukan untuk jana amaun tepat.';
         } else {
           amountLabel = formatRM(baseAmount + selectedTipRM);
-          itemLine = `${picked.length} game pilihan (${names.join(', ')}) — ${formatRM(baseAmount)}`;
+          itemLine = `${custom.picked.length} game pilihan (${names.join(', ')}) — ${formatRM(baseAmount)}`;
+          summaryTitle = `Pilihan Tersuai (${custom.picked.length} Game)`;
+          summaryMeta = `5 peranti sekeluarga · ${names.slice(0, 3).join(', ')}${names.length > 3 ? '…' : ''}`;
         }
         if (customNudge) {
-          const bundleEligibleAmount = picked
+          const bundlePrice = liveCatalog.foundersActive ? 50 : 80;
+          const bundleThreshold = liveCatalog.foundersActive ? 40 : 65;
+          const bundleEligibleAmount = custom.picked
             .filter(cb => cb.getAttribute('data-outside-bundle') !== 'true')
             .reduce((sum, cb) => sum + parseFloat(cb.getAttribute('data-game-price') || '0'), 0);
-          const hasOutside = picked.some(cb => cb.getAttribute('data-outside-bundle') === 'true');
-          customNudge.hidden = bundleEligibleAmount < 40;
-          if (bundleEligibleAmount >= 40) {
+          customNudge.hidden = bundleEligibleAmount < bundleThreshold;
+          if (bundleEligibleAmount >= bundleThreshold) {
             const msgEl = document.getElementById('nudge-copy');
             if (msgEl) {
-              msgEl.innerHTML = `💡 Pilihan game dalam katalog Pakej RM50 anda sudah berjumlah <b>${formatRM(bundleEligibleAmount)}</b> — ambil <b>Pakej Lengkap RM50</b> (RM10/peranti untuk 5 peranti) untuk buka kesemua 12 game berbayar termasuk Robot Rumble 3D &amp; Bengkel Pecahan Taman Sekata + bonus Street Venture!${hasOutside ? ' <i>(Nota: Ashes of the Veyr RM14.90 dijual berasingan.)</i>' : ''}`;
+              msgEl.innerHTML = `💡 Pilihan game anda sudah berjumlah <b>${formatRM(bundleEligibleAmount)}</b> — lebih berbaloi ambil <b>Pakej Lengkap RM${bundlePrice}</b> untuk buka kesemua 12 game Laman Cilik (+ bonus Street Venture)!`;
             }
           }
         }
       } else if (isInquiryOnly) {
         amountLabel = 'Pertanyaan';
       } else {
-        const plan = PLANS[selectedPlan] || PLANS.semua;
+        const plan = getPlanMeta(selectedPlan);
         baseAmount = plan.amount;
         amountLabel = formatRM(baseAmount + selectedTipRM);
         itemLine = `${plan.label} (${formatRM(baseAmount)})`;
+        summaryTitle = plan.label;
+        summaryMeta = plan.meta;
       }
 
-      if (qrAmountBadge) qrAmountBadge.textContent = isInquiryOnly ? 'Pertanyaan Percuma' : amountLabel;
-      if (qrZoomAmount) qrZoomAmount.textContent = isInquiryOnly ? 'QR DuitNow DUNIA S.A.I' : `Jumlah pilihan anda: ${amountLabel}`;
+      const activePayVisible = qrPayView && !qrPayView.hidden;
+      const activeSucVisible = qrSuccessView && !qrSuccessView.hidden;
+      if (qrReadyView && !activePayVisible && !activeSucVisible) {
+        qrReadyView.hidden = isInquiryOnly;
+      }
+      if (!activePayVisible) {
+        if (qrAmountBadge) qrAmountBadge.textContent = isInquiryOnly ? 'Pertanyaan Percuma' : amountLabel;
+        if (qrZoomAmount) qrZoomAmount.textContent = isInquiryOnly ? 'QR DuitNow DUNIA S.A.I' : `Jumlah pilihan anda: ${amountLabel}`;
+      }
+      if (qrSelectedTitle) qrSelectedTitle.textContent = summaryTitle;
+      if (qrSelectedMeta) qrSelectedMeta.textContent = summaryMeta;
+      if (qrStartBtn) {
+        const disabledCustom = selectedPlan === 'custom' && calcCustomSelection().picked.length === 0;
+        qrStartBtn.disabled = disabledCustom;
+        qrStartBtn.textContent = disabledCustom
+          ? 'Tandakan Game Dahulu di Sebelah Kiri'
+          : `⚡ Bayar Guna DuitNow QR (${amountLabel}) — Aktif Serta-merta`;
+      }
 
       let msg = 'Salam DUNIA S.A.I (Santai Asah Ilmu),';
       if (pName) msg += ` saya ${pName}.`;
@@ -583,7 +1010,7 @@
       } else if (selectedPayStatus === 'sudah') {
         msg += `\n\nSaya telah membuat bayaran ${amountLabel} melalui DuitNow QR untuk:\n• ${itemLine}`;
         if (selectedTipRM > 0) msg += `\n• Tambahan sukarela Tabung Game Baharu: +RM${selectedTipRM}`;
-        msg += '\n\nSaya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen (5 peranti sekeluarga).';
+        msg += '\n\nSaya akan lampirkan resit bayaran di sini untuk dapatkan kod lesen.';
       } else {
         msg += `\n\nSaya berminat dengan:\n• ${itemLine}`;
         if (selectedTipRM > 0) msg += `\n• Tambahan sukarela Tabung Game Baharu: +RM${selectedTipRM}`;
@@ -604,14 +1031,64 @@
       }
     }
 
-    planBtns.forEach(btn => btn.addEventListener('click', () => { selectedPlan = btn.getAttribute('data-plan-id') || 'semua'; updateOrderHub(); }));
+    if (qrStartBtn && window.DSCloud) {
+      qrStartBtn.addEventListener('click', async () => {
+        if (selectedPlan === 'tanya') return;
+        const tipSen = Math.max(0, Math.round(selectedTipRM * 100));
+        const payload = { tipSen };
+        if (savedAffCode) payload.affCode = savedAffCode;
+
+        if (selectedPlan === 'custom') {
+          const custom = calcCustomSelection();
+          if (!custom.slots.length) {
+            setQrMsg('Sila tandakan sekurang-kurangnya 1 permainan dahulu.', 'is-err');
+            return;
+          }
+          payload.planId = 'custom_mix';
+          payload.customGames = custom.slots;
+        } else {
+          payload.planId = getPlanMeta(selectedPlan).apiId;
+        }
+
+        qrStartBtn.disabled = true;
+        qrStartBtn.textContent = '⏳ Menjana amaun unik DuitNow QR...';
+        setQrMsg('', '');
+        try {
+          const order = await window.DSCloud.createQrOrder(payload);
+          const draft = {
+            orderId: order.orderId,
+            planId: order.planId,
+            planName: order.planName,
+            amountSen: order.amountSen,
+            amountFormatted: order.amountFormatted,
+            recipientName: order.recipientName,
+            bankName: order.bankName,
+            status: 'awaiting_payment',
+            payerName: parentNameInput ? parentNameInput.value.trim() : '',
+            paymentRef: ''
+          };
+          window.DSCloud.saveQrDraft('main', draft);
+          renderQrPayView(draft);
+        } catch (err) {
+          setQrMsg(err.message || 'Gagal menghubungi pelayan DuitNow QR. Anda masih boleh bayar & hantar resit melalui WhatsApp di bawah.', 'is-err');
+          if (waSecondaryDetails) waSecondaryDetails.open = true;
+          updateOrderHub();
+        }
+      });
+    }
+
+    planBtns.forEach(btn => btn.addEventListener('click', () => {
+      selectedPlan = btn.getAttribute('data-plan-id') || 'semua';
+      showQrReadyView(false);
+      updateOrderHub();
+    }));
     payStatusBtns.forEach(btn => btn.addEventListener('click', () => { selectedPayStatus = btn.getAttribute('data-pay-status') || 'sudah'; updateOrderHub(); }));
     inqChips.forEach(btn => btn.addEventListener('click', () => { selectedInqTopic = btn.getAttribute('data-inq-topic') || 'cadangan'; updateOrderHub(); }));
     tipChips.forEach(btn => btn.addEventListener('click', () => { selectedTipRM = parseInt(btn.getAttribute('data-tip-rm') || '0', 10); updateOrderHub(); }));
     customCbs.forEach(cb => cb.addEventListener('change', updateOrderHub));
     if (parentNameInput) parentNameInput.addEventListener('input', updateOrderHub);
     if (childAgeInput) childAgeInput.addEventListener('input', updateOrderHub);
-    if (switchBundleBtn) switchBundleBtn.addEventListener('click', () => { selectedPlan = 'semua'; updateOrderHub(); });
+    if (switchBundleBtn) switchBundleBtn.addEventListener('click', () => { selectedPlan = 'semua'; showQrReadyView(false); updateOrderHub(); });
 
     if (waCopyBtn && waPreviewText) {
       waCopyBtn.addEventListener('click', () => {
@@ -624,7 +1101,28 @@
         }
       });
     }
-    updateOrderHub();
+
+    // Restore any unfinished DuitNow QR order draft (e.g., returning from banking app)
+    applyLiveCatalogUI();
+    if (window.DSCloud) {
+      const existingDraft = window.DSCloud.readQrDraft('main');
+      if (existingDraft) {
+        renderQrPayView(existingDraft);
+      }
+      window.DSCloud.fetchCatalog().then(cat => {
+        if (!cat) return;
+        liveCatalog = Object.assign(liveCatalog, {
+          foundersActive: Boolean(cat.foundersActive),
+          foundersSold: Number(cat.foundersSold || 0),
+          foundersRemaining: Number(cat.foundersRemaining || 0),
+          foundersLimit: Number(cat.foundersLimit || 49),
+          schoolHolidayPromo: Boolean(cat.schoolHolidayPromo),
+          recipientName: cat.recipientName || liveCatalog.recipientName,
+          bankName: cat.bankName || liveCatalog.bankName
+        });
+        applyLiveCatalogUI();
+      }).catch(() => {});
+    }
 
     // ---------- 5. Game Details Modal ("i" button on every cartridge) ----------
     const gmBackdrop = document.getElementById('game-modal-backdrop');
@@ -726,10 +1224,11 @@
             : (g.free ? '▶ MAIN PERCUMA!' : '▶ MAIN DEMO!');
       }
       if (gmBuyBtn) {
+        const bp = liveCatalog.foundersActive ? 'RM50' : 'RM80';
         gmBuyBtn.hidden = g.free || isKidsLockOn();
         gmBuyBtn.textContent = lang === 'en'
-          ? (g.id === 'robot-rumble-3d' ? '🎁 Buy RM50 All-Games / 2D+3D RM19.90' : `🎁 Buy / DuitNow QR (${g.price})`)
-          : (g.id === 'robot-rumble-3d' ? '🎁 Beli Pakej RM50 / 2D+3D RM19.90' : `🎁 Beli / QR DuitNow (${g.price})`);
+          ? (g.id === 'robot-rumble-3d' ? `🎁 Buy ${bp} All-Games / 2D+3D RM19.90` : `🎁 Buy / DuitNow QR (${g.price})`)
+          : (g.id === 'robot-rumble-3d' ? `🎁 Beli Pakej ${bp} / 2D+3D RM19.90` : `🎁 Beli / QR DuitNow (${g.price})`);
       }
       gmBackdrop.hidden = false;
       if (gmClose) gmClose.focus();
@@ -759,6 +1258,7 @@
               cb.checked = cb.getAttribute('data-game-id') === targetId;
             });
           }
+          showQrReadyView(false);
           updateOrderHub();
         }
         const hub = document.getElementById('ibu-bapa');

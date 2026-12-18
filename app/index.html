@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=29">
+<link rel="stylesheet" href="/styles.css?v=30">
 <style>
   /* ---------- Base Launcher Shell ---------- */
   [hidden] { display: none !important; }
@@ -696,16 +696,17 @@
   <!-- Parent Zone inside Launcher: 1-Paste License + Quick DuitNow/WhatsApp + Classroom QR + Private Feedback -->
   <section class="launcher-parent-cards" id="lesen">
     <div class="order-card lesen">
-      <span class="parent-pill">🔑 UNTUK IBU BAPA · 1 TAMPAL</span>
+      <span class="parent-pill">🔑 UNTUK IBU BAPA · 1 TAMPAL (OFFLINE)</span>
       <h2 style="font-size:21px;margin:6px 0 6px">Masukkan kod lesen</h2>
-      <p style="margin:0 0 10px;color:var(--ink-soft);font-size:13.5px">Tampal kod lesen (<code>PK2-...</code>, <code>PK1-...</code> atau seluruh mesej WhatsApp daripada kami). Versi penuh game yang anda beli akan dibuka pada peranti ini.</p>
+      <p style="margin:0 0 10px;color:var(--ink-soft);font-size:13.5px">Tampal kod lesen pendek (<code>DS-PAKEJ-XXXX-XXXX</code>, kod legacy <code>PK2-...</code> atau seluruh mesej WhatsApp daripada kami). Disahkan sekali guna internet, kemudian <b>100% offline</b> pada peranti ini.</p>
       <label class="skip" for="kod">Kod lesen</label>
-      <textarea id="kod" placeholder="Contoh: PK2-XXXXXX-XXXXXX-... atau tampal mesej WhatsApp di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+      <textarea id="kod" placeholder="Contoh: DS-PAKEJ-XXXX-XXXX atau tampal mesej WhatsApp di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px">
         <button class="btn btn-play-3d btn-sm" id="aktif" type="button">Aktifkan Kod Lesen 🚀</button>
-        <a href="/#ibu-bapa" style="font-size:13px;font-weight:800">Belum ada kod? Bayar QR DuitNow →</a>
+        <a href="/#ibu-bapa" style="font-size:13px;font-weight:800">Belum ada kod? Bayar QR DuitNow (Aktif Serta-merta) →</a>
       </div>
       <div class="mesej" id="mesej" role="status" aria-live="polite"></div>
+      <div id="cloudLicList" class="ds-cloud-list"></div>
 
       <div style="margin-top:16px;padding-top:14px;border-top:1.5px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
         <div>
@@ -827,11 +828,12 @@
   </div>
 </div>
 
-<script src="/shared/js/config.js?v=29"></script>
+<script src="/shared/js/config.js?v=33"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script src="/shared/js/anak.js?v=29"></script>
+<script src="/shared/js/ds-cloud-license.js?v=33"></script>
 <script src="/shared/js/lesen-lib.js?v=29"></script>
-<script src="/shared/js/lesen.js"></script>
+<script src="/shared/js/lesen.js?v=33"></script>
 <script src="/shared/js/qr-svg.js?v=29"></script>
 <script src="/shared/js/maklum-balas.js"></script>
 <script src="/shared/js/main-tv.js"></script>
@@ -1494,24 +1496,74 @@
     'other-game': 'Kod ini sah tetapi bukan untuk game di sini.',
     empty: 'Tampal kod lesen dahulu.',
   };
-  function activate(text) {
-    const m = $('mesej');
-    if (!text.trim()) { m.className = 'mesej salah'; m.textContent = reasons.empty; return; }
-    const r = DSLesen.activate(text);
-    if (r.unlocked.length || r.already.length) {
-      const parts = [];
-      if (r.unlocked.length) parts.push('🎉 Berjaya! Versi penuh dibuka: ' + r.unlocked.map((g) => g.name).join(', ') + '.');
-      if (r.already.length) parts.push('Sudah dibuka sebelum ini: ' + r.already.map((g) => g.name).join(', ') + '.');
-      m.className = 'mesej baik'; m.textContent = parts.join(' ');
-      $('kod').value = '';
-      const allTouched = r.unlocked.concat(r.already);
-      if (allTouched.length && allTouched.every((g) => (g.portal || 'cilik') === 'remaja')) {
-        activeZone = 'remaja';
-      }
+
+  function renderCloudLicences() {
+    const box = $('cloudLicList');
+    if (!box || !window.DSCloud) return;
+    const list = window.DSCloud.listActiveTokens();
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map((rec) => {
+      const statusTxt = rec.provisional
+        ? '⏳ Akses Ehsan Serta-merta (Menunggu pengesahan resit QR admin)'
+        : rec.expiresAt
+          ? '⏱️ Sah sehingga: ' + esc(window.DSCloud.formatDateMY(rec.expiresAt))
+          : '✓ Disahkan · Akses Kekal (100% Offline)';
+      return `<div class="ds-cloud-lic-card${rec.provisional ? ' is-prov' : ''}">` +
+        `<div class="ds-cloud-lic-top">` +
+          `<span class="ds-cloud-lic-code">${esc(rec.code)}</span>` +
+          `<button type="button" class="btn btn-outline btn-sm" data-deact-code="${esc(rec.code)}" style="min-height:30px;padding:3px 9px;font-size:11.5px">Nyahaktif Peranti Ini</button>` +
+        `</div>` +
+        `<div style="margin-top:5px;font-weight:800">${esc(rec.planName || rec.planId)}</div>` +
+        `<div style="font-size:12px;margin-top:2px">${statusTxt} · Had ${rec.maxDevices || 5} peranti</div>` +
+      `</div>`;
+    }).join('');
+  }
+
+  if ($('cloudLicList')) {
+    $('cloudLicList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-deact-code]');
+      if (!btn || !window.DSCloud) return;
+      const code = btn.getAttribute('data-deact-code');
+      if (!confirm(`Nyahaktifkan kod lesen ${code} daripada peranti ini supaya slot peranti bebas untuk telefon/tablet lain?`)) return;
+      btn.disabled = true;
+      await window.DSCloud.deactivateCode(code);
+      $('mesej').className = 'mesej baik';
+      $('mesej').textContent = `✓ Kod ${code} telah dinyahaktifkan daripada peranti ini.`;
+      renderCloudLicences();
       render();
-    } else {
-      m.className = 'mesej salah';
-      m.textContent = reasons[r.reason] || 'Kod tidak dikenali. Semak semula, atau tampal seluruh mesej WhatsApp.';
+    });
+  }
+  window.addEventListener('ds-cloud-license-changed', () => {
+    renderCloudLicences();
+    render();
+  });
+
+  async function activate(text) {
+    const m = $('mesej');
+    const btn = $('aktif');
+    if (!text.trim()) { m.className = 'mesej salah'; m.textContent = reasons.empty; return; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Mengesahkan kod...'; }
+    try {
+      const r = DSLesen.activateAsync ? await DSLesen.activateAsync(text) : DSLesen.activate(text);
+      if (r.unlocked.length || r.already.length) {
+        const parts = [];
+        if (r.unlocked.length) parts.push('🎉 Berjaya! Versi penuh dibuka: ' + r.unlocked.map((g) => g.name).join(', ') + '.');
+        if (r.already.length) parts.push('Sudah dibuka sebelum ini: ' + r.already.map((g) => g.name).join(', ') + '.');
+        if (r.cloud && r.cloud.provisional) parts.push('(Status: Akses ehsan 24 jam sementara pengesahan resit QR admin.)');
+        m.className = 'mesej baik'; m.textContent = parts.join(' ');
+        $('kod').value = '';
+        const allTouched = r.unlocked.concat(r.already);
+        if (allTouched.length && allTouched.every((g) => (g.portal || 'cilik') === 'remaja')) {
+          activeZone = 'remaja';
+        }
+        renderCloudLicences();
+        render();
+      } else {
+        m.className = 'mesej salah';
+        m.textContent = r.message || reasons[r.reason] || 'Kod tidak dikenali. Semak semula, atau tampal seluruh mesej WhatsApp.';
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Aktifkan Kod Lesen 🚀'; }
     }
   }
   $('aktif').onclick = () => activate($('kod').value);
@@ -1519,8 +1571,20 @@
   /* ---------- Prices Panel ---------- */
   const P = DS.PAKEJ;
   $('pakejNama').textContent = P.name;
-  $('pakejHarga').innerHTML = `${DS.rm(P.price)} <s style="font-size:15px;color:var(--muted)">${DS.rm(DS.pakejWorth(P))}</s>`;
-  $('pakejNota').textContent = '1 kod lesen keluarga (5 peranti) sekali bayar — buka kesemua 12 game berbayar Laman Cilik (termasuk Robot Rumble 3D & Bengkel Pecahan Taman Sekata) + bonus Street Venture (+ 4 game percuma selamanya).';
+  $('pakejHarga').innerHTML = `${DS.rm(P.price)} <s style="font-size:15px;color:var(--muted)">RM${P.regularPrice || 80}</s>`;
+  $('pakejNota').textContent = 'Harga Pengasas RM50 terhad 49 slot pertama (harga biasa RM80 selepas habis) · 1 kod keluarga (5 peranti) buka 12 game berbayar + bonus Street Venture (+ 4 percuma). Juga tersedia Pas Promo Cuti Sekolah RM10 & Kombo Sekeluarga di halaman utama.';
+  if (window.DSCloud) {
+    window.DSCloud.fetchCatalog().then((cat) => {
+      if (!cat) return;
+      if (cat.foundersActive) {
+        $('pakejHarga').innerHTML = `RM50 <s style="font-size:15px;color:var(--muted)">RM80</s>`;
+        $('pakejNota').textContent = `🔥 Baki ${cat.foundersRemaining}/${cat.foundersLimit} slot Harga Pengasas RM50 (selepas ini RM80) · 5 peranti sekeluarga · aktif serta-merta via DuitNow QR!`;
+      } else {
+        $('pakejHarga').innerHTML = `RM80 <s style="font-size:15px;color:var(--muted)">RM129</s>`;
+        $('pakejNota').textContent = '1 kod lesen keluarga (5 peranti) sekali bayar — buka kesemua 12 game berbayar Laman Cilik + bonus Street Venture (+ 4 game percuma selamanya).';
+      }
+    }).catch(() => {});
+  }
   const paidGames = DS.pakejGames(P);
   const bonusGames = DS.pakejBonusGames ? DS.pakejBonusGames(P) : [];
   $('pakejButiran').innerHTML =
@@ -1597,6 +1661,7 @@
   }
   if (!urlZon) applyProfileZone();
   renderAnak();
+  renderCloudLicences();
   render();
 
   const fromLink = params.get('lesen');

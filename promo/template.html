@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/css/ds-kids-ui.css">
-<link rel="stylesheet" href="/styles.css?v=27">
+<link rel="stylesheet" href="/styles.css?v=30">
 <style>
   .promo-thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 9px; margin-top: 12px; }
   .promo-thumb-card { margin: 0; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 5px; text-align: center; }
@@ -67,7 +67,8 @@
   </div>
 </nav>
 
-<script src="/shared/js/config.js?v=27"></script>
+<script src="/shared/js/ds-cloud-license.js?v=33"></script>
+<script src="/shared/js/config.js?v=33"></script>
 <script src="/shared/js/jejak.js" defer></script>
 <script>
 (() => {
@@ -122,26 +123,50 @@
     </div>
     <div class="qr-wa-card">
       <div class="duitnow-header">
-        <span class="duitnow-pill">🇲🇾 IMBAS DUITNOW QR</span>
-        <span class="duitnow-amount-badge">RM${promo.price}</span>
+        <span class="duitnow-pill">🇲🇾 BAYAR DUITNOW QR</span>
+        <span class="duitnow-amount-badge" id="promoLivePrice">RM${promo.price}</span>
+      </div>
+      <div class="ds-qr-summary" id="promoLiveSlotBox" style="margin-bottom:10px">
+        <p class="ds-qr-summary-title" id="promoLiveSlotTitle">🔥 Harga Pengasas RM${promo.price} (Terhad 49 Slot)</p>
+        <p class="ds-qr-summary-meta" id="promoLiveSlotMeta">Harga biasa RM${promo.regularPrice || 80} selepas slot habis · Aktif serta-merta &amp; 100% offline selepas itu.</p>
       </div>
       <div class="qr-frame">
         <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow DUNIA S.A.I" width="420" height="420">
-        <p class="qr-caption">Imbas atau simpan QR untuk bayaran <b>RM${promo.price}</b> via MAE / CIMB / TNG eWallet / bank Malaysia.</p>
+        <p class="qr-caption">Imbas atau tekan butang di bawah untuk <b>aktif serta-merta</b> via DuitNow QR (MAE / CIMB / TNG / bank Malaysia).</p>
+      </div>
+      <div style="display:grid;gap:8px;margin-bottom:10px">
+        <a class="btn btn-duitnow" href="/#pakej">⚡ Bayar DuitNow QR — Aktif Serta-merta →</a>
       </div>
       <div class="qr-btn-row">
-        <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>
+        <a class="btn btn-outline btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>
         <a class="btn btn-outline btn-sm" href="/app/#lesen">🔑 Tampal Kod</a>
       </div>
       ${tamat ? `<p style="margin:0;font-weight:800;color:#be123c">Promosi ini telah tamat pada ${tarikh(promo.endsAt)}.</p>`
         : belum ? `<p style="margin:0;font-weight:800">Promosi bermula ${tarikh(promo.startsAt)}.</p>`
-        : `<div class="wa-dispatch-row"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waHref}">💬 Hantar Resit WhatsApp (011-3786 5789) ↗</a></div>`}
+        : `<div class="wa-dispatch-row"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waHref}">💬 Bantuan / Hantar Resit WhatsApp (011-3786 5789) ↗</a></div>`}
     </div>
   </div>
   ${tamat ? `<div style="margin-top:24px"><h2 style="color:#fff">Promosi lain</h2>${senaraiLain(slug)}</div>`
     : (belum || promo.endsAt) ? `<div class="masa"><span class="ket">${belum ? 'Bermula dalam' : 'Berakhir dalam'}</span>
       <div class="unit"><b data-h>0</b><span>hari</span></div><div class="unit"><b data-j>0</b><span>jam</span></div>
       <div class="unit"><b data-m>0</b><span>minit</span></div><div class="unit"><b data-s>0</b><span>saat</span></div></div>` : ''}`;
+
+  if (window.DSCloud) {
+    window.DSCloud.fetchCatalog().then((cat) => {
+      if (!cat) return;
+      const pEl = document.getElementById('promoLivePrice');
+      const tEl = document.getElementById('promoLiveSlotTitle');
+      const mEl = document.getElementById('promoLiveSlotMeta');
+      if (cat.foundersActive) {
+        if (pEl) pEl.textContent = 'RM50';
+        if (tEl) tEl.textContent = `🔥 Baki ${cat.foundersRemaining}/${cat.foundersLimit} Slot Harga Pengasas RM50`;
+      } else {
+        if (pEl) pEl.textContent = 'RM80';
+        if (tEl) tEl.textContent = '🏆 Harga Semasa: RM80 (Semua 12 Game)';
+        if (mEl) mEl.textContent = 'Kuota Harga Pengasas RM50 telah penuh · Sekali bayar, 5 peranti sekeluarga.';
+      }
+    }).catch(() => {});
+  }
 
   const unit = isi.querySelector('.masa');
   if (unit) {

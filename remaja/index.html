@@ -498,6 +498,91 @@ textarea.code-in {
   font-size: 18px;
   cursor: pointer;
 }
+.r-qr-flow { margin: 14px 0; }
+.r-qr-recip {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 12.2px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.r-qr-amt {
+  background: rgba(230, 173, 79, 0.14);
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.r-qr-amt-val {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.1;
+}
+.r-qr-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+}
+.r-qr-form label { display: grid; gap: 4px; font-size: 12.2px; font-weight: 700; color: var(--ink-soft); }
+.r-qr-success {
+  background: rgba(52, 211, 153, 0.11);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.r-qr-code-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  background: #0b0f18;
+  color: var(--gold-bright);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 11px;
+  margin: 6px 0;
+  word-break: break-all;
+}
+.r-wa-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-soft);
+}
+.r-wa-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6ee7b7;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+.r-wa-details summary::-webkit-details-marker { display: none; }
+.r-cloud-card {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-top: 12px;
+  font-size: 12.8px;
+  color: #d1fae5;
+}
+.r-cloud-card.is-prov {
+  background: rgba(230, 173, 79, 0.12);
+  border-color: var(--line);
+  color: #fef3c7;
+}
 </style>
 </head>
 <body>
@@ -594,50 +679,64 @@ textarea.code-in {
       </div>
       <p style="margin:0;color:var(--ink-soft);font-size:13.8px" data-i18n="buy.desc">Membuka kesemua 5 Bab (15 pertempuran penuh, 3 misi sampingan, 3 kes Risikan Lapangan, 3 sinematik &amp; epilog berbilang cabang). Tiada langganan bulanan.</p>
 
-      <div class="qr-box">
-        <div class="qr-img-wrap">
-          <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I / Sgield Studio" width="136" height="136">
-        </div>
-        <div>
-          <strong style="display:block;font-size:14.5px;color:#fff;margin-bottom:4px" data-i18n="qr.title">Langkah 1: Imbas DuitNow QR (RM14.90)</strong>
-          <p style="margin:0 0 10px;font-size:12.8px;color:var(--ink-soft)" data-i18n="qr.desc">Guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png" data-i18n="qr.save">📥 Simpan QR</a>
-            <button type="button" class="btn btn-ghost btn-sm" id="openQrZoom" data-i18n="qr.zoom">🔍 Besarkan QR</button>
+      <div class="r-qr-flow" id="rQrReadyView">
+        <button type="button" class="btn btn-duitnow" id="rQrStartBtn" style="width:100%;min-height:48px;font-size:15px">⚡ Bayar Guna DuitNow QR (RM14.90) — Aktif Serta-merta</button>
+        <p style="margin:7px 0 0;font-size:12px;color:var(--ink-soft);text-align:center">Imbas MAE · Maybank · TNG eWallet · CIMB · 0% caj tambahan · Aktif serta-merta &amp; 100% offline selepas itu</p>
+      </div>
+      <div class="r-qr-flow" id="rQrPayView" hidden></div>
+      <div class="r-qr-flow" id="rQrSucView" hidden></div>
+      <div class="msg-status" id="rQrMsg" role="status" aria-live="polite"></div>
+
+      <details class="r-wa-details" id="rWaDetails">
+        <summary>
+          <span>💬 Perlukan bantuan / hantar resit melalui WhatsApp (011-3786 5789)?</span>
+          <span>▾</span>
+        </summary>
+        <div class="qr-box">
+          <div class="qr-img-wrap">
+            <img src="/img/duitnow-qr.png" alt="Kod QR DuitNow rasmi DUNIA S.A.I / Sgield Studio" width="136" height="136">
+          </div>
+          <div>
+            <strong style="display:block;font-size:14.5px;color:#fff;margin-bottom:4px" data-i18n="qr.title">Langkah 1: Imbas DuitNow QR (RM14.90)</strong>
+            <p style="margin:0 0 10px;font-size:12.8px;color:var(--ink-soft)" data-i18n="qr.desc">Guna MAE, CIMB OCTO, TNG eWallet, Bank Islam atau mana-mana aplikasi bank Malaysia.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png" data-i18n="qr.save">📥 Simpan QR</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="openQrZoom" data-i18n="qr.zoom">🔍 Besarkan QR</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="pay-toggle" role="group" aria-label="Status bayaran">
-        <button type="button" data-rpay="sudah" aria-pressed="true" data-i18n="pay.done">✅ Sudah bayar QR (hantar resit)</button>
-        <button type="button" data-rpay="tanya" aria-pressed="false" data-i18n="pay.ask">💬 Tanya / sahkan dahulu</button>
-      </div>
+        <div class="pay-toggle" role="group" aria-label="Status bayaran">
+          <button type="button" data-rpay="sudah" aria-pressed="true" data-i18n="pay.done">✅ Sudah bayar QR (hantar resit)</button>
+          <button type="button" data-rpay="tanya" aria-pressed="false" data-i18n="pay.ask">💬 Tanya / sahkan dahulu</button>
+        </div>
 
-      <div class="input-row">
-        <input type="text" class="field" id="buyerName" placeholder="Nama anda (pilihan)" maxlength="40">
-        <input type="text" class="field" id="buyerPlatform" placeholder="Platform cth: Web / Telefon / itch.io (pilihan)" maxlength="40">
-      </div>
+        <div class="input-row">
+          <input type="text" class="field" id="buyerName" placeholder="Nama anda (pilihan)" maxlength="40">
+          <input type="text" class="field" id="buyerPlatform" placeholder="Platform cth: Web / Telefon / itch.io (pilihan)" maxlength="40">
+        </div>
 
-      <div class="wa-box" id="waPreview"></div>
+        <div class="wa-box" id="waPreview"></div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-wa" id="waSendBtn" href="https://wa.me/601137865789" rel="noopener" style="flex:1 1 220px">💬 Hantar Resit WhatsApp (011-3786 5789) ↗</a>
-        <button type="button" class="btn btn-ghost btn-sm" id="copyWaBtn" data-i18n="wa.copy">📋 Salin Mesej</button>
-      </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-wa" id="waSendBtn" href="https://wa.me/601137865789" rel="noopener" style="flex:1 1 220px">💬 Hantar Resit WhatsApp (011-3786 5789) ↗</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyWaBtn" data-i18n="wa.copy">📋 Salin Mesej</button>
+        </div>
+      </details>
 
       <div class="sep-note" data-i18n="buy.sep">
-        ℹ️ <b>Nota Katalog:</b> <i>Ashes of the Veyr</i> (Slot <code>PK2 #14</code>) ialah judul khusus remaja dan <b>dijual berasingan daripada Pakej Laman Cilik RM50</b>. Kod lesen yang sama turut sah untuk versi web di sini dan versi <a href="https://sgield.itch.io/" target="_blank" rel="noopener">sgield.itch.io</a>.
+        ℹ️ <b>Nota Katalog:</b> <i>Ashes of the Veyr</i> (Slot <code>#14</code>) dijual berasingan pada <b>RM14.90</b> atau termasuk sekali dalam <a href="/#pakej"><b>Kombo Sekeluarga Penuh (SEMUA 15 Game · RM79 Pengasas)</b></a>. Kod <code>DS-VEYR-...</code> atau legacy <code>PK2-...</code> sah untuk sehingga 5 peranti sekeluarga.
       </div>
     </div>
 
     <!-- RIGHT: 1-PASTE LICENCE ACTIVATOR -->
     <div class="panel" id="lesen">
-      <span class="eyebrow" style="margin-bottom:6px" data-i18n="act.pill">🔑 PENGAKTIFAN 1-TAMPAL · ED25519 OFFLINE</span>
+      <span class="eyebrow" style="margin-bottom:6px" data-i18n="act.pill">🔑 PENGAKTIFAN 1-TAMPAL · AWAN + ED25519 OFFLINE</span>
       <h2 data-i18n="act.title">Sudah Ada Kod Lesen?</h2>
-      <p style="margin:0 0 12px;color:var(--ink-soft);font-size:13.8px" data-i18n="act.desc">Tampal kod lesen <code>PK2-...</code> (atau seluruh mesej WhatsApp daripada kami) di bawah untuk membuka versi penuh terus pada peranti ini — sah 100% luar talian.</p>
+      <p style="margin:0 0 12px;color:var(--ink-soft);font-size:13.8px" data-i18n="act.desc">Tampal kod pendek <code>DS-VEYR-...</code> / <code>DS-ALL15-...</code> (atau kod legacy <code>PK2-...</code> / mesej WhatsApp penuh) di bawah. Disahkan sekali guna internet, kemudian 100% luar talian.</p>
 
-      <label for="codeIn" style="display:block;font-size:12.5px;font-weight:700;color:var(--gold-bright);margin-bottom:6px" data-i18n="act.label">Kod Lesen PK2- (Slot #14)</label>
-      <textarea class="code-in" id="codeIn" placeholder="PK2-XXXXXX-XXXXXX-... atau tampal mesej WhatsApp penuh di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+      <label for="codeIn" style="display:block;font-size:12.5px;font-weight:700;color:var(--gold-bright);margin-bottom:6px" data-i18n="act.label">Kod Lesen DS- / PK2- (Slot #14)</label>
+      <textarea class="code-in" id="codeIn" placeholder="DS-VEYR-XXXX-XXXX atau tampal mesej WhatsApp penuh di sini" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
 
       <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center">
         <button type="button" class="btn btn-gold" id="activateBtn" data-i18n="act.btn">🔓 Aktifkan Versi Penuh</button>
@@ -645,6 +744,7 @@ textarea.code-in {
       </div>
 
       <div class="msg-status" id="actMsg" role="status" aria-live="polite"></div>
+      <div id="rActiveLicBox"></div>
 
       <div class="sep-note" style="margin-top:18px" data-i18n="act.tip">
         💾 <b>Pindah Peranti &amp; Pemulihan:</b> Kemajuan simpanan anda boleh disandarkan sebagai fail <code>.json</code> luar talian di Ruang Ibu Bapa (<a href="/#ibu-bapa"><code>/#ibu-bapa</code></a>). Jika kod lesen hilang, WhatsApp <b>011-3786 5789</b> untuk pemulihan percuma.
@@ -686,9 +786,10 @@ textarea.code-in {
   </div>
 </div>
 
-<script src="/shared/js/config.js?v=29"></script>
+<script src="/shared/js/config.js?v=33"></script>
+<script src="/shared/js/ds-cloud-license.js?v=33"></script>
 <script src="/shared/js/lesen-lib.js?v=29"></script>
-<script src="/shared/js/lesen.js"></script>
+<script src="/shared/js/lesen.js?v=33"></script>
 <script>
 (() => {
   'use strict';
@@ -734,10 +835,10 @@ textarea.code-in {
       'pay.done': '✅ Sudah bayar QR (hantar resit)',
       'pay.ask': '💬 Tanya / sahkan dahulu',
       'wa.copy': '📋 Salin Mesej',
-      'act.pill': '🔑 PENGAKTIFAN 1-TAMPAL · ED25519 OFFLINE',
+      'act.pill': '🔑 PENGAKTIFAN 1-TAMPAL · AWAN + ED25519 OFFLINE',
       'act.title': 'Sudah Ada Kod Lesen?',
-      'act.desc': 'Tampal kod lesen PK2-... (atau seluruh mesej WhatsApp daripada kami) di bawah untuk membuka versi penuh terus pada peranti ini — sah 100% luar talian.',
-      'act.label': 'Kod Lesen PK2- (Slot #14)',
+      'act.desc': 'Tampal kod pendek DS-VEYR-... / DS-ALL15-... (atau kod legacy PK2-... / mesej WhatsApp penuh) di bawah. Disahkan sekali guna internet, kemudian 100% luar talian.',
+      'act.label': 'Kod Lesen DS- / PK2- (Slot #14)',
       'act.btn': '🔓 Aktifkan Versi Penuh',
       'act.open': '▶ Buka Game',
       'kids.title': '👨‍👩‍👧‍👦 Mencari permainan untuk adik kecil (Umur 4–12 Thn)?',
@@ -782,10 +883,10 @@ textarea.code-in {
       'pay.done': '✅ Already paid via QR (send receipt)',
       'pay.ask': '💬 Ask / confirm first',
       'wa.copy': '📋 Copy Message',
-      'act.pill': '🔑 1-PASTE ACTIVATION · OFFLINE ED25519',
+      'act.pill': '🔑 1-PASTE ACTIVATION · CLOUD + OFFLINE ED25519',
       'act.title': 'Already Have a Licence Code?',
-      'act.desc': 'Paste your PK2-... licence code (or the entire WhatsApp message from us) below to unlock the full version on this device — verified 100% offline.',
-      'act.label': 'PK2- Licence Code (Slot #14)',
+      'act.desc': 'Paste your DS-VEYR-... / DS-ALL15-... code (or legacy PK2-... / full WhatsApp message) below. Verified once online, then 100% offline forever.',
+      'act.label': 'DS- / PK2- Licence Code (Slot #14)',
       'act.btn': '🔓 Activate Full Version',
       'act.open': '▶ Launch Game',
       'kids.title': '👨‍👩‍👧‍👦 Looking for learning games for younger kids (Ages 4–12)?',
@@ -832,6 +933,7 @@ textarea.code-in {
     const navPlay = $('navPlayBtn');
     if (heroPlay) heroPlay.textContent = full ? dict['cta.playFull'] : dict['cta.play'];
     if (navPlay) navPlay.textContent = full ? (lang === 'en' ? '▶ Play Full' : '▶ Main Penuh') : dict['nav.play'];
+    renderActiveCloudCard();
     updateWa();
   }
 
@@ -857,37 +959,247 @@ textarea.code-in {
       : (lang === 'en' ? '💬 Ask About RM14.90 on WhatsApp ↗' : '💬 Tanya Tentang RM14.90 di WhatsApp ↗');
   }
 
-  function runActivate(raw) {
+  const escH = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function renderActiveCloudCard() {
+    const box = $('rActiveLicBox');
+    if (!box || !window.DSCloud) return;
+    const info = window.DSCloud.getGameInfo(14);
+    if (!info) { box.innerHTML = ''; return; }
+    const stText = info.provisional
+      ? (lang === 'en' ? '⏳ Instant 24h Grace (Awaiting admin QR check)' : '⏳ Ehsan 24 Jam (Menunggu semakan resit QR admin)')
+      : (lang === 'en' ? '✓ Verified · Permanent Offline Access' : '✓ Disahkan · Akses Kekal (100% Offline)');
+    box.innerHTML =
+      `<div class="r-cloud-card${info.provisional ? ' is-prov' : ''}">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">` +
+          `<code style="font-family:var(--font-mono);font-weight:800;color:var(--gold-bright)">${escH(info.code)}</code>` +
+          `<button type="button" class="btn btn-ghost btn-sm" id="rDeactBtn">${lang === 'en' ? 'Deactivate Device' : 'Nyahaktif Peranti Ini'}</button>` +
+        `</div>` +
+        `<div style="margin-top:5px;font-weight:700">${escH(info.planName || 'Ashes of the Veyr')}</div>` +
+        `<div style="font-size:12px;margin-top:2px;opacity:0.9">${stText} · ${info.maxDevices || 5} ${lang === 'en' ? 'devices' : 'peranti'}</div>` +
+      `</div>`;
+    const db = $('rDeactBtn');
+    if (db) {
+      db.addEventListener('click', async () => {
+        if (!confirm(lang === 'en' ? `Deactivate ${info.code} on this device?` : `Nyahaktifkan ${info.code} daripada peranti ini?`)) return;
+        db.disabled = true;
+        await window.DSCloud.deactivateCode(info.code);
+        renderLang();
+      });
+    }
+  }
+
+  function showRQrReady(clearDraft) {
+    if (clearDraft && window.DSCloud) window.DSCloud.saveQrDraft('remaja', null);
+    $('rQrReadyView').hidden = false;
+    $('rQrPayView').hidden = true;
+    $('rQrSucView').hidden = true;
+    $('rQrMsg').textContent = '';
+    $('rQrMsg').className = 'msg-status';
+  }
+
+  function renderRQrSuccess(code, isProv, orderId) {
+    $('rQrReadyView').hidden = true;
+    $('rQrPayView').hidden = true;
+    $('rQrSucView').hidden = false;
+    $('rQrMsg').textContent = '';
+    $('rQrSucView').innerHTML =
+      `<div class="r-qr-success">` +
+        `<strong style="display:block;font-size:16px;color:#6ee7b7">🎉 ${lang === 'en' ? 'Full Version Unlocked!' : 'Versi Penuh Telah Dibuka!'}</strong>` +
+        `<p style="margin:6px 0 8px;font-size:12.8px;color:var(--ink-soft)">${isProv
+          ? (lang === 'en' ? 'Instant 24h access is now active while admin confirms your QR receipt — it upgrades to permanent 5-device access automatically.' : 'Akses serta-merta (24 jam ehsan) sudah aktif sementara resit QR disahkan admin — naik taraf automatik ke akses kekal 5 peranti.')
+          : (lang === 'en' ? 'Payment verified! Full permanent offline access is active.' : 'Bayaran disahkan! Akses penuh kekal 100% offline kini aktif.')}</p>` +
+        `<div class="r-qr-code-pill">${escH(code)}</div>` +
+        `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">` +
+          `<a class="btn btn-gold btn-sm" href="/app/ashes-of-the-veyr/">▶ ${lang === 'en' ? 'Launch Full Game' : 'Main Versi Penuh Sekarang'}</a>` +
+          `<button type="button" class="btn btn-ghost btn-sm" id="rQrCopyCode">📋 ${lang === 'en' ? 'Copy Code' : 'Salin Kod'}</button>` +
+          (isProv && orderId ? `<button type="button" class="btn btn-ghost btn-sm" id="rQrCheckSt">🔄 ${lang === 'en' ? 'Check Status' : 'Semak Status'}</button>` : '') +
+        `</div>` +
+      `</div>`;
+    const cp = $('rQrCopyCode');
+    if (cp) {
+      cp.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => { cp.textContent = '✓ Disalin!'; }).catch(() => {});
+        }
+      });
+    }
+    const ck = $('rQrCheckSt');
+    if (ck && orderId && window.DSCloud) {
+      ck.addEventListener('click', async () => {
+        ck.disabled = true;
+        try {
+          const st = await window.DSCloud.checkQrStatus(orderId);
+          if (st.status === 'approved' && st.code) {
+            window.DSCloud.saveQrDraft('remaja', null);
+            await window.DSCloud.activateCode(st.code);
+            renderRQrSuccess(st.code, false, null);
+            renderLang();
+            return;
+          }
+          if (st.status === 'rejected') {
+            window.DSCloud.removeCodeLocal(code);
+            showRQrReady(true);
+            $('rQrMsg').className = 'msg-status err';
+            $('rQrMsg').textContent = `Pesanan #${orderId} ditolak kerana tiada kemasukan bayaran ditemui.`;
+            renderLang();
+            return;
+          }
+          $('rQrMsg').className = 'msg-status ok';
+          $('rQrMsg').textContent = 'Masih menunggu semakan admin. Game kekal terbuka — anda boleh terus bermain!';
+        } catch (_) {
+          $('rQrMsg').className = 'msg-status err';
+          $('rQrMsg').textContent = 'Tiada sambungan ke pelayan buat masa ini.';
+        } finally {
+          ck.disabled = false;
+        }
+      });
+    }
+  }
+
+  function renderRQrPay(draft) {
+    if (!draft) return;
+    if (draft.status === 'pending_verify' && draft.code) {
+      renderRQrSuccess(draft.code, true, draft.orderId);
+      return;
+    }
+    $('rQrReadyView').hidden = true;
+    $('rQrSucView').hidden = true;
+    $('rQrPayView').hidden = false;
+    const amt = draft.amountFormatted || '14.90';
+    $('rQrPayView').innerHTML =
+      `<div class="r-qr-recip">Penerima Sah: ${escH(draft.recipientName || 'MOHAMMAD AFIQ BIN KHAIRUDIN')} · ${escH(draft.bankName || 'Maybank (DuitNow QR)')}</div>` +
+      `<div class="r-qr-amt">` +
+        `<div style="font-size:11px;font-weight:800;color:var(--gold-bright)">AMAUN TEPAT UNTUK DIBAYAR (#${escH(draft.orderId)})</div>` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">` +
+          `<span class="r-qr-amt-val">RM ${escH(amt)}</span>` +
+          `<button type="button" class="btn btn-ghost btn-sm" id="rQrCopyAmt">📋 Salin ${escH(amt)}</button>` +
+        `</div>` +
+      `</div>` +
+      `<div class="qr-box" style="margin:8px 0">` +
+        `<div class="qr-img-wrap"><img src="/img/duitnow-qr.png" alt="DuitNow QR rasmi" width="136" height="136"></div>` +
+        `<div style="font-size:12.5px;color:var(--ink-soft)">` +
+          `<strong style="color:#fff;display:block;margin-bottom:4px">Panduan 1 Telefon:</strong>` +
+          `Simpan QR → buka MAE/TNG/bank → pilih <i>Scan from Gallery</i> → bayar amaun tepat <b>RM ${escH(amt)}</b>.` +
+          `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">` +
+            `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-Ashes-of-the-Veyr.png">📥 Simpan QR</a>` +
+            `<button type="button" class="btn btn-ghost btn-sm" id="rQrPayCancel">← Batal</button>` +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="r-qr-form">` +
+        `<label>Nama Pembayar / Nama pada Resit<input type="text" class="field" id="rQrPayer" placeholder="cth: Ahmad Danial" value="${escH(draft.payerName || '')}"></label>` +
+        `<label>No. Rujukan Resit / Masa Bayaran<input type="text" class="field" id="rQrRef" placeholder="cth: MAE 839201 / 9:15 mlm" value="${escH(draft.paymentRef || '')}"></label>` +
+        `<button type="button" class="btn btn-gold" id="rQrClaimBtn" style="width:100%">✅ Saya Sudah Bayar RM ${escH(amt)} — Aktifkan Sekarang</button>` +
+      `</div>`;
+
+    $('rQrCopyAmt').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(amt).then(() => { $('rQrCopyAmt').textContent = `✓ ${amt} Disalin`; }).catch(() => {});
+      }
+    });
+    $('rQrPayCancel').addEventListener('click', () => showRQrReady(true));
+    const pIn = $('rQrPayer');
+    const rIn = $('rQrRef');
+    pIn.addEventListener('input', () => { draft.payerName = pIn.value; window.DSCloud.saveQrDraft('remaja', draft); });
+    rIn.addEventListener('input', () => { draft.paymentRef = rIn.value; window.DSCloud.saveQrDraft('remaja', draft); });
+    $('rQrClaimBtn').addEventListener('click', async () => {
+      const payer = (pIn.value || '').trim();
+      const ref = (rIn.value || '').trim();
+      if (payer.length < 2) { $('rQrMsg').className = 'msg-status err'; $('rQrMsg').textContent = 'Sila masukkan Nama Pembayar.'; pIn.focus(); return; }
+      if (ref.length < 2) { $('rQrMsg').className = 'msg-status err'; $('rQrMsg').textContent = 'Sila masukkan No. Rujukan Resit atau masa bayaran.'; rIn.focus(); return; }
+      const cb = $('rQrClaimBtn');
+      cb.disabled = true;
+      cb.textContent = '⏳ Mengaktifkan akses...';
+      try {
+        const res = await window.DSCloud.claimQrOrder({ orderId: draft.orderId, payerName: payer, paymentRef: ref });
+        draft.status = 'pending_verify';
+        draft.code = res.code;
+        window.DSCloud.saveQrDraft('remaja', draft);
+        renderRQrSuccess(res.code, true, draft.orderId);
+        renderLang();
+      } catch (err) {
+        $('rQrMsg').className = 'msg-status err';
+        $('rQrMsg').textContent = err.message || 'Gagal mengesahkan bayaran.';
+        cb.disabled = false;
+        cb.textContent = `✅ Saya Sudah Bayar RM ${amt} — Aktifkan Sekarang`;
+      }
+    });
+  }
+
+  if ($('rQrStartBtn') && window.DSCloud) {
+    $('rQrStartBtn').addEventListener('click', async () => {
+      const btn = $('rQrStartBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menjana amaun unik DuitNow QR...';
+      $('rQrMsg').textContent = '';
+      let affCode = '';
+      try { affCode = localStorage.getItem('ds_aff_ref') || ''; } catch (_) {}
+      try {
+        const order = await window.DSCloud.createQrOrder(affCode ? { planId: 'ashes_veyr', affCode } : { planId: 'ashes_veyr' });
+        const draft = {
+          orderId: order.orderId,
+          planId: order.planId,
+          planName: order.planName,
+          amountSen: order.amountSen,
+          amountFormatted: order.amountFormatted,
+          recipientName: order.recipientName,
+          bankName: order.bankName,
+          status: 'awaiting_payment',
+          payerName: ($('buyerName') && $('buyerName').value.trim()) || '',
+          paymentRef: ''
+        };
+        window.DSCloud.saveQrDraft('remaja', draft);
+        renderRQrPay(draft);
+      } catch (err) {
+        $('rQrMsg').className = 'msg-status err';
+        $('rQrMsg').textContent = err.message || 'Gagal menjana pesanan QR. Gunakan ruang WhatsApp di bawah.';
+        if ($('rWaDetails')) $('rWaDetails').open = true;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Bayar Guna DuitNow QR (RM14.90) — Aktif Serta-merta';
+      }
+    });
+  }
+
+  async function runActivate(raw) {
     const out = $('actMsg');
+    const btn = $('activateBtn');
     const txt = String(raw || '').trim();
     if (!txt) {
       out.className = 'msg-status err';
-      out.textContent = lang === 'en' ? 'Please paste a PK2 licence code first.' : 'Sila tampal kod lesen PK2 dahulu.';
+      out.textContent = lang === 'en' ? 'Please paste a DS- or PK2- licence code first.' : 'Sila tampal kod lesen DS- atau PK2- dahulu.';
       return;
     }
     const g = gameObj();
     if (!g || !window.DSLesen) return;
-    const r = window.DSLesen.activate(txt);
-    const hasVeyr = r.unlocked.some((x) => x.id === GAME_ID) || r.already.some((x) => x.id === GAME_ID);
-    if (hasVeyr) {
-      out.className = 'msg-status ok';
-      out.textContent = lang === 'en'
-        ? '🎉 Success! Ashes of the Veyr Full Version is unlocked on this device. Your demo save continues directly into Chapters 2–5!'
-        : '🎉 Berjaya! Versi penuh Ashes of the Veyr kini aktif pada peranti ini. Simpanan demo anda terus bersambung ke Bab 2–5!';
-      $('codeIn').value = '';
-      renderLang();
-    } else if (r.unlocked.length || r.already.length) {
-      out.className = 'msg-status err';
-      out.textContent = lang === 'en'
-        ? 'This code is valid for Laman Cilik games, but does not include Ashes of the Veyr (Slot #14 is sold separately).'
-        : 'Kod ini sah untuk game Laman Cilik, tetapi tidak merangkumi Ashes of the Veyr (Slot #14 dijual berasingan).';
-    } else {
-      out.className = 'msg-status err';
-      out.textContent = lang === 'en'
-        ? 'Invalid or unrecognized licence code. Please double-check or paste the full WhatsApp message.'
-        : 'Kod lesen tidak sah atau tidak dikenali. Semak semula atau tampal seluruh mesej WhatsApp.';
+    if (btn) { btn.disabled = true; btn.textContent = lang === 'en' ? '⏳ Verifying...' : '⏳ Mengesahkan...'; }
+    try {
+      const r = window.DSLesen.activateAsync ? await window.DSLesen.activateAsync(txt) : window.DSLesen.activate(txt);
+      const hasVeyr = r.unlocked.some((x) => x.id === GAME_ID) || r.already.some((x) => x.id === GAME_ID);
+      if (hasVeyr) {
+        out.className = 'msg-status ok';
+        out.textContent = lang === 'en'
+          ? '🎉 Success! Ashes of the Veyr Full Version is unlocked on this device. Your demo save continues directly into Chapters 2–5!'
+          : '🎉 Berjaya! Versi penuh Ashes of the Veyr kini aktif pada peranti ini. Simpanan demo anda terus bersambung ke Bab 2–5!';
+        $('codeIn').value = '';
+        renderLang();
+      } else if (r.unlocked.length || r.already.length) {
+        out.className = 'msg-status err';
+        out.textContent = lang === 'en'
+          ? 'This code is valid for Laman Cilik games, but does not include Ashes of the Veyr (Slot #14).'
+          : 'Kod ini sah untuk game Laman Cilik, tetapi tidak merangkumi Ashes of the Veyr (Slot #14).';
+      } else {
+        out.className = 'msg-status err';
+        out.textContent = r.message || (lang === 'en'
+          ? 'Invalid or unrecognized licence code. Please double-check or paste the full WhatsApp message.'
+          : 'Kod lesen tidak sah atau tidak dikenali. Semak semula atau tampal seluruh mesej WhatsApp.');
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = (COPY[lang] || COPY.bm)['act.btn']; }
     }
   }
+  window.addEventListener('ds-cloud-license-changed', renderLang);
 
   document.querySelectorAll('[data-rlang]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -959,6 +1271,10 @@ textarea.code-in {
     }
   }
 
+  if (window.DSCloud) {
+    const remDraft = window.DSCloud.readQrDraft('remaja');
+    if (remDraft) renderRQrPay(remDraft);
+  }
   renderLang();
 })();
 </script>
