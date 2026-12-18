@@ -193,7 +193,7 @@ var KJL2=(function(){
 })();
 
 </script>
-<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script></head>
 <body>
 <div id="app">
 <header>
@@ -508,7 +508,7 @@ const SND={ctx:null,last:{},
 const LIC={GAMES:[9],KEYS:{2:'QVgEegZrfviPeApvWbbbkzk3xI6ZKX0zKd2wEfy9pS0='},BLOCKED:[],STORE:'ember_code_lesen',ALSO:['ember_mantera_lesen'],FREE:3,NOTE:'Masukkan kod lesen Ember Code (PK2-). Kod Pakej STEM atau Pakej Semua 10 Game pun boleh.',WA:'Assalamualaikum, saya nak beli Ember Code versi penuh (RM9.90).',BUY:'💬 Beli lesen melalui WhatsApp (RM9.90)',full:false,info:null,from:''};
 function lsGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
 function checkLicence(t){try{const v=KJL2.find(t);if(!v)return{ok:false,reason:'format'};let r={ok:false,reason:'format'};for(const g of LIC.GAMES){r=KJL2.verify(v,g,LIC.KEYS,LIC.BLOCKED,nacl);if(r.ok)return r}return r}catch(_){return{ok:false,reason:'error'}}}
-function loadLicence(){LIC.full=false;LIC.info=null;LIC.from='';for(const k of[LIC.STORE].concat(LIC.ALSO)){const t=lsGet(k),v=t&&checkLicence(t);if(v&&v.ok){LIC.full=true;LIC.info=v;LIC.from=k;return}}}
+function loadLicence(){LIC.full=false;LIC.info=null;LIC.from='';const ci=window.DSCloud&&window.DSCloud.getGameInfo(9);if(ci){LIC.full=true;LIC.info=ci;LIC.from='cloud';return}for(const k of[LIC.STORE].concat(LIC.ALSO)){const t=lsGet(k),v=t&&checkLicence(t);if(v&&v.ok){LIC.full=true;LIC.info=v;LIC.from=k;return}}}
 loadLicence();
 function licLocked(i){return i>=LIC.FREE&&!LIC.full}
 function licStatus(){const el=$('licSt');if(!el)return;el.className=LIC.full?'full':'';el.textContent=LIC.full?'✅ Versi penuh: semua 15 peta terbuka':'🎁 Bab 1 (peta 1 hingga 3) percuma · 🔑 peta 4 hingga 15 dengan lesen'}
@@ -528,8 +528,8 @@ function licRender(){const info=$('licInfo'),st=$('licStage'),act=$('licAct');st
  act.textContent='Sahkan lesen';licStep='form'}
 function openLic(){licStep=LIC.full?'remove':'intro';licRender();show('lic')}
 $('licClose').onclick=()=>{hide('lic');if($('menu').classList.contains('show'))openMenu()};
-$('licAct').onclick=()=>{const act=$('licAct');
- if(licStep==='form'){const v=checkLicence($('licInput').value);
+$('licAct').onclick=async()=>{const act=$('licAct');
+ if(licStep==='form'){const raw=$('licInput').value;if(window.DSCloud&&window.DSCloud.extractCode(raw)){$('licMsg').textContent='⏳ Mengaktifkan kod...';const cr=await window.DSCloud.activateCode(raw);const ci=cr.ok&&window.DSCloud.getGameInfo(9);if(ci){loadLicence();SND.fix();$('licMsg').textContent='✅ Lesen disahkan. Semua peta terbuka!';setTimeout(()=>{hide('lic');openMenu()},900)}else{SND.wrong?SND.wrong():SND.leak();$('licMsg').textContent=(cr&&cr.message)||'Kod ini tidak termasuk Ember Code.'}return}const v=checkLicence(raw);
   if(v.ok){try{localStorage.setItem(LIC.STORE,v.text)}catch(_){}loadLicence();SND.fix();$('licMsg').textContent='✅ Lesen disahkan. Semua peta terbuka!';setTimeout(()=>{hide('lic');openMenu()},900)}
   else{SND.wrong?SND.wrong():SND.leak();const M={format:'Kod tidak lengkap. Pastikan ia bermula dengan PK2-',length:'Panjang kod tidak betul. Salin semula seluruh kod.',signature:'Kod ini tidak sah.','unknown-key':'Kunci lesen tidak dikenali.',blocked:'Kod ini telah dibatalkan.','not-in-bundle':'Kod ini sah, tetapi tidak termasuk Ember Code.'};$('licMsg').textContent=M[v.reason]||'Kod tidak sah. Periksa semula.'}return}
  if(licStep==='remove'){if(act.dataset.armed!=='yes'){act.dataset.armed='yes';act.textContent='Tekan lagi untuk padam';return}try{localStorage.removeItem(LIC.STORE)}catch(_){}loadLicence();hide('lic');openMenu()}};

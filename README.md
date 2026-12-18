@@ -18,12 +18,12 @@ Satu ekosistem web & PWA (tanpa *build step*) untuk semua permainan pendidikan M
 ## Katalog Semasa (Single Source of Truth)
 
 <!-- CATALOG:START -->
-_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `2168c75d30`)._
+_Dijana automatik daripada `shared/js/config.js` & `catalog.json` oleh `node tools/kemas-kini.mjs` (cutoff: **13 Disember 2026** · SW `83c9cd7d94`)._
 
 - **Jumlah Katalog Ekosistem:** **19 permainan** (18 di *Laman Cilik* `/` + 1 di *Zon Remaja* `/remaja/`).
 - **Pakej Lengkap Laman Cilik:** **Pakej Semua 12 Game · RM50** (nilai asal RM129, 5 peranti sekeluarga, + bonus *Street Venture* + 4 game percuma selamanya).
 - **Kapasiti Slot `PK2` (32-bit):** Slot aktif sehingga `#15` (**17 slot kosong `#16–#32`** sedia untuk game baharu).
-- **Jumlah Saiz Aset Diterbitkan:** 131.7 MB (teras 2.9 MB + 19 folder permainan).
+- **Jumlah Saiz Aset Diterbitkan:** 131.8 MB (teras 3.0 MB + 19 folder permainan).
 
 > ⚠️ **Amaran Saiz Fail (> 15 MiB, had keras Cloudflare 25 MiB):** `app/wonder-island/index.html` (19.99 MiB).
 

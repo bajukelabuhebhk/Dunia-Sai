@@ -291,8 +291,8 @@ function check(text) {
     return window.KJL2.verify(code, GAME, window.DS.LICENCE_KEYS, [], window.nacl);
   } catch (e) { return { ok: false, reason: 'error' }; }
 }
-var saved = get();
-if (saved) { var r0 = check(saved); if (r0.ok) { L.full = true; L.info = r0; } }
+var ci0 = window.DSCloud && window.DSCloud.getGameInfo(GAME);
+if (ci0) { L.full = true; L.info = ci0; } else { var saved = get(); if (saved) { var r0 = check(saved); if (r0.ok) { L.full = true; L.info = r0; } } }
 L.locked = function (i) { return !L.full && i >= L.FREE; };
 
 var WHY = { format: 'Lesen tidak dikenali. Lesen bermula dengan PK2-.', length: 'Lesen tidak lengkap. Salin semula seluruh lesen.',
@@ -344,8 +344,10 @@ function renderForm(c) {
     '<textarea id="licText" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea>' +
     '<div id="licMsg" aria-live="polite"></div><div class="lic-row"><button class="btn btn-go" id="licGo" type="button">🔑 Aktifkan</button><button class="btn" id="licClose" type="button">Tutup</button></div>' +
     '<div class="lic-note">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div>';
-  document.getElementById('licGo').onclick = function () {
-    var t = document.getElementById('licText').value, r = check(t), m = document.getElementById('licMsg');
+  document.getElementById('licGo').onclick = async function () {
+    var t = document.getElementById('licText').value, m = document.getElementById('licMsg');
+    if (window.DSCloud && window.DSCloud.extractCode(t)) { m.style.color = '#cbd5e1'; m.textContent = '⏳ Mengaktifkan kod...'; var cr = await window.DSCloud.activateCode(t); var ci = cr.ok && window.DSCloud.getGameInfo(GAME); if (ci) { L.full = true; L.info = ci; m.style.color = '#4ade80'; m.textContent = '✅ Versi penuh aktif! Semua misi dibuka.'; setTimeout(function () { box.hidden = true; if (L.onChange) L.onChange(); }, 1200); } else { m.style.color = '#fda4af'; m.textContent = (cr && cr.message) || why({ reason: 'not-in-bundle' }); } return; }
+    var r = check(t);
     if (!r.ok) { m.style.color = '#fda4af'; m.textContent = why(r); return; }
     set(r.text); L.full = true; L.info = r; m.style.color = '#4ade80'; m.textContent = '✅ Versi penuh aktif! Semua misi dibuka.';
     setTimeout(function () { box.hidden = true; if (L.onChange) L.onChange(); }, 1200);
@@ -374,7 +376,7 @@ L.open = function () {
 })();
 
 </script>
-<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script></head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="fxCanvas"></canvas>

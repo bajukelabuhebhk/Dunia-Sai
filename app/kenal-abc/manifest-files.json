@@ -1,7 +1,7 @@
 {
  "id": "kenal-abc",
- "version": "6cf38d5da7",
- "bytes": 3734132,
+ "version": "56cd0a3cba",
+ "bytes": 3734814,
  "fileCount": 280,
  "files": {
   "/app/kenal-abc/audio/frasa-bagus.mp3": "5e5002881b21",
@@ -283,6 +283,6 @@
   "/app/kenal-abc/gambar/yak.webp": "6d05d889b4b8",
   "/app/kenal-abc/gambar/yoyo.webp": "8f479f8e57c9",
   "/app/kenal-abc/gambar/zeppelin.webp": "8de9472f220b",
-  "/app/kenal-abc/": "7a219ceb70f9"
+  "/app/kenal-abc/": "ab5a0ba5efba"
  }
 }

@@ -209,11 +209,13 @@
       }
     }
     if (!best) return null;
+    var issuedStr = best.iat ? new Date(best.iat * 1000).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
     return {
       ok: true,
       cloud: true,
       id: best.code,
       code: best.code,
+      issued: issuedStr,
       name: best.planName,
       planId: best.planId,
       planName: best.planName,

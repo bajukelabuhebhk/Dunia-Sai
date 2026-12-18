@@ -1,7 +1,7 @@
 {
  "id": "nakhoda-jawi",
- "version": "3033099dde",
- "bytes": 6471685,
+ "version": "f360eec0f4",
+ "bytes": 6472398,
  "fileCount": 234,
  "files": {
   "/app/nakhoda-jawi/audio/bunyi/cop.mp3": "5e41b7e35155",
@@ -237,6 +237,6 @@
   "/app/nakhoda-jawi/audio/suara/z-1.mp3": "882baebeebc0",
   "/app/nakhoda-jawi/audio/suara/z-2.mp3": "290a3c565bc0",
   "/app/nakhoda-jawi/audio/suara/z-3.mp3": "d5957a8ec41a",
-  "/app/nakhoda-jawi/": "a4c6a1e3206d"
+  "/app/nakhoda-jawi/": "2a1936b783b8"
  }
 }

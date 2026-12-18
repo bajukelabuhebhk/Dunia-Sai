@@ -285,7 +285,7 @@ header>.hl:last-child{flex:none;gap:6px}
 @media (prefers-reduced-motion:reduce){.anim-breathe,.anim-float,.node.now,.arena.quake{animation:none}}
 @media (max-width:360px){.qtext{font-size:2.2rem}.ans{font-size:1.9rem}.unit{width:104px;height:104px}.unit.boss{width:124px;height:124px}}
 </style><link rel="stylesheet" href="css/visual-v3.css"><link rel="stylesheet" href="css/visual-v4.css">
-<link rel="stylesheet" href="css/ux-v5.css"><link rel="stylesheet" href="css/cos-anim-v2.css"><link rel="stylesheet" href="css/wm-monitor-r3.css"><link rel="stylesheet" href="css/wira-melayu.css"><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script></head><body>
+<link rel="stylesheet" href="css/ux-v5.css"><link rel="stylesheet" href="css/cos-anim-v2.css"><link rel="stylesheet" href="css/wm-monitor-r3.css"><link rel="stylesheet" href="css/wira-melayu.css"><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script></head><body>
 <div class="app">
   <header>
     <div class="hl"><button class="iconbtn" id="backBtn" aria-label="Kembali" hidden>⬅</button><h1 id="hdr">Wira Matematik</h1></div>
@@ -530,8 +530,8 @@ const PUBLIC_KEYS={2:"QVgEegZrfviPeApvWbbbkzk3xI6ZKX0zKd2wEfy9pS0="}; // key num
 const BLOCKED=[]; // licence IDs ("WM-XXXXX-XXXXX") that were leaked publicly
 let full=false,licence=null;
 const checkLicence=t=>{try{const b=KJL2.find(t);return b?KJL2.verify(b,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(t,PRODUCT,PUBLIC_KEYS,BLOCKED,nacl);}catch(e){return {ok:false,reason:'error'}}};
-{let t=null;try{t=localStorage.getItem('wm_licence')}catch(e){}
- if(t){const r=checkLicence(t);if(r.ok){licence=r;full=true}}}
+{const c=window.DSCloud&&window.DSCloud.getGameInfo(PRODUCT);if(c){licence=c;full=true}else{let t=null;try{t=localStorage.getItem('wm_licence')}catch(e){}
+ if(t){const r=checkLicence(t);if(r.ok){licence=r;full=true}}}}
 const paid=l=>!full&&l>=FREE_LANDS;
 const bk=(l,b)=>'L'+l+'B'+b;
 const starsOf=(l,b)=>S.stars[bk(l,b)]|0;
@@ -989,7 +989,8 @@ function unlockScreen(){
     </div></div>`;
   const inp=$('#lic'),msg=$('#msg');
   $('#hm').onclick=()=>{SFX.tap();home()};
-  const tryIt=()=>{
+  const tryIt=async()=>{
+    if(window.DSCloud&&window.DSCloud.extractCode(inp.value)){msg.style.color='var(--soft)';msg.textContent='⏳ Mengaktifkan kod...';const cr=await window.DSCloud.activateCode(inp.value);const ci=cr.ok&&window.DSCloud.getGameInfo(PRODUCT);if(ci){licence=ci;full=true;applyPremiumNames();SFX.win();say(t('saySuccess'),['puji-4']);msg.style.color='var(--leafD)';msg.textContent=t('success');setTimeout(map,1500)}else{SFX.wrong();msg.style.color='var(--coralD)';msg.textContent=(cr&&cr.message)||licMsg({reason:'not-in-bundle'})}return}
     let r=checkLicence(inp.value);
     // A parent may paste the whole WhatsApp message: pick out the licence line
     if(!r.ok&&(r.reason==='format'||r.reason==='length')){const m=KJL.extract(inp.value);if(m)r=checkLicence(m)}

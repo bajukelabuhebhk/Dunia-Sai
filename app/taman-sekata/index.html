@@ -2357,7 +2357,7 @@
 </style>
 <script src="/shared/js/config.js"></script>
 <script src="/shared/js/lesen-lib.js"></script>
-<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script>
 </head>
 <body>
 
@@ -3798,6 +3798,8 @@ const LIC_SEKATA = window.LIC_SEKATA = (() => {
     return map[r && r.reason] || (isEn ? 'Invalid licence code for Taman Sekata.' : 'Lesen tidak sah untuk Bengkel Pecahan Taman Sekata.');
   }
   function refreshFromStorage() {
+    const ci0 = window.DSCloud && window.DSCloud.getGameInfo(GAME);
+    if (ci0) { api.full = true; api.info = ci0; return true; }
     const saved = readStore();
     if (saved) {
       const r0 = check(saved);
@@ -3857,9 +3859,20 @@ const LIC_SEKATA = window.LIC_SEKATA = (() => {
       </div>
     `;
     $('licCancelBtn').onclick = () => $('licModal').classList.remove('open');
-    const doActivate = () => {
+    const doActivate = async () => {
       const raw = ($('licText').value || '').trim();
       const msgEl = $('licMsg');
+      if (window.DSCloud && window.DSCloud.extractCode(raw)) {
+        msgEl.className = 'lic-msg'; msgEl.textContent = isEn ? '⏳ Activating code...' : '⏳ Mengaktifkan kod lesen...';
+        const cr = await window.DSCloud.activateCode(raw);
+        const ci = cr.ok && window.DSCloud.getGameInfo(GAME);
+        if (!ci) { msgEl.className = 'lic-msg err'; msgEl.textContent = (cr && cr.message) || whyText({ reason: 'not-in-bundle' }); playFoley('boing'); return; }
+        api.full = true; api.info = ci;
+        msgEl.className = 'lic-msg ok'; msgEl.textContent = isEn ? '🎉 Full Version Activated! Unlocking all 5 chapters...' : '🎉 Versi Penuh Aktif! Semua 5 bab kini dibuka!';
+        playFoley('win'); burstSparks(window.innerWidth * 0.5, window.innerHeight * 0.4, 18); api.syncUI();
+        setTimeout(() => { $('licModal').classList.remove('open'); renderHub(); }, 1100);
+        return;
+      }
       const r = check(raw);
       if (!r.ok) {
         msgEl.className = 'lic-msg err';

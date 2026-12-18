@@ -90,16 +90,38 @@
       const qs = new URLSearchParams(global.location.search);
       const fromUrl = qs.get('lesen');
       if (fromUrl) {
-        const res = verifyText(fromUrl);
-        if (res.ok) {
-          writeStore(res.text);
+        if (global.DSCloud && global.DSCloud.extractCode(fromUrl)) {
+          global.DSCloud.activateCode(fromUrl).then((r) => {
+            if (r && r.ok && global.DSCloud.hasGame(GAME)) {
+              refresh();
+              global.dispatchEvent(new CustomEvent('kc:licencechange', { detail: { full: true, info: api.info } }));
+            }
+          }).catch(() => {});
           qs.delete('lesen');
           const nextSearch = qs.toString();
           const cleanUrl = global.location.pathname + (nextSearch ? '?' + nextSearch : '') + global.location.hash;
           try { global.history.replaceState(null, '', cleanUrl); } catch (_) {}
+        } else {
+          const res = verifyText(fromUrl);
+          if (res.ok) {
+            writeStore(res.text);
+            qs.delete('lesen');
+            const nextSearch = qs.toString();
+            const cleanUrl = global.location.pathname + (nextSearch ? '?' + nextSearch : '') + global.location.hash;
+            try { global.history.replaceState(null, '', cleanUrl); } catch (_) {}
+          }
         }
       }
     } catch (_) {}
+
+    if (global.DSCloud) {
+      const cInfo = global.DSCloud.getGameInfo(GAME);
+      if (cInfo && cInfo.ok) {
+        api.full = true;
+        api.info = cInfo;
+        return true;
+      }
+    }
 
     const saved = readStore();
     if (saved) {
@@ -260,7 +282,7 @@
           ? 'Paste the <strong>PK2-</strong> licence code you received (you may paste the whole message). One family licence unlocks all 11 preschool games on up to 5 devices, 100% offline.'
           : 'Tampal kod lesen <strong>PK2-</strong> yang diterima (boleh tampal keseluruhan mesej). Satu kod keluarga membuka kesemua 11 permainan prasekolah pada sehingga 5 peranti, 100% luar talian.'}
       </p>
-      <textarea class="kc-lic-textarea" id="kc-lic-input" placeholder="PK2-XXXXXX-XXXXXX-..." autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${isEn ? 'Licence code' : 'Kod lesen'}"></textarea>
+      <textarea class="kc-lic-textarea" id="kc-lic-input" placeholder="DS-KOTAK-XXXX-XXXX atau PK2-..." autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${isEn ? 'Licence code' : 'Kod lesen'}"></textarea>
       <div class="kc-lic-msg" id="kc-lic-msg" role="status" aria-live="polite"></div>
       <div class="kc-lic-actions">
         <button type="button" class="kc-lic-btn kc-lic-btn-primary" id="kc-lic-submit">🔑 ${isEn ? 'Activate Code' : 'Aktifkan Kod Lesen'}</button>
@@ -280,8 +302,44 @@
     const closeBtn = card.querySelector('#kc-lic-close');
     if (closeBtn && onClose) closeBtn.addEventListener('click', onClose);
 
-    function doActivate() {
-      const res = verifyText((input.value || '').trim());
+    async function doActivate() {
+      const raw = (input.value || '').trim();
+      const finishOk = (res) => {
+        api.full = true;
+        api.info = res;
+        msg.className = 'kc-lic-msg ok';
+        msg.textContent = isEn
+          ? '🎉 Full Version Activated! All 11 games in Kotak Cilik S.A.I are now unlocked!'
+          : '🎉 Versi Penuh Aktif! Kesemua 11 permainan Kotak Cilik S.A.I kini dibuka!';
+        if (global.DSAudio && global.DSAudio.playFanfare) global.DSAudio.playFanfare();
+        global.dispatchEvent(new CustomEvent('kc:licencechange', { detail: { full: true, info: res } }));
+        setTimeout(() => {
+          if (typeof onUnlocked === 'function') onUnlocked(res);
+          else if (typeof onClose === 'function') onClose();
+        }, 900);
+      };
+
+      if (global.DSCloud && global.DSCloud.extractCode(raw)) {
+        msg.className = 'kc-lic-msg';
+        msg.textContent = isEn ? '⏳ Activating code...' : '⏳ Mengaktifkan kod lesen...';
+        const cr = await global.DSCloud.activateCode(raw);
+        if (!cr.ok) {
+          msg.className = 'kc-lic-msg err';
+          msg.textContent = cr.message || (isEn ? 'Activation failed.' : 'Gagal mengaktifkan kod.');
+          if (global.DSAudio && global.DSAudio.playSoftNudge) global.DSAudio.playSoftNudge();
+          return;
+        }
+        const info = global.DSCloud.getGameInfo(GAME);
+        if (!info) {
+          msg.className = 'kc-lic-msg err';
+          msg.textContent = whyText({ reason: 'not-in-bundle' });
+          if (global.DSAudio && global.DSAudio.playSoftNudge) global.DSAudio.playSoftNudge();
+          return;
+        }
+        return finishOk(info);
+      }
+
+      const res = verifyText(raw);
       if (!res.ok) {
         msg.className = 'kc-lic-msg err';
         msg.textContent = whyText(res);
@@ -289,18 +347,7 @@
         return;
       }
       writeStore(res.text);
-      api.full = true;
-      api.info = res;
-      msg.className = 'kc-lic-msg ok';
-      msg.textContent = isEn
-        ? '🎉 Full Version Activated! All 11 games in Kotak Cilik S.A.I are now unlocked!'
-        : '🎉 Versi Penuh Aktif! Kesemua 11 permainan Kotak Cilik S.A.I kini dibuka!';
-      if (global.DSAudio && global.DSAudio.playFanfare) global.DSAudio.playFanfare();
-      global.dispatchEvent(new CustomEvent('kc:licencechange', { detail: { full: true, info: res } }));
-      setTimeout(() => {
-        if (typeof onUnlocked === 'function') onUnlocked(res);
-        else if (typeof onClose === 'function') onClose();
-      }, 900);
+      finishOk(res);
     }
 
     card.querySelector('#kc-lic-submit').addEventListener('click', doActivate);

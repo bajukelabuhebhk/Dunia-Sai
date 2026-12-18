@@ -265,7 +265,7 @@ textarea.lic{width:100%;min-height:90px;border:2px solid #c5dcdf;border-radius:1
 @keyframes lookShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 </style>
 
-<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script><script src="/shared/js/ruang-ibubapa.js"></script></head><body>
+<!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script><script src="/shared/js/ruang-ibubapa.js"></script></head><body>
 <canvas id="scene" aria-label="Kawasan permainan Nakhoda Jawi"></canvas>
 <div class="top">
  <div class="level-pill"><span class="level-emoji" id="levelEmoji">⛵</span><div class="level-text"><div class="eyebrow" id="levelNumber">PENGEMBARAAN JAWI</div><div class="level-title" id="levelName">Nakhoda Jawi</div></div></div>
@@ -858,7 +858,7 @@ const FREE_ISLANDS=7;
 const SALE={price:'RM14.90',wa:'601137865789',msg:'Assalamualaikum, saya nak beli Nakhoda Jawi versi penuh (RM14.90).'};
 const LIC={GAME:10,KEYS:{2:"QVgEegZrfviPeApvWbbbkzk3xI6ZKX0zKd2wEfy9pS0="},BLOCKED:[],STORE:'nakhoda_jawi_lesen',full:false,info:null};
 function checkLicence(t){try{const b=KJL2.find(t);if(!b)return {ok:false,reason:KJL2.normalize(t)?'format':'empty'};return KJL2.verify(b,LIC.GAME,LIC.KEYS,LIC.BLOCKED,nacl)}catch(e){return {ok:false,reason:'error'}}}
-try{const t=localStorage.getItem(LIC.STORE);if(t){const r=checkLicence(t);if(r.ok){LIC.full=true;LIC.info=r}}}catch(_){}
+try{const ci0=window.DSCloud&&window.DSCloud.getGameInfo(LIC.GAME);if(ci0){LIC.full=true;LIC.info=ci0}else{const t=localStorage.getItem(LIC.STORE);if(t){const r=checkLicence(t);if(r.ok){LIC.full=true;LIC.info=r}}}}catch(_){}
 const needLicence=i=>i>=FREE_ISLANDS&&!LIC.full;
 const LMSG={empty:'Sila tampal lesen anda dahulu.',format:'Lesen tidak lengkap. Pastikan anda menyalin semuanya, dari PK2- hingga huruf terakhir.',length:'Lesen tidak lengkap. Pastikan anda menyalin semuanya, dari PK2- hingga huruf terakhir.',unknown:'Lesen ini untuk versi lain. Sila dapatkan versi game yang terkini.','unknown-key':'Lesen ini tidak sah. Semak semula atau hubungi kami.',signature:'Lesen ini tidak sah. Semak semula atau hubungi kami.',blocked:'Lesen ini telah disekat. Sila hubungi kami.',error:'Lesen ini tidak sah. Semak semula atau hubungi kami.','not-in-bundle':'Lesen pakej ini tidak termasuk Nakhoda Jawi.'};
 const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -879,7 +879,7 @@ function holdGate(g,then){const f=g.querySelector('i');let t0=0,raf=0;const stop
  ['pointerup','pointercancel','pointerleave'].forEach(n=>g.addEventListener(n,stop));g.addEventListener('contextmenu',e=>e.preventDefault())}
 function licenceForm(back){setModal(`<h2>🔓 Aktifkan Versi Penuh</h2><p class="small">Tampal lesen yang anda terima (bermula dengan <b>PK2-</b>). Anda boleh tampal seluruh mesej. Satu lesen untuk semua telefon dan tablet keluarga anda.</p><textarea class="lic" id="licIn" placeholder="PK2-XXXXXX-XXXXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lesen"></textarea><div class="btnrow"><button class="primary" type="button" id="licGo">🔑 Aktifkan</button></div><div class="licmsg" id="licMsg" aria-live="polite"></div><div class="buy">Belum ada lesen? Pembelian hanya dibuat di laman web rasmi <b>DUNIA S.A.I</b> (dunia-sai.pages.dev). Setelah terima kod, tampal kod lesen di atas.</div><button class="secondary" type="button" id="licBack">← Kembali</button>`,null,null);
  document.getElementById('licBack').onclick=()=>{cue('tap');back()};
- const go=()=>{const r=checkLicence(document.getElementById('licIn').value),out=document.getElementById('licMsg');
+ const go=async()=>{const raw=document.getElementById('licIn').value,out=document.getElementById('licMsg');if(window.DSCloud&&window.DSCloud.extractCode(raw)){out.className='licmsg';out.textContent='⏳ Mengaktifkan kod...';const cr=await window.DSCloud.activateCode(raw);const ci=cr.ok&&window.DSCloud.getGameInfo(LIC.GAME);if(ci){LIC.full=true;LIC.info=ci;cue('fanfare');sfx('loceng');say('e-buka');out.className='licmsg good';out.textContent='🎉 Berjaya! Semua 18 pulau sudah dibuka.';phaseTimeout(()=>back(),1800)}else{cue('miss');out.className='licmsg bad';out.textContent=(cr&&cr.message)||LMSG['not-in-bundle']||LMSG.signature}return}const r=checkLicence(raw);
   if(r.ok){LIC.full=true;LIC.info=r;try{localStorage.setItem(LIC.STORE,r.text)}catch(_){}cue('fanfare');sfx('loceng');say('e-buka');out.className='licmsg good';out.textContent='🎉 Berjaya! Semua 18 pulau sudah dibuka.';phaseTimeout(()=>back(),1800)}
   else{cue('miss');out.className='licmsg bad';out.textContent=LMSG[r.reason]||LMSG.signature}};
  document.getElementById('licGo').onclick=go;document.getElementById('licIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})}

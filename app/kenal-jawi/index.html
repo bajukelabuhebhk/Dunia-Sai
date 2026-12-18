@@ -362,7 +362,7 @@ a.btn{text-decoration:none;display:inline-block}
 @keyframes pvTap{40%{transform:scale(.95)}80%{transform:scale(1.04)}}
 @media(max-height:620px){.pv .pc{padding-top:56px;padding-bottom:8px;gap:4px}.pv .pi{font-size:2.4rem}.pv .pj{font-size:1.6rem}.pv p{font-size:.95rem}.pv-stage{min-height:110px;padding:4px}.pv .play{padding:10px 32px;margin-top:3px;font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.pv .pc::before,.pv .pc::after,.pv-stage,.pv-stage *{animation:none!important}}
-</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/balik.js" defer></script><script src="/shared/js/ruang-ibubapa.js"></script></head><body>
+</style><!-- dunia-sai --><link rel="manifest" href="/manifest.json"><script src="/shared/js/ds-cloud-license.js"></script><script src="/shared/js/balik.js" defer></script><script src="/shared/js/ruang-ibubapa.js"></script></head><body>
 
 <div class="app">
   <header>
@@ -584,8 +584,8 @@ const BLOCKED=[]; // licence IDs ("KJ-XXXXX-XXXXX") that were leaked publicly
 let licence=null;
 const checkLicence=t=>{try{const b=KJL2.find(t);return b?KJL2.verify(b,1,PUBLIC_KEYS,BLOCKED,nacl):KJL.verify(t,PUBLIC_KEYS,BLOCKED,nacl)}catch(e){return {ok:false,reason:'error'}}};
 try{localStorage.removeItem('kj_full')}catch(e){}
-{let t=null;try{t=localStorage.getItem('kj_licence')}catch(e){}
- if(t){const r=checkLicence(t);if(r.ok){licence=r;full=true}}}
+{const c=window.DSCloud&&window.DSCloud.getGameInfo(1);if(c){licence=c;full=true}else{let t=null;try{t=localStorage.getItem('kj_licence')}catch(e){}
+ if(t){const r=checkLicence(t);if(r.ok){licence=r;full=true}}}}
 // Tracing progress: letters finished in Surih Huruf. Letters open in order: all finished ones + the next one.
 let traced=new Set(load('kj_done',[]));
 const saveTraced=()=>save('kj_done',[...traced]);
@@ -1725,7 +1725,8 @@ function unlockScreen(){
     </div></div>`;
   const inp=document.getElementById('lic'),msg=document.getElementById('msg');
   document.getElementById('hm').onclick=home;
-  const tryIt=()=>{
+  const tryIt=async()=>{
+    if(window.DSCloud&&window.DSCloud.extractCode(inp.value)){msg.style.color='var(--soft)';msg.textContent='⏳ Mengaktifkan kod...';const cr=await window.DSCloud.activateCode(inp.value);const ci=cr.ok&&window.DSCloud.getGameInfo(1);if(ci){licence=ci;full=true;chime(true);speak(Pc('syabas'));msg.style.color='var(--leafD)';msg.textContent='Berjaya! Semua huruf sudah dibuka.';setTimeout(()=>{if(document.getElementById('lic'))home()},1500)}else{chime(false);msg.style.color='var(--coralD)';msg.textContent=(cr&&cr.message)||LIC_MSG['not-in-bundle']||LIC_MSG.signature}return}
     let r=Object.keys(PUBLIC_KEYS).length?checkLicence(inp.value):{ok:false,reason:'nokey'};
     // A parent may paste the whole WhatsApp message: pick out the licence line
     if(!r.ok&&(r.reason==='format'||r.reason==='length')){const m=inp.value.match(/(?:KJ|PK)1(?:-[0-9A-Za-z]{1,6})+/i);if(m)r=checkLicence(m[0])}
