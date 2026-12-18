@@ -883,10 +883,10 @@
           `<div style="font-size:11.8px;color:#854d0e;font-weight:700;margin-top:3px">${escHtml(draft.planName || draft.planId)}</div>` +
         `</div>` +
         `<div class="qr-frame" style="padding:10px;margin-bottom:8px">` +
-          `<img src="/img/duitnow-qr.png" alt="DuitNow QR rasmi DUNIA S.A.I" width="220" height="220" style="width:min(195px,100%)">` +
+          `<img src="/img/duitnow-qr.png?v=maybank1" alt="DuitNow QR Maybank rasmi DUNIA S.A.I" width="210" height="284" style="width:min(210px,100%);height:auto">` +
         `</div>` +
         `<div class="qr-btn-row" style="margin-bottom:8px">` +
-          `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png" download="DuitNow-QR-DUNIA-SAI.png">📥 Simpan QR</a>` +
+          `<a class="btn btn-duitnow btn-sm" href="/img/duitnow-qr.png?v=maybank1" download="DuitNow-QR-Maybank-DUNIA-SAI.png">📥 Simpan QR</a>` +
           `<button type="button" class="btn btn-outline btn-sm" id="qr-pay-zoom-btn">🔍 Besarkan QR</button>` +
         `</div>` +
         `<div class="ds-qr-guide"><b>Panduan 1 Telefon:</b> Tekan <i>Simpan QR</i> → buka MAE / TNG / CIMB / bank anda → pilih <i>Scan from Gallery</i> → masukkan amaun tepat termasuk sen (<b>RM ${escHtml(amt)}</b>) supaya sistem mengecam bayaran anda.</div>` +
